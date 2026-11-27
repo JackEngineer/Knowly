@@ -1,19 +1,25 @@
-# 换问法后排名如何变化
+# 第 01 课 Remotion 动画
 
-第 01 课 303 至 319 秒的 Remotion 竖屏节选。沿用原始旁白、四句字幕和分镜里的离线笔记本插画。画面按两轮实测余弦距离排序，红线追踪资料 B。
+工程提供两个可独立预览和渲染的合成。
 
-在本目录执行以下命令，需要 Node.js 和 FFmpeg。
+| 合成 | 内容 | 命令 |
+| --- | --- | --- |
+| EmbeddingLesson | 《文字如何变成向量》全片，十段动画、原始旁白和逐句字幕 | npm run render:full |
+| RankingChange | 303 至 319 秒的排名对比样片 | npm run render |
+
+本地需要 Node.js、Python 3 和 FFmpeg。在本目录执行：
 
 ```sh
 npm ci
 npm run studio
-npm run render
 ```
 
-在 macOS 上使用已经安装的 Chrome 渲染，可执行：
+Studio 中选择合成，点击播放或拖动时间线。以下命令使用本机已安装的 Chrome 导出全片：
 
 ```sh
-npm run render -- --browser-executable="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+npm run render:full -- --browser-executable="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 ```
 
-预览和渲染都会从相邻 OpenMotion 工程提取素材。排名数据和字幕节奏位于 src/RankingChange.jsx，输出为仓库 dist 目录内的 Remotion 版 MP4。独立成片与原节选均为 1080×1920、24 fps、384 帧。
+视频均为 1080×1920、24 fps，输出到仓库根目录的 dist/。预览和渲染命令会从相邻的 openmotion/ 工程准备所需素材。全片时间线保留旁白的停顿，十个镜头共用同一条原声音轨。
+
+改动画时，前五镜在 src/ConceptScenes.jsx，后五镜在 src/ExperimentScenes.jsx。src/FullLesson.jsx 管理镜头衔接和逐句字幕。更新源工程配音、字幕或分镜图后执行 npm run prepare:full，再检查对应段落。

@@ -4,8 +4,10 @@
   "private": true,
   "scripts": {
     "prepare:assets": "node prepare-assets.mjs",
-    "studio": "npm run prepare:assets && remotion studio src/index.jsx",
-    "render": "npm run prepare:assets && remotion render src/index.jsx RankingChange ../../../dist/Knowly-换问法后排名如何变化-Remotion版.mp4"
+    "studio": "npm run prepare:assets && npm run prepare:full && remotion studio src/index.jsx",
+    "render": "npm run prepare:assets && remotion render src/index.jsx RankingChange ../../../dist/Knowly-换问法后排名如何变化-Remotion版.mp4",
+    "prepare:full": "python3 prepare-full.py",
+    "render:full": "npm run prepare:assets && npm run prepare:full && remotion render src/index.jsx EmbeddingLesson ../../../dist/Knowly-第01课-文字如何变成向量-Remotion完整版.mp4 --crf=17"
   },
   "dependencies": {
     "@remotion/cli": "4.0.543",

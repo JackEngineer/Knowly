@@ -1,0 +1,57 @@
+.k-concept {position:relative;width:100%;height:100%;color:#193f34;font-family:"PingFang SC","Hiragino Sans GB",sans-serif}
+.k-concept-heading {margin-bottom:42px}
+.k-concept-heading > span,.k-concept .k-label,.k-concept .k-line > span {font-size:28px;font-weight:550;letter-spacing:2px;color:#65796a}
+.k-concept-heading h2 {margin:16px 0 0;font:700 78px/1.25 "Songti SC","STSong",serif;letter-spacing:-3.5px;color:#183f34}
+.k-concept .k-label {margin-bottom:16px}
+.k-concept .k-term {font:bold 62px/1.3 Georgia,serif;margin:5px 0 34px}
+.k-term span {font:500 42px "PingFang SC",sans-serif}
+.k-source,.k-excerpt {border-left:7px solid #46745a;background:#eeeddf;padding:26px 35px}
+.k-source strong,.k-excerpt strong {font-size:56px;line-height:1.45;letter-spacing:-1.7px}
+.k-encoder .k-source {padding:19px 33px}
+.k-encoder .k-drop {height:68px;text-align:center;font:45px/68px Georgia,serif;color:#6a8a75}
+.k-model {display:flex;align-items:center;justify-content:center;gap:42px}
+.k-model > span {font-size:39px;font-weight:650}
+.k-vector-sheet,.k-scale,.k-training-chart {border-block:2px solid #9bab96;padding:27px 18px 22px}
+.k-line {display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+.k-line > b {font-size:42px}
+.k-vector {display:grid;grid-template-columns:repeat(3,1fr);gap:13px 0;margin-top:19px}
+.k-vector > div {display:flex;flex-direction:column;justify-content:center;padding:9px 16px 13px;border-left:3px solid #c4cfc0}
+.k-vector small {color:#5b6e61;font-size:25px}
+.k-vector b {font:500 39px/1.3 Menlo,monospace;margin-top:4px}
+.k-tail {font-size:31px;text-align:center;color:#62796b;margin-top:8px}
+.k-meaning-art {display:grid;place-content:center;height:322px}
+.k-excerpt em {font-style:normal;text-decoration:underline;text-decoration-thickness:6px;text-decoration-color:#bd5739;text-underline-offset:10px}
+.k-conclusion {display:flex;align-items:center;gap:35px;margin:46px 0 15px;font:700 64px/1.2 "Songti SC",serif}
+.k-conclusion span {font-size:63px;color:#aa4c33}
+.k-note {font-size:39px;line-height:1.5;color:#476253;font-weight:550;margin-top:26px}
+.k-pair,.k-choices {display:grid;grid-template-columns:1fr 1fr;gap:25px;margin:44px 0}
+.k-pair > div {background:#ececdf;border-top:5px solid #375d49;display:flex;flex-direction:column;align-items:center;justify-content:center;height:286px}
+.k-pair strong {font:700 62px/1.4 "Songti SC",serif}
+.k-pair b {font:500 81px/1.4 Menlo,monospace}
+.k-scale {margin-top:53px}
+.k-scale svg text,.k-training-chart svg text {font:500 29px "PingFang SC",sans-serif;fill:#435f50}
+.k-equation {display:flex;align-items:baseline;justify-content:center;gap:25px;margin:5px 0 26px;font:500 63px Menlo,monospace}
+.k-equation span {color:#7a897c}
+.k-equation b {color:#ae4c30}
+.k-excerpt.k-compact strong {font-size:47px;line-height:1.38}
+.k-choices {margin:32px 0}
+.k-choices > div {padding:23px 31px;background:#f1eddf;border-block:1px solid #b3beac}
+.k-choices b {font-size:45px;line-height:1.3}
+.k-choices small {display:block;font-size:26px;color:#537161;margin-top:15px}
+.k-training-chart {padding-block:20px}
+.k-training-chart .k-note {font-size:34px;margin:0}
+.k-flow {margin:30px 0 0}
+.k-flow-row {display:flex;align-items:flex-start;gap:28px;padding:23px 0;border-bottom:2px solid #b4bead;color:#718172;opacity:.5}
+.k-flow-row.on {color:#1d493a;opacity:1}
+.k-flow-row > i {display:grid;place-content:center;width:70px;height:70px;border-radius:50%;font:italic 44px/1 Georgia,serif;background:#e0e4d7}
+.k-flow-row.on > i {background:#275643;color:#faf5e9}
+.k-flow-row > div {flex:1}
+.k-flow-row b {font-size:44px;line-height:1.36}
+.k-flow-row p {font-size:33px;line-height:1.5;margin:12px 0 0}
+.k-bits,.k-context {display:flex;align-items:center;gap:22px;margin-top:15px;font-size:33px}
+.k-bits span,.k-context span {padding:6px 17px;background:#eae8db}
+.k-bits small {font-size:28px;color:#637a68}
+.k-context span {color:#476454}
+.k-context b {font-size:33px;color:#a64c35}
+.k-bars {display:flex;align-items:center;gap:8px;height:62px;margin-top:6px}
+.k-bars span {width:21px;background:#688d76}

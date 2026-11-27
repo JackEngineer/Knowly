@@ -15,7 +15,7 @@ const captions = [
   [12.7545, 16, '对比两次结果，换个问法，\n句向量的数值会随之变化，'],
 ];
 
-function RankingChart({progress}) {
+export function RankingChart({progress}) {
   const ranked = (field) => [...documents].sort((a, b) => a[field] - b[field]);
   const before = ranked('before');
   const after = ranked('after');
