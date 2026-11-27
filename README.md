@@ -12,7 +12,9 @@
 
 完成实验后先审口播稿和分镜表，再逐镜生成分镜图。审图时核对构图、画面风格、字幕位置和实验画面。确认分镜图后进入动画、录屏、配音和剪辑。验片通过后归档成片。实验结果取自真实运行输出。
 
-每课的可编辑动画工程和依赖素材随课程提交到 `lessons/<课程目录>/openmotion/`。第 01 课从[总时间线](lessons/01-embedding/openmotion/index.html)进入，[分镜源码](lessons/01-embedding/openmotion/compositions/)与音轨、图片共用工程根目录。第 01 课另有[Remotion 全片与排名对比样片](lessons/01-embedding/remotion/README.md)，可在 Studio 预览或导出竖屏 MP4。
+第 01 课《文字如何变成向量》已定稿，全片约 6 分 15 秒。[观看最终版 MP4](dist/Knowly-第01课-文字如何变成向量-Remotion完整版.mp4)
+
+各课的 OpenMotion 工程和依赖素材归档在 `lessons/<课程目录>/openmotion/`。第 01 课的十个分镜在 Remotion 中编辑，使用原工程的配音、插图和字幕时间线。[Remotion 工程说明](lessons/01-embedding/remotion/README.md) · [原始时间线](lessons/01-embedding/openmotion/index.html) · [原始分镜](lessons/01-embedding/openmotion/compositions/)
 
 ## 八周课程表
 
