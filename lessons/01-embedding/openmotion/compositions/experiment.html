@@ -1,0 +1,157 @@
+<template>
+<style>
+@font-face{font-family:KnowlyChinese;src:local("PingFang SC"),local("Hiragino Sans GB");font-style:normal;font-weight:100 900}
+#root{position:absolute;inset:0;overflow:hidden;background:#f7f2e6}
+.stage{position:absolute;inset:0;width:900px;height:1600px;transform:scale(1.2);transform-origin:0 0;overflow:hidden;color:#173e36;background:radial-gradient(ellipse at 70% 12%,#fcf9ec 0%,#f7f2e6 61%,#efeadc 100%);font-family:KnowlyChinese,Arial,sans-serif;--ink:#173e36;--green:#258474;--rust:#bc593e;--paper:#f7f2e6}
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#2d615a 0.85px,transparent 1px) 0 0/24px 24px;opacity:.09;mask-image:linear-gradient(180deg,transparent 12%,black 57%,transparent 86%)}
+.stage.dark{color:#f8f0db;background:radial-gradient(ellipse at 57% 45%,#244a43 0%,#183a34 34%,#102a28 78%);--ink:#f8f0db;--green:#add8bb;--paper:#1b4038}
+.stage.dark::before{background:radial-gradient(circle,#b1e0b8 0.85px,transparent 1px) 0 0/24px 24px;opacity:.23;mask-image:radial-gradient(ellipse,#000 15%,transparent 72%)}
+.obj,.diagram{position:absolute;box-sizing:border-box}
+.diagram{inset:0;width:900px;height:1600px;pointer-events:none}
+.sheet{background:#fff9ea;border:2px solid #a9b6a0;border-radius:26px;box-shadow:0 6px 0 #62705b19;color:#173e36}
+.ink{background:#173e36;color:#fbf6e7;border-radius:26px}
+.trim{color:#4b6e60}.rust{color:#bc593e}.teal-ink{color:#258474}
+.mono{font-family:"SF Mono","Menlo","Monaco",monospace;font-variant-numeric:tabular-nums}
+.scene-header{position:absolute;top:135px;left:76px;width:748px;box-sizing:border-box}
+.scene-kicker,.folio{display:flex;align-items:center;gap:20px;white-space:nowrap;font-size:22px;font-weight:650;letter-spacing:.14em}
+.scene-kicker::after,.folio::after{content:"";height:1px;background:currentColor;opacity:.32;flex:1}
+.scene-header h2{font-size:67px;font-weight:790;letter-spacing:-.057em;line-height:1.13;margin:25px 0 9px}
+.scene-header p{font-size:28px;color:#567364;margin:0;letter-spacing:.08em}
+.hero{display:flex;flex-direction:column;line-height:.95;white-space:nowrap}
+.hero strong{color:#f7efda;font-family:"Avenir Next",sans-serif;font-size:114px;letter-spacing:-.073em;font-weight:800;align-self:start}
+.hero small{font-size:56px;letter-spacing:-.035em;font-weight:730;margin-top:25px}
+.specimen{display:flex;align-items:center;gap:22px;padding:10px 30px;overflow:hidden;box-sizing:border-box;line-height:1.2}
+.specimen em{flex:none;padding:9px 11px;font-style:normal;font-size:23px;background:#e1ebcf;color:#36584a;border-radius:8px;font-weight:670;white-space:nowrap}
+.specimen b{font-weight:720;font-size:38px;white-space:nowrap}
+.specimen b{position:relative}.specimen .input-layer{position:absolute;left:116px;right:18px;line-height:1.15}.specimen mark{border-radius:8px;background:transparent;color:inherit}
+#mn-q b,#mn-doc b{font-size:33px}.signal{background:#c3efab;border-radius:50%;box-shadow:0 0 30px #cdfaa58f}
+.chip{display:flex;justify-content:center;align-items:center;gap:23px;background:#2a6655;border:4px double #bde1bf;border-radius:32px;color:#fff5dc;box-shadow:0 14px 0 #102a27,0 0 38px #b0eabb26;font-size:45px;letter-spacing:-.04em}
+.chip-light{background:linear-gradient(150deg,#285d52,#143832 77%)}
+.chip-port{width:15px;height:15px;border-radius:100%;background:#a8dfb0;box-shadow:0 0 18px #8fc4a1}
+.unit{display:flex;align-items:center;gap:11px;padding:0 12px;border:2px solid #aad5bd;border-radius:13px;background:#102925bd;color:#f7f2e6;letter-spacing:-.05em}
+.unit span{font-size:20px;color:#a9c8ad}.unit b{font-size:36px;font-weight:700}
+.vector-key{font-size:36px;font-weight:730;color:#b1d5b5;line-height:65px}
+.count{color:#d4ecae;text-align:right;font-size:30px;line-height:72px}.count b{font-size:54px}
+.aside-note{font-size:34px;letter-spacing:.02em;color:#f5c19b;text-align:center}
+.plot-tag{display:flex;align-items:center;justify-content:center;font-weight:770;font-size:33px;white-space:nowrap}
+.pill-band{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:16px;background:#dfe9ce;border-radius:16px;color:#173e36;font-weight:725;font-size:35px;white-space:nowrap}
+.pill-band span{font-size:23px;color:#567260}
+.word-tile{display:grid;place-items:center;font-size:65px;font-weight:770}
+.id-number{display:grid;place-items:center;font-size:123px;font-weight:800;letter-spacing:-.1em;padding-right:10px}
+.tally{display:flex;align-items:center;justify-content:center;gap:31px;font-size:44px;text-align:center;font-weight:750}
+.tally b{color:#bc593e;font:800 94px "Menlo",monospace;letter-spacing:-.09em}
+.closing-title{display:flex;flex-direction:column;gap:18px}
+.closing-title small{color:#c4dfb4;font-size:29px;font-weight:730;letter-spacing:.12em}
+.closing-title strong{font-weight:790;letter-spacing:-.045em;font-size:70px;line-height:1.2}
+#nx-source{display:flex;align-items:center;gap:25px;color:#173e36}
+.dimension-quiz{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#163831e8;border:2px dashed #9ec6a7;border-radius:22px;color:#e8efcf}
+.dimension-quiz strong{font-size:88px;line-height:1.12}.dimension-quiz span{font-size:33px;letter-spacing:.15em}
+.closing-count{color:#d4ecae;font-size:35px;text-align:center;font-weight:650}.closing-count b{font:750 56px "Menlo",monospace;vertical-align:middle}
+
+
+/* The same fixed scale, documents and markers carry both measured runs. */
+#chart-sheet{background:#fffbf0;opacity:0;border:2px solid #aebbae;border-radius:26px;box-shadow:0 8px 0 #345d4611}
+.chart-head{font-size:42px;font-weight:770;letter-spacing:-.035em}
+.chart-rule{font-size:27px;font-weight:650;color:#4b695b}
+.chart-round{white-space:nowrap;font-size:24px;font-weight:730;background:#e6eee0;border-radius:11px;text-align:center;padding:9px 5px}
+.chart-column{font-size:25px;font-weight:750;color:#4b695b}
+.chart-tick{font-size:22px;font-weight:650;text-align:center;color:#4b695b}
+.chart-row{box-sizing:border-box;position:absolute;left:0;width:100%;height:86px;opacity:0;color:#2c6a5c}
+.chart-row.is-b{color:#a14632}
+.chart-doc{font-size:29px;line-height:1.2;font-weight:770;display:flex;align-items:center;gap:10px;white-space:nowrap;color:#173e36}
+.chart-tag{width:39px;height:39px;display:inline-grid;place-items:center;flex-shrink:0;font-size:27px;border-radius:7px;background:#e3ebe0;color:inherit}
+.is-b .chart-tag{color:#8e3e2e;background:#f4dfd3}
+.chart-num{font-size:30px;font-weight:760;line-height:44px;text-align:right;white-space:nowrap}
+.chart-spot,.chart-ghost{box-sizing:border-box;border-radius:100%;z-index:2}
+.chart-spot{background:currentColor;box-shadow:0 0 0 4px #fffbf0}
+.chart-ghost{border:2px solid currentColor;background:#fffbf0;opacity:0}
+.chart-trail{height:2px;opacity:0;background:repeating-linear-gradient(90deg,#648879 0 5px,transparent 5px 9px);transform-origin:100% 50%}
+.is-b .chart-trail{background:repeating-linear-gradient(90deg,#a85e4c 0 5px,transparent 5px 9px)}
+.chart-note{border:2px solid #b8c2ae;border-radius:20px;background:#ebefdf;padding:19px 29px;line-height:1.2;color:#173e36}
+.chart-note strong{font-size:33px;font-weight:770;display:block;line-height:1.22}
+.chart-note span{font-size:26px;font-weight:615;display:block;margin-top:10px;color:#466153;line-height:1.25}
+
+#ex-query,#ex-q-new,#ex-command,#ex-run-line,#ex-ask,#ex-guess,#ex-A,#ex-B,#ex-C{opacity:0}
+</style>
+<div id="root" data-hf-id="hf-root-experiment" data-composition-id="experiment" data-width="1080" data-height="1920" data-duration="108.168255" data-layout-allow-overlap>
+  <div class="stage" data-hf-id="hf-stage-experiment" data-layout-allow-overflow data-layout-allow-overlap>
+    <header data-hf-id="hf-motion-experiment-experiment-heading" class="scene-header" id="experiment-heading"><div data-hf-id="hf-motion-experiment-002" class="scene-kicker mono">KNOWLY / 实战</div><h2 data-hf-id="hf-motion-experiment-003">一次实验，两次检索</h2></header><div data-hf-id="hf-motion-experiment-ex-query" id="ex-query" class="obj sheet" style="left:63px;top:323px;width:774px;height:115px;padding:15px 28px;font-weight:755;font-size:39px;line-height:1.15;background:#fffbf0;"><div data-hf-id="hf-motion-experiment-005" style="font-size:22px;font-weight:700;color:#4f6e60;margin-bottom:7px;">搜索问题</div><div data-hf-id="hf-motion-experiment-006" style="position:relative;height:45px;overflow:hidden;"><div data-hf-id="hf-motion-experiment-ex-q-old" id="ex-q-old" style="position:absolute;left:0;top:0;"><span data-hf-id="hf-motion-experiment-ex-key-old" id="ex-key-old">没网</span>时还能查笔记吗？</div><div data-hf-id="hf-motion-experiment-ex-q-new" id="ex-q-new" style="position:absolute;left:0;top:0;">断网后能读到笔记<span data-hf-id="hf-motion-experiment-ex-key-new" id="ex-key-new">正文</span>吗？</div></div></div>
+<div data-hf-id="hf-motion-experiment-ex-command" id="ex-command" class="obj ink" style="left:63px;top:454px;width:774px;height:50px;display:flex;justify-content:space-between;align-items:center;border-radius:14px;padding:0 22px;"><span data-hf-id="hf-motion-experiment-012" class="mono" style="font-size:23px;">$ swift search.swift</span><span data-hf-id="hf-motion-experiment-013" style="font-size:19px;">本机实测输出</span></div>
+<div data-hf-id="hf-motion-experiment-ex-run-line" id="ex-run-line" class="obj " style="left:63px;top:498px;width:774px;height:6px;background:#85b693;border-radius:4px;transform-origin:left center;z-index:9;"></div>
+<div data-hf-id="hf-motion-experiment-ex-model" id="ex-model" class="obj " style="left:65px;top:454px;width:699px;height:49px;color:#258474;display:flex;justify-content:space-between;align-items:center;"><span data-hf-id="hf-motion-experiment-016" style="font-size:25px;font-weight:710;">同一模型编码问题和资料</span><span data-hf-id="hf-motion-experiment-017" class="mono" style="font-size:23px;letter-spacing:.02em;">▮▮▮ ▮▮▮</span></div>
+<div data-hf-id="hf-motion-experiment-ex-ask" id="ex-ask" class="obj sheet" style="left:64px;top:1117px;width:772px;height:104px;display:grid;place-items:center;background:#fffbf0;"><span data-hf-id="hf-motion-experiment-032" style="font-size:38px;font-weight:750;">你猜哪两段排在前面？</span></div>
+<div data-hf-id="hf-motion-experiment-ex-guess" id="ex-guess" class="obj sheet" style="left:64px;top:1117px;width:772px;height:104px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#dce9da;"><span data-hf-id="hf-motion-experiment-034" style="font-size:34px;font-weight:750;">我的预测</span><strong data-hf-id="hf-motion-experiment-035" class="mono" style="font-size:48px;">A + B</strong></div>
+<div data-hf-id="hf-motion-experiment-ex-A" id="ex-A" class="obj sheet" style="left:93px;top:585px;width:729px;height:136px;background:#fffbf0;border-radius:21px;box-shadow:0 5px 0 #dfe4d4;z-index:4;transform-origin:center center;"><span data-hf-id="hf-motion-experiment-064" class="mono" style="position:absolute;left:20px;top:20px;width:53px;height:53px;display:grid;place-items:center;border-radius:15px;background:#dce9da;color:#173e36;font-size:35px;font-weight:780;">A</span><span data-hf-id="hf-motion-experiment-065" style="position:absolute;left:92px;top:16px;font-size:23px;font-weight:710;color:#547065;">旧版说明</span><span data-hf-id="hf-motion-experiment-066" style="position:absolute;left:92px;top:54px;width:434px;font-size:31px;line-height:1.23;font-weight:690;letter-spacing:.008em;"><span data-hf-id="hf-motion-experiment-ex-key-source" id="ex-key-source">离线</span>时可以查看已下载的笔记。</span></div>
+<div data-hf-id="hf-motion-experiment-ex-B" id="ex-B" class="obj sheet" style="left:93px;top:741px;width:729px;height:136px;background:#fffbf0;border-radius:21px;box-shadow:0 5px 0 #dfe4d4;z-index:4;transform-origin:center center;"><span data-hf-id="hf-motion-experiment-071" class="mono" style="position:absolute;left:20px;top:20px;width:53px;height:53px;display:grid;place-items:center;border-radius:15px;background:#dce9da;color:#173e36;font-size:35px;font-weight:780;">B</span><span data-hf-id="hf-motion-experiment-072" style="position:absolute;left:92px;top:16px;font-size:23px;font-weight:710;color:#547065;">新版说明</span><span data-hf-id="hf-motion-experiment-073" style="position:absolute;left:92px;top:54px;width:434px;font-size:31px;line-height:1.23;font-weight:690;letter-spacing:.008em;">离线时只能看到笔记标题，<br><span data-hf-id="hf-motion-experiment-ex-limit-source" id="ex-limit-source">打开正文需要联网</span>。</span></div>
+<div data-hf-id="hf-motion-experiment-ex-C" id="ex-C" class="obj sheet" style="left:93px;top:897px;width:729px;height:136px;background:#fffbf0;border-radius:21px;box-shadow:0 5px 0 #dfe4d4;z-index:4;transform-origin:center center;"><span data-hf-id="hf-motion-experiment-078" class="mono" style="position:absolute;left:20px;top:20px;width:53px;height:53px;display:grid;place-items:center;border-radius:15px;background:#dce9da;color:#173e36;font-size:35px;font-weight:780;">C</span><span data-hf-id="hf-motion-experiment-079" style="position:absolute;left:92px;top:16px;font-size:23px;font-weight:710;color:#547065;">标签技巧</span><span data-hf-id="hf-motion-experiment-080" style="position:absolute;left:92px;top:54px;width:434px;font-size:31px;line-height:1.23;font-weight:690;letter-spacing:.008em;">给笔记添加标签，可以按主题整理。</span></div>
+<div data-hf-id="hf-lesson-chart-chart-sheet" id="chart-sheet" class="obj " style="left:64px;top:531px;width:772px;height:590px;"><div data-hf-id="hf-lesson-chart-chart-title" id="chart-title" class="obj chart-head" style="left:27px;top:23px;width:578px;height:61px;">问题与资料的距离</div><div data-hf-id="hf-lesson-chart-chart-reading" id="chart-reading" class="obj chart-rule" style="left:29px;top:88px;width:645px;height:43px;">← 距离越小，排名越靠前</div><div data-hf-id="hf-lesson-chart-chart-r1" id="chart-r1" class="obj chart-round" style="left:610px;top:30px;width:125px;height:42px;">第 1 轮</div><div data-hf-id="hf-lesson-chart-chart-r2" id="chart-r2" class="obj chart-round" style="left:610px;top:30px;width:125px;height:42px;opacity:0;">第 2 轮</div><div data-hf-id="hf-lesson-chart-chart-doc-label" id="chart-doc-label" class="obj chart-column" style="left:68px;top:140px;width:137px;height:35px;">资料</div><div data-hf-id="hf-lesson-chart-chart-score-label" id="chart-score-label" class="obj chart-column" style="left:607px;top:140px;width:130px;height:35px;text-align:right;">余弦距离</div><div data-hf-id="hf-lesson-chart-chart-axis" id="chart-axis" class="obj " style="left:0px;top:0px;width:768px;height:569px;opacity:0;"><div data-hf-id="hf-lesson-chart-chart-grid-0" id="chart-grid-0" class="obj " style="left:248.0px;top:193px;width:2px;height:294px;background:#d9dfd3;"></div><div data-hf-id="hf-lesson-chart-chart-tick-0" id="chart-tick-0" class="obj chart-tick mono" style="left:216.0px;top:498px;width:64px;height:34px;">0.30</div><div data-hf-id="hf-lesson-chart-chart-grid-1" id="chart-grid-1" class="obj " style="left:319.4px;top:193px;width:2px;height:294px;background:#d9dfd3;"></div><div data-hf-id="hf-lesson-chart-chart-tick-1" id="chart-tick-1" class="obj chart-tick mono" style="left:287.4px;top:498px;width:64px;height:34px;">0.33</div><div data-hf-id="hf-lesson-chart-chart-grid-2" id="chart-grid-2" class="obj " style="left:390.8px;top:193px;width:2px;height:294px;background:#d9dfd3;"></div><div data-hf-id="hf-lesson-chart-chart-tick-2" id="chart-tick-2" class="obj chart-tick mono" style="left:358.8px;top:498px;width:64px;height:34px;">0.36</div><div data-hf-id="hf-lesson-chart-chart-grid-3" id="chart-grid-3" class="obj " style="left:462.2px;top:193px;width:2px;height:294px;background:#d9dfd3;"></div><div data-hf-id="hf-lesson-chart-chart-tick-3" id="chart-tick-3" class="obj chart-tick mono" style="left:430.2px;top:498px;width:64px;height:34px;">0.39</div><div data-hf-id="hf-lesson-chart-chart-grid-4" id="chart-grid-4" class="obj " style="left:533.6px;top:193px;width:2px;height:294px;background:#d9dfd3;"></div><div data-hf-id="hf-lesson-chart-chart-tick-4" id="chart-tick-4" class="obj chart-tick mono" style="left:501.6px;top:498px;width:64px;height:34px;">0.42</div><div data-hf-id="hf-lesson-chart-chart-grid-5" id="chart-grid-5" class="obj " style="left:605.0px;top:193px;width:2px;height:294px;background:#d9dfd3;"></div><div data-hf-id="hf-lesson-chart-chart-tick-5" id="chart-tick-5" class="obj chart-tick mono" style="left:573.0px;top:498px;width:64px;height:34px;">0.45</div><div data-hf-id="hf-lesson-chart-chart-line" id="chart-line" class="obj " style="left:248px;top:486px;width:359px;height:3px;background:#7b9586;"></div></div><div data-hf-id="hf-lesson-chart-chart-old-key" id="chart-old-key" class="obj chart-rule" style="left:28px;top:535px;width:235px;height:37px;font-size:22px;opacity:0;">空心点 · 第 1 轮</div><div data-hf-id="hf-lesson-chart-chart-top2" id="chart-top2" class="obj " style="left:18px;top:192px;width:735px;height:198px;background:#e3ecdf75;border:2px solid #8caa92;border-radius:13px;opacity:0;"></div><div data-hf-id="hf-lesson-chart-chart-cut" id="chart-cut" class="obj " style="left:22px;top:391px;width:728px;height:2px;background:repeating-linear-gradient(90deg,#ae6956 0 7px,transparent 7px 12px);opacity:0;"></div><div data-hf-id="hf-lesson-chart-chart-row-A" id="chart-row-A" class="obj chart-row" style="left:0px;top:186px;width:768px;height:86px;"><div data-hf-id="hf-lesson-chart-chart-doc-A" id="chart-doc-A" class="obj chart-doc" style="left:64px;top:22px;width:160px;height:44px;"><b data-hf-id="hf-lesson-chart-chart-tag-A" id="chart-tag-A" class="chart-tag mono" style="">A</b>旧版说明</div><div data-hf-id="hf-lesson-chart-chart-trail-A" id="chart-trail-A" class="obj chart-trail" style="left:263.47px;top:43px;width:202.77599999999995px;height:2px;"></div><div data-hf-id="hf-lesson-chart-chart-ghost-A" id="chart-ghost-A" class="obj chart-ghost" style="left:456.246px;top:34px;width:20px;height:20px;"></div><div data-hf-id="hf-lesson-chart-chart-spot-A" id="chart-spot-A" class="obj chart-spot" style="left:454.246px;top:32px;width:24px;height:24px;"></div><div data-hf-id="hf-lesson-chart-chart-A-v1" id="chart-A-v1" class="obj chart-num mono" style="left:610px;top:22px;width:128px;height:44px;">0.3917</div><div data-hf-id="hf-lesson-chart-chart-A-v2" id="chart-A-v2" class="obj chart-num mono" style="left:610px;top:22px;width:128px;height:44px;opacity:0;">0.3065</div></div><div data-hf-id="hf-lesson-chart-chart-row-C" id="chart-row-C" class="obj chart-row" style="left:0px;top:286px;width:768px;height:86px;"><div data-hf-id="hf-lesson-chart-chart-doc-C" id="chart-doc-C" class="obj chart-doc" style="left:64px;top:22px;width:160px;height:44px;"><b data-hf-id="hf-lesson-chart-chart-tag-C" id="chart-tag-C" class="chart-tag mono" style="">C</b>标签技巧</div><div data-hf-id="hf-lesson-chart-chart-trail-C" id="chart-trail-C" class="obj chart-trail" style="left:350.34px;top:43px;width:217.29400000000004px;height:2px;"></div><div data-hf-id="hf-lesson-chart-chart-ghost-C" id="chart-ghost-C" class="obj chart-ghost" style="left:557.634px;top:34px;width:20px;height:20px;"></div><div data-hf-id="hf-lesson-chart-chart-spot-C" id="chart-spot-C" class="obj chart-spot" style="left:555.634px;top:32px;width:24px;height:24px;"></div><div data-hf-id="hf-lesson-chart-chart-C-v1" id="chart-C-v1" class="obj chart-num mono" style="left:610px;top:22px;width:128px;height:44px;">0.4343</div><div data-hf-id="hf-lesson-chart-chart-C-v2" id="chart-C-v2" class="obj chart-num mono" style="left:610px;top:22px;width:128px;height:44px;opacity:0;">0.3430</div></div><div data-hf-id="hf-lesson-chart-chart-row-B" id="chart-row-B" class="obj chart-row is-b" style="left:0px;top:386px;width:768px;height:86px;"><div data-hf-id="hf-lesson-chart-chart-doc-B" id="chart-doc-B" class="obj chart-doc" style="left:64px;top:22px;width:160px;height:44px;"><b data-hf-id="hf-lesson-chart-chart-tag-B" id="chart-tag-B" class="chart-tag mono" style="">B</b>新版说明</div><div data-hf-id="hf-lesson-chart-chart-trail-B" id="chart-trail-B" class="obj chart-trail" style="left:290.126px;top:43px;width:291.07400000000007px;height:2px;"></div><div data-hf-id="hf-lesson-chart-chart-ghost-B" id="chart-ghost-B" class="obj chart-ghost" style="left:571.2px;top:34px;width:20px;height:20px;"></div><div data-hf-id="hf-lesson-chart-chart-spot-B" id="chart-spot-B" class="obj chart-spot" style="left:569.2px;top:32px;width:24px;height:24px;"></div><div data-hf-id="hf-lesson-chart-chart-B-v1" id="chart-B-v1" class="obj chart-num mono" style="left:610px;top:22px;width:128px;height:44px;">0.4400</div><div data-hf-id="hf-lesson-chart-chart-B-v2" id="chart-B-v2" class="obj chart-num mono" style="left:610px;top:22px;width:128px;height:44px;opacity:0;">0.3177</div></div><div data-hf-id="hf-lesson-chart-chart-rank-1" id="chart-rank-1" class="obj mono" style="left:27px;top:211px;width:30px;height:32px;font-size:26px;font-weight:700;color:#5a7567;opacity:0;">1</div><div data-hf-id="hf-lesson-chart-chart-rank-2" id="chart-rank-2" class="obj mono" style="left:27px;top:311px;width:30px;height:32px;font-size:26px;font-weight:700;color:#5a7567;opacity:0;">2</div><div data-hf-id="hf-lesson-chart-chart-rank-3" id="chart-rank-3" class="obj mono" style="left:27px;top:411px;width:30px;height:32px;font-size:26px;font-weight:700;color:#5a7567;opacity:0;">3</div></div><div data-hf-id="hf-lesson-chart-chart-how" id="chart-how" class="obj chart-note" style="left:64px;top:1148px;width:772px;height:145px;opacity:0;"><strong data-hf-id="hf-lesson-chart-chart-how-headline" id="chart-how-headline" class="" style="">先看方向，再看距离</strong><span data-hf-id="hf-lesson-chart-chart-how-sub" id="chart-how-sub" class="" style="">方向越接近，余弦距离越小。</span></div><div data-hf-id="hf-lesson-chart-chart-gap" id="chart-gap" class="obj chart-note" style="left:64px;top:1148px;width:772px;height:145px;opacity:0;background:#faede2;border-color:#bf735c;"><strong data-hf-id="hf-lesson-chart-chart-gap-headline" id="chart-gap-headline" class="" style="">B 与 C 只差 <b class="mono">0.0057</b></strong><span data-hf-id="hf-lesson-chart-chart-gap-sub" id="chart-gap-sub" class="" style="">只取前两条，会漏掉 B 提到的正文限制。</span></div><div data-hf-id="hf-lesson-chart-chart-fixed" id="chart-fixed" class="obj chart-note" style="left:64px;top:1148px;width:772px;height:145px;opacity:0;"><strong data-hf-id="hf-lesson-chart-chart-fixed-headline" id="chart-fixed-headline" class="" style="">只更换搜索问题</strong><span data-hf-id="hf-lesson-chart-chart-fixed-sub" id="chart-fixed-sub" class="" style="">模型和三段原文照旧。</span></div><div data-hf-id="hf-lesson-chart-chart-predict" id="chart-predict" class="obj chart-note" style="left:64px;top:1148px;width:772px;height:145px;opacity:0;"><strong data-hf-id="hf-lesson-chart-chart-predict-headline" id="chart-predict-headline" class="" style="">B 会移到 C 前面吗？</strong><span data-hf-id="hf-lesson-chart-chart-predict-sub" id="chart-predict-sub" class="" style=""></span></div><div data-hf-id="hf-lesson-chart-chart-rise" id="chart-rise" class="obj chart-note" style="left:64px;top:1148px;width:772px;height:145px;opacity:0;background:#faede2;border-color:#bf735c;"><strong data-hf-id="hf-lesson-chart-chart-rise-headline" id="chart-rise-headline" class="" style="">B 从第 3 升到第 2</strong><span data-hf-id="hf-lesson-chart-chart-rise-sub" id="chart-rise-sub" class="" style=""><b class="mono">0.4400</b> → <b class="mono">0.3177</b>　　A 仍排第 1</span></div><div data-hf-id="hf-lesson-chart-chart-evidence" id="chart-evidence" class="obj chart-note" style="left:64px;top:1148px;width:772px;height:145px;opacity:0;background:#faede2;border-color:#bf735c;"><strong data-hf-id="hf-lesson-chart-chart-evidence-headline" id="chart-evidence-headline" class="" style="">B 新版说明 · 打开正文需要联网</strong><span data-hf-id="hf-lesson-chart-chart-evidence-sub" id="chart-evidence-sub" class="" style="">判断能不能离线读正文，还要核对对应版本。</span></div>
+  </div>
+</div>
+<script>
+{
+  const tl=gsap.timeline({paused:true});
+  // Positions follow the recorded narration. The animation and labels remain native GSAP.
+  tl.addLabel("firstRun", 31.064648);
+  tl.addLabel("axisIn", 32.805241);
+  tl.addLabel("queryChanges", 70.234558);
+  tl.addLabel("secondRun", 83.041673);
+  tl.addLabel("rankUpdates", 84.695423);
+  tl.fromTo("#ex-model", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.492421,"ease":"power2.out","immediateRender":false}, 0.143843);
+  tl.fromTo("#ex-A", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.531114,"ease":"power2.out","immediateRender":false}, 3.221875);
+  tl.fromTo("#ex-B", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.522909,"ease":"power2.out","immediateRender":false}, 7.138843);
+  tl.fromTo("#ex-C", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.536893,"ease":"power2.out","immediateRender":false}, 12.727462);
+  tl.fromTo("#ex-query", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.592366,"ease":"power2.out","immediateRender":false}, 17.548779);
+  tl.fromTo("#ex-ask", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.453416,"ease":"power2.out","immediateRender":false}, 21.905141);
+  tl.to("#ex-ask", {"opacity":0,"duration":0.294231}, 26.252307);
+  tl.fromTo("#ex-guess", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.53894,"ease":"power2.out","immediateRender":false}, 26.356015);
+  tl.to("#ex-A,#ex-B", {"borderColor":"#258474","backgroundColor":"#dce9da","duration":0.584441,"stagger":0.168589}, 26.748845);
+  tl.to("#ex-model,#ex-guess", {"opacity":0,"duration":0.30846}, 31.064648);
+  tl.fromTo("#ex-command", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.385574,"ease":"power2.out","immediateRender":false}, 31.108714);
+  tl.fromTo("#ex-run-line", {"opacity":1,"scaleX":0}, {"opacity":1,"scaleX":1,"duration":1.16774,"immediateRender":false}, 31.196845);
+  tl.to("#ex-run-line", {"opacity":0,"duration":0.220328}, 32.40865);
+  tl.to("#ex-A,#ex-B,#ex-C", {"opacity":0,"y":30,"stagger":0.099519,"duration":0.573698,"ease":"power2.in"}, 32.551864);
+  tl.fromTo("#chart-sheet", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.764023,"ease":"power2.out","immediateRender":false}, 32.805241);
+  tl.fromTo("#chart-axis", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.579278,"ease":"power2.out","immediateRender":false}, 33.273463);
+  tl.fromTo("#chart-how", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.530973,"ease":"power2.out","immediateRender":false}, 35.540768);
+  tl.fromTo("#chart-row-A,#chart-rank-1", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.597497,"ease":"power2.out","immediateRender":false}, 44.385056);
+  tl.to("#ex-key-old", {"backgroundColor":"#dae9d5","duration":0.567604}, 47.969916);
+  tl.fromTo("#chart-row-C,#chart-rank-2", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.50808,"ease":"power2.out","immediateRender":false}, 53.203028);
+  tl.fromTo("#chart-row-B,#chart-rank-3", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.50808,"ease":"power2.out","immediateRender":false}, 54.949553);
+  tl.to("#chart-how", {"opacity":0,"duration":0.29638}, 58.103883);
+  tl.to("#chart-cut,#chart-top2", {"opacity":1,"duration":0.505417}, 58.432453);
+  tl.fromTo("#chart-gap", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.690051,"ease":"power2.out","immediateRender":false}, 59.864469);
+  tl.to("#chart-top2,#chart-cut,#chart-gap", {"opacity":0,"duration":0.340062}, 70.234558);
+  tl.to("#ex-q-old", {"opacity":0,"y":-43,"duration":0.473657}, 70.234558);
+  tl.fromTo("#ex-q-new", {"opacity":0,"y":44}, {"opacity":1,"y":0,"duration":0.728703,"ease":"power3.out","immediateRender":false}, 70.526039);
+  tl.to("#ex-key-new", {"backgroundColor":"#dce9d6","duration":0.510092}, 72.359942);
+  tl.fromTo("#chart-fixed", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.582963,"ease":"power2.out","immediateRender":false}, 73.999524);
+  tl.to("#chart-fixed", {"opacity":0,"duration":0.302923}, 76.992973);
+  tl.fromTo("#chart-predict", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.471439,"ease":"power2.out","immediateRender":false}, 77.216633);
+  tl.to("#chart-predict", {"opacity":0,"duration":0.274524}, 82.619694);
+  tl.fromTo("#ex-run-line", {"opacity":1,"scaleX":0}, {"opacity":1,"scaleX":1,"duration":0.895713,"immediateRender":false}, 82.845196);
+  tl.to("#ex-run-line", {"opacity":0,"duration":0.244178}, 83.807503);
+  tl.to("#chart-r1", {"opacity":0,"duration":0.266376}, 83.041673);
+  tl.fromTo("#chart-r2", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.421762,"ease":"power2.out","immediateRender":false}, 83.263653);
+  tl.to(".chart-ghost", {"opacity":0.58,"duration":0.388465,"stagger":0.077693}, 83.041673);
+  tl.fromTo("#chart-old-key", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.532752,"ease":"power2.out","immediateRender":false}, 83.39684);
+  tl.to("[id^=\"chart-\"][id$=\"-v1\"]", {"opacity":0,"duration":0.344069}, 83.041673);
+  tl.to("#chart-spot-A", {"x":-202.776,"duration":1.32078,"ease":"power2.inOut"}, 83.041673);
+  tl.fromTo("#chart-trail-A", {"opacity":0,"scaleX":0}, {"opacity":0.78,"scaleX":1,"duration":1.32078,"ease":"power2.inOut","immediateRender":false}, 83.041673);
+  tl.fromTo("#chart-A-v2", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.377366,"ease":"power2.out","immediateRender":false}, 84.207067);
+  tl.to("#chart-spot-B", {"x":-291.074,"duration":1.32078,"ease":"power2.inOut"}, 83.121585);
+  tl.fromTo("#chart-trail-B", {"opacity":0,"scaleX":0}, {"opacity":0.78,"scaleX":1,"duration":1.32078,"ease":"power2.inOut","immediateRender":false}, 83.121585);
+  tl.fromTo("#chart-B-v2", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.377366,"ease":"power2.out","immediateRender":false}, 84.28698);
+  tl.to("#chart-spot-C", {"x":-217.294,"duration":1.32078,"ease":"power2.inOut"}, 83.201498);
+  tl.fromTo("#chart-trail-C", {"opacity":0,"scaleX":0}, {"opacity":0.78,"scaleX":1,"duration":1.32078,"ease":"power2.inOut","immediateRender":false}, 83.201498);
+  tl.fromTo("#chart-C-v2", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.377366,"ease":"power2.out","immediateRender":false}, 84.366892);
+  tl.set("#chart-row-B", {"zIndex":4}, 84.695423);
+  tl.to("#chart-row-B", {"y":-100,"duration":0.832424,"ease":"power2.inOut"}, 84.695423);
+  tl.to("#chart-row-C", {"y":100,"duration":0.832424,"ease":"power2.inOut"}, 84.784215);
+  tl.fromTo("#chart-rise", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.671196,"ease":"power2.out","immediateRender":false}, 86.349315);
+  tl.to("#chart-rise", {"opacity":0,"duration":0.322572}, 97.659561);
+  tl.fromTo("#chart-evidence", {"opacity":0,"y":13}, {"opacity":1,"y":0,"duration":0.658326,"ease":"power2.out","immediateRender":false}, 98.141039);
+  window.__timelines=window.__timelines||{};
+  window.__timelines["experiment"]=tl;
+}
+</script>
+</template>

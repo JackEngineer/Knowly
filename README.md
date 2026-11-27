@@ -12,6 +12,8 @@
 
 完成实验后先审口播稿和分镜表，再逐镜生成分镜图。审图时核对构图、画面风格、字幕位置和实验画面。确认分镜图后进入动画、录屏、配音和剪辑。验片通过后归档成片。实验结果取自真实运行输出。
 
+每课的可编辑动画工程和依赖素材随课程提交到 `lessons/<课程目录>/openmotion/`。第 01 课从[总时间线](lessons/01-embedding/openmotion/index.html)进入，[分镜源码](lessons/01-embedding/openmotion/compositions/)与音轨、图片共用工程根目录。
+
 ## 八周课程表
 
 ### 第 1 周 · 知识库与 Embedding 基础

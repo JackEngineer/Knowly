@@ -1,0 +1,114 @@
+<template>
+<style>
+@font-face{font-family:KnowlyChinese;src:local("PingFang SC"),local("Hiragino Sans GB");font-style:normal;font-weight:100 900}
+#root{position:absolute;inset:0;overflow:hidden;background:#f7f2e6}
+.stage{position:absolute;inset:0;width:900px;height:1600px;transform:scale(1.2);transform-origin:0 0;overflow:hidden;color:#173e36;background:radial-gradient(ellipse at 70% 12%,#fcf9ec 0%,#f7f2e6 61%,#efeadc 100%);font-family:KnowlyChinese,Arial,sans-serif;--ink:#173e36;--green:#258474;--rust:#bc593e;--paper:#f7f2e6}
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#2d615a 0.85px,transparent 1px) 0 0/24px 24px;opacity:.09;mask-image:linear-gradient(180deg,transparent 12%,black 57%,transparent 86%)}
+.obj,.diagram{position:absolute;box-sizing:border-box}
+.diagram{inset:0;width:900px;height:1600px;pointer-events:none}
+.sheet{background:#fff9ea;border:2px solid #a9b6a0;border-radius:26px;box-shadow:0 6px 0 #62705b19;color:#173e36}
+.ink{background:#173e36;color:#fbf6e7;border-radius:26px}
+.trim{color:#4b6e60}.rust{color:#bc593e}.teal-ink{color:#258474}
+.mono{font-family:"SF Mono","Menlo","Monaco",monospace;font-variant-numeric:tabular-nums}
+.scene-header{position:absolute;top:135px;left:76px;width:748px;box-sizing:border-box}
+.scene-kicker,.folio{display:flex;align-items:center;gap:20px;white-space:nowrap;font-size:22px;font-weight:650;letter-spacing:.14em}
+.scene-kicker::after,.folio::after{content:"";height:1px;background:currentColor;opacity:.32;flex:1}
+.scene-header h2{font-size:67px;font-weight:790;letter-spacing:-.057em;line-height:1.13;margin:25px 0 9px}
+.scene-header p{font-size:28px;color:#567364;margin:0;letter-spacing:.08em}
+.hero{display:flex;flex-direction:column;line-height:.95;white-space:nowrap}
+.hero strong{color:#173e36;font-family:"Avenir Next",sans-serif;font-size:114px;letter-spacing:-.073em;font-weight:800;align-self:start}
+.hero small{font-size:56px;letter-spacing:-.035em;font-weight:730;margin-top:25px}
+.specimen{display:flex;align-items:center;gap:22px;padding:10px 30px;overflow:hidden;box-sizing:border-box;line-height:1.2}
+.specimen em{flex:none;padding:9px 11px;font-style:normal;font-size:23px;background:#e1ebcf;color:#36584a;border-radius:8px;font-weight:670;white-space:nowrap}
+.specimen b{font-weight:720;font-size:38px;white-space:nowrap}
+.specimen b{position:relative}.specimen .input-layer{position:absolute;left:116px;right:18px;line-height:1.15}.specimen mark{border-radius:8px;background:transparent;color:inherit}
+#mn-q b,#mn-doc b{font-size:33px}.signal{background:#a0462d;border-radius:50%;box-shadow:0 0 0 7px #a0462d1b}
+.chip{display:flex;justify-content:center;align-items:center;gap:23px;background:#2a6655;border:4px double #bde1bf;border-radius:32px;color:#fff5dc;box-shadow:0 14px 0 #102a27,0 0 38px #b0eabb26;font-size:45px;letter-spacing:-.04em}
+.chip-light{background:linear-gradient(145deg,#e6edd7 0%,#d6e3ca 100%);border-color:#69907b;color:#173e36;box-shadow:0 8px 0 #173e361d}
+.chip-port{width:15px;height:15px;border-radius:100%;background:#2c6852;box-shadow:0 0 0 4px #2c685225}
+.unit{display:flex;align-items:center;gap:11px;padding:0 12px;border:2px solid #7d9b80;border-radius:13px;background:#edf0e0;color:#173e36;letter-spacing:-.05em}
+.unit span{font-size:20px;color:#435e4c}.unit b{font-size:36px;font-weight:700}
+.vector-key{font-size:36px;font-weight:730;color:#285746;line-height:65px}
+.count{color:#285746;text-align:right;font-size:30px;line-height:72px}.count b{color:#913c25;font-size:54px}
+.aside-note{font-size:34px;letter-spacing:.02em;color:#913c25;text-align:center}
+.plot-tag{display:flex;align-items:center;justify-content:center;font-weight:770;font-size:33px;white-space:nowrap}
+.pill-band{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:16px;background:#dfe9ce;border-radius:16px;color:#173e36;font-weight:725;font-size:35px;white-space:nowrap}
+.pill-band span{font-size:23px;color:#567260}
+.word-tile{display:grid;place-items:center;font-size:65px;font-weight:770}
+.id-number{display:grid;place-items:center;font-size:123px;font-weight:800;letter-spacing:-.1em;padding-right:10px}
+.tally{display:flex;align-items:center;justify-content:center;gap:31px;font-size:44px;text-align:center;font-weight:750}
+.tally b{color:#bc593e;font:800 94px "Menlo",monospace;letter-spacing:-.09em}
+.closing-title{display:flex;flex-direction:column;gap:18px}
+.closing-title small{color:#426550;font-size:29px;font-weight:730;letter-spacing:.12em}
+.closing-title strong{font-weight:790;letter-spacing:-.045em;font-size:70px;line-height:1.2}
+#nx-source{display:flex;align-items:center;gap:25px;color:#173e36}
+.dimension-quiz{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff8e9;border:2px dashed #806d58;border-radius:22px;color:#913c25}
+.dimension-quiz strong{font-size:88px;line-height:1.12}.dimension-quiz span{color:#285746;font-size:33px;letter-spacing:.15em}
+.closing-count{color:#285746;font-size:35px;text-align:center;font-weight:650}.closing-count b{color:#913c25;font:750 56px "Menlo",monospace;vertical-align:middle}
+
+
+.df-piece{display:grid;place-items:center;background:#e7ebdc;border:1.5px solid #acbbae;border-radius:12px;color:#173e36;font-size:33px;font-weight:750;z-index:3}
+</style>
+<div id="root" data-hf-id="hf-root-definition" data-composition-id="definition" data-width="1080" data-height="1920" data-duration="40.916955" data-layout-allow-overlap>
+  <div class="stage" data-hf-id="hf-stage-definition" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg data-hf-id="hf-motion-definition-df-guide" id="df-guide" class="diagram" viewBox="0 0 900 1600" aria-hidden="true">
+      <path data-hf-id="hf-motion-definition-df-plug" id="df-plug" d="M450 523V681 M450 839V913 M112 1043H789" fill="none" stroke="#6d907d" stroke-width="2" />
+      <path data-hf-id="hf-motion-definition-003" d="M84 691h77m578 0h77M84 845h77m578 0h77" fill="none" stroke="#73947d" stroke-width="2"/>
+      <path data-hf-id="hf-motion-definition-004" d="M94 972v-52h46m620 0h46v52M94 1072v52h46m620 0h46v-52" fill="none" stroke="#61836e" stroke-width="3"/>
+    </svg><div data-hf-id="hf-motion-definition-df-brand" id="df-brand" class="obj folio mono" style="left:72px;top:124px;width:760px;height:58px;">KNOWLY / 知识库实战</div><div data-hf-id="hf-motion-definition-df-hero" id="df-hero" class="obj hero" style="left:76px;top:207px;width:750px;height:258px;"><strong data-hf-id="hf-motion-definition-007">Embedding</strong><small data-hf-id="hf-motion-definition-008">文字如何变成向量</small></div><div data-hf-id="hf-motion-definition-df-input" id="df-input" class="obj specimen sheet" style="left:103px;top:464px;width:694px;height:102px;"><em data-hf-id="hf-motion-definition-010">输入</em><b data-hf-id="hf-motion-definition-df-generic" id="df-generic" class="input-layer">一句话</b><b data-hf-id="hf-motion-definition-df-actual" id="df-actual" class="input-layer" style="opacity:0">没网时还能查笔记吗？</b></div><div data-hf-id="hf-motion-definition-df-chip" id="df-chip" class="obj chip chip-light" style="left:174px;top:674px;width:552px;height:157px;"><span data-hf-id="hf-motion-definition-014" class="chip-port"></span><strong data-hf-id="hf-motion-definition-015">中文句向量模型</strong><span data-hf-id="hf-motion-definition-016" class="chip-port"></span></div><div data-hf-id="hf-motion-definition-df-run" id="df-run" class="obj signal" style="left:438px;top:550px;width:24px;height:24px;z-index:4;opacity:0;"></div><div data-hf-id="hf-motion-definition-df-cell-0" id="df-cell-0" class="obj unit mono" style="left:103px;top:927px;width:220px;height:86px;opacity:0;"><span data-hf-id="hf-motion-definition-019">01</span><b data-hf-id="hf-motion-definition-020">a₁</b></div><div data-hf-id="hf-motion-definition-df-cell-1" id="df-cell-1" class="obj unit mono" style="left:340px;top:927px;width:220px;height:86px;opacity:0;"><span data-hf-id="hf-motion-definition-022">02</span><b data-hf-id="hf-motion-definition-023">a₂</b></div><div data-hf-id="hf-motion-definition-df-cell-2" id="df-cell-2" class="obj unit mono" style="left:577px;top:927px;width:220px;height:86px;opacity:0;"><span data-hf-id="hf-motion-definition-025">03</span><b data-hf-id="hf-motion-definition-026">a₃</b></div><div data-hf-id="hf-motion-definition-df-cell-3" id="df-cell-3" class="obj unit mono" style="left:103px;top:1027px;width:220px;height:86px;opacity:0;"><span data-hf-id="hf-motion-definition-028">04</span><b data-hf-id="hf-motion-definition-029">a₄</b></div><div data-hf-id="hf-motion-definition-df-cell-4" id="df-cell-4" class="obj unit mono" style="left:340px;top:1027px;width:220px;height:86px;opacity:0;"><span data-hf-id="hf-motion-definition-031">05</span><b data-hf-id="hf-motion-definition-032">a₅</b></div><div data-hf-id="hf-motion-definition-df-cell-5" id="df-cell-5" class="obj unit mono" style="left:577px;top:1027px;width:220px;height:86px;opacity:0;"><span data-hf-id="hf-motion-definition-034">06</span><b data-hf-id="hf-motion-definition-035">…</b></div><div data-hf-id="hf-motion-definition-df-live-0" id="df-live-0" class="obj unit mono" style="left:103px;top:927px;width:220px;height:86px;opacity:0;"><span data-hf-id="hf-motion-definition-037">01</span><b data-hf-id="hf-motion-definition-038">0.0009</b></div><div data-hf-id="hf-motion-definition-df-live-1" id="df-live-1" class="obj unit mono" style="left:340px;top:927px;width:220px;height:86px;opacity:0;"><span data-hf-id="hf-motion-definition-040">02</span><b data-hf-id="hf-motion-definition-041">-0.0024</b></div><div data-hf-id="hf-motion-definition-df-live-2" id="df-live-2" class="obj unit mono" style="left:577px;top:927px;width:220px;height:86px;opacity:0;"><span data-hf-id="hf-motion-definition-043">03</span><b data-hf-id="hf-motion-definition-044">-0.0015</b></div><div data-hf-id="hf-motion-definition-df-live-3" id="df-live-3" class="obj unit mono" style="left:103px;top:1027px;width:220px;height:86px;opacity:0;"><span data-hf-id="hf-motion-definition-046">04</span><b data-hf-id="hf-motion-definition-047">0.0009</b></div><div data-hf-id="hf-motion-definition-df-live-4" id="df-live-4" class="obj unit mono" style="left:340px;top:1027px;width:220px;height:86px;opacity:0;"><span data-hf-id="hf-motion-definition-049">05</span><b data-hf-id="hf-motion-definition-050">-0.0006</b></div><div data-hf-id="hf-motion-definition-df-live-5" id="df-live-5" class="obj unit mono" style="left:577px;top:1027px;width:220px;height:86px;opacity:0;"><span data-hf-id="hf-motion-definition-052">06</span><b data-hf-id="hf-motion-definition-053">0.0032</b></div><div data-hf-id="hf-motion-definition-df-bracket-label" id="df-bracket-label" class="obj vector-key" style="left:104px;top:1165px;width:691px;height:65px;opacity:0;">句向量</div><div data-hf-id="hf-motion-definition-df-count" id="df-count" class="obj count mono" style="left:593px;top:1155px;width:202px;height:72px;opacity:0;"><b data-hf-id="hf-motion-definition-056">640</b> 项</div><div data-hf-id="hf-motion-definition-df-ask" id="df-ask" class="obj aside-note" style="left:100px;top:1256px;width:700px;height:60px;opacity:0;">这组数字能做什么？</div>
+<div data-hf-id="hf-lesson-chart-df-piece-note" id="df-piece-note" class="obj " style="left:120px;top:585px;width:214px;height:40px;opacity:0;text-align:center;font-size:24px;font-weight:720;color:#486653;">文字片段示意</div><div data-hf-id="hf-lesson-chart-df-piece-0" id="df-piece-0" class="obj df-piece" style="left:196px;top:484px;width:106px;height:64px;opacity:0;">没网时</div><div data-hf-id="hf-lesson-chart-df-piece-1" id="df-piece-1" class="obj df-piece" style="left:327px;top:484px;width:106px;height:64px;opacity:0;">还能</div><div data-hf-id="hf-lesson-chart-df-piece-2" id="df-piece-2" class="obj df-piece" style="left:453px;top:484px;width:66px;height:64px;opacity:0;">查</div><div data-hf-id="hf-lesson-chart-df-piece-3" id="df-piece-3" class="obj df-piece" style="left:535px;top:484px;width:106px;height:64px;opacity:0;">笔记</div><div data-hf-id="hf-lesson-chart-df-piece-4" id="df-piece-4" class="obj df-piece" style="left:662px;top:484px;width:106px;height:64px;opacity:0;">吗？</div>
+  </div>
+</div>
+<script>
+{
+  const tl=gsap.timeline({paused:true});
+  // Positions follow the recorded narration. The animation and labels remain native GSAP.
+  tl.fromTo("#df-hero strong", {"x":-72,"clipPath":"inset(0 100% 0 0)"}, {"x":0,"clipPath":"inset(0 0% 0 0)","duration":1.107143,"ease":"expo.out"}, 0.1);
+  tl.fromTo("#df-hero small", {"opacity":0,"y":25}, {"opacity":1,"y":0,"duration":0.642857,"ease":"power3.out"}, 1.196429);
+  tl.fromTo("#df-hero strong", {"scaleX":1}, {"scaleX":1.028,"transformOrigin":"0 50%","duration":1.500439,"ease":"power3.inOut","immediateRender":false}, 3.358757);
+  tl.fromTo("#df-guide", {"opacity":0.14}, {"opacity":1,"duration":1.550454,"ease":"sine.out"}, 5.603164);
+  tl.fromTo("#df-input", {"opacity":0,"scaleX":0.32}, {"opacity":1,"scaleX":1,"duration":0.667877,"ease":"power4.out"}, 10.445);
+  tl.fromTo("#df-chip", {"opacity":0,"scaleX":0.39}, {"opacity":1,"scaleX":1,"duration":0.534302,"ease":"power3.out"}, 11.114785);
+  tl.fromTo("#df-run", {"opacity":1,"y":-2}, {"opacity":1,"y":143,"duration":0.734665,"ease":"power2.in","immediateRender":false}, 12.164307);
+  tl.to("#df-run", {"y":333,"duration":0.400726,"ease":"power2.out"}, 12.927595);
+  tl.to("#df-run", {"opacity":0,"duration":0.230426}, 13.299698);
+  tl.fromTo("#df-chip", {"scale":1}, {"scale":1.045,"duration":0.162199,"yoyo":true,"repeat":1}, 12.803561);
+  tl.fromTo("#df-cell-0", {"opacity":0,"x":237,"y":-151,"scale":0.15}, {"opacity":1,"x":0,"y":0,"scale":1,"duration":0.981605,"ease":"power3.out"}, 13.398445);
+  tl.fromTo("#df-cell-1", {"opacity":0,"x":0,"y":-151,"scale":0.15}, {"opacity":1,"x":0,"y":0,"scale":1,"duration":0.981605,"ease":"power3.out"}, 13.745598);
+  tl.fromTo("#df-cell-2", {"opacity":0,"x":-237,"y":-151,"scale":0.15}, {"opacity":1,"x":0,"y":0,"scale":1,"duration":0.981605,"ease":"power3.out"}, 14.092751);
+  tl.fromTo("#df-cell-3", {"opacity":0,"x":237,"y":-251,"scale":0.15}, {"opacity":1,"x":0,"y":0,"scale":1,"duration":0.981605,"ease":"power3.out"}, 14.439904);
+  tl.fromTo("#df-cell-4", {"opacity":0,"x":0,"y":-251,"scale":0.15}, {"opacity":1,"x":0,"y":0,"scale":1,"duration":0.981605,"ease":"power3.out"}, 14.787057);
+  tl.fromTo("#df-cell-5", {"opacity":0,"x":-237,"y":-251,"scale":0.15}, {"opacity":1,"x":0,"y":0,"scale":1,"duration":0.981605,"ease":"power3.out"}, 15.13421);
+  tl.fromTo("#df-bracket-label", {"clipPath":"inset(0 100% 0 0)","opacity":1}, {"clipPath":"inset(0 0% 0 0)","opacity":1,"duration":0.59801,"ease":"power2.out","immediateRender":false}, 17.8025);
+  tl.to("#df-generic", {"opacity":0,"y":-16,"duration":0.260333}, 20.848);
+  tl.fromTo("#df-actual", {"opacity":0,"y":19}, {"opacity":1,"y":0,"duration":0.554623,"ease":"power3.out","immediateRender":false}, 21.153609);
+  tl.to("[id^=\"df-cell-\"]", {"borderColor":"#50776a","color":"#425e4e","duration":0.520666,"stagger":0.058858}, 23.915405);
+  tl.fromTo("#df-run", {"opacity":1,"y":5}, {"opacity":1,"y":332,"duration":2.401555,"ease":"power2.inOut","immediateRender":false}, 24.469588);
+  tl.to("#df-chip", {"boxShadow":"0 8px 0 #173e361d,0 0 40px rgba(44,104,82,.27)","duration":0.306582,"yoyo":true,"repeat":1}, 25.542623);
+  tl.to("#df-run", {"opacity":0,"duration":0.357678}, 26.871143);
+  tl.to("#df-actual", {"opacity":0,"duration":0.235046}, 24.551343);
+  tl.to("#df-piece-note", {"opacity":1,"duration":0.224826}, 24.663756);
+  tl.fromTo(".df-piece", {"opacity":0,"y":2}, {"opacity":1,"y":0,"stagger":0.066426,"duration":0.235046,"immediateRender":false}, 24.663756);
+  tl.to("#df-piece-0", {"x":201,"y":181,"scale":0.32,"duration":0.746015,"ease":"power2.inOut"}, 25.123628);
+  tl.to("#df-piece-0", {"opacity":0,"y":210,"scale":0.1,"duration":0.245265}, 25.869643);
+  tl.to("#df-piece-1", {"x":70,"y":181,"scale":0.32,"duration":0.746015,"ease":"power2.inOut"}, 25.236042);
+  tl.to("#df-piece-1", {"opacity":0,"y":210,"scale":0.1,"duration":0.245265}, 25.982057);
+  tl.to("#df-piece-2", {"x":-36,"y":181,"scale":0.32,"duration":0.746015,"ease":"power2.inOut"}, 25.348455);
+  tl.to("#df-piece-2", {"opacity":0,"y":210,"scale":0.1,"duration":0.245265}, 26.09447);
+  tl.to("#df-piece-3", {"x":-138,"y":181,"scale":0.32,"duration":0.746015,"ease":"power2.inOut"}, 25.460868);
+  tl.to("#df-piece-3", {"opacity":0,"y":210,"scale":0.1,"duration":0.245265}, 26.206883);
+  tl.to("#df-piece-4", {"x":-265,"y":181,"scale":0.32,"duration":0.746015,"ease":"power2.inOut"}, 25.573281);
+  tl.to("#df-piece-4", {"opacity":0,"y":210,"scale":0.1,"duration":0.245265}, 26.319296);
+  tl.to("#df-piece-note", {"opacity":0,"duration":0.265704}, 26.390832);
+  tl.to("#df-actual", {"opacity":1,"duration":0.367898}, 26.952898);
+  tl.fromTo("#df-count", {"opacity":0,"scale":0.5}, {"opacity":1,"scale":1,"duration":0.850184,"ease":"back.out(1.3)"}, 28.1455);
+  tl.to("[id^=\"df-cell-\"]", {"opacity":0,"scale":0.93,"duration":0.479942,"stagger":0.089132}, 30.00082);
+  tl.fromTo("[id^=\"df-live-\"]", {"opacity":0,"y":-13}, {"opacity":1,"y":0,"duration":0.488615,"stagger":0.105052,"ease":"power3.out","immediateRender":false}, 30.576751);
+  tl.to("#df-hero", {"y":-25,"opacity":0.76,"duration":1.033251,"ease":"power2.inOut"}, 32.940363);
+  tl.fromTo("#df-ask", {"opacity":0,"y":12}, {"opacity":1,"y":0,"duration":0.559841,"ease":"power2.out"}, 37.093);
+  tl.to("[id^=\"df-live-\"]", {"scale":0.88,"duration":1.338749,"stagger":0.054767,"ease":"power2.inOut"}, 38.895443);
+  window.__timelines=window.__timelines||{};
+  window.__timelines["definition"]=tl;
+}
+</script>
+</template>

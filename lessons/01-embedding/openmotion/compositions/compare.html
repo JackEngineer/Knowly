@@ -1,0 +1,48 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden;background:#f6eddb}
+
+@font-face{font-family:KnowlySans;src:local("PingFang SC"),local("Hiragino Sans GB");font-style:normal;font-weight:100 900}
+.stage{position:absolute;left:0;top:0;width:900px;height:1600px;transform:scale(1.2);transform-origin:0 0;overflow:hidden;color:#153a33;font-family:KnowlySans,Arial,sans-serif}
+.plate{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.layer{position:absolute;box-sizing:border-box;display:block}
+.curtain{background-color:#f6eddb;background-repeat:no-repeat;background-size:900px 1600px}
+.focus{border:4px solid #2b7469;border-radius:17px}
+.focus-red{border-color:#bf4f31}
+.paper-panel{background:#fcf2dd;border:2px solid #9daa96;border-radius:18px;padding:23px 27px;box-shadow:0 5px 0 rgba(38,70,56,.09)}
+.pill{border-radius:28px;background:#164940;color:#fff8e5;text-align:center;font-size:27px;font-weight:700;line-height:52px;white-space:nowrap}
+.rust{background:#ab4931}
+.label{font-size:29px;font-weight:700}
+.small{font-size:24px;color:#4f7166}
+.vector-values{display:grid;grid-template-columns:repeat(3, 1fr);gap:13px 15px;margin-top:17px;font:34px "IBM Plex Mono",monospace}
+.vector-values span{padding:6px 7px;border:1px solid #bac1a9;border-radius:8px}
+.terminal{background:#fbf4e2;border:3px solid #225a4b;border-radius:18px;overflow:hidden}
+.terminal-bar{height:53px;background:#1c5449;color:#fff8ee;padding:12px 20px;text-align:right;box-sizing:border-box;font-size:24px;font-weight:650}
+.terminal-body{padding:20px 28px;font-size:32px}
+.code{font:24px "IBM Plex Mono",monospace;color:#2d6754}
+.terminal .digits{font:36px "IBM Plex Mono",monospace}
+.row{display:grid;grid-template-columns:48px 1fr 117px;align-items:center;padding:12px 14px;font-size:29px}
+.row .value,.compare-row .value{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:32px}
+.flag{background:#f3d9c5;color:#983b26}
+.compare-row{display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#fcf2dd;font:33px "IBM Plex Mono",monospace;border-bottom:1px solid #a8b6a2}
+.compare-b{color:#ac442b;border-bottom:3px solid #a54e32}
+.plot{border-top:3px solid #93a998}
+.dot{text-align:center;font-size:26px;font-weight:700;line-height:1.3;white-space:nowrap}
+.dot:before{content:"";display:block;margin:0 auto 11px;width:20px;height:20px;border-radius:99px;background:currentColor}
+
+</style>
+<div id="root" data-hf-id="hf-root-compare" data-composition-id="compare" data-width="1080" data-height="1920" data-duration="34.634">
+  <div class="stage" data-hf-id="hf-stage-compare">
+    <img id="compare-plate" class="plate" data-hf-id="hf-compare-plate" src="assets/imported/40f49172-0958-4b50-8589-29cfa6291409.png" alt="换问法对照">
+    <div id="compare-first-A" data-hf-id="hf-compare-first-A" class="layer compare-row" style="left:384px;top:552px;width:360px;height:74px;">A<span class="value">0.3917</span></div><div id="compare-first-C" data-hf-id="hf-compare-first-C" class="layer compare-row" style="left:384px;top:627px;width:360px;height:74px;">C<span class="value">0.4343</span></div><div id="compare-first-B" data-hf-id="hf-compare-first-B" class="layer compare-row" style="left:384px;top:702px;width:360px;height:74px;">B<span class="value">0.4400</span></div><div id="compare-first-b-marked" data-hf-id="hf-compare-first-b-marked" class="layer compare-row compare-b" style="left:384px;top:702px;width:360px;height:74px;">B<span class="value">0.4400</span></div><div id="compare-second-empty" data-hf-id="hf-compare-second-empty" class="layer paper-panel" style="left:380px;top:1030px;width:373px;height:266px;"><div class="label" style="margin-top:67px;text-align:center">B 会往前走吗？</div></div><div id="compare-second-A" data-hf-id="hf-compare-second-A" class="layer compare-row" style="left:384px;top:1048px;width:360px;height:74px;">A<span class="value">0.3065</span></div><div id="compare-second-B" data-hf-id="hf-compare-second-B" class="layer compare-row" style="left:384px;top:1123px;width:360px;height:74px;">B<span class="value">0.3177</span></div><div id="compare-second-b-marked" data-hf-id="hf-compare-second-b-marked" class="layer compare-row compare-b" style="left:384px;top:1123px;width:360px;height:74px;">B<span class="value">0.3177</span></div><div id="compare-second-C" data-hf-id="hf-compare-second-C" class="layer compare-row" style="left:384px;top:1198px;width:360px;height:74px;">C<span class="value">0.3430</span></div><div id="compare-rank-change" data-hf-id="hf-compare-rank-change" class="layer pill rust" style="left:142px;top:1310px;width:616px;height:52px;">B 从第 3 名升到第 2 名</div><div id="compare-verify" data-hf-id="hf-compare-verify" class="layer pill" style="left:142px;top:1310px;width:616px;height:52px;">回到适用版本的原文核对</div>
+  </div>
+</div>
+<script>
+{
+  const tl=gsap.timeline({paused:true});
+  tl.set("#compare-first-A",{opacity:1},0);tl.set("#compare-first-C",{opacity:1},0);tl.set("#compare-first-B",{opacity:1},0);tl.fromTo("#compare-first-b-marked",{opacity:0,y:9},{opacity:1,y:0,duration:.33,ease:"power2.out"},14.917);tl.set("#compare-second-empty",{opacity:1},0);tl.fromTo("#compare-second-A",{opacity:0,y:9},{opacity:1,y:0,duration:.33,ease:"power2.out"},11.937);tl.fromTo("#compare-second-B",{opacity:0,y:9},{opacity:1,y:0,duration:.33,ease:"power2.out"},12.327);tl.fromTo("#compare-second-b-marked",{opacity:0,y:9},{opacity:1,y:0,duration:.33,ease:"power2.out"},14.917);tl.fromTo("#compare-second-C",{opacity:0,y:9},{opacity:1,y:0,duration:.33,ease:"power2.out"},12.717);tl.fromTo("#compare-rank-change",{opacity:0,y:9},{opacity:1,y:0,duration:.33,ease:"power2.out"},14.917);tl.to("#compare-rank-change",{opacity:0,duration:.25,ease:"sine.inOut"},24.667);tl.fromTo("#compare-verify",{opacity:0,y:9},{opacity:1,y:0,duration:.33,ease:"power2.out"},24.667);
+  window.__timelines=window.__timelines||{};
+  window.__timelines["compare"]=tl;
+}
+</script>
+</template>

@@ -1,0 +1,48 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden;background:#f6eddb}
+
+@font-face{font-family:KnowlySans;src:local("PingFang SC"),local("Hiragino Sans GB");font-style:normal;font-weight:100 900}
+.stage{position:absolute;left:0;top:0;width:900px;height:1600px;transform:scale(1.2);transform-origin:0 0;overflow:hidden;color:#153a33;font-family:KnowlySans,Arial,sans-serif}
+.plate{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.layer{position:absolute;box-sizing:border-box;display:block}
+.curtain{background-color:#f6eddb;background-repeat:no-repeat;background-size:900px 1600px}
+.focus{border:4px solid #2b7469;border-radius:17px}
+.focus-red{border-color:#bf4f31}
+.paper-panel{background:#fcf2dd;border:2px solid #9daa96;border-radius:18px;padding:23px 27px;box-shadow:0 5px 0 rgba(38,70,56,.09)}
+.pill{border-radius:28px;background:#164940;color:#fff8e5;text-align:center;font-size:27px;font-weight:700;line-height:52px;white-space:nowrap}
+.rust{background:#ab4931}
+.label{font-size:29px;font-weight:700}
+.small{font-size:24px;color:#4f7166}
+.vector-values{display:grid;grid-template-columns:repeat(3, 1fr);gap:13px 15px;margin-top:17px;font:34px "IBM Plex Mono",monospace}
+.vector-values span{padding:6px 7px;border:1px solid #bac1a9;border-radius:8px}
+.terminal{background:#fbf4e2;border:3px solid #225a4b;border-radius:18px;overflow:hidden}
+.terminal-bar{height:53px;background:#1c5449;color:#fff8ee;padding:12px 20px;text-align:right;box-sizing:border-box;font-size:24px;font-weight:650}
+.terminal-body{padding:20px 28px;font-size:32px}
+.code{font:24px "IBM Plex Mono",monospace;color:#2d6754}
+.terminal .digits{font:36px "IBM Plex Mono",monospace}
+.row{display:grid;grid-template-columns:48px 1fr 117px;align-items:center;padding:12px 14px;font-size:29px}
+.row .value,.compare-row .value{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:32px}
+.flag{background:#f3d9c5;color:#983b26}
+.compare-row{display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#fcf2dd;font:33px "IBM Plex Mono",monospace;border-bottom:1px solid #a8b6a2}
+.compare-b{color:#ac442b;border-bottom:3px solid #a54e32}
+.plot{border-top:3px solid #93a998}
+.dot{text-align:center;font-size:26px;font-weight:700;line-height:1.3;white-space:nowrap}
+.dot:before{content:"";display:block;margin:0 auto 11px;width:20px;height:20px;border-radius:99px;background:currentColor}
+
+</style>
+<div id="root" data-hf-id="hf-root-retrieval" data-composition-id="retrieval" data-width="1080" data-height="1920" data-duration="39.216">
+  <div class="stage" data-hf-id="hf-stage-retrieval">
+    <img id="retrieval-plate" class="plate" data-hf-id="hf-retrieval-plate" src="assets/imported/99bdb7b7-1ba7-4a29-b769-1b329c6f3f97.png" alt="第一次检索">
+    <div id="retrieval-terminal" data-hf-id="hf-retrieval-terminal" class="layer terminal" style="left:145px;top:533px;width:607px;height:503px;"><div class="terminal-bar">本机终端实测回放</div><div class="terminal-body"><span class="code">$ swift search.swift</span></div></div><div id="retrieval-prediction" data-hf-id="hf-retrieval-prediction" class="layer label" style="left:201px;top:712px;width:488px;height:80px;text-align:center;font-size:40px">我的预测是 A 和 B</div><div id="retrieval-distance-label" data-hf-id="hf-retrieval-distance-label" class="layer small" style="left:177px;top:697px;width:538px;height:44px;">&nbsp; 资料 <span style="float:right">余弦距离 ↓</span></div><div id="retrieval-row-A" data-hf-id="hf-retrieval-row-A" class="layer row" style="left:167px;top:748px;width:559px;height:64px;">A<span>旧版说明</span><span class="value">0.3917</span></div><div id="retrieval-row-C" data-hf-id="hf-retrieval-row-C" class="layer row" style="left:167px;top:825px;width:559px;height:64px;">C<span>标签技巧</span><span class="value">0.4343</span></div><div id="retrieval-row-B" data-hf-id="hf-retrieval-row-B" class="layer row" style="left:167px;top:902px;width:559px;height:64px;">B<span>新版说明</span><span class="value">0.4400</span></div><div id="retrieval-dropped-b" data-hf-id="hf-retrieval-dropped-b" class="layer row flag" style="left:167px;top:902px;width:559px;height:64px;">B<span>新版说明</span><span class="value">0.4400</span></div><div id="retrieval-missing" data-hf-id="hf-retrieval-missing" class="layer pill rust" style="left:142px;top:1276px;width:616px;height:52px;">只取前两条，会漏掉 B</div>
+  </div>
+</div>
+<script>
+{
+  const tl=gsap.timeline({paused:true});
+  tl.set("#retrieval-terminal",{opacity:1},0);tl.fromTo("#retrieval-prediction",{opacity:0,y:9},{opacity:1,y:0,duration:.33,ease:"power2.out"},0.013);tl.to("#retrieval-prediction",{opacity:0,duration:.25,ease:"sine.inOut"},4.303);tl.fromTo("#retrieval-distance-label",{opacity:0,y:9},{opacity:1,y:0,duration:.33,ease:"power2.out"},5.863);tl.fromTo("#retrieval-row-A",{opacity:0,y:9},{opacity:1,y:0,duration:.33,ease:"power2.out"},16.283);tl.fromTo("#retrieval-row-C",{opacity:0,y:9},{opacity:1,y:0,duration:.33,ease:"power2.out"},23.353);tl.fromTo("#retrieval-row-B",{opacity:0,y:9},{opacity:1,y:0,duration:.33,ease:"power2.out"},25.023);tl.fromTo("#retrieval-dropped-b",{opacity:0,y:9},{opacity:1,y:0,duration:.33,ease:"power2.out"},28.353);tl.fromTo("#retrieval-missing",{opacity:0,y:9},{opacity:1,y:0,duration:.33,ease:"power2.out"},28.353);
+  window.__timelines=window.__timelines||{};
+  window.__timelines["retrieval"]=tl;
+}
+</script>
+</template>

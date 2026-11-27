@@ -1,0 +1,208 @@
+<template>
+<style>
+@font-face{font-family:KnowlyChinese;src:local("PingFang SC"),local("Hiragino Sans GB");font-style:normal;font-weight:100 900}
+#root{position:absolute;inset:0;overflow:hidden;background:#f7f2e6}
+.stage{position:absolute;inset:0;width:900px;height:1600px;transform:scale(1.2);transform-origin:0 0;overflow:hidden;color:#173e36;background:radial-gradient(ellipse at 70% 12%,#fcf9ec 0%,#f7f2e6 61%,#efeadc 100%);font-family:KnowlyChinese,Arial,sans-serif;--ink:#173e36;--green:#258474;--rust:#bc593e;--paper:#f7f2e6}
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#2d615a 0.85px,transparent 1px) 0 0/24px 24px;opacity:.09;mask-image:linear-gradient(180deg,transparent 12%,black 57%,transparent 86%)}
+.stage.dark{color:#f8f0db;background:radial-gradient(ellipse at 57% 45%,#244a43 0%,#183a34 34%,#102a28 78%);--ink:#f8f0db;--green:#add8bb;--paper:#1b4038}
+.stage.dark::before{background:radial-gradient(circle,#b1e0b8 0.85px,transparent 1px) 0 0/24px 24px;opacity:.23;mask-image:radial-gradient(ellipse,#000 15%,transparent 72%)}
+.obj,.diagram{position:absolute;box-sizing:border-box}
+.diagram{inset:0;width:900px;height:1600px;pointer-events:none}
+.sheet{background:#fff9ea;border:2px solid #a9b6a0;border-radius:26px;box-shadow:0 6px 0 #62705b19;color:#173e36}
+.ink{background:#173e36;color:#fbf6e7;border-radius:26px}
+.trim{color:#4b6e60}.rust{color:#bc593e}.teal-ink{color:#258474}
+.mono{font-family:"SF Mono","Menlo","Monaco",monospace;font-variant-numeric:tabular-nums}
+.scene-header{position:absolute;top:135px;left:76px;width:748px;box-sizing:border-box}
+.scene-kicker,.folio{display:flex;align-items:center;gap:20px;white-space:nowrap;font-size:22px;font-weight:650;letter-spacing:.14em}
+.scene-kicker::after,.folio::after{content:"";height:1px;background:currentColor;opacity:.32;flex:1}
+.scene-header h2{font-size:67px;font-weight:790;letter-spacing:-.057em;line-height:1.13;margin:25px 0 9px}
+.scene-header p{font-size:28px;color:#567364;margin:0;letter-spacing:.08em}
+.hero{display:flex;flex-direction:column;line-height:.95;white-space:nowrap}
+.hero strong{color:#f7efda;font-family:"Avenir Next",sans-serif;font-size:114px;letter-spacing:-.073em;font-weight:800;align-self:start}
+.hero small{font-size:56px;letter-spacing:-.035em;font-weight:730;margin-top:25px}
+.specimen{display:flex;align-items:center;gap:22px;padding:10px 30px;overflow:hidden;box-sizing:border-box;line-height:1.2}
+.specimen em{flex:none;padding:9px 11px;font-style:normal;font-size:23px;background:#e1ebcf;color:#36584a;border-radius:8px;font-weight:670;white-space:nowrap}
+.specimen b{font-weight:720;font-size:38px;white-space:nowrap}
+.specimen b{position:relative}.specimen .input-layer{position:absolute;left:116px;right:18px;line-height:1.15}.specimen mark{border-radius:8px;background:transparent;color:inherit}
+#mn-q b,#mn-doc b{font-size:33px}.signal{background:#c3efab;border-radius:50%;box-shadow:0 0 30px #cdfaa58f}
+.chip{display:flex;justify-content:center;align-items:center;gap:23px;background:#2a6655;border:4px double #bde1bf;border-radius:32px;color:#fff5dc;box-shadow:0 14px 0 #102a27,0 0 38px #b0eabb26;font-size:45px;letter-spacing:-.04em}
+.chip-light{background:linear-gradient(150deg,#285d52,#143832 77%)}
+.chip-port{width:15px;height:15px;border-radius:100%;background:#a8dfb0;box-shadow:0 0 18px #8fc4a1}
+.unit{display:flex;align-items:center;gap:11px;padding:0 12px;border:2px solid #aad5bd;border-radius:13px;background:#102925bd;color:#f7f2e6;letter-spacing:-.05em}
+.unit span{font-size:20px;color:#a9c8ad}.unit b{font-size:36px;font-weight:700}
+.vector-key{font-size:36px;font-weight:730;color:#b1d5b5;line-height:65px}
+.count{color:#d4ecae;text-align:right;font-size:30px;line-height:72px}.count b{font-size:54px}
+.aside-note{font-size:34px;letter-spacing:.02em;color:#f5c19b;text-align:center}
+.plot-tag{display:flex;align-items:center;justify-content:center;font-weight:770;font-size:33px;white-space:nowrap}
+.pill-band{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:16px;background:#dfe9ce;border-radius:16px;color:#173e36;font-weight:725;font-size:35px;white-space:nowrap}
+.pill-band span{font-size:23px;color:#567260}
+.word-tile{display:grid;place-items:center;font-size:65px;font-weight:770}
+.id-number{display:grid;place-items:center;font-size:123px;font-weight:800;letter-spacing:-.1em;padding-right:10px}
+.tally{display:flex;align-items:center;justify-content:center;gap:31px;font-size:44px;text-align:center;font-weight:750}
+.tally b{color:#bc593e;font:800 94px "Menlo",monospace;letter-spacing:-.09em}
+.closing-title{display:flex;flex-direction:column;gap:18px}
+.closing-title small{color:#c4dfb4;font-size:29px;font-weight:730;letter-spacing:.12em}
+.closing-title strong{font-weight:790;letter-spacing:-.045em;font-size:70px;line-height:1.2}
+#nx-source{display:flex;align-items:center;gap:25px;color:#173e36}
+.dimension-quiz{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#163831e8;border:2px dashed #9ec6a7;border-radius:22px;color:#e8efcf}
+.dimension-quiz strong{font-size:88px;line-height:1.12}.dimension-quiz span{font-size:33px;letter-spacing:.15em}
+.closing-count{color:#d4ecae;font-size:35px;text-align:center;font-weight:650}.closing-count b{font:750 56px "Menlo",monospace;vertical-align:middle}
+
+</style>
+<div id="root" data-hf-id="hf-root-encode" data-composition-id="encode" data-width="1080" data-height="1920" data-duration="60.981894" data-layout-allow-overlap>
+  <div class="stage" data-hf-id="hf-stage-encode" data-layout-allow-overflow data-layout-allow-overlap>
+    <header data-hf-id="hf-motion-encode-encode-heading" class="scene-header" id="encode-heading"><div data-hf-id="hf-motion-encode-002" class="scene-kicker mono">KNOWLY / 原理</div><h2 data-hf-id="hf-motion-encode-003">一句话怎样变成向量</h2><p data-hf-id="hf-motion-encode-004">常见编码流程示意</p></header>
+<style>
+.en-hide{opacity:0}
+.en-tag{font-size:27px;font-weight:740;color:#43685a;letter-spacing:.07em}
+.en-query{font-size:38px;font-weight:750;letter-spacing:-.025em}
+.en-step{border:2px solid #b4c2b2;border-radius:18px;padding:15px 18px;min-width:0;box-sizing:border-box;flex:1;background:#fdf9ee;color:#173e36;font-size:27px;font-weight:720;line-height:1.24}
+.en-step small{display:block;color:#587468;font-size:22px;font-weight:650;margin-top:5px}
+.en-token{width:173px;height:150px;border:2px solid #a2b5a7;border-radius:23px;background:#fffaf0;text-align:center}
+.en-token-word{position:absolute;top:15px;left:0;right:0;font-size:47px;font-weight:760}
+.en-token-id{position:absolute;top:82px;left:19px;right:19px;border:1px solid #b6c6b5;border-radius:8px;background:#e5ece0;font:bold 23px/37px ui-monospace,monospace;color:#173e36}
+.en-token-vec{position:absolute;left:19px;right:19px;top:83px;display:flex;flex-direction:column;gap:7px;align-items:center;justify-content:center}
+.en-token-vec i{display:block;width:70%;height:5px;border-radius:10px;background:#258474}
+.en-token-vec i:nth-child(2){width:49%;opacity:.65}
+.en-token-vec i:nth-child(3){width:60%;opacity:.86}
+.en-branch{border:2px solid #a8baaa;border-radius:18px;padding:19px 22px;font-size:35px;font-weight:720;background:#fffaf0;text-align:center}
+.en-out-cell{display:inline-flex;align-items:center;justify-content:center;width:120px;height:63px;background:#fffaf0;border:2px solid #9db4a5;border-radius:12px;font:28px ui-monospace,monospace;color:#173e36}
+</style>
+
+<div data-hf-id="hf-motion-encode-en-query" id="en-query" class="obj sheet" style="left:61px;top:420px;width:778px;height:188px;padding:27px 36px">
+  <div data-hf-id="hf-motion-encode-006" class="en-tag" style="margin-bottom:18px">输入</div>
+  <div data-hf-id="hf-motion-encode-007" class="en-query">没网时还能<span data-hf-id="hf-motion-encode-en-query-char" id="en-query-char" style="border-radius:8px">查</span>笔记吗？</div>
+</div>
+<div data-hf-id="hf-motion-encode-en-query-rule" id="en-query-rule" class="obj en-hide" style="left:66px;top:654px;font-size:33px;font-weight:700;color:#258474">训练完成，开始编码这句话</div>
+<div data-hf-id="hf-motion-encode-en-model-type" id="en-model-type" class="obj en-hide" style="left:67px;top:352px;font-size:24px;letter-spacing:.035em;font-weight:700;color:#507266">常见 Transformer 句向量模型示意</div>
+
+<div data-hf-id="hf-motion-encode-en-map" id="en-map" class="obj en-hide" style="left:61px;top:746px;display:flex;gap:14px;width:778px">
+  <div data-hf-id="hf-motion-encode-en-map-one" id="en-map-one" class="en-step en-hide">01 · 拆分片段<small data-hf-id="hf-motion-encode-013">给片段找编号</small></div>
+  <div data-hf-id="hf-motion-encode-en-map-two" id="en-map-two" class="en-step en-hide">02 · 结合上下文<small data-hf-id="hf-motion-encode-015">更新片段表示</small></div>
+  <div data-hf-id="hf-motion-encode-en-map-three" id="en-map-three" class="en-step en-hide">03 · 汇总表示<small data-hf-id="hf-motion-encode-017">得到整句向量</small></div>
+</div>
+<svg data-hf-id="hf-motion-encode-en-split" id="en-split" class="obj en-hide" style="left:61px;top:535px;width:778px;height:45px" viewBox="0 0 778 77" data-layout-allow-overlap>
+  <path data-hf-id="hf-motion-encode-en-split-path" id="en-split-path" d="M389 0V29M99 73V29H679V73M292 29V73M485 29V73"
+    fill="none" stroke="#6a9e8c" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+</svg>
+<div data-hf-id="hf-motion-encode-en-token-1" id="en-token-1" class="obj en-token en-hide" style="left:74px;top:573px">
+    <span data-hf-id="hf-motion-encode-en-word-1" id="en-word-1" class="en-token-word">没网</span>
+    <span data-hf-id="hf-motion-encode-en-id-1" id="en-id-1" class="en-token-id en-hide">id₁</span>
+    <span data-hf-id="hf-motion-encode-en-vec-1" id="en-vec-1" class="en-token-vec en-hide"><i data-hf-id="hf-motion-encode-024"></i><i data-hf-id="hf-motion-encode-025"></i><i data-hf-id="hf-motion-encode-026"></i></span>
+  </div><div data-hf-id="hf-motion-encode-en-token-2" id="en-token-2" class="obj en-token en-hide" style="left:267px;top:573px">
+    <span data-hf-id="hf-motion-encode-en-word-2" id="en-word-2" class="en-token-word">…</span>
+    <span data-hf-id="hf-motion-encode-en-id-2" id="en-id-2" class="en-token-id en-hide">…</span>
+    <span data-hf-id="hf-motion-encode-en-vec-2" id="en-vec-2" class="en-token-vec en-hide"><i data-hf-id="hf-motion-encode-031"></i><i data-hf-id="hf-motion-encode-032"></i><i data-hf-id="hf-motion-encode-033"></i></span>
+  </div><div data-hf-id="hf-motion-encode-en-token-3" id="en-token-3" class="obj en-token en-hide" style="left:460px;top:573px">
+    <span data-hf-id="hf-motion-encode-en-word-3" id="en-word-3" class="en-token-word">查</span>
+    <span data-hf-id="hf-motion-encode-en-id-3" id="en-id-3" class="en-token-id en-hide">idᵢ</span>
+    <span data-hf-id="hf-motion-encode-en-vec-3" id="en-vec-3" class="en-token-vec en-hide"><i data-hf-id="hf-motion-encode-038"></i><i data-hf-id="hf-motion-encode-039"></i><i data-hf-id="hf-motion-encode-040"></i></span>
+  </div><div data-hf-id="hf-motion-encode-en-token-4" id="en-token-4" class="obj en-token en-hide" style="left:653px;top:573px">
+    <span data-hf-id="hf-motion-encode-en-word-4" id="en-word-4" class="en-token-word">…</span>
+    <span data-hf-id="hf-motion-encode-en-id-4" id="en-id-4" class="en-token-id en-hide">…</span>
+    <span data-hf-id="hf-motion-encode-en-vec-4" id="en-vec-4" class="en-token-vec en-hide"><i data-hf-id="hf-motion-encode-045"></i><i data-hf-id="hf-motion-encode-046"></i><i data-hf-id="hf-motion-encode-047"></i></span>
+  </div>
+<div data-hf-id="hf-motion-encode-en-token-note" id="en-token-note" class="obj en-hide" style="left:62px;top:756px;width:778px;font-size:26px;color:#4d6d60">文字片段和编号示意</div>
+
+<div data-hf-id="hf-motion-encode-en-context" id="en-context" class="obj en-hide" style="left:62px;top:809px;width:776px;height:408px">
+  <div data-hf-id="hf-motion-encode-050" class="sheet" style="position:absolute;inset:0"></div>
+  <div data-hf-id="hf-motion-encode-051" class="obj en-tag" style="left:29px;top:23px">同一个字，放进不同语境</div>
+  <div data-hf-id="hf-motion-encode-en-context-char" id="en-context-char" class="obj en-branch en-hide" style="left:329px;top:95px;width:119px;background:#e6eee1;font-size:42px">查</div>
+  <svg data-hf-id="hf-motion-encode-053" class="obj" style="left:0;top:172px;width:776px;height:112px" viewBox="0 0 776 112" data-layout-allow-overlap>
+    <path data-hf-id="hf-motion-encode-en-notes-path" id="en-notes-path" d="M388 0V43H198V111" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" stroke="#258474" stroke-width="5"/>
+    <path data-hf-id="hf-motion-encode-en-body-path" id="en-body-path" d="M388 0V43H578V111" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" stroke="#a5856c" stroke-width="5"/>
+  </svg>
+  <div data-hf-id="hf-motion-encode-en-notes" id="en-notes" class="obj en-branch en-hide" style="left:66px;top:284px;width:264px">查笔记</div>
+  <div data-hf-id="hf-motion-encode-en-body" id="en-body" class="obj en-branch en-hide" style="left:446px;top:284px;width:264px">查身体</div>
+</div>
+<div data-hf-id="hf-motion-encode-en-context-note" id="en-context-note" class="obj en-hide" style="left:66px;top:1236px;width:768px;font-size:30px;color:#258474;font-weight:750">回到原句，周围的词让“查”更具体</div>
+
+<svg data-hf-id="hf-motion-encode-en-pool-lines" id="en-pool-lines" class="obj en-hide" style="left:61px;top:742px;width:778px;height:137px" viewBox="0 0 778 137" data-layout-allow-overlap>
+  <path data-hf-id="hf-motion-encode-en-pool-path" id="en-pool-path" d="M99 0V35Q99 53 119 53H365Q389 53 389 80V132M292 0V34Q292 53 314 53M485 0V34Q485 53 463 53H409Q389 53 389 80M679 0V34Q679 53 655 53H444"
+    fill="none" stroke="#258474" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+</svg>
+<div data-hf-id="hf-motion-encode-en-pool" id="en-pool" class="obj ink en-hide" style="left:238px;top:877px;width:424px;height:93px;border-radius:24px;text-align:center;font-size:38px;font-weight:770;line-height:93px">汇总片段表示</div>
+<div data-hf-id="hf-motion-encode-en-row" id="en-row" class="obj sheet en-hide" style="left:61px;top:1004px;width:778px;height:204px;padding:23px 27px">
+  <div data-hf-id="hf-motion-encode-063" style="display:flex;justify-content:space-between;align-items:center;font-size:36px;font-weight:750">
+    整句向量 <span data-hf-id="hf-motion-encode-en-fixed" id="en-fixed" class="en-tag en-hide" style="letter-spacing:0">固定长度</span>
+  </div>
+  <div data-hf-id="hf-motion-encode-065" style="display:flex;gap:13px;justify-content:space-between;margin-top:26px" aria-label="按顺序排列的向量分量"><span data-hf-id="hf-motion-encode-en-out-1" id="en-out-1" class="en-out-cell en-hide">v₁</span><span data-hf-id="hf-motion-encode-en-out-2" id="en-out-2" class="en-out-cell en-hide">v₂</span><span data-hf-id="hf-motion-encode-en-out-3" id="en-out-3" class="en-out-cell en-hide">v₃</span><span data-hf-id="hf-motion-encode-en-out-4" id="en-out-4" class="en-out-cell en-hide">…</span><span data-hf-id="hf-motion-encode-en-out-5" id="en-out-5" class="en-out-cell en-hide">vₙ</span></div>
+</div>
+<div data-hf-id="hf-motion-encode-en-example-note" id="en-example-note" class="obj en-hide" style="left:62px;top:1240px;font-size:27px;color:#4b6b5b">不同模型的内部做法可能不同</div>
+<div data-hf-id="hf-motion-encode-en-terminal" id="en-terminal" class="obj sheet en-hide" style="left:61px;top:797px;width:778px;height:248px;overflow:hidden">
+  <div data-hf-id="hf-motion-encode-073" class="ink" style="height:60px;padding:13px 29px;font-size:25px;font-weight:700;box-sizing:border-box">本机终端</div>
+  <div data-hf-id="hf-motion-encode-074" class="mono" style="padding:30px;font-size:34px;font-weight:650"><span data-hf-id="hf-motion-encode-075" style="color:#258474">$</span> swift vector.swift</div>
+  <div data-hf-id="hf-motion-encode-en-terminal-cursor" id="en-terminal-cursor" style="margin:0 0 0 30px;width:19px;height:34px;background:#258474"></div>
+</div>
+
+  </div>
+</div>
+<script>
+{
+  const tl=gsap.timeline({paused:true});
+  // Positions follow the recorded narration. The animation and labels remain native GSAP.
+  tl.fromTo("#en-query-rule", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.638758,"ease":"power2.out","immediateRender":false}, 3.061091);
+  tl.fromTo("#en-model-type", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.576904,"ease":"power2.out","immediateRender":false}, 10.440483);
+  tl.fromTo("#en-map", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.314675,"ease":"power2.out","immediateRender":false}, 11.688693);
+  tl.fromTo("#en-map-one", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.576904,"ease":"power2.out","immediateRender":false}, 12.580272);
+  tl.fromTo("#en-map-two", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.576904,"ease":"power2.out","immediateRender":false}, 13.377448);
+  tl.fromTo("#en-map-three", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.535508,"ease":"power2.out","immediateRender":false}, 14.159996);
+  tl.to("#en-map", {"opacity":0,"y":25,"duration":0.433956,"ease":"power2.inOut"}, 16.000196);
+  tl.to("#en-query-rule", {"opacity":0,"y":-14,"duration":0.428406,"ease":"power2.inOut"}, 15.96125);
+  tl.to("#en-query", {"y":-50,"scale":0.89,"transformOrigin":"0% 0%","duration":1.162081,"ease":"power3.inOut"}, 16.224135);
+  tl.to("#en-model-type", {"y":-22,"duration":0.72513,"ease":"power2.inOut"}, 16.282554);
+  tl.fromTo("#en-split", {"opacity":0,"y":0}, {"opacity":1,"y":0,"duration":0.229413,"ease":"power2.out","immediateRender":false}, 16.663564);
+  tl.to("#en-split-path", {"strokeDashoffset":0,"duration":1.250303,"ease":"power2.inOut"}, 16.789742);
+  tl.fromTo("#en-token-1", {"opacity":0,"y":-21}, {"opacity":1,"y":0,"duration":0.630887,"ease":"power2.out","immediateRender":false}, 17.409158);
+  tl.fromTo("#en-id-1", {"opacity":0,"y":8}, {"opacity":1,"y":0,"duration":0.659414,"ease":"power2.out","immediateRender":false}, 20.667139);
+  tl.fromTo("#en-token-2", {"opacity":0,"y":-21}, {"opacity":1,"y":0,"duration":0.630887,"ease":"power2.out","immediateRender":false}, 17.684454);
+  tl.fromTo("#en-id-2", {"opacity":0,"y":8}, {"opacity":1,"y":0,"duration":0.659414,"ease":"power2.out","immediateRender":false}, 20.966872);
+  tl.fromTo("#en-token-3", {"opacity":0,"y":-21}, {"opacity":1,"y":0,"duration":0.630887,"ease":"power2.out","immediateRender":false}, 17.95975);
+  tl.fromTo("#en-id-3", {"opacity":0,"y":8}, {"opacity":1,"y":0,"duration":0.659414,"ease":"power2.out","immediateRender":false}, 21.266606);
+  tl.fromTo("#en-token-4", {"opacity":0,"y":-21}, {"opacity":1,"y":0,"duration":0.630887,"ease":"power2.out","immediateRender":false}, 18.235046);
+  tl.fromTo("#en-id-4", {"opacity":0,"y":8}, {"opacity":1,"y":0,"duration":0.659414,"ease":"power2.out","immediateRender":false}, 21.566339);
+  tl.fromTo("#en-token-note", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.659414,"ease":"power2.out","immediateRender":false}, 20.811011);
+  tl.to("#en-token-note", {"opacity":0,"y":-14,"duration":0.514106,"ease":"power2.inOut"}, 23.280815);
+  tl.to("#en-id-1", {"opacity":0,"y":-8,"duration":0.372172,"ease":"power2.inOut"}, 23.643726);
+  tl.fromTo("#en-vec-1", {"opacity":0,"y":12}, {"opacity":1,"y":0,"duration":0.639671,"ease":"power2.out","immediateRender":false}, 23.957746);
+  tl.to("#en-id-2", {"opacity":0,"y":-8,"duration":0.372172,"ease":"power2.inOut"}, 24.050789);
+  tl.fromTo("#en-vec-2", {"opacity":0,"y":12}, {"opacity":1,"y":0,"duration":0.639671,"ease":"power2.out","immediateRender":false}, 24.36481);
+  tl.to("#en-id-3", {"opacity":0,"y":-8,"duration":0.372172,"ease":"power2.inOut"}, 24.457853);
+  tl.fromTo("#en-vec-3", {"opacity":0,"y":12}, {"opacity":1,"y":0,"duration":0.639671,"ease":"power2.out","immediateRender":false}, 24.771873);
+  tl.to("#en-id-4", {"opacity":0,"y":-8,"duration":0.372172,"ease":"power2.inOut"}, 24.864916);
+  tl.fromTo("#en-vec-4", {"opacity":0,"y":12}, {"opacity":1,"y":0,"duration":0.639671,"ease":"power2.out","immediateRender":false}, 25.178936);
+  tl.fromTo("#en-context", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.628776,"ease":"power2.out","immediateRender":false}, 28.160653);
+  tl.fromTo("#en-context-char", {"opacity":0,"y":-24}, {"opacity":1,"y":0,"duration":0.58694,"ease":"power2.out","immediateRender":false}, 29.898362);
+  tl.to("#en-token-3", {"borderColor":"#258474","backgroundColor":"#e1ede3","duration":0.584356}, 30.081565);
+  tl.to("#en-notes-path", {"strokeDashoffset":0,"duration":0.833491,"ease":"power2.inOut"}, 31.260901);
+  tl.to("#en-body-path", {"strokeDashoffset":0,"duration":0.912138,"ease":"power2.inOut"}, 31.728386);
+  tl.fromTo("#en-notes", {"opacity":0,"y":-12}, {"opacity":1,"y":0,"duration":0.682665,"ease":"power2.out","immediateRender":false}, 31.970272);
+  tl.fromTo("#en-body", {"opacity":0,"y":-12}, {"opacity":1,"y":0,"duration":0.682665,"ease":"power2.out","immediateRender":false}, 32.603288);
+  tl.to("#en-notes", {"borderColor":"#258474","backgroundColor":"#e1ede3","duration":0.603971}, 36.952229);
+  tl.to("#en-body,#en-body-path", {"opacity":0.34,"duration":0.55364}, 36.952229);
+  tl.to("#en-query-char", {"backgroundColor":"#d6e9da","color":"#1b6659","duration":0.629137}, 37.178718);
+  tl.fromTo("#en-context-note", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.692051,"ease":"power2.out","immediateRender":false}, 37.480704);
+  tl.to("#en-vec-3 i", {"scaleX":1.23,"duration":0.729799,"stagger":0.163576,"transformOrigin":"50% 50%"}, 37.996596);
+  tl.to("#en-context", {"opacity":0,"y":36,"duration":0.526755,"ease":"power2.inOut"}, 40.991287);
+  tl.to("#en-context-note", {"opacity":0,"y":-14,"duration":0.519537,"ease":"power2.inOut"}, 41.041618);
+  tl.fromTo("#en-pool-lines", {"opacity":0,"y":0}, {"opacity":1,"y":0,"duration":0.12934,"ease":"power2.out","immediateRender":false}, 41.367146);
+  tl.to("#en-pool-path", {"strokeDashoffset":0,"duration":1.325736,"ease":"power2.inOut"}, 41.550377);
+  tl.fromTo("#en-pool", {"opacity":0,"y":-16}, {"opacity":1,"y":0,"duration":0.592809,"ease":"power2.out","immediateRender":false}, 42.628211);
+  tl.to(".en-token", {"scale":0.94,"transformOrigin":"50% 100%","duration":0.668257,"stagger":0.107783,"ease":"power2.inOut"}, 43.619819);
+  tl.fromTo("#en-row", {"opacity":0,"y":-23}, {"opacity":1,"y":0,"duration":0.592183,"ease":"power2.out","immediateRender":false}, 45.62459);
+  tl.fromTo("#en-out-1", {"opacity":0,"y":-12}, {"opacity":1,"y":0,"duration":0.591246,"ease":"power2.out","immediateRender":false}, 45.88327);
+  tl.fromTo("#en-out-2", {"opacity":0,"y":-12}, {"opacity":1,"y":0,"duration":0.59066,"ease":"power2.out","immediateRender":false}, 46.163077);
+  tl.fromTo("#en-out-3", {"opacity":0,"y":-12}, {"opacity":1,"y":0,"duration":0.59066,"ease":"power2.out","immediateRender":false}, 46.442298);
+  tl.fromTo("#en-out-4", {"opacity":0,"y":-12}, {"opacity":1,"y":0,"duration":0.59066,"ease":"power2.out","immediateRender":false}, 46.721519);
+  tl.fromTo("#en-out-5", {"opacity":0,"y":-12}, {"opacity":1,"y":0,"duration":0.59066,"ease":"power2.out","immediateRender":false}, 47.00074);
+  tl.fromTo("#en-fixed", {"opacity":0,"y":7}, {"opacity":1,"y":0,"duration":0.59066,"ease":"power2.out","immediateRender":false}, 47.505485);
+  tl.fromTo("#en-example-note", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.636465,"ease":"power2.out","immediateRender":false}, 50.222602);
+  tl.to("#en-pool-lines,#en-pool,#en-row,#en-example-note", {"opacity":0,"y":-30,"duration":0.466283,"ease":"power2.inOut"}, 56.125963);
+  tl.to(".en-token,#en-split", {"opacity":0,"y":-23,"duration":0.472507,"ease":"power2.inOut"}, 56.197061);
+  tl.fromTo("#en-terminal", {"opacity":0,"y":31}, {"opacity":1,"y":0,"duration":0.607526,"ease":"power2.out","immediateRender":false}, 56.525971);
+  tl.to("#en-terminal-cursor", {"opacity":0,"duration":0.209872,"yoyo":true,"repeat":5,"repeatDelay":0.209872}, 57.707884);
+  window.__timelines=window.__timelines||{};
+  window.__timelines["encode"]=tl;
+}
+</script>
+</template>

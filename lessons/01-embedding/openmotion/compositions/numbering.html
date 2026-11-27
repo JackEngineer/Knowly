@@ -1,0 +1,84 @@
+<template>
+<style>
+@font-face{font-family:KnowlyChinese;src:local("PingFang SC"),local("Hiragino Sans GB");font-style:normal;font-weight:100 900}
+#root{position:absolute;inset:0;overflow:hidden;background:#f7f2e6}
+.stage{position:absolute;inset:0;width:900px;height:1600px;transform:scale(1.2);transform-origin:0 0;overflow:hidden;color:#173e36;background:radial-gradient(ellipse at 70% 12%,#fcf9ec 0%,#f7f2e6 61%,#efeadc 100%);font-family:KnowlyChinese,Arial,sans-serif;--ink:#173e36;--green:#258474;--rust:#bc593e;--paper:#f7f2e6}
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#2d615a 0.85px,transparent 1px) 0 0/24px 24px;opacity:.09;mask-image:linear-gradient(180deg,transparent 12%,black 57%,transparent 86%)}
+.stage.dark{color:#f8f0db;background:radial-gradient(ellipse at 57% 45%,#244a43 0%,#183a34 34%,#102a28 78%);--ink:#f8f0db;--green:#add8bb;--paper:#1b4038}
+.stage.dark::before{background:radial-gradient(circle,#b1e0b8 0.85px,transparent 1px) 0 0/24px 24px;opacity:.23;mask-image:radial-gradient(ellipse,#000 15%,transparent 72%)}
+.obj,.diagram{position:absolute;box-sizing:border-box}
+.diagram{inset:0;width:900px;height:1600px;pointer-events:none}
+.sheet{background:#fff9ea;border:2px solid #a9b6a0;border-radius:26px;box-shadow:0 6px 0 #62705b19;color:#173e36}
+.ink{background:#173e36;color:#fbf6e7;border-radius:26px}
+.trim{color:#4b6e60}.rust{color:#bc593e}.teal-ink{color:#258474}
+.mono{font-family:"SF Mono","Menlo","Monaco",monospace;font-variant-numeric:tabular-nums}
+.scene-header{position:absolute;top:135px;left:76px;width:748px;box-sizing:border-box}
+.scene-kicker,.folio{display:flex;align-items:center;gap:20px;white-space:nowrap;font-size:22px;font-weight:650;letter-spacing:.14em}
+.scene-kicker::after,.folio::after{content:"";height:1px;background:currentColor;opacity:.32;flex:1}
+.scene-header h2{font-size:67px;font-weight:790;letter-spacing:-.057em;line-height:1.13;margin:25px 0 9px}
+.scene-header p{font-size:28px;color:#567364;margin:0;letter-spacing:.08em}
+.hero{display:flex;flex-direction:column;line-height:.95;white-space:nowrap}
+.hero strong{color:#f7efda;font-family:"Avenir Next",sans-serif;font-size:114px;letter-spacing:-.073em;font-weight:800;align-self:start}
+.hero small{font-size:56px;letter-spacing:-.035em;font-weight:730;margin-top:25px}
+.specimen{display:flex;align-items:center;gap:22px;padding:10px 30px;overflow:hidden;box-sizing:border-box;line-height:1.2}
+.specimen em{flex:none;padding:9px 11px;font-style:normal;font-size:23px;background:#e1ebcf;color:#36584a;border-radius:8px;font-weight:670;white-space:nowrap}
+.specimen b{font-weight:720;font-size:38px;white-space:nowrap}
+.specimen b{position:relative}.specimen .input-layer{position:absolute;left:116px;right:18px;line-height:1.15}.specimen mark{border-radius:8px;background:transparent;color:inherit}
+#mn-q b,#mn-doc b{font-size:33px}.signal{background:#c3efab;border-radius:50%;box-shadow:0 0 30px #cdfaa58f}
+.chip{display:flex;justify-content:center;align-items:center;gap:23px;background:#2a6655;border:4px double #bde1bf;border-radius:32px;color:#fff5dc;box-shadow:0 14px 0 #102a27,0 0 38px #b0eabb26;font-size:45px;letter-spacing:-.04em}
+.chip-light{background:linear-gradient(150deg,#285d52,#143832 77%)}
+.chip-port{width:15px;height:15px;border-radius:100%;background:#a8dfb0;box-shadow:0 0 18px #8fc4a1}
+.unit{display:flex;align-items:center;gap:11px;padding:0 12px;border:2px solid #aad5bd;border-radius:13px;background:#102925bd;color:#f7f2e6;letter-spacing:-.05em}
+.unit span{font-size:20px;color:#a9c8ad}.unit b{font-size:36px;font-weight:700}
+.vector-key{font-size:36px;font-weight:730;color:#b1d5b5;line-height:65px}
+.count{color:#d4ecae;text-align:right;font-size:30px;line-height:72px}.count b{font-size:54px}
+.aside-note{font-size:34px;letter-spacing:.02em;color:#f5c19b;text-align:center}
+.plot-tag{display:flex;align-items:center;justify-content:center;font-weight:770;font-size:33px;white-space:nowrap}
+.pill-band{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:16px;background:#dfe9ce;border-radius:16px;color:#173e36;font-weight:725;font-size:35px;white-space:nowrap}
+.pill-band span{font-size:23px;color:#567260}
+.word-tile{display:grid;place-items:center;font-size:65px;font-weight:770}
+.id-number{display:grid;place-items:center;font-size:123px;font-weight:800;letter-spacing:-.1em;padding-right:10px}
+.tally{display:flex;align-items:center;justify-content:center;gap:31px;font-size:44px;text-align:center;font-weight:750}
+.tally b{color:#bc593e;font:800 94px "Menlo",monospace;letter-spacing:-.09em}
+.closing-title{display:flex;flex-direction:column;gap:18px}
+.closing-title small{color:#c4dfb4;font-size:29px;font-weight:730;letter-spacing:.12em}
+.closing-title strong{font-weight:790;letter-spacing:-.045em;font-size:70px;line-height:1.2}
+#nx-source{display:flex;align-items:center;gap:25px;color:#173e36}
+.dimension-quiz{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#163831e8;border:2px dashed #9ec6a7;border-radius:22px;color:#e8efcf}
+.dimension-quiz strong{font-size:88px;line-height:1.12}.dimension-quiz span{font-size:33px;letter-spacing:.15em}
+.closing-count{color:#d4ecae;font-size:35px;text-align:center;font-weight:650}.closing-count b{font:750 56px "Menlo",monospace;vertical-align:middle}
+
+</style>
+<div id="root" data-hf-id="hf-root-numbering" data-composition-id="numbering" data-width="1080" data-height="1920" data-duration="20.512562" data-layout-allow-overlap>
+  <div class="stage" data-hf-id="hf-stage-numbering" data-layout-allow-overflow data-layout-allow-overlap>
+    <header data-hf-id="hf-motion-numbering-numbering-heading" class="scene-header" id="numbering-heading"><div data-hf-id="hf-motion-numbering-002" class="scene-kicker mono">KNOWLY / 概念</div><h2 data-hf-id="hf-motion-numbering-003">数字有了，关系呢？</h2><p data-hf-id="hf-motion-numbering-004">人工编号示意</p></header><svg data-hf-id="hf-motion-numbering-nm-diagram" id="nm-diagram" class="diagram" viewBox="0 0 900 1600" aria-hidden="true">
+      <path data-hf-id="hf-motion-numbering-006" d="M126 930H778" stroke="#a1b0a1" stroke-width="3" />
+      <path data-hf-id="hf-motion-numbering-007" d="M126 919v22m65-22v22m65-22v22m65-22v22m65-22v22m65-22v22m65-22v22m65-22v22m65-22v22m65-22v22m65-22v22" stroke="#a1b0a1" stroke-width="2"/>
+      <path data-hf-id="hf-motion-numbering-nm-line-dist" id="nm-line-dist" d="M0 0H490" transform="translate(207 930)" stroke="#bc593e" stroke-width="8" stroke-linecap="round"/>
+    </svg><div data-hf-id="hf-motion-numbering-nm-word-0" id="nm-word-0" class="obj word-tile sheet" style="left:114px;top:493px;width:310px;height:117px;">没网</div><div data-hf-id="hf-motion-numbering-nm-first-0" id="nm-first-0" class="obj id-number mono ink" style="left:114px;top:624px;width:310px;height:202px;opacity:0">101</div><div data-hf-id="hf-motion-numbering-nm-second-0" id="nm-second-0" class="obj id-number mono ink" style="left:114px;top:624px;width:310px;height:202px;opacity:0">247</div><div data-hf-id="hf-motion-numbering-nm-word-1" id="nm-word-1" class="obj word-tile sheet" style="left:478px;top:493px;width:310px;height:117px;">离线</div><div data-hf-id="hf-motion-numbering-nm-first-1" id="nm-first-1" class="obj id-number mono ink" style="left:478px;top:624px;width:310px;height:202px;opacity:0">802</div><div data-hf-id="hf-motion-numbering-nm-second-1" id="nm-second-1" class="obj id-number mono ink" style="left:478px;top:624px;width:310px;height:202px;opacity:0">248</div><div data-hf-id="hf-motion-numbering-nm-point-a" id="nm-point-a" class="obj signal" style="left:195px;top:918px;width:24px;height:24px;"></div><div data-hf-id="hf-motion-numbering-nm-point-b" id="nm-point-b" class="obj signal" style="left:685px;top:918px;width:24px;height:24px;background:#bc593e"></div><div data-hf-id="hf-motion-numbering-nm-diff-1" id="nm-diff-1" class="obj tally" style="left:160px;top:1009px;width:580px;height:112px;opacity:0">差值 <b data-hf-id="hf-motion-numbering-018">701</b></div><div data-hf-id="hf-motion-numbering-nm-diff-2" id="nm-diff-2" class="obj tally" style="left:160px;top:1009px;width:580px;height:112px;opacity:0">差值 <b data-hf-id="hf-motion-numbering-020">1</b></div><div data-hf-id="hf-motion-numbering-nm-jump" id="nm-jump" class="obj pill-band" style="left:104px;top:1194px;width:692px;height:65px;opacity:0">词没变，编号距离变了</div>
+  </div>
+</div>
+<script>
+{
+  const tl=gsap.timeline({paused:true});
+  // Positions follow the recorded narration. The animation and labels remain native GSAP.
+  tl.fromTo("#nm-word-0", {"x":-28,"opacity":0}, {"x":0,"opacity":1,"duration":0.61944,"ease":"power3.out"}, 0.025043);
+  tl.fromTo("#nm-word-1", {"x":28,"opacity":0}, {"x":0,"opacity":1,"duration":0.6119,"ease":"power3.out"}, 1.962421);
+  tl.fromTo("#nm-first-0", {"y":-62,"clipPath":"inset(0 0 90% 0)","opacity":1}, {"y":0,"clipPath":"inset(0 0 0% 0)","opacity":1,"immediateRender":false,"duration":0.635434,"ease":"power4.out"}, 0.267929);
+  tl.fromTo("#nm-first-1", {"y":-62,"clipPath":"inset(0 0 90% 0)","opacity":1}, {"y":0,"clipPath":"inset(0 0 0% 0)","opacity":1,"immediateRender":false,"duration":0.57348,"ease":"power4.out"}, 3.421566);
+  tl.fromTo("#nm-diagram,#nm-point-a,#nm-point-b", {"opacity":0}, {"opacity":1,"duration":0.511692}, 6.394544);
+  tl.fromTo("#nm-diff-1", {"opacity":0,"y":16}, {"opacity":1,"y":0,"duration":0.586697}, 8.485807);
+  tl.to("[id^=\"nm-first-\"]", {"y":69,"rotateX":-47,"opacity":0,"duration":0.464837,"stagger":0.105142,"ease":"power2.in"}, 11.889829);
+  tl.fromTo("[id^=\"nm-second-\"]", {"y":-52,"rotateX":41,"opacity":0}, {"y":0,"rotateX":0,"opacity":1,"duration":0.593339,"stagger":0.0957,"ease":"power3.out"}, 12.364236);
+  tl.to("#nm-point-a", {"x":223,"duration":0.870868,"ease":"power3.inOut"}, 12.354666);
+  tl.to("#nm-point-b", {"x":-235,"duration":0.870868,"ease":"power3.inOut"}, 12.354666);
+  tl.to("#nm-line-dist", {"attr":{"d":"M223 0H255"},"duration":0.870868,"ease":"power3.inOut"}, 12.354666);
+  tl.to("#nm-diff-1", {"opacity":0,"y":-30,"duration":0.22968}, 12.297246);
+  tl.fromTo("#nm-diff-2", {"opacity":0,"y":28}, {"opacity":1,"y":0,"duration":0.440219,"ease":"power3.out"}, 12.986285);
+  tl.fromTo("#nm-jump", {"opacity":0,"scaleX":0.55}, {"opacity":1,"scaleX":1,"duration":0.514197,"ease":"power3.out"}, 15.062971);
+  tl.to("#nm-word-0,#nm-word-1", {"borderColor":"#258474","duration":0.69709}, 16.756858);
+  window.__timelines=window.__timelines||{};
+  window.__timelines["numbering"]=tl;
+}
+</script>
+</template>

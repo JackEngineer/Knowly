@@ -1,0 +1,229 @@
+<template>
+<style>
+@font-face{font-family:KnowlyChinese;src:local("PingFang SC"),local("Hiragino Sans GB");font-style:normal;font-weight:100 900}
+#root{position:absolute;inset:0;overflow:hidden;background:#f7f2e6}
+.stage{position:absolute;inset:0;width:900px;height:1600px;transform:scale(1.2);transform-origin:0 0;overflow:hidden;color:#173e36;background:radial-gradient(ellipse at 70% 12%,#fcf9ec 0%,#f7f2e6 61%,#efeadc 100%);font-family:KnowlyChinese,Arial,sans-serif;--ink:#173e36;--green:#258474;--rust:#bc593e;--paper:#f7f2e6}
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#2d615a 0.85px,transparent 1px) 0 0/24px 24px;opacity:.09;mask-image:linear-gradient(180deg,transparent 12%,black 57%,transparent 86%)}
+.stage.dark{color:#f8f0db;background:radial-gradient(ellipse at 57% 45%,#244a43 0%,#183a34 34%,#102a28 78%);--ink:#f8f0db;--green:#add8bb;--paper:#1b4038}
+.stage.dark::before{background:radial-gradient(circle,#b1e0b8 0.85px,transparent 1px) 0 0/24px 24px;opacity:.23;mask-image:radial-gradient(ellipse,#000 15%,transparent 72%)}
+.obj,.diagram{position:absolute;box-sizing:border-box}
+.diagram{inset:0;width:900px;height:1600px;pointer-events:none}
+.sheet{background:#fff9ea;border:2px solid #a9b6a0;border-radius:26px;box-shadow:0 6px 0 #62705b19;color:#173e36}
+.ink{background:#173e36;color:#fbf6e7;border-radius:26px}
+.trim{color:#4b6e60}.rust{color:#bc593e}.teal-ink{color:#258474}
+.mono{font-family:"SF Mono","Menlo","Monaco",monospace;font-variant-numeric:tabular-nums}
+.scene-header{position:absolute;top:135px;left:76px;width:748px;box-sizing:border-box}
+.scene-kicker,.folio{display:flex;align-items:center;gap:20px;white-space:nowrap;font-size:22px;font-weight:650;letter-spacing:.14em}
+.scene-kicker::after,.folio::after{content:"";height:1px;background:currentColor;opacity:.32;flex:1}
+.scene-header h2{font-size:67px;font-weight:790;letter-spacing:-.057em;line-height:1.13;margin:25px 0 9px}
+.scene-header p{font-size:28px;color:#567364;margin:0;letter-spacing:.08em}
+.hero{display:flex;flex-direction:column;line-height:.95;white-space:nowrap}
+.hero strong{color:#f7efda;font-family:"Avenir Next",sans-serif;font-size:114px;letter-spacing:-.073em;font-weight:800;align-self:start}
+.hero small{font-size:56px;letter-spacing:-.035em;font-weight:730;margin-top:25px}
+.specimen{display:flex;align-items:center;gap:22px;padding:10px 30px;overflow:hidden;box-sizing:border-box;line-height:1.2}
+.specimen em{flex:none;padding:9px 11px;font-style:normal;font-size:23px;background:#e1ebcf;color:#36584a;border-radius:8px;font-weight:670;white-space:nowrap}
+.specimen b{font-weight:720;font-size:38px;white-space:nowrap}
+.specimen b{position:relative}.specimen .input-layer{position:absolute;left:116px;right:18px;line-height:1.15}.specimen mark{border-radius:8px;background:transparent;color:inherit}
+#mn-q b,#mn-doc b{font-size:33px}.signal{background:#c3efab;border-radius:50%;box-shadow:0 0 30px #cdfaa58f}
+.chip{display:flex;justify-content:center;align-items:center;gap:23px;background:#2a6655;border:4px double #bde1bf;border-radius:32px;color:#fff5dc;box-shadow:0 14px 0 #102a27,0 0 38px #b0eabb26;font-size:45px;letter-spacing:-.04em}
+.chip-light{background:linear-gradient(150deg,#285d52,#143832 77%)}
+.chip-port{width:15px;height:15px;border-radius:100%;background:#a8dfb0;box-shadow:0 0 18px #8fc4a1}
+.unit{display:flex;align-items:center;gap:11px;padding:0 12px;border:2px solid #aad5bd;border-radius:13px;background:#102925bd;color:#f7f2e6;letter-spacing:-.05em}
+.unit span{font-size:20px;color:#a9c8ad}.unit b{font-size:36px;font-weight:700}
+.vector-key{font-size:36px;font-weight:730;color:#b1d5b5;line-height:65px}
+.count{color:#d4ecae;text-align:right;font-size:30px;line-height:72px}.count b{font-size:54px}
+.aside-note{font-size:34px;letter-spacing:.02em;color:#f5c19b;text-align:center}
+.plot-tag{display:flex;align-items:center;justify-content:center;font-weight:770;font-size:33px;white-space:nowrap}
+.pill-band{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:16px;background:#dfe9ce;border-radius:16px;color:#173e36;font-weight:725;font-size:35px;white-space:nowrap}
+.pill-band span{font-size:23px;color:#567260}
+.word-tile{display:grid;place-items:center;font-size:65px;font-weight:770}
+.id-number{display:grid;place-items:center;font-size:123px;font-weight:800;letter-spacing:-.1em;padding-right:10px}
+.tally{display:flex;align-items:center;justify-content:center;gap:31px;font-size:44px;text-align:center;font-weight:750}
+.tally b{color:#bc593e;font:800 94px "Menlo",monospace;letter-spacing:-.09em}
+.closing-title{display:flex;flex-direction:column;gap:18px}
+.closing-title small{color:#c4dfb4;font-size:29px;font-weight:730;letter-spacing:.12em}
+.closing-title strong{font-weight:790;letter-spacing:-.045em;font-size:70px;line-height:1.2}
+#nx-source{display:flex;align-items:center;gap:25px;color:#173e36}
+.dimension-quiz{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#163831e8;border:2px dashed #9ec6a7;border-radius:22px;color:#e8efcf}
+.dimension-quiz strong{font-size:88px;line-height:1.12}.dimension-quiz span{font-size:33px;letter-spacing:.15em}
+.closing-count{color:#d4ecae;font-size:35px;text-align:center;font-weight:650}.closing-count b{font:750 56px "Menlo",monospace;vertical-align:middle}
+
+</style>
+<div id="root" data-hf-id="hf-root-training" data-composition-id="training" data-width="1080" data-height="1920" data-duration="56.395248" data-layout-allow-overlap>
+  <div class="stage" data-hf-id="hf-stage-training" data-layout-allow-overflow data-layout-allow-overlap>
+    <header data-hf-id="hf-motion-training-training-heading" class="scene-header" id="training-heading"><div data-hf-id="hf-motion-training-002" class="scene-kicker mono">KNOWLY / 原理</div><h2 data-hf-id="hf-motion-training-003">模型如何学会匹配</h2><p data-hf-id="hf-motion-training-004">训练过程示意</p></header>
+<style>
+.tr-hide{opacity:0}
+.tr-topline{letter-spacing:.13em;font-size:23px;font-weight:700;color:#416c5e}
+.tr-tag{display:inline-flex;align-items:center;border-radius:50px;padding:9px 19px;font-size:25px;font-weight:700;background:#e3eae0;color:#173e36}
+.tr-card-title{font-size:28px;font-weight:750;letter-spacing:.03em;margin-bottom:18px;color:#446458}
+.tr-card-copy{font-size:38px;font-weight:700;letter-spacing:-.025em;line-height:1.36}
+.tr-plot-label{font-size:25px;font-weight:750;paint-order:stroke;stroke:#fffaf0;stroke-width:6px;stroke-linejoin:round}
+.tr-trial{display:flex;align-items:center;justify-content:center;width:106px;height:68px;font-size:26px;font-weight:700;border:2px solid #9eae9b;border-radius:15px;background:#fbf6eb}
+</style>
+<div data-hf-id="hf-motion-training-tr-sample" id="tr-sample" class="obj" style="left:61px;top:353px;width:778px;height:894px">
+  <div data-hf-id="hf-motion-training-tr-round" id="tr-round" class="obj tr-topline tr-hide" style="left:4px;top:3px">从一个匹配练习开始</div>
+  <div data-hf-id="hf-motion-training-tr-worksheet" id="tr-worksheet" class="obj sheet tr-hide" style="left:0;top:65px;width:778px;height:684px;padding:35px;overflow:hidden">
+    <div data-hf-id="hf-motion-training-008" class="tr-topline">学习目标</div>
+    <div data-hf-id="hf-motion-training-009" style="font-size:46px;font-weight:800;line-height:1.2;margin:18px 0 31px">给问题配一段相关资料</div>
+    <svg data-hf-id="hf-motion-training-010" viewBox="0 0 705 392" width="705" height="392" data-layout-allow-overlap>
+      <path data-hf-id="hf-motion-training-011" d="M145 171H309Q346 171 366 143L419 64H480M309 171Q346 171 366 199L419 278H480"
+        fill="none" stroke="#9aaa96" stroke-width="3" stroke-dasharray="7 9"/>
+      <path data-hf-id="hf-motion-training-tr-practice-stroke" id="tr-practice-stroke" d="M145 171H309Q346 171 366 143L419 64H480"
+        fill="none" pathLength="1" stroke="#258474" stroke-width="6" stroke-linecap="round"
+        stroke-dasharray="1" stroke-dashoffset="1"/>
+      <rect data-hf-id="hf-motion-training-013" x="8" y="132" rx="18" width="156" height="78" fill="#e4ece0" stroke="#b2c1ac" stroke-width="2"/>
+      <text data-hf-id="hf-motion-training-014" x="86" y="182" text-anchor="middle" fill="#173e36" font-size="29" font-weight="700">问题</text>
+      <g data-hf-id="hf-motion-training-tr-practice-one" id="tr-practice-one" opacity="0">
+        <rect data-hf-id="hf-motion-training-016" x="480" y="25" rx="18" width="185" height="78" fill="#e4ece0" stroke="#b2c1ac" stroke-width="2"/>
+        <text data-hf-id="hf-motion-training-017" x="572" y="75" text-anchor="middle" fill="#173e36" font-size="29" font-weight="700">候选资料 1</text>
+      </g>
+      <g data-hf-id="hf-motion-training-tr-practice-two" id="tr-practice-two" opacity="0">
+        <rect data-hf-id="hf-motion-training-019" x="480" y="239" rx="18" width="185" height="78" fill="#f6eee1" stroke="#c9baa2" stroke-width="2"/>
+        <text data-hf-id="hf-motion-training-020" x="572" y="289" text-anchor="middle" fill="#6b725e" font-size="29" font-weight="700">候选资料 2</text>
+      </g>
+    </svg>
+  </div>
+  <div data-hf-id="hf-motion-training-tr-query" id="tr-query" class="obj sheet tr-hide" style="left:0;top:64px;width:778px;height:242px;padding:28px 36px">
+    <div data-hf-id="hf-motion-training-022" class="tr-card-title">问题</div>
+    <div data-hf-id="hf-motion-training-023" class="tr-card-copy">手机断了网，<br><span data-hf-id="hf-motion-training-tr-query-tail" id="tr-query-tail" class="tr-hide">还能读昨天存下来的文章吗？</span></div>
+  </div>
+  <div data-hf-id="hf-motion-training-tr-relevant" id="tr-relevant" class="obj sheet tr-hide" style="left:0;top:333px;width:371px;height:247px;padding:27px 28px">
+    <div data-hf-id="hf-motion-training-026" class="tr-card-title">资料 1</div>
+    <div data-hf-id="hf-motion-training-027" class="tr-card-copy">打开离线<br>保存的文章</div>
+    <span data-hf-id="hf-motion-training-tr-seal" id="tr-seal" class="obj tr-tag tr-hide" style="left:27px;bottom:-22px;color:#fff9eb;background:#258474">✓ 相关</span>
+  </div>
+  <div data-hf-id="hf-motion-training-tr-other" id="tr-other" class="obj sheet tr-hide" style="left:407px;top:333px;width:371px;height:247px;padding:27px 28px">
+    <div data-hf-id="hf-motion-training-030" class="tr-card-title">资料 2</div>
+    <div data-hf-id="hf-motion-training-031" class="tr-card-copy">修改头像</div>
+    <span data-hf-id="hf-motion-training-tr-other-tag" id="tr-other-tag" class="obj tr-tag tr-hide" style="left:27px;bottom:-22px;background:#efe8da;color:#6b725e">不相关</span>
+  </div>
+  <svg data-hf-id="hf-motion-training-tr-example-link" id="tr-example-link" class="obj tr-hide" style="left:0;top:305px;width:778px;height:39px" viewBox="0 0 778 39" data-layout-allow-overlap>
+    <path data-hf-id="hf-motion-training-tr-example-path" id="tr-example-path" d="M389 0V12H185V38" fill="none" stroke="#258474" stroke-width="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+  </svg>
+  <div data-hf-id="hf-motion-training-tr-example-rule" id="tr-example-rule" class="obj tr-hide" style="left:9px;top:671px;width:760px;font-size:35px;font-weight:700;color:#258474">训练样本给出了相关资料</div>
+</div>
+
+<div data-hf-id="hf-motion-training-tr-workbench" id="tr-workbench" class="obj tr-hide" style="left:61px;top:353px;width:778px;height:889px">
+  <div data-hf-id="hf-motion-training-037" class="tr-topline" style="position:absolute;left:4px;top:3px">把文字变成向量，再比较方向</div>
+  <div data-hf-id="hf-motion-training-038" style="position:absolute;top:68px;left:0;display:flex;gap:11px">
+    <span data-hf-id="hf-motion-training-tr-chart-query" id="tr-chart-query" class="tr-tag tr-hide" style="color:#173e36">问题</span>
+    <span data-hf-id="hf-motion-training-tr-chart-rel" id="tr-chart-rel" class="tr-tag tr-hide" style="color:#1d6558">离线文章</span>
+    <span data-hf-id="hf-motion-training-tr-chart-neg" id="tr-chart-neg" class="tr-tag tr-hide" style="color:#853f2e;background:#f6e7d9">修改头像</span>
+  </div>
+  <div data-hf-id="hf-motion-training-tr-chart" id="tr-chart" class="obj sheet tr-hide" style="left:0;top:143px;width:778px;height:566px;overflow:hidden">
+    <div data-hf-id="hf-motion-training-043" class="obj tr-card-title" style="left:33px;top:25px">向量方向示意</div>
+    <svg data-hf-id="hf-motion-training-044" viewBox="0 0 776 400" class="obj" style="left:0;top:72px;width:776px;height:400px" data-layout-allow-overlap>
+      <path data-hf-id="hf-motion-training-045" d="M112 333H665M388 335V70" fill="none" stroke="#b4bca7" stroke-width="2.5"/>
+      <circle data-hf-id="hf-motion-training-046" cx="388" cy="333" r="212" fill="none" stroke="#ced3c1" stroke-width="2.5" stroke-dasharray="7 10"/>
+      <path data-hf-id="hf-motion-training-tr-angle-wrong" id="tr-angle-wrong" d="M388 254A79 79 0 0 1 411 258L388 333Z" fill="#f1d8ca" stroke="#bc593e" stroke-width="2.5" opacity="0"/>
+      <path data-hf-id="hf-motion-training-tr-angle-right" id="tr-angle-right" d="M388 254A79 79 0 0 0 358 260L388 333Z" fill="#d6e7db" stroke="#258474" stroke-width="2.5" opacity="0"/>
+      <g data-hf-id="hf-motion-training-tr-query-vector" id="tr-query-vector" transform="rotate(0 388 333)" opacity="0">
+    <path data-hf-id="hf-motion-training-tr-query-shaft" id="tr-query-shaft" d="M388 333V120" fill="none" pathLength="1"
+      stroke="#173e36" stroke-width="8" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <path data-hf-id="hf-motion-training-tr-query-head" id="tr-query-head" d="m375 132 13-19 13 19z" fill="#173e36" opacity="0"/>
+</g>
+      <g data-hf-id="hf-motion-training-tr-rel-vector" id="tr-rel-vector" transform="rotate(-57 388 333)" opacity="0">
+    <path data-hf-id="hf-motion-training-tr-rel-shaft" id="tr-rel-shaft" d="M388 333V120" fill="none" pathLength="1"
+      stroke="#258474" stroke-width="8" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <path data-hf-id="hf-motion-training-tr-rel-head" id="tr-rel-head" d="m375 132 13-19 13 19z" fill="#258474" opacity="0"/>
+</g>
+      <g data-hf-id="hf-motion-training-tr-neg-vector" id="tr-neg-vector" transform="rotate(17 388 333)" opacity="0">
+    <path data-hf-id="hf-motion-training-tr-neg-shaft" id="tr-neg-shaft" d="M388 333V120" fill="none" pathLength="1"
+      stroke="#bc593e" stroke-width="8" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <path data-hf-id="hf-motion-training-tr-neg-head" id="tr-neg-head" d="m375 132 13-19 13 19z" fill="#bc593e" opacity="0"/>
+</g>
+      <circle data-hf-id="hf-motion-training-058" cx="388" cy="333" r="7" fill="#173e36"/>
+      <text data-hf-id="hf-motion-training-tr-dir-query" id="tr-dir-query" class="tr-plot-label" x="388" y="84" text-anchor="middle" fill="#173e36" opacity="0">问题</text>
+      <text data-hf-id="hf-motion-training-tr-dir-rel" id="tr-dir-rel" class="tr-plot-label" x="206" y="189" text-anchor="end" fill="#258474" opacity="0">离线文章</text>
+      <text data-hf-id="hf-motion-training-tr-dir-neg" id="tr-dir-neg" class="tr-plot-label" x="468" y="112" text-anchor="start" fill="#bc593e" opacity="0">修改头像</text>
+      <text data-hf-id="hf-motion-training-tr-dir-rel-fixed" id="tr-dir-rel-fixed" class="tr-plot-label" x="303" y="110" text-anchor="end" fill="#258474" opacity="0">离线文章</text>
+      <text data-hf-id="hf-motion-training-tr-dir-neg-fixed" id="tr-dir-neg-fixed" class="tr-plot-label" x="575" y="202" text-anchor="start" fill="#bc593e" opacity="0">修改头像</text>
+    </svg>
+    <div data-hf-id="hf-motion-training-tr-fail" id="tr-fail" class="obj tr-hide" style="left:33px;bottom:25px;font-size:28px;font-weight:750;color:#bc593e">初次比较 · 错配到修改头像</div>
+    <div data-hf-id="hf-motion-training-tr-fixed" id="tr-fixed" class="obj tr-hide" style="left:33px;bottom:25px;font-size:28px;font-weight:750;color:#258474">示意结果 · 相关资料的方向靠近了</div>
+  </div>
+  <div data-hf-id="hf-motion-training-tr-update" id="tr-update" class="obj sheet tr-hide" style="left:0;top:733px;width:778px;height:107px;padding:20px 27px;font-size:31px;font-weight:750">
+    根据偏差调整模型参数
+    <div data-hf-id="hf-motion-training-067" style="height:4px;margin-top:13px;background:#dce4d8;border-radius:999px;overflow:hidden">
+      <div data-hf-id="hf-motion-training-tr-update-fill" id="tr-update-fill" style="height:4px;background:#258474;width:100%;transform-origin:0 50%;border-radius:999px"></div>
+    </div>
+  </div>
+  <div data-hf-id="hf-motion-training-tr-trials" id="tr-trials" class="obj tr-hide" style="left:0;top:743px;display:flex;align-items:center;gap:22px;width:778px">
+    <span data-hf-id="hf-motion-training-tr-trial-1" id="tr-trial-1" class="tr-trial tr-hide">例 01</span>
+    <span data-hf-id="hf-motion-training-tr-trial-2" id="tr-trial-2" class="tr-trial tr-hide">例 02</span>
+    <span data-hf-id="hf-motion-training-tr-trial-3" id="tr-trial-3" class="tr-trial tr-hide">例 03</span>
+    <span data-hf-id="hf-motion-training-tr-trial-4" id="tr-trial-4" class="tr-trial tr-hide">例 04</span>
+    <span data-hf-id="hf-motion-training-074" style="font-size:32px;color:#6b725e;padding-left:8px">···</span>
+  </div>
+</div>
+<div data-hf-id="hf-motion-training-tr-new-question" id="tr-new-question" class="obj sheet tr-hide" style="left:61px;top:420px;width:778px;height:188px;padding:27px 36px">
+  <div data-hf-id="hf-motion-training-076" class="tr-card-title">输入</div>
+  <div data-hf-id="hf-motion-training-077" class="tr-card-copy">没网时还能查笔记吗？</div>
+</div>
+<div data-hf-id="hf-motion-training-tr-new-label" id="tr-new-label" class="obj tr-hide" style="left:66px;top:655px;font-size:34px;font-weight:700;color:#258474">训练结束，试一个新问题</div>
+
+  </div>
+</div>
+<script>
+{
+  const tl=gsap.timeline({paused:true});
+  // Positions follow the recorded narration. The animation and labels remain native GSAP.
+  tl.fromTo("#tr-round", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.550172,"ease":"power2.out","immediateRender":false}, 0.085795);
+  tl.fromTo("#tr-worksheet", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.54706,"ease":"power2.out","immediateRender":false}, 0.327624);
+  tl.fromTo("#tr-practice-one", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.54706,"ease":"power2.out","immediateRender":false}, 1.302386);
+  tl.fromTo("#tr-practice-two", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.54706,"ease":"power2.out","immediateRender":false}, 2.147842);
+  tl.to("#tr-practice-stroke", {"strokeDashoffset":0,"duration":1.220966,"ease":"power2.inOut"}, 4.087419);
+  tl.to("#tr-worksheet", {"opacity":0,"y":28,"duration":0.506088,"ease":"power2.inOut"}, 7.19577);
+  tl.fromTo("#tr-query", {"opacity":0,"y":-8}, {"opacity":1,"y":0,"duration":0.629112,"ease":"power2.out","immediateRender":false}, 7.427337);
+  tl.fromTo("#tr-query-tail", {"opacity":0,"y":0}, {"opacity":1,"y":0,"duration":0.599142,"ease":"power2.out","immediateRender":false}, 11.247761);
+  tl.fromTo("#tr-relevant", {"opacity":0,"y":28}, {"opacity":1,"y":0,"duration":0.600012,"ease":"power2.out","immediateRender":false}, 13.970557);
+  tl.fromTo("#tr-other", {"opacity":0,"y":28}, {"opacity":1,"y":0,"duration":0.616562,"ease":"power2.out","immediateRender":false}, 18.683435);
+  tl.fromTo("#tr-example-link", {"opacity":0,"y":0}, {"opacity":1,"y":0,"duration":0.186395,"ease":"power2.out","immediateRender":false}, 21.014477);
+  tl.to("#tr-example-path", {"strokeDashoffset":0,"duration":0.776647,"ease":"power2.inOut"}, 21.076609);
+  tl.fromTo("#tr-seal", {"opacity":0,"y":6}, {"opacity":1,"y":0,"duration":0.569541,"ease":"power2.out","immediateRender":false}, 21.563308);
+  tl.fromTo("#tr-other-tag", {"opacity":0,"y":6}, {"opacity":1,"y":0,"duration":0.569541,"ease":"power2.out","immediateRender":false}, 22.267468);
+  tl.fromTo("#tr-example-rule", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.569541,"ease":"power2.out","immediateRender":false}, 23.530814);
+  tl.to("#tr-sample", {"opacity":0,"y":-33,"duration":0.455285,"ease":"power2.inOut"}, 26.067861);
+  tl.fromTo("#tr-workbench", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.569032,"ease":"power2.out","immediateRender":false}, 26.098927);
+  tl.fromTo("#tr-chart", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.568911,"ease":"power2.out","immediateRender":false}, 26.233518);
+  tl.fromTo("#tr-chart-query", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.568911,"ease":"power2.out","immediateRender":false}, 26.636928);
+  tl.fromTo("#tr-chart-rel", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.568911,"ease":"power2.out","immediateRender":false}, 27.671311);
+  tl.fromTo("#tr-chart-neg", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.568911,"ease":"power2.out","immediateRender":false}, 28.705695);
+  tl.set("#tr-query-vector", {"opacity":1}, 26.947243);
+  tl.to("#tr-query-shaft", {"strokeDashoffset":0,"duration":0.951633,"ease":"power2.inOut"}, 26.947243);
+  tl.to("#tr-query-head", {"opacity":1,"duration":0.186189}, 27.764406);
+  tl.to("#tr-dir-query", {"opacity":1,"duration":0.258596}, 27.816125);
+  tl.set("#tr-rel-vector", {"opacity":1}, 28.188503);
+  tl.to("#tr-rel-shaft", {"strokeDashoffset":0,"duration":0.951633,"ease":"power2.inOut"}, 28.188503);
+  tl.to("#tr-rel-head", {"opacity":1,"duration":0.186189}, 29.005666);
+  tl.to("#tr-dir-rel", {"opacity":1,"duration":0.258596}, 29.057385);
+  tl.set("#tr-neg-vector", {"opacity":1}, 29.429763);
+  tl.to("#tr-neg-shaft", {"strokeDashoffset":0,"duration":0.951633,"ease":"power2.inOut"}, 29.429763);
+  tl.to("#tr-neg-head", {"opacity":1,"duration":0.186189}, 30.246926);
+  tl.to("#tr-dir-neg", {"opacity":1,"duration":0.258596}, 30.298645);
+  tl.to("#tr-angle-wrong", {"opacity":1,"duration":0.540663}, 31.591624);
+  tl.fromTo("#tr-fail", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.61339,"ease":"power2.out","immediateRender":false}, 35.298424);
+  tl.fromTo("#tr-update-fill", {"scaleX":0}, {"scaleX":1,"duration":2.280271,"ease":"power2.inOut","immediateRender":false}, 38.753089);
+  tl.fromTo("#tr-update", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.533681,"ease":"power2.out","immediateRender":false}, 38.597837);
+  tl.to("#tr-dir-rel,#tr-dir-neg,#tr-angle-wrong", {"opacity":0,"duration":0.436648}, 40.033923);
+  tl.to("#tr-rel-vector", {"attr":{"transform":"rotate(-22 388 333)"},"duration":1.504009,"ease":"power3.inOut"}, 40.053329);
+  tl.to("#tr-neg-vector", {"attr":{"transform":"rotate(54 388 333)"},"duration":1.504009,"ease":"power3.inOut"}, 40.053329);
+  tl.to("#tr-dir-rel-fixed,#tr-dir-neg-fixed,#tr-angle-right", {"opacity":1,"duration":0.388131}, 41.450602);
+  tl.to("#tr-fail", {"opacity":0,"y":0,"duration":0.426944,"ease":"power2.inOut"}, 41.431196);
+  tl.fromTo("#tr-fixed", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.533866,"ease":"power2.out","immediateRender":false}, 41.896953);
+  tl.to("#tr-update", {"opacity":0,"y":-14,"duration":0.45303,"ease":"power2.inOut"}, 42.275381);
+  tl.fromTo("#tr-trials", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.584557,"ease":"power2.out","immediateRender":false}, 42.452075);
+  tl.fromTo("#tr-trial-1", {"opacity":0,"y":20}, {"opacity":1,"y":0,"duration":0.584557,"ease":"power2.out","immediateRender":false}, 42.654013);
+  tl.fromTo("#tr-trial-2", {"opacity":0,"y":20}, {"opacity":1,"y":0,"duration":0.584557,"ease":"power2.out","immediateRender":false}, 43.355482);
+  tl.fromTo("#tr-trial-3", {"opacity":0,"y":20}, {"opacity":1,"y":0,"duration":0.584557,"ease":"power2.out","immediateRender":false}, 44.056951);
+  tl.fromTo("#tr-trial-4", {"opacity":0,"y":20}, {"opacity":1,"y":0,"duration":0.584557,"ease":"power2.out","immediateRender":false}, 44.758419);
+  tl.to("#tr-chart", {"borderColor":"#258474","duration":0.610394}, 47.245262);
+  tl.to("#tr-workbench", {"opacity":0,"y":-42,"duration":0.452706,"ease":"power2.inOut"}, 50.297231);
+  tl.fromTo("#tr-new-question", {"opacity":0,"y":24}, {"opacity":1,"y":0,"duration":0.569921,"ease":"power2.out","immediateRender":false}, 50.604865);
+  tl.fromTo("#tr-new-label", {"opacity":0,"y":18}, {"opacity":1,"y":0,"duration":0.569921,"ease":"power2.out","immediateRender":false}, 51.402755);
+  window.__timelines=window.__timelines||{};
+  window.__timelines["training"]=tl;
+}
+</script>
+</template>
