@@ -1,9 +1,9 @@
 import React from 'react';
 import {Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {GuidedDefinition} from './GuidedDefinition';
 import './concept.css';
 
 const question = '没网时还能查笔记吗？';
-const vector = ['0.0009', '−0.0024', '−0.0015', '0.0009', '−0.0006', '0.0032'];
 
 function ramp(time, start, length = 0.65) {
   return interpolate(time, [start, start + length], [0, 1], {
@@ -29,31 +29,8 @@ function Heading({note, children}) {
   return <div className="k-concept-heading"><span>{note}</span><h2>{children}</h2></div>;
 }
 
-function Definition({at, since}) {
-  const example = at('比如，我问');
-  const count = at('得到了六百四十个数');
-  const values = since('屏幕上是开头的六个');
-  return <>
-    <Heading note="文本嵌入">文字如何变成向量？</Heading>
-    <div className="k-term">Embedding <span style={{opacity: at('先认识一个词')}}>／ 嵌入</span></div>
-    <div className="k-encoder">
-      <div className="k-source"><div className="k-label">输入</div>
-        <strong>{example > 0 ? question : '一句话'}</strong></div>
-      <div className="k-drop" style={{opacity: at('简单说，就是把一句话')}}>↓</div>
-      <div className="k-model">
-        <Illustration shot="01" x={78} y={295} w={172} h={76} width={320}/>
-        <span>中文句向量模型</span>
-      </div>
-      <div className="k-drop" style={{opacity: at('让它用一组')}}>↓</div>
-      <div className="k-vector-sheet">
-        <div className="k-line"><b>句向量</b><span>{count > 0 ? '共 640 项' : '一组有序的数'}</span></div>
-        <div className="k-vector">{vector.map((val, i) =>
-          <div key={i}><small>第 {i + 1} 项</small>
-            <b>{ramp(values, i * .21, .23) > 0 ? val : '·'}</b></div>)}</div>
-        <div className="k-tail" style={{opacity: count}}>……</div>
-      </div>
-    </div>
-  </>;
+function Definition({since}) {
+  return <GuidedDefinition since={since} ModelArt={Illustration}/>;
 }
 
 function Meaning({at}) {

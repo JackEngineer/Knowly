@@ -22,4 +22,4 @@ npm run render:full -- --browser-executable="/Applications/Google Chrome.app/Con
 
 视频均为 1080×1920、24 fps，输出到仓库根目录的 dist/。预览和渲染命令会从相邻的 openmotion/ 工程准备所需素材。全片时间线保留旁白的停顿，十个镜头共用同一条原声音轨。
 
-改动画时，前五镜在 src/ConceptScenes.jsx，后五镜在 src/ExperimentScenes.jsx。src/FullLesson.jsx 管理镜头衔接和逐句字幕。更新源工程配音、字幕或分镜图后执行 npm run prepare:full，再检查对应段落。
+改动画时，第一镜的旁白引导在 src/GuidedDefinition.jsx，前五镜通过 src/ConceptScenes.jsx 接入，后五镜在 src/ExperimentScenes.jsx。src/FullLesson.jsx 管理镜头衔接和逐句字幕。更新源工程配音、字幕或分镜图后执行 npm run prepare:full，再检查对应段落。
