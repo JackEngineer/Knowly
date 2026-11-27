@@ -5,8 +5,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 HERE = Path(__file__).resolve().parent
 SERIES = "知识库实战学习"
 ISSUE = "第 01 课"
-TITLE = ("文字如何", "变成向量")
-TOPIC = "文本嵌入 / Embedding"
+TITLE = "文字如何变成向量"
+QUESTION = ("我问一句，", "知识库怎么知道", "该找哪段资料？")
 FONT = "/System/Library/Fonts/Hiragino Sans GB.ttc"
 NAVY, IVORY, ORANGE = "#131936", "#fff1d5", "#ff753d"
 # 平台、上传宽高、封面中心区域的预览高度。
@@ -23,26 +23,26 @@ FORMATS = (
 
 def make_cover(art, width, height, safe_height):
     vertical = height > width
-    unit = width if vertical else round(width * .53)
-    margin = round(unit * .068)
+    # 横版把插画收在右侧；竖版留出下半幅，让纸张与橙色段落都看得清。
+    unit = width if vertical else round(width * .60)
+    margin = round(unit * .066)
     safe_top = (height - safe_height) // 2
     safe_bottom = safe_top + safe_height
-    cap = round(unit * (.155 if vertical else .198))
-    if vertical:
-        # 视频号的近方形画面也给模型插画留出上下边距。
-        cap = min(cap, round((height - safe_top - .84 * width) * .5))
-    title_font = ImageFont.truetype(FONT, cap, index=2)
-    available = unit - 2 * margin
-    cap = min(cap, int(cap * available / max(title_font.getlength(s) for s in TITLE)))
-    title_font = ImageFont.truetype(FONT, cap, index=2)
-    small = ImageFont.truetype(FONT, round(unit * (.035 if vertical else .048)), index=2)
-    topic = ImageFont.truetype(FONT, round(unit * (.038 if vertical else .051)), index=2)
 
-    top = safe_top + round(unit * .024) if vertical else round((height - unit * .685) / 2)
-    first = top + round(unit * (.070 if vertical else .134))
-    second = first + round(cap * (1.01 if vertical else 1.04))
-    subtitle_y = second + cap + round(unit * (.014 if vertical else .042))
-    edge = subtitle_y + topic.size + round(unit * .040)
+    def font(ratio):
+        return ImageFont.truetype(FONT, round(unit * ratio), index=2)
+
+    masthead = font(.042 if vertical else .052)
+    opening = font(.086)
+    headline = font(.124)
+    course = font(.055 if vertical else .064)
+    masthead_y = (safe_top + round(unit * .028) if vertical
+                  else (height - round(unit * .68)) // 2)
+    opening_y = masthead_y + round(unit * .096)
+    middle_y = opening_y + round(unit * .106)
+    last_y = middle_y + round(unit * .142)
+    course_y = last_y + round(unit * .177)
+    edge = course_y + round(unit * .105)
     box = (0, edge, width, height) if vertical else (unit, 0, width, height)
 
     canvas = Image.new("RGB", (width, height), NAVY)
@@ -50,36 +50,37 @@ def make_cover(art, width, height, safe_height):
     if art_h <= art_w:
         panel = ImageOps.fit(art, (art_w, art_h), Image.Resampling.LANCZOS, centering=(.5, .49))
     else:
-        # 窄横版右侧可保留整幅插画，顶底少量延展原图边缘的纸面背景。
-        square = art.resize((art_w, art_w), Image.Resampling.LANCZOS)
+        # 横版让被抽出的段落占满右栏，两端用原图的空白纸面延展。
+        panel_height = art_w if vertical else min(art_h, round(art_w * 1.16))
+        detail = ImageOps.fit(art, (art_w, panel_height), Image.Resampling.LANCZOS)
         panel = Image.new("RGB", (art_w, art_h))
-        above = (art_h - art_w) // 2
-        below = art_h - art_w - above
+        above = (art_h - panel_height) // 2
+        below = art_h - panel_height - above
         band = max(1, art_w // 20)
         if above:
-            panel.paste(ImageOps.flip(square.crop((0, 0, art_w, band))).resize((art_w, above)), (0, 0))
-        panel.paste(square, (0, above))
+            panel.paste(ImageOps.flip(detail.crop((0, 0, art_w, band))).resize((art_w, above)), (0, 0))
+        panel.paste(detail, (0, above))
         if below:
-            strip = square.crop((0, art_w - band, art_w, art_w))
-            panel.paste(ImageOps.flip(strip).resize((art_w, below)), (0, above + art_w))
+            strip = detail.crop((0, panel_height - band, art_w, panel_height))
+            panel.paste(ImageOps.flip(strip).resize((art_w, below)), (0, above + panel_height))
     canvas.paste(panel, box[:2])
     draw = ImageDraw.Draw(canvas)
 
     def label(x, y, value, font, color, anchor="lt"):
         bounds = draw.textbbox((x, y), value, font=font, anchor=anchor)
-        if not (0 <= bounds[0] and bounds[2] <= width and safe_top <= bounds[1] and bounds[3] <= safe_bottom):
+        if not (0 <= bounds[0] and bounds[2] <= unit and safe_top <= bounds[1] and bounds[3] <= safe_bottom):
             raise ValueError(f"{width}×{height} 预览会裁掉“{value}”")
         draw.text((x, y), value, font=font, fill=color, anchor=anchor)
 
-    label(margin, top, SERIES, small, IVORY)
-    label(unit - margin, top, ISSUE, small, IVORY, "rt")
-    label(margin, first, TITLE[0], title_font, IVORY)
-    label(margin, second, TITLE[1], title_font, IVORY)
-    stroke = max(4, round(unit * .006))
-    rule_w = round(unit * .067)
-    rule_y = subtitle_y + topic.size // 2
-    draw.rectangle((margin, rule_y, margin + rule_w, rule_y + stroke), fill=ORANGE)
-    label(margin + rule_w + round(unit * .020), subtitle_y, TOPIC, topic, ORANGE)
+    label(margin, masthead_y, SERIES, masthead, IVORY)
+    label(unit - margin, masthead_y, ISSUE, masthead, IVORY, "rt")
+    label(margin, opening_y, QUESTION[0], opening, IVORY)
+    label(margin, middle_y, QUESTION[1], headline, IVORY)
+    label(margin, last_y, QUESTION[2], headline, ORANGE)
+    rule_w = round(unit * .057)
+    rule_y = course_y + round(course.size * .46)
+    draw.rectangle((margin, rule_y, margin + rule_w, rule_y + round(unit * .006)), fill=ORANGE)
+    label(margin + rule_w + round(unit * .022), course_y, TITLE, course, IVORY)
     return canvas
 
 
