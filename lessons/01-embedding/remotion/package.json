@@ -1,0 +1,16 @@
+{
+  "name": "knowly-ranking-comparison",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "prepare:assets": "node prepare-assets.mjs",
+    "studio": "npm run prepare:assets && remotion studio src/index.jsx",
+    "render": "npm run prepare:assets && remotion render src/index.jsx RankingChange ../../../dist/Knowly-换问法后排名如何变化-Remotion版.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.543",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.543"
+  }
+}

@@ -1,0 +1,29 @@
+* {box-sizing:border-box}
+.page {background:#faf5e9;color:#193e35;font-family:"PingFang SC","Hiragino Sans GB",sans-serif;padding:85px 80px}
+header, footer, .chart-label {display:flex;align-items:center;justify-content:space-between}
+header {height:80px;border-bottom:3px solid #244c40;font-size:29px;letter-spacing:2px}
+header b {font: bold 55px Georgia,serif;letter-spacing:-3px}
+h1 {font: bold 102px/1.15 "Songti SC","STSong",serif;letter-spacing:-4px;margin:52px 0 34px}
+aside {height:284px;display:flex;align-items:center;gap:36px;border-block:1px solid #c5c4b5}
+aside img {width:215px;mix-blend-mode:multiply}
+aside small {font-size:26px;color:#5d7061}
+aside p {font-size:43px;line-height:1.22;margin:6px 0 14px;font-weight:600}
+aside p:last-child {margin-bottom:0}
+aside p b {text-decoration:underline;text-decoration-color:#b85332;text-underline-offset:9px}
+.chart {margin-top:75px}
+.chart-label {height:80px;border-bottom:3px solid #244c40;font-size:40px}
+.chart-label span {font-size:26px;color:#52675a}
+.plot {position:relative;height:496px;border-bottom:1px solid #a4ae9f}
+.entry {position:absolute;width:240px;height:102px;display:flex;align-items:center;gap:17px;background:#faf5e9;font-size:32px;font-weight:650}
+.entry.before {left:0}
+.entry.after {right:0;justify-content:flex-end}
+.entry b {display:grid;place-content:center;background:#e3e8da;width:67px;height:67px;border-radius:50%;font:600 45px Georgia,serif}
+.entry strong {display:block;font:32px/1.4 Menlo,monospace}
+.entry.emphasis {color:#aa4229}
+.entry.emphasis b {background:#b24c2d;color:#fff9eb}
+.unknown {position:absolute;right:18px;top:220px;background:#faf5e9;padding:6px 22px;font-size:33px;color:#797c6e}
+.finding {margin-top:46px;display:flex;align-items:center;gap:16px;font-size:53px;letter-spacing:-1px;font-weight:700}
+.finding span {background:#244c40;color:#fff9ed;padding:8px 14px;font-size:25px;font-weight:500;margin-right:6px}
+.finding b {color:#aa4229}
+.caption {position:absolute;bottom:187px;left:80px;width:920px;text-align:center;font-size:46px;line-height:1.45;font-weight:550;white-space:pre-line}
+footer {position:absolute;left:80px;right:80px;bottom:68px;border-top:1px solid #a4ae9f;padding-top:23px;font-size:25px;color:#5c7063}
