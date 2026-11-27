@@ -37,8 +37,7 @@ export function FullLesson() {
     <div className="lesson-colophon">
       <div className="lesson-progress">{chapters.map((chapter, i) =>
         <i key={chapter} className={i <= current ? 'read' : ''}/>)}</div>
-      <div className="lesson-folio"><span>{String(current + 1).padStart(2, '0')}　/　{chapters[current]}</span>
-        <span>AI 配音 · Tina老师 2.0</span></div>
+      <div className="lesson-folio">{String(current + 1).padStart(2, '0')}　/　{chapters[current]}</div>
     </div>
   </AbsoluteFill>;
 }
