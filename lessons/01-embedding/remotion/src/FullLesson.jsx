@@ -23,7 +23,7 @@ export function FullLesson() {
 
   return <AbsoluteFill className="full-lesson">
     <Audio src={staticFile('full/voice.wav')}/>
-    <div className="lesson-masthead"><span>Knowly</span><div>第 01 课　/　文本嵌入</div></div>
+    <div className="lesson-masthead"><span>知识库实战学习</span><div>第 01 课　/　文本嵌入</div></div>
     <div className="lesson-stage">
       {timeline.scenes.map(({id, start, end}, i) => {
         const Scene = i < 5 ? ConceptScene : ExperimentScene;

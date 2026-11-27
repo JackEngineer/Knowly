@@ -16,7 +16,7 @@
   font-weight: 550;
   letter-spacing: 1px;
 }
-.lesson-masthead > span {font: bold 58px Georgia, serif; letter-spacing: -3px}
+.lesson-masthead > span {font: bold 48px/1.2 "Songti SC", "STSong", serif}
 .lesson-stage {position: absolute; top: 220px; left: 72px; width: 936px; height: 1290px}
 .lesson-subtitles {
   position: absolute;
