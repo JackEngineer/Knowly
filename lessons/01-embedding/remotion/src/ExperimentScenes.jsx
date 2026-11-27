@@ -1,154 +1,153 @@
 import React from 'react';
-import {Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {RankingChart} from './RankingChange';
 import './experiment.css';
 
-const question = '没网时还能查笔记吗？';
-const documents = [
-  {id: 'A', title: '旧版说明', text: '离线时可以查看已下载的笔记。', distance: 0.3917},
-  {id: 'B', title: '新版说明', text: '离线时只能看到笔记标题，打开正文需要联网。', distance: 0.4400},
-  {id: 'C', title: '标签技巧', text: '给笔记添加标签，可以按主题整理。', distance: 0.4343},
+const original = '没网时还能查笔记吗？';
+const revised = '断网后能读到笔记正文吗？';
+
+// 与本课 search.swift 使用相同的模型和问句，取 vector(for:) 起始三项。
+const vectorHeads = [
+  ['0.0009', '−0.0024', '−0.0015'],
+  ['0.0010', '−0.0017', '−0.0011'],
 ];
-const firstSix = [0.0009, -0.0024, -0.0015, 0.0009, -0.0006, 0.0032];
 
-const fade = (now, at, duration = 0.55) => interpolate(now, [at, at + duration], [0, 1], {
-  easing: Easing.bezier(0.22, 0.68, 0, 1), extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
-});
-
-function Rise({now, at, children, className = ''}) {
-  const amount = fade(now, at);
-  return <div className={className} style={{opacity: amount, transform: `translateY(${15 * (1 - amount)}px)`}}>{children}</div>;
+function ease(time, delay = 0, duration = .52) {
+  return interpolate(time, [delay, delay + duration], [0, 1], {
+    easing: Easing.inOut(Easing.cubic), extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
+  });
 }
 
-function Vector({now, start, timing}) {
-  const numbers = timing('看终端');
-  const values = timing('屏幕上只展示前六项');
-  const full = timing('后面比较');
-  return <>
-    <h2>看一次真实输出</h2>
-    <div className="lab-model">macOS NaturalLanguage　/　简体中文句向量</div>
-    <div className="lab-terminal">
-      <div className="lab-terminal-bar">模型输出</div>
-      <Rise now={now} at={start}><small>输入句子</small><div className="lab-terminal-question">{question}</div></Rise>
-      <Rise now={now} at={numbers}><small>向量长度</small><div className="lab-count">640<em>项</em></div></Rise>
+function arrive(time, delay = 0) {
+  const p = ease(time, delay);
+  return {opacity: p, transform: `translateY(${(1 - p) * 28}px)`};
+}
+
+function Versions({since}) {
+  const match = since('还得找到对应版本');
+  const insufficient = since('单看排名第一');
+  return <div className="last-center" style={arrive(since('用户手上的版本'))}>
+    <div className="last-label">离线能读正文吗？</div>
+    <h2>先看手上是哪一版。</h2>
+    <div className="last-records" style={arrive(match)}>
+      <div style={{opacity: 1 - .42 * ease(insufficient)}}>
+        <small>A　旧版说明</small><strong>离线时可以查看已下载的笔记。</strong>
+      </div>
+      <div style={arrive(match,.45)}>
+        <small>B　新版说明</small><strong>离线时只能看到笔记标题，<em>打开正文需要联网。</em></strong>
+      </div>
     </div>
-    <Rise now={now} at={numbers + 1.25}>
-      <div className="lab-section-label">前 6 项</div>
-      <div className="lab-vector-grid">{firstSix.map((value, i) =>
-        <Rise key={i} now={now} at={numbers + 1.35 + i * .24} className="lab-coordinate">
-          <small>{String(i + 1).padStart(2, '0')}</small><strong>{value.toFixed(4)}</strong>
-        </Rise>)}</div>
-    </Rise>
-    <Rise now={now} at={values} className="lab-vector-strip">
-      <div><i style={{width: now >= full ? `${100 * fade(now, full, 1.4)}%` : '1%'}}/></div>
-      <p>{now >= full ? '检索时比较完整的 640 项' : '屏幕上只展示了其中 6 项'}</p>
-    </Rise>
-  </>;
+    <div className="last-verdict" style={arrive(insufficient)}>A 两次都排第一，仍需核对版本。</div>
+  </div>;
 }
 
-function Guess({now, timing}) {
-  const guess = timing('我原先猜的是');
-  const shown = [timing('A 说'), timing('B 说'), timing('C 说')];
-  return <>
-    <h2>你会先选哪两段？</h2>
-    <div className="lab-question"><small>检索问题</small>{question}</div>
-    <div className="lab-docs">{documents.map((doc, i) =>
-      <Rise key={doc.id} now={now} at={shown[i]} className={'lab-document' + (now >= guess && i < 2 ? ' is-guess' : '')}>
-        <b>{doc.id}</b><div><small>{doc.title}</small><p>{doc.text}</p></div>
-      </Rise>)}</div>
-    <Rise now={now} at={timing('先猜一下')} className="lab-callout">
-      <small>{now >= guess ? '我的预测' : '你的预测'}</small>
-      {now >= guess ? 'A 和 B 都提到了离线。' : '如果只取前两条，你会选谁？'}
-    </Rise>
-  </>;
-}
-
-function Retrieval({now, timing}) {
-  const first = timing('第一名是');
-  const rest = timing('再往下看');
-  const cutoff = timing('如果只取前两条');
-  const firstDetails = timing('问题里说');
-  const rows = [documents[0],documents[2],documents[1]];
-  const reveal = [first, rest, rest+1.35];
-  return <>
-    <h2>第一次检索</h2>
-    <div className="lab-question"><small>检索问题</small>{question}</div>
-    <div className="lab-results-head"><span>排序</span><span>资料</span><span>余弦距离</span></div>
-    {rows.map((doc,i) => <div className={'lab-result' + (i === 2 && now >= cutoff ? ' outside' : '')} key={doc.id}>
-      <strong className="lab-no">{i+1}</strong>
-      {now >= reveal[i] ? <>
-        <Rise now={now} at={reveal[i]} className="lab-result-name"><b>{doc.id}</b>{doc.title}</Rise>
-        <Rise now={now} at={reveal[i]} className="lab-distance">{doc.distance.toFixed(4)}</Rise>
-      </> : <><i/><span className="lab-pending">—</span></>}
+function Compare({since}) {
+  const change = since('我把问题改成');
+  const stableDocs = since('三段原文也不动');
+  const predict = since('你觉得刚才排第三');
+  const reveal = since('这次顺序变成了');
+  const moveB = since('B 升到第二');
+  const values = since('对比两次结果');
+  const order = since('这次资料的排序也变了');
+  if (since('用户手上的版本') >= 0) return <Versions since={since}/>;
+  if (values >= 0 && order < 0) return <div className="last-center" style={arrive(values)}>
+    <div className="last-label">同一模型 · 取句向量前 3 项</div>
+    <h2>问法变了，<br/><em>数值也变了。</em></h2>
+    {[original, revised].map((question, row) => <div className="last-vector" key={question}
+      style={arrive(values, row * .75)}>
+      <small>{question}</small>
+      <div>{vectorHeads[row].map((v, i) => <span key={i} style={arrive(values, row * .75 + i * .08)}>{v}</span>)}<span>…</span></div>
     </div>)}
-    <Rise at={timing('右边这一列')} now={now} className="lab-reading">余弦距离越小，排名越靠前</Rise>
-    <Rise at={firstDetails} now={now} className={'lab-callout' + (now >= cutoff ? ' rust' : '')}>
-      <small>{now >= cutoff ? '前两条漏掉了 B' : 'A 中的对应原文'}</small>
-      {now >= cutoff ? '“打开正文需要联网。”' : '没网 → “离线时可以查看已下载的笔记。”'}
-    </Rise>
-  </>;
-}
-
-function Compare({now,timing}) {
-  const reveal = timing('这次顺序变成了');
-  const result = timing('B 升到第二');
-  const check = timing('用户手上的版本');
-  const progress = fade(now, reveal, 1.65);
-  return <>
-    <h2>只换一种问法</h2>
-    <div className="lab-compare-questions">
-      <Img src={staticFile('offline.png')}/>
-      <div><small>第一次</small><p>{question}</p><small>第二次</small><p>断网后能读到笔记<u>正文</u>吗？</p></div>
+  </div>;
+  if (predict < 0) return <div className="last-center">
+    <div className="last-previous">{original}</div>
+    <div className="last-ink" style={{transform: `scaleX(${ease(change,.15)})`}}/>
+    <h2 style={arrive(change,.23)}>断网后能读到<br/>笔记<em>正文</em>吗？</h2>
+    <div className="last-fixed">
+      <span style={arrive(change, 3.68)}>同一个句向量模型</span>
+      <span style={arrive(stableDocs)}>同样的三段资料　A · B · C</span>
     </div>
-    <div className="lab-chart"><RankingChart progress={progress}/></div>
-    <div className={'lab-callout' + (now >= check ? ' rust' : '')}>
-      <small>{now >= check ? '核对原文' : now >= result ? '两轮对照' : '观察 B'}</small>
-      {now >= check ? '手上是哪一版？再看能否离线读正文。' : now >= result ? 'B 从第 3 升到第 2，A 保持第 1。' : '模型和资料相同，B 的排名会变吗？'}
+  </div>;
+  const chartFocus = order >= 0 ? 'all' : moveB >= 1.48 ? 'a' : moveB >= 0 ? 'b' : 'all';
+  let title = '排第三的 B，会往前吗？';
+  if (reveal >= 0) title = '第二次检索';
+  if (moveB >= 0) title = chartFocus === 'b' ? 'B 从第三升到第二' : 'A 仍然排在第一';
+  if (order >= 0) title = '同样三段资料，排序变了。';
+  return <div className={'last-ranked focus-' + chartFocus} style={arrive(predict)}>
+    <div className="last-rank-question">{revised}</div>
+    <h2>{title}</h2>
+    <RankingChart progress={ease(reveal,.22,1.32)}/>
+  </div>;
+}
+
+function Recap({since}) {
+  const recap = since('做完实验');
+  const encode = since('模型运用训练');
+  const both = since('知识库用同一个模型');
+  const retrieve = since('就能比较它们的向量');
+  const read = since('接下来还要读原文');
+  if (read >= 0) return <div className="last-center" style={arrive(read)}>
+    <div className="last-label">找回资料之后</div>
+    <h2>读原文，<br/><em>核对答案。</em></h2>
+    <blockquote style={arrive(read,.42)}>“打开正文需要联网。”</blockquote>
+  </div>;
+  if (both >= 0) return <div className="last-center" style={arrive(both)}>
+    <div className="last-pair"><span>问题</span><span>资料</span></div>
+    <svg className="last-fork" viewBox="0 0 800 114" width="800" height="114" aria-hidden="true">
+      <path d="M180 0 Q180 70 395 90 M620 0 Q620 70 405 90" pathLength="1" strokeDasharray="1"
+        strokeDashoffset={1-ease(both,.3)} fill="none" stroke="#68856e" strokeWidth="4"/>
+    </svg>
+    <div className="last-hub">同一个句向量模型</div>
+    <div className="last-candidate" style={arrive(retrieve)}>
+      <small>比较两组向量</small><strong>找到可能相关的段落</strong>
     </div>
-  </>;
+  </div>;
+  return <div className="last-center" style={arrive(recap)}>
+    <div className="last-label">文本嵌入</div><div className="last-english">Embedding</div>
+    <div className="last-transform" style={arrive(encode)}>
+      <span>一句话</span><i style={{width: 110 * ease(encode,.62)}}/>
+      <strong style={arrive(encode,.95)}>一组有序的数</strong>
+    </div>
+  </div>;
 }
 
-function Summary({now,start,timing}) {
-  const quiz = timing('最后留个小问题');
-  const next = timing('下一课《');
-  if (now >= quiz) {
-    const dimension = timing('记住屏幕上');
-    return <>
-      <h2>换句话，会变什么？</h2>
-      <Rise now={now} at={timing('假如我把输入换成')} className="lab-question"><small>换一个输入</small>我的笔记在哪儿？</Rise>
-      <div className="lab-quiz-input"><div className="lab-connector"/><strong>同一个句向量模型</strong><div className="lab-connector"/></div>
-      <Rise now={now} at={timing('仍然用刚才这个模型')} className="lab-quiz-grid">
-        <div><small>数值</small><strong>？</strong></div><div><small>个数</small><strong>？</strong></div>
-      </Rise>
-      <Rise now={now} at={dimension} className="lab-reading">回想上一句的输出　·　640 项</Rise>
-      <Rise now={now} at={next} className="lab-next"><small>下一课　/　02</small><strong>向量与维度</strong></Rise>
-    </>;
-  }
-  const steps = [
-    [start, '输入', question],
-    [timing('模型运用训练'), '编码', '一句话 → 一组数'],
-    [timing('知识库用同一个模型'), '检索', '比较问题与资料的向量'],
-    [timing('接下来还要读原文'), '核对', '回到原文，判断证据是否足够'],
-  ];
-  return <>
-    <h2>从一句话到一段原文</h2>
-    <div className="lab-summary">{steps.map(([at,title,text], i) =>
-      <Rise now={now} at={at} key={title} className="lab-summary-step">
-        <span>{i+1}</span><div><small>{title}</small><strong>{text}</strong></div>
-      </Rise>)}</div>
-  </>;
+function Quiz({since}) {
+  const ask = since('最后留个小问题');
+  const input = since('假如我把输入换成');
+  const same = since('仍然用刚才这个模型');
+  const count = since('数的个数');
+  const hint = since('记住屏幕上');
+  const next = since('下一课《');
+  if (next >= 0) return <div className="last-center last-ending" style={arrive(next)}>
+    <small>下一课</small><div className="last-ink" style={{transform: `scaleX(${ease(next,.14)})`}}/>
+    <h2>向量与<em>维度</em></h2>
+  </div>;
+  if (hint >= 0) return <div className="last-center" style={arrive(hint)}>
+    <div className="last-label">上一句话的向量长度</div><div className="last-hint">640<span> 项</span></div>
+  </div>;
+  if (input < 0) return <div className="last-center" style={arrive(ask)}>
+    <div className="last-label">课后小测</div>
+    <h2>换个输入，<br/><em>什么会变？</em></h2>
+  </div>;
+  return <div className="last-center" style={arrive(ask)}>
+    <div className="last-label">换个输入，什么会变？</div>
+    <h2 style={arrive(input)}>我的笔记<br/><em>在哪儿？</em></h2>
+    <div className="last-hub" style={arrive(same)}>同一个句向量模型</div>
+    <div className="last-options">
+      <span style={arrive(same,1.55)}>数的取值？</span>
+      <span style={arrive(count)}>数的个数？</span>
+      <span style={arrive(count,1.20)}>两者都变？</span>
+    </div>
+  </div>;
 }
-
-const scenes = {vector: Vector, guess: Guess, retrieval: Retrieval, compare: Compare, next: Summary};
 
 export function ExperimentScene({id, cues, start}) {
-  const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  const timing = (prefix) => {
-    const cue = cues.find((item) => item.text.startsWith(prefix));
-    if (!cue) throw new Error(`缺少口播时间：${prefix}`);
-    return cue.start;
+  const now = start + useCurrentFrame() / useVideoConfig().fps;
+  const since = (prefix) => {
+    const cue = cues.find(({text}) => text.startsWith(prefix));
+    if (!cue) throw new Error('缺少口播时间：' + prefix);
+    return now - cue.start;
   };
-  const Scene = scenes[id];
-  return <div className="lab-scene"><Scene start={start} now={start + frame/fps} timing={timing}/></div>;
+  return <div className="last-stage">{id === 'compare' ? <Compare since={since}/> :
+    since('最后留个小问题') >= 0 ? <Quiz since={since}/> : <Recap since={since}/>}</div>;
 }

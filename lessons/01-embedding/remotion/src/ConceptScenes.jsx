@@ -21,12 +21,12 @@ function Illustration({shot, x, y, w, h, width}) {
   </div>;
 }
 
-function Reveal({amount, children, className = ''}) {
-  return <div className={className} style={{opacity: amount, transform: 'translateY(' + 16 * (1 - amount) + 'px)'}}>{children}</div>;
+function rise(amount) {
+  return {opacity: amount, transform: `translateY(${(1 - amount) * 22}px)`};
 }
 
-function Heading({note, children}) {
-  return <div className="k-concept-heading"><span>{note}</span><h2>{children}</h2></div>;
+function Lead({label, children}) {
+  return <div className="kc-heading"><small>{label}</small><h2>{children}</h2></div>;
 }
 
 function Definition({since}) {
@@ -34,102 +34,234 @@ function Definition({since}) {
 }
 
 function Meaning({at}) {
-  return <>
-    <Heading note="语义检索">用词不同，意思相近</Heading>
-    <div className="k-excerpt"><div className="k-label">我的问题</div>
-      <strong><em>没网</em>时还能查笔记吗？</strong></div>
-    <div className="k-meaning-art"><Illustration shot="02" x={94} y={252} w={164} h={115} width={368}/></div>
-    <Reveal amount={at('你问“没网”')} className="k-excerpt"><div className="k-label">说明书原文</div>
-      <strong><em>离线</em>时可以查看<br/>已下载的笔记。</strong></Reveal>
-    <Reveal amount={at('我们希望电脑')} className="k-conclusion"><b>没网</b><span>⟷</span><b>离线</b></Reveal>
-    <Reveal amount={at('即使问题和原文')} className="k-note">相似的表达，可能指向同一段资料。</Reveal>
-  </>;
+  const open = at('想想我们平时');
+  const ask = at('你问“没网”');
+  const manual = at('你问“没网”', 1.45);
+  const link = at('人一看');
+  const search = at('我们希望电脑', .35, .95);
+  const found = at('即使问题和原文', .5, 1);
+  const conclusion = at('这就是文字向量');
+  return <div className="kc-body">
+    <Lead label="语义检索">问题怎么找到原文？</Lead>
+    <div className="kc-question" style={{...rise(open), opacity:(1-.34*search)*open}}>
+      <small>我的问题</small><strong><em style={{color:ask > 0 ? '#ac4d30' : 'inherit'}}>没网</em>时还能查笔记吗？</strong>
+    </div>
+    <div className="kc-words">
+      <b style={rise(ask)}>没网</b><svg viewBox="0 0 230 90">
+        <path d="M8 45H220m-24-16 24 16-24 16" fill="none" stroke="#ac5037" strokeWidth="5" pathLength="1" strokeDasharray="1" strokeDashoffset={1-link}/>
+        <circle cx={12+200*search} cy="45" r="10" fill="#ac5037" opacity={search*(1-found)}/>
+      </svg><b style={rise(manual)}>离线</b>
+    </div>
+    <div className="kc-text-pair" style={rise(manual)}>
+      <Illustration shot="02" x={94} y={252} w={164} h={115} width={194}/>
+      <div><small>说明书原文</small><strong><em>离线</em>时可以查看<br/>已下载的笔记。</strong></div>
+      <span className="kc-ink-edge" style={{transform:`scaleY(${found})`}}/>
+    </div>
+    <div className="kc-foot" style={rise(search)}>{found > 0 ? '找回可能相关的段落' : '用向量寻找相关段落'}</div>
+    <div className="kc-verdict" style={rise(conclusion)}>语义检索</div>
+  </div>;
 }
 
 function Numbering({at}) {
-  const b = at('再给“离线”编个号');
-  const swap = at('换个人随手编', .9);
-  const first = 101 + (247 - 101) * swap;
-  const second = 802 + (248 - 802) * swap;
-  const x = (value) => 46 + value * .89;
-  return <>
-    <Heading note="人工编号示例">随手编号，有多接近？</Heading>
-    <div className="k-pair">
-      {[['没网', swap < .5 ? 101 : 247, 1], ['离线', swap < .5 ? 802 : 248, b]].map(([word, value, opacity]) =>
-        <div key={word} style={{opacity}}><strong>{word}</strong><b style={{opacity: Math.abs(1 - 2 * swap)}}>{value}</b></div>)}
+  const first = at('假设我给', 1.2);
+  const secondWord = at('再给“离线”');
+  const second = at('再给“离线”', 1.1);
+  const axis = at('电脑能记住');
+  const measure = at('可它们之间');
+  const swap = at('换个人随手编', .16, 1.05);
+  const limit = at('这些编号本身');
+  const left = 60 + (101+146*swap)*.95;
+  const right = 60 + (802-554*swap)*.95;
+  return <div className="kc-body">
+    <Lead label="人工编号示例">给两个词编号</Lead>
+    <div className="kc-two">
+      {[['没网',swap < .5 ? 101 : 247,1,first],['离线',swap < .5 ? 802 : 248,secondWord,second]].map(([word,number,visible,numberIn]) =>
+        <div className="kc-number-card" key={word} style={rise(visible)}>
+          <b>{word}</b><strong style={{opacity:numberIn*(1-.65*limit)*Math.abs(1-2*swap)}}>{number}</strong>
+        </div>)}
     </div>
-    <Reveal amount={at('电脑能记住这两个编号')} className="k-scale">
-      <div className="k-label">编号在数轴上的位置</div>
-      <svg width="100%" viewBox="0 0 850 186">
-        <line x1="46" x2="814" y1="104" y2="104" stroke="#9fab9f" strokeWidth="3"/>
-        {Array.from({length: 9}, (_, i) => <path key={i} d={'M' + x(i * 100) + ' 100v20'} stroke="#829a8b" strokeWidth="3"/>)}
-        <path d={'M'+x(first)+' 78 V60 H'+x(second)+' V78'} stroke="#b44e31" strokeWidth="4" fill="none"/>
-        <circle cx={x(first)} cy="104" r="13" fill="#1b5846"/>
-        <circle cx={x(second)} cy="104" r={swap > .95 ? 7 : 13} fill="#b64d2e"/>
-        <text x="46" y="169">0</text><text x="758" y="169">800</text>
+    <div className="kc-axis" style={{...rise(axis), opacity:axis*(1-.5*limit)}}>
+      <small>编号的位置</small>
+      <svg viewBox="0 0 920 180">
+        <line x1="60" x2="865" y1="90" y2="90" stroke="#9aa598" strokeWidth="3"/>
+        {[0,100,200,300,400,500,600,700,800].map(n=><path key={n} d={`M${60+n*.95} 88v20`} stroke="#9aa598" strokeWidth="3"/>)}
+        <text x="53" y="150">0</text><text x="796" y="150">800</text>
+        <path d={`M${left} 65v-24H${right}v24`} fill="none" stroke="#ac5037" strokeWidth="5" opacity={measure}/>
+        <circle cx={left} cy="90" r="16" fill="#225e47"/><circle cx={right} cy="90" r={16-9*swap} fill="#b95032"/>
       </svg>
-      <div className="k-equation" style={{opacity: at('可它们之间的差值')}}>
-        {swap < .5 ? '802 − 101' : '248 − 247'}<span>=</span><b>{swap < .5 ? 701 : 1}</b>
+    </div>
+    <div className="kc-equation" style={{...rise(measure),opacity:measure*(1-.45*limit)}}>
+      {swap < .5 ? '802 − 101' : '248 − 247'} <span>=</span> <em>{swap < .5 ? '701' : '1'}</em>
+    </div>
+    <div className="kc-verdict" style={rise(limit)}>差值变了，词义呢？</div>
+  </div>;
+}
+
+const examples = [
+  ['没网时读文章', '离线阅读'],
+  ['头像怎样换', '编辑个人资料'],
+  ['笔记怎么分类', '整理标签'],
+];
+
+function Training({at, since}) {
+  const sample = since('比如，先给它一个问题');
+  const vectors = since('模型先根据当前的参数');
+  const repeat = since('经过大量不同例子');
+  const novel = since('我们希望它碰到');
+  if (novel >= 0) {
+    return <div className="kc-center">
+      <small>训练之后</small><h2>没见过的问法，<br/>也能配对吗？</h2>
+      <div className="kc-verdict" style={rise(at('待会儿就试一次'))}>用自己的问题试一次 →</div>
+    </div>;
+  }
+  if (repeat >= 0) {
+    const match = at('帮助它把问题', .18, 1);
+    return <div className="kc-body">
+      <Lead label="匹配训练示意">换一批样本，再练习</Lead>
+      <div className="kc-samples">{examples.map(([q,a],i)=>
+        <div key={q} style={rise(ramp(repeat,i*.58))}><b>{q}</b>
+          <svg viewBox="0 0 160 30"><path d="M4 15h150m-15-9 15 9-15 9" fill="none" stroke="#b24c31" strokeWidth="4" pathLength="1" strokeDasharray="1" strokeDashoffset={1-match}/></svg>
+          <strong style={{color: match ? '#ac5037' : '#547262'}}>{a}</strong></div>)}</div>
+    </div>;
+  }
+  if (vectors >= 0) {
+    const compare = at('再比较问题');
+    const mistake = at('如果它认为', .35, 1);
+    const correct = at('训练程序就会', .34, 1.7);
+    const a = 457+216*mistake-432*correct;
+    const b = 457-216*mistake+432*correct;
+    return <div className="kc-body">
+      <Lead label="训练原理示意">{correct ? '调整模型参数' : compare ? '哪份资料更接近？' : '三个对象分别编码'}</Lead>
+      <div className="kc-vector-tags">{['问题','A · 离线阅读','B · 修改头像'].map((name,i)=>
+        <div key={name} style={rise(ramp(vectors,i*.36))}>{name}<span>→</span> 向量</div>)}</div>
+      <div className="kc-chart" style={rise(compare)}>
+        <small>与问题的相对距离 · 示意</small>
+        <svg viewBox="0 0 900 250">
+          <line x1="90" x2="810" y1="127" y2="127" stroke="#99a396" strokeWidth="4" strokeDasharray="8 9"/>
+          <circle cx="90" cy="127" r="17" fill="#234d3c"/><text x="90" y="213" textAnchor="middle">问题</text>
+          <line x1={a} x2={a} y1="73" y2="124" stroke="#3b7354" strokeWidth="4"/>
+          <circle cx={a} cy="127" r="14" fill="#3b7354"/><text x={a} y="61" textAnchor="middle">A 离线阅读</text>
+          <line x1={b} x2={b} y1="133" y2="169" stroke="#a64d35" strokeWidth="4"/>
+          <circle cx={b} cy="127" r="8" fill="#a64d35"/><text x={b} y="213" textAnchor="middle">B 修改头像</text>
+        </svg>
       </div>
-    </Reveal>
-    <Reveal amount={at('这些编号本身')} className="k-note">词义没变，编号之间的差值变了。</Reveal>
-  </>;
+      <div className="kc-foot" style={rise(mistake)}>{correct > .55 ? '相关的 A 靠近问题' : '假设模型把 B 排在前面'}</div>
+    </div>;
+  }
+  if (sample >= 0) {
+    const secondHalf = at('还能读昨天');
+    const labeled = at('训练样本会告诉', .6);
+    return <div className="kc-body">
+      <Lead label="匹配练习">哪段资料能回答它？</Lead>
+      <div className="kc-question"><small>训练样本 · 问题</small>
+        <strong>手机断了网，<span style={{opacity:secondHalf}}>还能读昨天存下来的文章吗？</span></strong></div>
+      <div className="kc-docs">
+        <div style={rise(at('再给它两段资料'))}><small>资料 A</small><b>打开离线保存的文章</b><em style={{opacity:labeled}}>标注为相关</em></div>
+        <div style={{...rise(at('另一段讲怎么修改')),opacity:at('另一段讲怎么修改')*(1-.58*labeled)}}><small>资料 B</small><b>修改个人头像</b></div>
+      </div>
+    </div>;
+  }
+  return <div className="kc-center" style={rise(at('为了让数字能帮助'))}><small>一种常见的训练方法</small>
+    <h2>模型怎样学会<br/><em>找资料？</em></h2>
+    <div className="kc-verdict" style={rise(at('是让模型反复'))}>问题　↔　相关段落</div>
+  </div>;
 }
 
-function Training({at}) {
-  const labels = at('训练样本会告诉模型');
-  const chart = at('模型先根据当前的参数');
-  const correction = at('训练程序就会根据偏差', 2.6);
-  const xGood = 614 - 398 * correction;
-  const xBad = 244 + 418 * correction;
-  return <>
-    <Heading note="训练原理示意">模型如何学会匹配？</Heading>
-    <div className="k-excerpt k-compact"><div className="k-label">训练样本 · 问题</div>
-      <strong>{at('比如，先给它一个问题') > 0 ? '手机断了网，还能读昨天存下来的文章吗？' : '给一个问题，找一段相关资料。'}</strong></div>
-    <div className="k-choices">
-      <Reveal amount={at('再给它两段资料')}><div className="k-label">资料 A</div><b>打开离线<br/>保存的文章</b><small style={{opacity: labels}}>样本标注 · 相关</small></Reveal>
-      <Reveal amount={at('另一段讲怎么修改头像')}><div className="k-label">资料 B</div><b>修改<br/>个人头像</b><small style={{opacity: labels}}>样本标注 · 无关</small></Reveal>
-    </div>
-    <Reveal amount={chart} className="k-training-chart">
-      <div className="k-line"><b>与问题的相对距离</b><span>原理示意</span></div>
-      <svg width="100%" viewBox="0 0 840 228">
-        <line x1="100" x2="770" y1="120" y2="120" stroke="#96a295" strokeWidth="4" strokeDasharray="6 9"/>
-        <circle cx="78" cy="120" r="18" fill="#b14b32"/><text x="78" y="181" textAnchor="middle">问题</text>
-        <circle cx={xGood} cy="120" r="15" fill="#24765a"/><text x={xGood} y="83" textAnchor="middle">资料 A</text>
-        <circle cx={xBad} cy="120" r="14" fill="#8e928c"/><text x={xBad} y="181" textAnchor="middle">资料 B</text>
+function Encode({at, since}) {
+  const pieces = since('第一步，模型');
+  const context = since('为什么要看前后文');
+  const pool = since('第三步，模型');
+  const review = since('这张图展示');
+  const terminal = since('现在回到电脑');
+  if (terminal >= 0) {
+    return <div className="kc-center" style={rise(ramp(terminal,0))}><small>本机实验</small>
+      <h2>模型实际<br/><em>输出了什么？</em></h2><div className="kc-source-line">{question}</div>
+    </div>;
+  }
+  if (review >= 0) {
+    const caveat = at('不同模型的内部做法');
+    return <div className="kc-body">
+      <Lead label="一种常见的计算流程">从片段到整句</Lead>
+      <div className="kc-recap">{['文字片段','结合上下文','整句向量'].map((word,i)=>
+        <div key={word} style={rise(ramp(review,i*.28))}><small>0{i+1}</small>{word}</div>)}</div>
+      <div className="kc-foot" style={rise(caveat)}>具体做法随模型而异。</div>
+    </div>;
+  }
+  if (pool >= 0) {
+    const gather = ramp(pool,.55,1.8);
+    const result = at('得到一个固定长度');
+    return <div className="kc-body">
+      <Lead label="第三步 · 汇总">用一组数表示整句话</Lead>
+      <div className="kc-source-line">{question}</div>
+      <svg className="kc-pooling" viewBox="0 0 890 452">
+        {[145,445,745].map((x,i)=><g key={x}>
+          <text x={x} y="58" textAnchor="middle">{i===1?'…':'片段表示'}</text>
+          <path d={`M${x} 77 C${x} 143 445 192 445 242`} fill="none" stroke="#668e76" strokeWidth="4" pathLength="1" strokeDasharray="1" strokeDashoffset={1-gather}/>
+        </g>)}
+        <g opacity={gather}>
+          <rect x="218" y="240" width="454" height="94" rx="5" fill="#1e5040"/>
+          <text x="445" y="301" fill="#fff8e5" textAnchor="middle">汇总整句信息</text>
+          <path d="M445 339v71m-15-16 15 16 15-16" fill="none" stroke="#ad5034" strokeWidth="5" opacity={result}/>
+        </g>
       </svg>
-      <div className="k-note">{correction > 0 ? '调整参数，让相关资料更接近问题。' : '假设模型把资料 B 排在了前面。'}</div>
-    </Reveal>
-    <Reveal amount={at('我们希望它碰到')} className="k-note">再用没见过的问法检验。</Reveal>
-  </>;
-}
-
-function Encode({at}) {
-  const chunks = at('第一步，模型把文字拆成');
-  const ids = at('每个片段都有对应');
-  const embeddings = at('第二步，模型找到');
-  const context = at('再结合前后文');
-  const ambiguity = at('单看一个“查”字');
-  const pooling = at('第三步，模型把这些');
-  const output = at('得到一个固定长度');
-  return <>
-    <Heading note="句子编码 · 常见流程示意">一句话怎样变成向量？</Heading>
-    <div className="k-excerpt k-compact"><div className="k-label">输入句子</div><strong>{question}</strong></div>
-    <div className="k-flow">
-      <div className={'k-flow-row '+(chunks ? 'on' : '')}><i>1</i><div><b>文字片段</b>
-        <div className="k-bits"><span>片段</span> ··· <span>片段</span><small style={{opacity: ids}}>各有对应编号</small></div>
-      </div></div>
-      <div className={'k-flow-row '+(embeddings ? 'on' : '')}><i>2</i><div><b>片段的数字表示</b>
-        <p style={{opacity: context}}>结合前后文，更新每个片段的表示。</p>
-        {ambiguity > 0 && <div className="k-context" style={{opacity: ambiguity}}><span>查<b>笔记</b></span><span>查<b>身体</b></span></div>}
-      </div></div>
-      <div className={'k-flow-row '+(pooling ? 'on' : '')}><i>3</i><div><b>汇总整句话的信息</b>
-        <p style={{opacity: output}}>一个固定长度的句向量</p>
-        <div className="k-bars" style={{opacity: output}}>{[50,27,37,59,22,30,49,37,56,24,34,51,40,30].map((height,i)=><span key={i} style={{height: height*output}}/>)}</div>
-      </div></div>
-    </div>
-    <Reveal amount={at('不同模型的内部做法')} className="k-note">具体计算方式因模型而异。</Reveal>
-  </>;
+      <div className="kc-verdict" style={rise(result)}>固定长度的句向量</div>
+    </div>;
+  }
+  if (context >= 0) {
+    const branches = since('单看一个“查”字');
+    const restore = at('把它放回句子');
+    return <div className="kc-body"><Lead label="第二步 · 上下文">“查”是什么意思？</Lead>
+      <div className="kc-single-char">查</div>
+      <div className="kc-two kc-readings">
+        <div style={rise(ramp(branches,.75))}><small>查什么？</small><b>查<em>笔记</em></b></div>
+        <div style={{...rise(ramp(branches,1.65)),opacity:ramp(branches,1.65)*(1-.65*restore)}}><small>查什么？</small><b>查身体</b></div>
+      </div>
+      <div className="kc-question" style={rise(restore)}><small>放回原句</small><strong>没网时还能<em>查笔记</em>吗？</strong></div>
+    </div>;
+  }
+  if (pieces >= 0) {
+    const numbered = at('每个片段都有');
+    const vectors = at('第二步，模型找到');
+    const neighbors = at('再结合前后文');
+    return <div className="kc-body">
+      <Lead label={vectors ? '第二步 · 数字表示' : '第一步 · 文字片段'}>{vectors ? '从编号取得数字表示' : '拆成模型处理的小片段'}</Lead>
+      <div className="kc-source-line">{question}</div>
+      <small>{vectors ? '分段、编号与向量均为示意' : numbered ? '分段与编号示意' : '分段示意'}</small>
+      <div className="kc-token-row">
+        {[
+          ['没网时还能', 12, '[.2, −.4, …]'],
+          ['查', 37, '[.6, .1, …]'],
+          ['笔记吗？', 84, '[−.3, .5, …]'],
+        ].map(([text, id, vector], i) => <div key={id} style={rise(ramp(pieces,.35+i*.24))}>
+          <b style={{color: neighbors && i === 1 ? '#ac5037' : undefined}}>{text}</b>
+          <span style={rise(numbered)}>编号　{id}</span>
+          <div className="kc-glyph" style={rise(vectors)}>{vector}</div>
+        </div>)}
+      </div>
+      <div className="kc-neighbors" style={{opacity:neighbors}}>
+        <svg viewBox="0 0 900 112" aria-hidden="true">
+          {['M150 3v16q0 24 24 24h240q23 0 23 23v24m-11-12 11 14 11-14',
+            'M750 3v16q0 24-24 24H488q-23 0-23 23v24m-11-12 11 14 11-14'].map(d =>
+            <path key={d} d={d} fill="none" stroke="#ac5037" strokeWidth="5"
+              pathLength="1" strokeDasharray="1" strokeDashoffset={1-neighbors}/>)}
+        </svg>
+        <strong>结合前后文，更新“查”的表示</strong>
+      </div>
+    </div>;
+  }
+  const trained = since('现在模型已经训练好了');
+  const input = at('现在模型已经训练好了',1.25);
+  const target = at('后，它怎么得到');
+  const example = at('我们以一种常见');
+  const steps = at('看看可能经过');
+  return trained < 0 ? <div className="kc-center" style={rise(at('刚才说的是一些'))}>
+    <small>匹配训练之后</small><h2>轮到一句<br/><em>新话了。</em></h2></div> :
+    <div className="kc-body"><Lead label="模型已经训练好">输入一句新话</Lead>
+      <div className="kc-question" style={rise(input)}><small>输入</small><strong>{question}</strong></div>
+      <div className="kc-verdict" style={rise(target)}>句向量　？</div>
+      <div className="kc-encoder-name" style={rise(example)}>Transformer 句向量模型</div>
+      <div className="kc-foot" style={rise(steps)}>沿着这句话看一次计算过程 ↓</div>
+    </div>;
 }
 
 const scenes = {definition: Definition, meaning: Meaning, numbering: Numbering, training: Training, encode: Encode};
@@ -139,7 +271,7 @@ export function ConceptScene({id, cues, start}) {
   const {fps} = useVideoConfig();
   const now = start + frame / fps;
   const since = (prefix) => now - (cues.find((cue) => cue.text.startsWith(prefix))?.start ?? Infinity);
-  const at = (prefix, length) => ramp(since(prefix), 0, length);
+  const at = (prefix, delay = 0, duration = .55) => ramp(since(prefix), delay, duration);
   const Scene = scenes[id];
   return <div className="k-concept"><Scene at={at} since={since}/></div>;
 }

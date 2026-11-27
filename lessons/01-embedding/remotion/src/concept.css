@@ -1,46 +1,52 @@
 .k-concept {position:relative;width:100%;height:100%;color:#193f34;font-family:"PingFang SC","Hiragino Sans GB",sans-serif}
-.k-concept-heading {margin-bottom:42px}
-.k-concept-heading > span,.k-concept .k-label,.k-concept .k-line > span {font-size:28px;font-weight:550;letter-spacing:2px;color:#65796a}
-.k-concept-heading h2 {margin:16px 0 0;font:700 78px/1.25 "Songti SC","STSong",serif;letter-spacing:-3.5px;color:#183f34}
-.k-concept .k-label {margin-bottom:16px}
-.k-excerpt {border-left:7px solid #46745a;background:#eeeddf;padding:26px 35px}
-.k-excerpt strong {font-size:56px;line-height:1.45;letter-spacing:-1.7px}
-.k-scale,.k-training-chart {border-block:2px solid #9bab96;padding:27px 18px 22px}
-.k-line {display:flex;align-items:baseline;justify-content:space-between;gap:20px}
-.k-line > b {font-size:42px}
-.k-meaning-art {display:grid;place-content:center;height:322px}
-.k-excerpt em {font-style:normal;text-decoration:underline;text-decoration-thickness:6px;text-decoration-color:#bd5739;text-underline-offset:10px}
-.k-conclusion {display:flex;align-items:center;gap:35px;margin:46px 0 15px;font:700 64px/1.2 "Songti SC",serif}
-.k-conclusion span {font-size:63px;color:#aa4c33}
-.k-note {font-size:39px;line-height:1.5;color:#476253;font-weight:550;margin-top:26px}
-.k-pair,.k-choices {display:grid;grid-template-columns:1fr 1fr;gap:25px;margin:44px 0}
-.k-pair > div {background:#ececdf;border-top:5px solid #375d49;display:flex;flex-direction:column;align-items:center;justify-content:center;height:286px}
-.k-pair strong {font:700 62px/1.4 "Songti SC",serif}
-.k-pair b {font:500 81px/1.4 Menlo,monospace}
-.k-scale {margin-top:53px}
-.k-scale svg text,.k-training-chart svg text {font:500 29px "PingFang SC",sans-serif;fill:#435f50}
-.k-equation {display:flex;align-items:baseline;justify-content:center;gap:25px;margin:5px 0 26px;font:500 63px Menlo,monospace}
-.k-equation span {color:#7a897c}
-.k-equation b {color:#ae4c30}
-.k-excerpt.k-compact strong {font-size:47px;line-height:1.38}
-.k-choices {margin:32px 0}
-.k-choices > div {padding:23px 31px;background:#f1eddf;border-block:1px solid #b3beac}
-.k-choices b {font-size:45px;line-height:1.3}
-.k-choices small {display:block;font-size:26px;color:#537161;margin-top:15px}
-.k-training-chart {padding-block:20px}
-.k-training-chart .k-note {font-size:34px;margin:0}
-.k-flow {margin:30px 0 0}
-.k-flow-row {display:flex;align-items:flex-start;gap:28px;padding:23px 0;border-bottom:2px solid #b4bead;color:#718172;opacity:.5}
-.k-flow-row.on {color:#1d493a;opacity:1}
-.k-flow-row > i {display:grid;place-content:center;width:70px;height:70px;border-radius:50%;font:italic 44px/1 Georgia,serif;background:#e0e4d7}
-.k-flow-row.on > i {background:#275643;color:#faf5e9}
-.k-flow-row > div {flex:1}
-.k-flow-row b {font-size:44px;line-height:1.36}
-.k-flow-row p {font-size:33px;line-height:1.5;margin:12px 0 0}
-.k-bits,.k-context {display:flex;align-items:center;gap:22px;margin-top:15px;font-size:33px}
-.k-bits span,.k-context span {padding:6px 17px;background:#eae8db}
-.k-bits small {font-size:28px;color:#637a68}
-.k-context span {color:#476454}
-.k-context b {font-size:33px;color:#a64c35}
-.k-bars {display:flex;align-items:center;gap:8px;height:62px;margin-top:6px}
-.k-bars span {width:21px;background:#688d76}
+.kc-body,.kc-center {position:absolute;inset:24px 20px auto}
+.kc-center {top:31%}
+.kc-body small,.kc-center small {display:block;font:550 30px/1.45 "PingFang SC",sans-serif;letter-spacing:1px;color:#5a7160}
+.kc-heading {margin-bottom:68px}
+.kc-heading h2,.kc-center h2 {margin:14px 0 0;font:700 77px/1.23 "Songti SC","STSong",serif;letter-spacing:-2.5px}
+.kc-center h2 {font-size:106px}
+.kc-center em,.kc-body em {font-style:normal;color:#ae4e32}
+.kc-question {border-left:7px solid #64816d;background:#eeecde;padding:28px 34px}
+.kc-question strong,.kc-text-pair strong {display:block;font:700 55px/1.42 "Songti SC","STSong",serif;letter-spacing:-1.3px}
+.kc-question strong,.kc-text-pair strong,.kc-docs b {margin-top:10px}
+.kc-words {display:flex;align-items:center;justify-content:space-around;margin:53px 0 46px}
+.kc-words b,.kc-two b {font:700 80px/1.3 "Songti SC","STSong",serif}
+.kc-words svg {width:230px}
+.kc-text-pair {display:flex;align-items:center;gap:44px;position:relative;border-block:2px solid #a2ad9d;padding:30px 25px}
+.kc-ink-edge {position:absolute;left:0;top:0;bottom:0;width:7px;background:#af4c30;transform-origin:top}
+.kc-verdict,.kc-equation {font:700 64px/1.4 "Songti SC","STSong",serif;color:#ac5037;margin-top:40px}
+.kc-foot {font-size:43px;line-height:1.5;font-weight:580;margin-top:34px;color:#385b47}
+.kc-two {display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.kc-number-card,.kc-readings>div {display:flex;flex-direction:column;align-items:center;background:#eeecdf;border-block:2px solid #9eaf9d;padding:45px 15px}
+.kc-number-card strong {font:600 92px/1.3 Menlo,monospace;color:#ad4d31}
+.kc-axis,.kc-chart {margin:42px 0 0}
+.kc-axis svg,.kc-chart svg,.kc-pooling {width:100%;display:block;margin-top:20px}
+.kc-body svg text {font:550 35px "PingFang SC",sans-serif;fill:#395847}
+.kc-pooling g text[fill] {fill:#fff8e5}
+.kc-equation {font:600 77px/1.25 Menlo,monospace;color:#203f34;margin-top:16px;text-align:center}
+.kc-equation span {color:#788979}
+.kc-docs {display:grid;gap:27px;margin-top:40px}
+.kc-docs>div {border-block:2px solid #a2ad9d;padding:25px 28px;position:relative}
+.kc-docs b {display:block;font:700 52px/1.4 "Songti SC",serif}
+.kc-docs em {position:absolute;right:25px;top:25px;font-size:30px;font-weight:650}
+.kc-vector-tags {display:grid;gap:17px}
+.kc-vector-tags>div,.kc-recap>div {display:flex;align-items:center;gap:30px;border-bottom:2px solid #b3bca9;padding:16px 12px;font-size:48px;font-weight:660}
+.kc-vector-tags span {color:#a55036}
+.kc-samples {display:grid;gap:30px}
+.kc-samples>div {display:grid;grid-template-columns:1fr 160px 1fr;align-items:center;gap:20px;border-block:2px solid #aeb9a5;padding:32px 18px;font-size:43px}
+.kc-samples svg {width:160px}
+.kc-samples strong {text-align:right}
+.kc-source-line {font:650 53px/1.5 "Songti SC",serif;margin:30px 0}
+.kc-single-char {font:700 152px/1.3 "Songti SC",serif;text-align:center;margin:10px 0 26px}
+.kc-readings {margin:0 0 38px}
+.kc-readings>div {padding:22px 12px}
+.kc-token-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0 0}
+.kc-token-row>div {padding:22px 7px 8px;text-align:center;border-top:3px solid #53836a}
+.kc-token-row b {display:block;font:700 46px/1.5 "Songti SC",serif;white-space:nowrap}
+.kc-token-row span {display:block;font-size:34px;margin:18px 0}
+.kc-glyph {background:#e8ebdc;color:#365f47;font:500 32px/1.8 Menlo,monospace;white-space:nowrap}
+.kc-neighbors {text-align:center;color:#ac5037}
+.kc-neighbors svg {display:block;width:100%}
+.kc-neighbors strong {font:700 45px/1.5 "Songti SC",serif}
+.kc-encoder-name {margin-top:30px;padding:24px 0;border-block:2px solid #aeb9a6;font-size:47px;font-weight:620}
+.kc-recap>div {padding:28px 15px;gap:35px;font:700 60px/1.4 "Songti SC",serif}
