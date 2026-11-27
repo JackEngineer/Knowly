@@ -25,3 +25,9 @@ npm run render:full -- --browser-executable="/Applications/Google Chrome.app/Con
 视频均为 1080×1920、24 fps，输出到仓库根目录的 dist/。预览和渲染命令会从相邻的 openmotion/ 工程准备所需素材。全片时间线保留旁白的停顿，十个镜头共用同一条原声音轨。
 
 改动画时，第一镜的旁白引导在 src/GuidedDefinition.jsx，第二至第五镜从 src/ConceptScenes.jsx 进入。第六至第八镜在 src/GuidedExperiment.jsx，第九和第十镜在 src/ExperimentScenes.jsx。src/FullLesson.jsx 管理镜头衔接和逐句字幕。更新源工程配音、字幕或分镜图后执行 npm run prepare:full，再检查对应段落。
+
+从仓库根目录运行以下命令，可将定稿和七个平台的发布文案、封面打成一个压缩包。
+
+```sh
+python3 -m zipfile -c dist/知识库实战学习-第01课-七平台发布包.zip dist/Knowly-第01课-文字如何变成向量-Remotion完整版.mp4 lessons/01-embedding/发布素材
+```
