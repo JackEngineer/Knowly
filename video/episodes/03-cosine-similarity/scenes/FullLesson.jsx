@@ -48,33 +48,33 @@ const sampleStart = timeline.shots.find(shot => shot.number === 7).startFrame;
 const sampleEnd = timeline.shots.find(shot => shot.number === 9).endFrame;
 if (sampleEnd - sampleStart !== sampleDuration) throw new Error('第 07–09 镜与确认样片的帧数不同');
 
-function Chapter({chapter}) {
+function Chapter({chapter, Frame, views}) {
   const frame = useCurrentFrame();
   const {number, at, captions} = chapter;
   const [label, title] = chapters[number];
-  const View = number <= 6 ? MapChapters : number === 15 ? ClosingExercise : RetrievalChapters;
+  const View = views[number] ?? (number <= 6 ? MapChapters : number === 15 ? ClosingExercise : RetrievalChapters);
   function progress(key, duration = 12, offset = 0) {
     const start = at(key) + offset;
     return interpolate(frame, [start, start + duration], [0, 1], {
       easing: Easing.inOut(Easing.cubic), extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
     });
   }
-  return <LessonFrame number={String(number).padStart(2, '0')} label={label} title={title}
+  return <Frame number={String(number).padStart(2, '0')} label={label} title={title} sceneFrame={frame}
     captions={captions} headingOpacity={number === 15 ? 1 - progress('s15-06', 18) : 1}>
     <View shot={number} frame={frame} at={at} progress={progress}/>
-  </LessonFrame>;
+  </Frame>;
 }
 
-export function CosineLesson() {
+export function CosineLesson({Frame = LessonFrame, views = {}}) {
   return <AbsoluteFill>
     <Html5Audio src={narration}/>
     {animatedChapters.map(chapter =>
       <Sequence key={chapter.number} from={chapter.startFrame}
         durationInFrames={chapter.endFrame - chapter.startFrame} name={chapters[chapter.number][1]}>
-        <Chapter chapter={chapter}/>
+        <Chapter chapter={chapter} Frame={Frame} views={views}/>
       </Sequence>)}
     <Sequence from={sampleStart} durationInFrames={sampleDuration} name="坐标、单位长度与计算">
-      <CosineCalculationSample withAudio={false}/>
+      <CosineCalculationSample withAudio={false} Frame={Frame} views={views}/>
     </Sequence>
   </AbsoluteFill>;
 }

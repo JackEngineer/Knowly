@@ -42,9 +42,11 @@ const scenes = [
   {start: at('example'), number: '09', title: 'B 的分数是多少？', label: '二维算例', View: WorkedExample},
 ];
 
-export function CosineCalculationSample({withAudio = true}) {
+export function CosineCalculationSample({withAudio = true, Frame = LessonFrame, views = {}}) {
   const frame = useCurrentFrame();
-  const {number, title, label, View} = scenes.findLast(scene => frame >= scene.start);
+  const scene = scenes.findLast(scene => frame >= scene.start);
+  const {number, title, label} = scene;
+  const View = views[Number(number)] ?? scene.View;
   const progress = (id, length = 10, offset = 0) => {
     const start = at(id) + offset;
     return interpolate(frame, [start, start + length], [0, 1], {
@@ -54,8 +56,9 @@ export function CosineCalculationSample({withAudio = true}) {
   };
   return <>
     {withAudio && <Html5Audio src={voice}/>}
-    <LessonFrame number={number} title={title} label={label} captions={subtitleCues}>
+    <Frame number={number} title={title} label={label} captions={subtitleCues}
+      sceneFrame={frame - scene.start}>
       <View frame={frame} at={at} progress={progress}/>
-    </LessonFrame>
+    </Frame>
   </>;
 }
