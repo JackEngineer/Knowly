@@ -52,11 +52,11 @@ export function RankingChange() {
     extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic),
   });
   const cue = captions.find(([start,end]) => sec >= start && sec < end);
-  return <AbsoluteFill className="page">
-    <Audio src={staticFile('voice.wav')}/>
+  return <AbsoluteFill className="lesson-01-embedding page">
+    <Audio src={staticFile('01-embedding/voice.wav')}/>
     <header><b>Knowly</b><span>第 01 课　/　中文句向量</span></header>
     <h1>只换一种问法</h1>
-    <aside><Img src={staticFile('offline.png')}/><div><small>第一次</small><p>没网时还能查笔记吗？</p>
+    <aside><Img src={staticFile('01-embedding/offline.png')}/><div><small>第一次</small><p>没网时还能查笔记吗？</p>
       <small>第二次</small><p>断网后能读到笔记<b>正文</b>吗？</p></div></aside>
     <RankingChart progress={progress}/>
     <div className="finding" key={sec >= 9.3395 ? 'result' : 'question'}>

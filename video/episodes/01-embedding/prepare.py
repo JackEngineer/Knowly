@@ -2,14 +2,15 @@
 
 import json
 import shutil
+import subprocess
 import wave
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SOURCE = ROOT.parent / "openmotion"
-PUBLIC = ROOT / "public" / "full"
-TIMELINE = ROOT / "src" / "full-timeline.json"
+SOURCE = ROOT / "openmotion"
+PUBLIC = ROOT.parents[1] / "public" / ROOT.name
+TIMELINE = ROOT / "scenes" / "full-timeline.json"
 
 # 首镜包含配音开始前的空白。其余镜头在本段第一句口播时切入。
 SCENE_CUES = [
@@ -79,11 +80,18 @@ def prepare():
 
     assets = json.loads((SOURCE / "motion-assets.json").read_text(encoding="utf-8"))
     shots = {row["itemId"]: SOURCE / row["path"] for row in assets}
-    PUBLIC.mkdir(parents=True, exist_ok=True)
+    full = PUBLIC / "full"
+    full.mkdir(parents=True, exist_ok=True)
     # 第一、二镜从分镜原图取插画，其余画面由 React 组件绘制。
     for shot in ("shot-01", "shot-02"):
-        shutil.copyfile(shots[shot], PUBLIC / f"{shot}.png")
-    shutil.copyfile(timeline.voice, PUBLIC / "voice.wav")
+        shutil.copyfile(shots[shot], full / f"{shot}.png")
+    shutil.copyfile(timeline.voice, full / "voice.wav")
+    # 排名样片使用原声的第 303 至 319 秒和第九镜的笔记本插图。
+    ffmpeg = ["ffmpeg", "-nostdin", "-loglevel", "error", "-y"]
+    subprocess.run([*ffmpeg, "-ss", "303", "-i", timeline.voice, "-t", "16",
+                    "-c:a", "pcm_s16le", PUBLIC / "voice.wav"], check=True)
+    subprocess.run([*ffmpeg, "-i", shots["shot-09"], "-vf", "crop=354:282:24:1068",
+                    "-frames:v", "1", PUBLIC / "offline.png"], check=True)
     text = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
     if not TIMELINE.exists() or TIMELINE.read_text(encoding="utf-8") != text:
         TIMELINE.write_text(text, encoding="utf-8")

@@ -8,7 +8,9 @@
 
 第 01 课《文字如何变成向量》已定稿，全片约 6 分 15 秒。[观看最终版 MP4](../dist/Knowly-第01课-文字如何变成向量-Remotion完整版.mp4) · [七个平台的发布文案和封面](../lessons/01-embedding/发布素材/发布清单.md)
 
-讲稿、字幕与实验放在 `lessons/<课程目录>/`，可编辑的视频工程放在 `video-projects/<课程目录>/`。第一课的十个镜头在 Remotion 中编辑，配音、插图和字幕时间线来自同级 OpenMotion 工程。[Remotion 工程说明](../video-projects/01-embedding/remotion/README.md) · [原始时间线](../video-projects/01-embedding/openmotion/index.html) · [原始分镜](../video-projects/01-embedding/openmotion/compositions/)
+讲稿、字幕与实验放在 `lessons/<课程目录>/`。全系列使用一个 Remotion 工程，首次在仓库根目录运行 `npm --prefix video ci`。做下一课时，在 `video/episodes/<课程目录>/` 添加该课的合成、镜头与素材，到[系列入口](../video/src/index.jsx)注册合成，再运行 `npm --prefix video run studio` 选择要预览的课程。[视频工程说明](../video/README.md)
+
+第一课沿用 OpenMotion 归档中的配音、插图和字幕时间线。Remotion 直接读取这些源文件，预览和导出均无需安装 OpenMotion。[原始时间线](../video/episodes/01-embedding/openmotion/index.html) · [原始分镜](../video/episodes/01-embedding/openmotion/compositions/)
 
 ## 第一课定稿复盘
 

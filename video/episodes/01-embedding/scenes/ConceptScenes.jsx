@@ -15,7 +15,7 @@ function ramp(time, start, length = 0.65) {
 function Illustration({shot, x, y, w, h, width}) {
   const scale = width / w;
   return <div style={{position: 'relative', width, height: h * scale, overflow: 'hidden', mixBlendMode: 'multiply'}}>
-    <Img src={staticFile('full/shot-' + shot + '.png')} style={{
+    <Img src={staticFile('01-embedding/full/shot-' + shot + '.png')} style={{
       position: 'absolute', width: 326 * scale, maxWidth: 'none', left: -x * scale, top: -y * scale,
     }}/>
   </div>;

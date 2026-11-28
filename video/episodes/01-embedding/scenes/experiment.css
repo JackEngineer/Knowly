@@ -1,3 +1,5 @@
+@scope (.lesson-01-embedding) {
+
 .last-stage {position:relative;width:100%;height:100%;color:#193f34}
 .last-stage em {color:#ac4d30;font-style:normal}
 .last-center {position:absolute;inset:0 26px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
@@ -37,3 +39,5 @@
 .last-hint {font:700 165px/1.18 Georgia,serif;color:#a84c31}
 .last-hint span {font:500 44px/1 sans-serif}
 .last-ending h2 {font-size:119px}
+
+}

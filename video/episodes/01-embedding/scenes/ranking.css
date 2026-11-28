@@ -1,5 +1,7 @@
-* {box-sizing:border-box}
-.page {background:#faf5e9;color:#193e35;font-family:"PingFang SC","Hiragino Sans GB",sans-serif;padding:85px 80px}
+@scope (.lesson-01-embedding) {
+
+:where(:scope), * {box-sizing:border-box}
+:scope.page {background:#faf5e9;color:#193e35;font-family:"PingFang SC","Hiragino Sans GB",sans-serif;padding:85px 80px}
 header, footer, .chart-label {display:flex;align-items:center;justify-content:space-between}
 header {height:80px;border-bottom:3px solid #244c40;font-size:29px;letter-spacing:2px}
 header b {font: bold 55px Georgia,serif;letter-spacing:-3px}
@@ -27,3 +29,5 @@ aside p b {text-decoration:underline;text-decoration-color:#b85332;text-underlin
 .finding b {color:#aa4229}
 .caption {position:absolute;bottom:187px;left:80px;width:920px;text-align:center;font-size:46px;line-height:1.45;font-weight:550;white-space:pre-line}
 footer {position:absolute;left:80px;right:80px;bottom:68px;border-top:1px solid #a4ae9f;padding-top:23px;font-size:25px;color:#5c7063}
+
+}

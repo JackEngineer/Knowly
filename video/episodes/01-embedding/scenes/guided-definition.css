@@ -1,3 +1,5 @@
+@scope (.lesson-01-embedding) {
+
 .guided-definition {position:relative;height:100%;color:#193f34}
 .gd-center {position:absolute;left:24px;right:24px;top:31%}
 .gd-hero,.gd-translation,.gd-phrase {font:700 116px/1.22 "Songti SC","STSong",serif;letter-spacing:-3px}
@@ -30,3 +32,5 @@
 .gd-original {display:flex;gap:0;align-items:center;margin-top:38px;font:600 45px/1.5 "Songti SC",serif}
 .gd-original span {font:28px "PingFang SC",sans-serif;color:#5c7162;margin-right:23px}
 .gd-bridge-path {font-size:43px;margin-bottom:32px;color:#627668}
+
+}

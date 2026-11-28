@@ -1,5 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {NarrationCaption} from '../../../src/components/NarrationCaption';
 import {ConceptScene} from './ConceptScenes';
 import {GuidedExperiment} from './GuidedExperiment';
 import {ExperimentScene} from './ExperimentScenes';
@@ -29,11 +30,9 @@ export function FullLesson() {
   const {fps} = useVideoConfig();
   const starts = timeline.scenes.map(({start}) => Math.round(start * fps));
   const current = starts.findLastIndex((start) => frame >= start);
-  const caption = timeline.cues.find((cue) =>
-    frame >= Math.round(cue.start * fps) && frame < Math.round(cue.end * fps));
 
-  return <AbsoluteFill className="full-lesson">
-    <Audio src={staticFile('full/voice.wav')}/>
+  return <AbsoluteFill className="lesson-01-embedding full-lesson">
+    <Audio src={staticFile('01-embedding/full/voice.wav')}/>
     <div className="lesson-masthead"><span>知识库实战学习</span><div>第 01 课　/　文本嵌入</div></div>
     <div className="lesson-stage">
       {timeline.scenes.map(({id, start, end}, i) => {
@@ -44,7 +43,7 @@ export function FullLesson() {
         </Sequence>;
       })}
     </div>
-    <div className="lesson-subtitles">{caption?.text}</div>
+    <NarrationCaption cues={timeline.cues} className="lesson-subtitles"/>
     <div className="lesson-colophon">
       <div className="lesson-progress">{chapters.map((chapter, i) =>
         <i key={chapter} className={i <= current ? 'read' : ''}/>)}</div>

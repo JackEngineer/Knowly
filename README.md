@@ -22,4 +22,4 @@ swift lessons/01-embedding/search.swift
 
 - **反馈听不懂的地方。** 提 Issue 时附上课号、视频时间点或讲稿原句，以及你卡住的问题。
 - **补充实验或修正讲解。** 欢迎提交 PR。复现实验时请附问句、运行环境和实际输出，方便其他人对照。
-- **一起制作课程。** 从口播稿、分镜或封面中选一项参与。可以先对照第一课的[创作原稿](lessons/01-embedding/课程原稿.md)和[定稿分镜与实验记录](lessons/01-embedding/video-script.md)，也可以打开[视频工程](video-projects/01-embedding/)编辑动画。制作步骤和第一课复盘见[课程制作指南](docs/production.md)，各平台的封面与文案要求见[发布指南](docs/publishing.md)。
+- **一起制作课程。** 从口播稿、分镜或封面中选一项参与。可以先对照第一课的[创作原稿](lessons/01-embedding/课程原稿.md)和[定稿分镜与实验记录](lessons/01-embedding/video-script.md)。全系列的动画都在[共享视频工程](video/README.md)中编辑和预览。制作步骤和第一课复盘见[课程制作指南](docs/production.md)，各平台的封面与文案要求见[发布指南](docs/publishing.md)。

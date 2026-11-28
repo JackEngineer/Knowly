@@ -1,0 +1,19 @@
+{
+  "name": "knowly-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "prepare:assets": "node prepare-assets.mjs",
+    "studio": "npm run prepare:assets && remotion studio src/index.jsx",
+    "render:composition": "npm run prepare:assets && remotion render src/index.jsx",
+    "render": "npm run prepare:full && remotion render src/index.jsx RankingChange ../dist/Knowly-换问法后排名如何变化-Remotion版.mp4",
+    "prepare:full": "node prepare-assets.mjs 01-embedding",
+    "render:full": "npm run prepare:full && remotion render src/index.jsx EmbeddingLesson ../dist/Knowly-第01课-文字如何变成向量-重渲染.mp4 --crf=17"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.543",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.543"
+  }
+}

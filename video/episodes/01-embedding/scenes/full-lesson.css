@@ -1,4 +1,6 @@
-.full-lesson {
+@scope (.lesson-01-embedding) {
+
+:scope.full-lesson {
   background: #faf5e9;
   color: #193e35;
   font-family: "PingFang SC", "Hiragino Sans GB", sans-serif;
@@ -38,3 +40,5 @@
 .lesson-progress i {flex: 1; height: 3px; background: #d3d4c4}
 .lesson-progress i.read {background: #426555}
 .lesson-folio {display: flex; justify-content: space-between; padding-top: 23px; color: #51685c; font-size: 26px}
+
+}

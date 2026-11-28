@@ -1,3 +1,5 @@
+@scope (.lesson-01-embedding) {
+
 .guided-experiment {height:100%;width:100%;position:relative;color:#193f34}
 .gx-center {position:absolute;inset:0 20px;display:flex;flex-direction:column;justify-content:center}
 .guided-experiment small,.gx-prompt {display:block;color:#59705d;font:600 31px/1.45 "PingFang SC",sans-serif;letter-spacing:1px}
@@ -48,3 +50,5 @@
 .gx-rank-row em {text-align:right;font:46px Menlo,monospace}
 .gx-rank-row.selected {color:#9f482f}
 .gx-cut {height:5px;border-top:5px dashed #b35638;transform-origin:left}
+
+}
