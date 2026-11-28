@@ -1,0 +1,152 @@
+[
+  {
+    "id": "intro",
+    "startFrame": 4,
+    "endFrame": 84,
+    "text": "电脑可以直接用坐标算出这个分数。"
+  },
+  {
+    "id": "pair",
+    "startFrame": 93,
+    "endFrame": 154,
+    "text": "先把两组坐标对应相乘。"
+  },
+  {
+    "id": "first",
+    "startFrame": 162,
+    "endFrame": 201,
+    "text": "第一项乘第一项，"
+  },
+  {
+    "id": "second",
+    "startFrame": 207,
+    "endFrame": 248,
+    "text": "第二项乘第二项，"
+  },
+  {
+    "id": "add",
+    "startFrame": 254,
+    "endFrame": 296,
+    "text": "再把结果加起来。"
+  },
+  {
+    "id": "dot",
+    "startFrame": 305,
+    "endFrame": 339,
+    "text": "这个和叫点积。"
+  },
+  {
+    "id": "lengths",
+    "startFrame": 351,
+    "endFrame": 429,
+    "text": "然后，把两支箭头的长度相乘，"
+  },
+  {
+    "id": "divide",
+    "startFrame": 435,
+    "endFrame": 503,
+    "text": "再用点积除以这个长度的乘积。"
+  },
+  {
+    "id": "unit",
+    "startFrame": 521,
+    "endFrame": 632,
+    "text": "这样做，相当于先把两支箭头都调成一米长，"
+  },
+  {
+    "id": "unitcalc",
+    "startFrame": 639,
+    "endFrame": 731,
+    "text": "再用它们的新坐标做刚才的乘法和加法。"
+  },
+  {
+    "id": "direction",
+    "startFrame": 740,
+    "endFrame": 824,
+    "text": "长度统一了，方向还是原来的方向。"
+  },
+  {
+    "id": "example",
+    "startFrame": 845,
+    "endFrame": 915,
+    "text": "拿 B 和问题的箭头算一遍。"
+  },
+  {
+    "id": "three",
+    "startFrame": 925,
+    "endFrame": 949,
+    "text": "三乘三，"
+  },
+  {
+    "id": "four",
+    "startFrame": 955,
+    "endFrame": 989,
+    "text": "再加四乘零，"
+  },
+  {
+    "id": "nine",
+    "startFrame": 996,
+    "valueFrame": 1017,
+    "endFrame": 1027,
+    "text": "点积是九。"
+  },
+  {
+    "id": "measure",
+    "startFrame": 1045,
+    "endFrame": 1099,
+    "text": "从入口直着量到终点，"
+  },
+  {
+    "id": "five",
+    "startFrame": 1105,
+    "valueFrame": 1141,
+    "endFrame": 1153,
+    "text": "问题的箭头长五米，"
+  },
+  {
+    "id": "bthree",
+    "startFrame": 1160,
+    "valueFrame": 1190,
+    "endFrame": 1204,
+    "text": "B 的箭头长三米。"
+  },
+  {
+    "id": "fifteen",
+    "startFrame": 1217,
+    "valueFrame": 1245,
+    "endFrame": 1259,
+    "text": "五乘三是十五，"
+  },
+  {
+    "id": "quotient",
+    "startFrame": 1274,
+    "endFrame": 1304,
+    "text": "九除以十五，"
+  },
+  {
+    "id": "result",
+    "startFrame": 1314,
+    "valueFrame": 1347,
+    "endFrame": 1366,
+    "text": "B 的分数就是零点六。"
+  },
+  {
+    "id": "same",
+    "startFrame": 1415,
+    "endFrame": 1485,
+    "text": "A 和问题的箭头完全同向，"
+  },
+  {
+    "id": "one",
+    "startFrame": 1492,
+    "valueFrame": 1513,
+    "endFrame": 1521,
+    "text": "分数是一。"
+  },
+  {
+    "id": "rank",
+    "startFrame": 1531,
+    "endFrame": 1632,
+    "text": "所以按余弦相似度，A 排在 B 前面。"
+  }
+]

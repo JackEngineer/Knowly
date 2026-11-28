@@ -65,3 +65,7 @@ with TemporaryDirectory(dir=bundle.parent) as tmp:
     draft.replace(bundle)
 PY
 ```
+
+## 第三课《余弦相似度》计算样片
+
+[第 07–09 镜带声样片](../dist/Knowly-第03课-余弦相似度-第07至09镜带声样片.mp4) 使用 macOS 普通话女声「婷婷」审阅计算节奏。第 09 镜从 00:35 开始，00:56 揭晓 B 的得分。Studio 合成 ID 为 `CosineCalculationSample`。[逐帧时间线](episodes/03-cosine-similarity/assets/sample-cues.json) · [独立中文字幕](episodes/03-cosine-similarity/assets/sample.srt) · [分镜表](../lessons/03-cosine-similarity/分镜/分镜表.md)
