@@ -1,25 +1,5 @@
 import React from 'react';
-import {Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
-
-function Reveal({at, children, className = '', drift = 18}) {
-  const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  const visible = interpolate(frame / fps, [at, at + 0.42], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-    easing: Easing.out(Easing.cubic),
-  });
-  return <div className={className} style={{opacity: visible, translate: `0 ${(1 - visible) * drift}px`}}>
-    {children}
-  </div>;
-}
-
-function Heading({label, children}) {
-  return <header className="k2-heading">
-    <div>{label}</div>
-    <h1>{children}</h1>
-  </header>;
-}
+import {Heading, Reveal} from './LessonFrame';
 
 function Arrow() {
   return <svg className="k2-down-arrow" width="30" height="48" viewBox="0 0 30 48" aria-hidden="true">

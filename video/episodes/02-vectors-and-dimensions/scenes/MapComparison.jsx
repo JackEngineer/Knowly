@@ -15,6 +15,17 @@ const cell = 40;
 const gridMax = 6;
 const ticks = Array.from({length: gridMax}, (_, index) => index + 1);
 
+export function mapCueTiming(cues) {
+  return {
+    otherMap: cues['other-map'],
+    otherAxis: cues['other-axis'],
+    samePair: cues['same-pair'],
+    routes: cues.routes,
+    differentEnds: cues['different-ends'],
+    sceneEnd: cues.sceneEnd,
+  };
+}
+
 function progress(time, start, end) {
   return interpolate(time, [start, Math.max(start + 0.01, end)], [0, 1], {
     easing: Easing.inOut(Easing.cubic),

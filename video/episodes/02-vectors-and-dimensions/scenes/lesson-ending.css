@@ -1,0 +1,67 @@
+.k2-sample .k2-recap-cards {display: grid; gap: 22px}
+.k2-sample .k2-recap-card {padding: 22px 30px 25px}
+.k2-sample .k2-recap-card h2 {margin: 0 0 14px; font: 700 49px/1.25 var(--k2-serif)}
+.k2-sample .k2-recap-metrics {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--k2-green);
+  font-size: 33px;
+  font-weight: 600;
+}
+.k2-sample .k2-recap-metrics strong {
+  color: var(--k2-red);
+  padding-left: 10px;
+  font: 700 44px/1.1 Menlo, monospace;
+}
+.k2-sample .k2-recap-metrics b {color: var(--k2-ink); font-size: 43px}
+.k2-sample .k2-recap-summary {display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 28px 0}
+.k2-sample :is(.k2-value-change, .k2-count-stays) {
+  padding: 18px 0;
+  border-radius: 5px;
+  text-align: center;
+  font: 700 42px/1.2 var(--k2-serif);
+}
+.k2-sample .k2-value-change {color: var(--k2-red); border: 2px solid #c69778; background: #f1dbc3}
+.k2-sample .k2-count-stays {border: 2px solid #8ba690; background: #dde9d8}
+.k2-sample .k2-recap-map {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  min-height: 340px;
+  padding: 20px 16px;
+  border-block: 2px solid var(--k2-line);
+}
+.k2-sample .k2-recap-map svg {width: 390px; max-height: 306px; flex: none}
+.k2-sample .k2-recap-map strong {display: block; font: 700 41px/1.25 var(--k2-serif)}
+.k2-sample .k2-recap-map span {display: block; margin-top: 10px; color: var(--k2-green); font-size: 32px}
+
+.k2-sample .k2-direction-key {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 66px;
+  padding: 0 3px;
+  margin-bottom: 19px;
+  border-block: 2px solid var(--k2-line);
+  font-size: 32px;
+}
+.k2-sample .k2-direction-key b {font-size: 36px}
+.k2-sample .k2-direction-chart {
+  display: block;
+  width: 100%;
+  border: 2px solid var(--k2-line);
+  border-radius: 7px;
+  background: #fff9eb70;
+}
+.k2-sample .k2-next-card {
+  display: flex;
+  align-items: baseline;
+  gap: 28px;
+  margin-top: 28px;
+  padding: 20px 2px 22px;
+  border-block: 2px solid var(--k2-line);
+}
+.k2-sample .k2-next-card span {color: var(--k2-red); font-size: 36px}
+.k2-sample .k2-next-card b {font: 700 60px/1.2 var(--k2-serif)}
