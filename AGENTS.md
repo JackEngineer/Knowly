@@ -4,6 +4,8 @@
 
 ## 课程制作
 
+制作或续做本系列课程视频时，使用仓库技能 [$knowly-video-production](.agents/skills/knowly-video-production/SKILL.md)，从该课已确认的阶段继续。
+
 - 每课首次审稿只提交完整口播稿。有反馈就修订并再次送审，等主公明确确认讲清楚后，才开始拆镜头、写分镜表和出分镜图。[每课制作顺序](docs/production.md#从实验到成片)
 - 每课放在 `lessons/` 下的独立目录中。第一课的 [video-script.md](lessons/01-embedding/video-script.md) 包含口播和实测结果，[审图索引](lessons/01-embedding/分镜/审图索引.md) 对应十个镜头。实验数字、原文和排名要能回到实验核对。
 - 每课归档[课程原稿](lessons/01-embedding/课程原稿.md)、[定稿口播](lessons/01-embedding/口播稿.txt)和[中文字幕（SRT）](lessons/01-embedding/中文字幕.srt)。保留首稿原文，定稿时逐句核对口播和字幕，按成片帧率检查字幕起止时间。清理废稿时保留这三份文件。
