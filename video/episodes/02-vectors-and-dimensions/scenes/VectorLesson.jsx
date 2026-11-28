@@ -8,6 +8,10 @@ import revisedOpeningVoice from '../assets/lesson-v2-opening.m4a';
 import revisedSampleVoice from '../assets/lesson-v2-sample.m4a';
 import revisedClosingVoice from '../assets/lesson-v2-closing.m4a';
 import revisedTimeline from '../assets/lesson-v2-cues.json';
+import maleOpeningVoice from '../assets/lesson-v3-opening.m4a';
+import maleSampleVoice from '../assets/lesson-v3-sample.m4a';
+import maleClosingVoice from '../assets/lesson-v3-closing.m4a';
+import maleTimeline from '../assets/lesson-v3-cues.json';
 import {ComparisonQuestion, SharedCoordinates} from './ComparisonContext';
 import {LessonFrame, sceneCueTiming} from './LessonFrame';
 import {Recap, NextLesson} from './LessonEnding';
@@ -18,11 +22,17 @@ import {OpeningQuestion, EmbeddingResults, VectorDimensions, VectorPoint} from '
 export const lessonFps = 24;
 export const lessonFrames = Math.round(timeline.duration * lessonFps);
 export const revisedLessonFrames = Math.round(revisedTimeline.duration * lessonFps);
+export const maleLessonFrames = Math.round(maleTimeline.duration * lessonFps);
+
+const versions = {
+  v1: {timeline, voices: [openingVoice, sampleVoice, closingVoice]},
+  v2: {timeline: revisedTimeline, voices: [revisedOpeningVoice, revisedSampleVoice, revisedClosingVoice]},
+  v3: {timeline: maleTimeline, voices: [maleOpeningVoice, maleSampleVoice, maleClosingVoice]},
+};
 
 export function VectorLesson({version = 'v1'}) {
   const {fps} = useVideoConfig();
-  const revised = version === 'v2';
-  const activeTimeline = revised ? revisedTimeline : timeline;
+  const {timeline: activeTimeline, voices} = versions[version] || versions.v1;
   const scenes = Object.fromEntries(activeTimeline.scenes.map((scene) => [scene.id, scene]));
   const timing = Object.fromEntries(activeTimeline.scenes.map((scene) =>
     [scene.id, sceneCueTiming(activeTimeline.cues, scene)]));
@@ -35,13 +45,13 @@ export function VectorLesson({version = 'v1'}) {
   const shot = (id) => ({...interval(scenes[id]), premountFor: fps});
   const audio = <>
     <Sequence name="01–07 · 旁白" layout="none" {...interval(opening)}>
-      <Html5Audio src={revised ? revisedOpeningVoice : openingVoice}/>
+      <Html5Audio src={voices[0]}/>
     </Sequence>
     <Sequence name="08–10 · 审定样片旁白" layout="none" {...interval(sample)}>
-      <Html5Audio src={revised ? revisedSampleVoice : sampleVoice}/>
+      <Html5Audio src={voices[1]}/>
     </Sequence>
     <Sequence name="11–12 · 旁白" layout="none" {...interval(closing)}>
-      <Html5Audio src={revised ? revisedClosingVoice : closingVoice}/>
+      <Html5Audio src={voices[2]}/>
     </Sequence>
   </>;
 
