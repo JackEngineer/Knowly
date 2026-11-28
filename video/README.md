@@ -71,3 +71,13 @@ PY
 [完整审片 MP4](../dist/Knowly-第03课-余弦相似度-完整审片-v1.mp4) 包含 15 镜、婷婷普通话旁白和画面字幕。02:53 算出 B 的余弦相似度，04:29 起对照两次检索的排名，05:06 起是片尾练习。全片合成 ID 为 `CosineLesson`。[全片中文字幕](../lessons/03-cosine-similarity/中文字幕.srt) · [配音与镜头时间线](episodes/03-cosine-similarity/assets/full-timeline.json)
 
 [第 07–09 镜带声样片](../dist/Knowly-第03课-余弦相似度-第07至09镜带声样片.mp4) 使用 macOS 普通话女声「婷婷」审阅计算节奏。第 09 镜从 00:35 开始，00:56 揭晓 B 的得分。Studio 合成 ID 为 `CosineCalculationSample`。[逐帧时间线](episodes/03-cosine-similarity/assets/sample-cues.json) · [独立中文字幕](episodes/03-cosine-similarity/assets/sample.srt) · [分镜表](../lessons/03-cosine-similarity/分镜/分镜表.md)
+
+### 动画工作室版
+
+[看效果节选](../dist/Knowly-第03课-动画工作室版-效果节选.mp4) · [看完整第二版](../dist/Knowly-第03课-余弦相似度-动画工作室版-v2.mp4)
+
+在 Studio 中选择 `CosineAtlasLesson`。这一版与第一版共用配音和字幕时间线，可以直接对照同一时间点。
+
+- **00:12** 抽屉拉开，三张索引签依次升起。要调整木纹、灯光、相机或运动曲线，打开 [Blender 场景](episodes/03-cosine-similarity/edition2/archive/index-drawer.blend)。
+- **02:19** 两支箭头沿原方向缩到单位圆，**02:53** 点积和长度乘积移入分式，揭晓 0.6。[Manim 绘图源文件](episodes/03-cosine-similarity/edition2/geometry_lab.py)
+- **04:36** 同一张 B 资料签从第三格移入第二格，随后翻到新版原文。两段 GSAP 动画按配音帧定位。[排名与原文动画](episodes/03-cosine-similarity/edition2/RankLab.jsx)
