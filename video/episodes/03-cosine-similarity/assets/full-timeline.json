@@ -1,0 +1,1068 @@
+{
+  "fps": 24,
+  "durationFrames": 7889,
+  "shots": [
+    {
+      "number": 1,
+      "startFrame": 0,
+      "endFrame": 500
+    },
+    {
+      "number": 2,
+      "startFrame": 500,
+      "endFrame": 913
+    },
+    {
+      "number": 3,
+      "startFrame": 913,
+      "endFrame": 1448
+    },
+    {
+      "number": 4,
+      "startFrame": 1448,
+      "endFrame": 1879
+    },
+    {
+      "number": 5,
+      "startFrame": 1879,
+      "endFrame": 2266
+    },
+    {
+      "number": 6,
+      "startFrame": 2266,
+      "endFrame": 2805
+    },
+    {
+      "number": 7,
+      "startFrame": 2805,
+      "endFrame": 3326
+    },
+    {
+      "number": 8,
+      "startFrame": 3326,
+      "endFrame": 3650
+    },
+    {
+      "number": 9,
+      "startFrame": 3650,
+      "endFrame": 4462
+    },
+    {
+      "number": 10,
+      "startFrame": 4462,
+      "endFrame": 5374
+    },
+    {
+      "number": 11,
+      "startFrame": 5374,
+      "endFrame": 5843
+    },
+    {
+      "number": 12,
+      "startFrame": 5843,
+      "endFrame": 6458
+    },
+    {
+      "number": 13,
+      "startFrame": 6458,
+      "endFrame": 6726
+    },
+    {
+      "number": 14,
+      "startFrame": 6726,
+      "endFrame": 7340
+    },
+    {
+      "number": 15,
+      "startFrame": 7340,
+      "endFrame": 7889
+    }
+  ],
+  "captions": [
+    {
+      "shot": 1,
+      "id": "s01-01",
+      "startFrame": 4,
+      "endFrame": 62,
+      "text": "大家好，我是吗喽小李。"
+    },
+    {
+      "shot": 1,
+      "id": "s01-02",
+      "startFrame": 71,
+      "endFrame": 131,
+      "text": "今天是《知识库实战学习》"
+    },
+    {
+      "shot": 1,
+      "id": "s01-03",
+      "startFrame": 137,
+      "endFrame": 185,
+      "text": "第三课《余弦相似度》。"
+    },
+    {
+      "shot": 1,
+      "id": "s01-04",
+      "startFrame": 194,
+      "endFrame": 275,
+      "text": "我问知识库：“没网时还能查笔记吗？”"
+    },
+    {
+      "shot": 1,
+      "id": "s01-05",
+      "startFrame": 284,
+      "endFrame": 363,
+      "text": "库里有三段资料，都提到了笔记。"
+    },
+    {
+      "shot": 1,
+      "id": "s01-06",
+      "startFrame": 372,
+      "endFrame": 414,
+      "text": "电脑拿到这个问题，"
+    },
+    {
+      "shot": 1,
+      "id": "s01-07",
+      "startFrame": 420,
+      "endFrame": 485,
+      "text": "怎么决定把哪一段排在前面？"
+    },
+    {
+      "shot": 2,
+      "id": "s02-01",
+      "startFrame": 500,
+      "endFrame": 567,
+      "text": "前两课，我们用同一个模型"
+    },
+    {
+      "shot": 2,
+      "id": "s02-02",
+      "startFrame": 570,
+      "endFrame": 647,
+      "text": "把问题和资料变成了一组组坐标。"
+    },
+    {
+      "shot": 2,
+      "id": "s02-03",
+      "startFrame": 656,
+      "endFrame": 718,
+      "text": "每组坐标都能标出一个位置。"
+    },
+    {
+      "shot": 2,
+      "id": "s02-04",
+      "startFrame": 727,
+      "endFrame": 762,
+      "text": "从同一个起点，"
+    },
+    {
+      "shot": 2,
+      "id": "s02-05",
+      "startFrame": 768,
+      "endFrame": 833,
+      "text": "分别朝这些位置画出箭头，"
+    },
+    {
+      "shot": 2,
+      "id": "s02-06",
+      "startFrame": 839,
+      "endFrame": 898,
+      "text": "我们就可以比较箭头的方向。"
+    },
+    {
+      "shot": 3,
+      "id": "s03-01",
+      "startFrame": 913,
+      "endFrame": 987,
+      "text": "还是用上节课的图书馆地图举例。"
+    },
+    {
+      "shot": 3,
+      "id": "s03-02",
+      "startFrame": 996,
+      "endFrame": 1057,
+      "text": "三支箭头都从入口出发。"
+    },
+    {
+      "shot": 3,
+      "id": "s03-03",
+      "startFrame": 1066,
+      "endFrame": 1105,
+      "text": "代表问题的箭头，"
+    },
+    {
+      "shot": 3,
+      "id": "s03-04",
+      "startFrame": 1111,
+      "endFrame": 1182,
+      "text": "终点在右边三米、前方四米。",
+      "anchors": [
+        {
+          "text": "终点在",
+          "startFrame": 1111
+        },
+        {
+          "text": "右边三米",
+          "startFrame": 1132
+        },
+        {
+          "text": "前方四米",
+          "startFrame": 1157
+        }
+      ],
+      "valueFrame": 1132
+    },
+    {
+      "shot": 3,
+      "id": "s03-05",
+      "startFrame": 1191,
+      "endFrame": 1234,
+      "text": "代表资料 A 的箭头，"
+    },
+    {
+      "shot": 3,
+      "id": "s03-06",
+      "startFrame": 1240,
+      "endFrame": 1310,
+      "text": "终点在右边六米、前方八米。",
+      "anchors": [
+        {
+          "text": "终点在",
+          "startFrame": 1240
+        },
+        {
+          "text": "右边六米",
+          "startFrame": 1261
+        },
+        {
+          "text": "前方八米",
+          "startFrame": 1285
+        }
+      ],
+      "valueFrame": 1261
+    },
+    {
+      "shot": 3,
+      "id": "s03-07",
+      "startFrame": 1319,
+      "endFrame": 1363,
+      "text": "代表资料 B 的箭头，"
+    },
+    {
+      "shot": 3,
+      "id": "s03-08",
+      "startFrame": 1369,
+      "endFrame": 1433,
+      "text": "从入口向右三米就到了。",
+      "anchors": [
+        {
+          "text": "从入口",
+          "startFrame": 1369
+        },
+        {
+          "text": "向右三米",
+          "startFrame": 1390
+        },
+        {
+          "text": "就到了",
+          "startFrame": 1416
+        }
+      ],
+      "valueFrame": 1390
+    },
+    {
+      "shot": 4,
+      "id": "s04-01",
+      "startFrame": 1448,
+      "endFrame": 1509,
+      "text": "量一量箭头尖之间的距离，"
+    },
+    {
+      "shot": 4,
+      "id": "s04-02",
+      "startFrame": 1515,
+      "endFrame": 1573,
+      "text": "B 离问题的箭头尖更近。"
+    },
+    {
+      "shot": 4,
+      "id": "s04-03",
+      "startFrame": 1582,
+      "endFrame": 1624,
+      "text": "但如果只看方向，"
+    },
+    {
+      "shot": 4,
+      "id": "s04-04",
+      "startFrame": 1630,
+      "endFrame": 1672,
+      "text": "你觉得 A 和 B，"
+    },
+    {
+      "shot": 4,
+      "id": "s04-05",
+      "startFrame": 1678,
+      "endFrame": 1734,
+      "text": "谁跟问题的箭头更接近？"
+    },
+    {
+      "shot": 4,
+      "id": "s04-06",
+      "startFrame": 1743,
+      "endFrame": 1783,
+      "text": "先在心里选一个。"
+    },
+    {
+      "shot": 5,
+      "id": "s05-01",
+      "startFrame": 1879,
+      "endFrame": 1908,
+      "text": "答案是 A。",
+      "anchors": [
+        {
+          "text": "答案是",
+          "startFrame": 1879
+        },
+        {
+          "text": "A",
+          "startFrame": 1898
+        }
+      ],
+      "valueFrame": 1898
+    },
+    {
+      "shot": 5,
+      "id": "s05-02",
+      "startFrame": 1917,
+      "endFrame": 1961,
+      "text": "和问题的箭头相比，"
+    },
+    {
+      "shot": 5,
+      "id": "s05-03",
+      "startFrame": 1967,
+      "endFrame": 2049,
+      "text": "它向右和往前的距离都变成了两倍。"
+    },
+    {
+      "shot": 5,
+      "id": "s05-04",
+      "startFrame": 2058,
+      "endFrame": 2127,
+      "text": "箭头拉长了，方向却没变。"
+    },
+    {
+      "shot": 5,
+      "id": "s05-05",
+      "startFrame": 2136,
+      "endFrame": 2181,
+      "text": "B 的箭头朝正右方，"
+    },
+    {
+      "shot": 5,
+      "id": "s05-06",
+      "startFrame": 2187,
+      "endFrame": 2251,
+      "text": "跟问题的箭头之间有个夹角。"
+    },
+    {
+      "shot": 6,
+      "id": "s06-01",
+      "startFrame": 2266,
+      "endFrame": 2350,
+      "text": "怎么把方向接近的程度变成一个分数呢？"
+    },
+    {
+      "shot": 6,
+      "id": "s06-02",
+      "startFrame": 2359,
+      "endFrame": 2439,
+      "text": "我们可以用两支箭头夹角的余弦值。"
+    },
+    {
+      "shot": 6,
+      "id": "s06-03",
+      "startFrame": 2448,
+      "endFrame": 2509,
+      "text": "这个分数就叫余弦相似度。"
+    },
+    {
+      "shot": 6,
+      "id": "s06-04",
+      "startFrame": 2518,
+      "endFrame": 2574,
+      "text": "夹角越小，分数越大。"
+    },
+    {
+      "shot": 6,
+      "id": "s06-05",
+      "startFrame": 2583,
+      "endFrame": 2660,
+      "text": "方向完全相同，分数是一。",
+      "anchors": [
+        {
+          "text": "方向完全相同，分数是",
+          "startFrame": 2583
+        },
+        {
+          "text": "一",
+          "startFrame": 2652
+        }
+      ],
+      "valueFrame": 2652
+    },
+    {
+      "shot": 6,
+      "id": "s06-06",
+      "startFrame": 2669,
+      "endFrame": 2712,
+      "text": "成直角时是零。",
+      "anchors": [
+        {
+          "text": "成直角时是",
+          "startFrame": 2669
+        },
+        {
+          "text": "零",
+          "startFrame": 2702
+        }
+      ],
+      "valueFrame": 2702
+    },
+    {
+      "shot": 6,
+      "id": "s06-07",
+      "startFrame": 2721,
+      "endFrame": 2790,
+      "text": "方向完全相反时是负一。",
+      "anchors": [
+        {
+          "text": "方向完全相反时是",
+          "startFrame": 2721
+        },
+        {
+          "text": "负一",
+          "startFrame": 2776
+        }
+      ],
+      "valueFrame": 2776
+    },
+    {
+      "shot": 7,
+      "id": "intro",
+      "startFrame": 2809,
+      "endFrame": 2889,
+      "text": "电脑可以直接用坐标算出这个分数。"
+    },
+    {
+      "shot": 7,
+      "id": "pair",
+      "startFrame": 2898,
+      "endFrame": 2959,
+      "text": "先把两组坐标对应相乘。"
+    },
+    {
+      "shot": 7,
+      "id": "first",
+      "startFrame": 2967,
+      "endFrame": 3006,
+      "text": "第一项乘第一项，"
+    },
+    {
+      "shot": 7,
+      "id": "second",
+      "startFrame": 3012,
+      "endFrame": 3053,
+      "text": "第二项乘第二项，"
+    },
+    {
+      "shot": 7,
+      "id": "add",
+      "startFrame": 3059,
+      "endFrame": 3101,
+      "text": "再把结果加起来。"
+    },
+    {
+      "shot": 7,
+      "id": "dot",
+      "startFrame": 3110,
+      "endFrame": 3144,
+      "text": "这个和叫点积。"
+    },
+    {
+      "shot": 7,
+      "id": "lengths",
+      "startFrame": 3156,
+      "endFrame": 3234,
+      "text": "然后，把两支箭头的长度相乘，"
+    },
+    {
+      "shot": 7,
+      "id": "divide",
+      "startFrame": 3240,
+      "endFrame": 3308,
+      "text": "再用点积除以这个长度的乘积。"
+    },
+    {
+      "shot": 8,
+      "id": "unit",
+      "startFrame": 3326,
+      "endFrame": 3437,
+      "text": "这样做，相当于先把两支箭头都调成一米长，"
+    },
+    {
+      "shot": 8,
+      "id": "unitcalc",
+      "startFrame": 3444,
+      "endFrame": 3536,
+      "text": "再用它们的新坐标做刚才的乘法和加法。"
+    },
+    {
+      "shot": 8,
+      "id": "direction",
+      "startFrame": 3545,
+      "endFrame": 3629,
+      "text": "长度统一了，方向还是原来的方向。"
+    },
+    {
+      "shot": 9,
+      "id": "example",
+      "startFrame": 3650,
+      "endFrame": 3720,
+      "text": "拿 B 和问题的箭头算一遍。"
+    },
+    {
+      "shot": 9,
+      "id": "three",
+      "startFrame": 3730,
+      "endFrame": 3754,
+      "text": "三乘三，"
+    },
+    {
+      "shot": 9,
+      "id": "four",
+      "startFrame": 3760,
+      "endFrame": 3794,
+      "text": "再加四乘零，"
+    },
+    {
+      "shot": 9,
+      "id": "nine",
+      "startFrame": 3801,
+      "endFrame": 3832,
+      "text": "点积是九。",
+      "valueFrame": 3822
+    },
+    {
+      "shot": 9,
+      "id": "measure",
+      "startFrame": 3850,
+      "endFrame": 3904,
+      "text": "从入口直着量到终点，"
+    },
+    {
+      "shot": 9,
+      "id": "five",
+      "startFrame": 3910,
+      "endFrame": 3958,
+      "text": "问题的箭头长五米，",
+      "valueFrame": 3946
+    },
+    {
+      "shot": 9,
+      "id": "bthree",
+      "startFrame": 3965,
+      "endFrame": 4009,
+      "text": "B 的箭头长三米。",
+      "valueFrame": 3995
+    },
+    {
+      "shot": 9,
+      "id": "fifteen",
+      "startFrame": 4022,
+      "endFrame": 4064,
+      "text": "五乘三是十五，",
+      "valueFrame": 4050
+    },
+    {
+      "shot": 9,
+      "id": "quotient",
+      "startFrame": 4079,
+      "endFrame": 4109,
+      "text": "九除以十五，"
+    },
+    {
+      "shot": 9,
+      "id": "result",
+      "startFrame": 4119,
+      "endFrame": 4152,
+      "text": "B 的分数就是",
+      "valueFrame": 4152
+    },
+    {
+      "shot": 9,
+      "id": "decimal",
+      "text": "零点六。",
+      "startFrame": 4152,
+      "endFrame": 4171
+    },
+    {
+      "shot": 9,
+      "id": "same",
+      "startFrame": 4220,
+      "endFrame": 4290,
+      "text": "A 和问题的箭头完全同向，"
+    },
+    {
+      "shot": 9,
+      "id": "one",
+      "startFrame": 4297,
+      "endFrame": 4326,
+      "text": "分数是一。",
+      "valueFrame": 4318
+    },
+    {
+      "shot": 9,
+      "id": "rank",
+      "startFrame": 4336,
+      "endFrame": 4437,
+      "text": "所以按余弦相似度，A 排在 B 前面。"
+    },
+    {
+      "shot": 10,
+      "id": "s10-01",
+      "startFrame": 4462,
+      "endFrame": 4532,
+      "text": "刚才的坐标是我挑来做演示的。"
+    },
+    {
+      "shot": 10,
+      "id": "s10-02",
+      "startFrame": 4541,
+      "endFrame": 4623,
+      "text": "真正检索时，坐标由模型给出。"
+    },
+    {
+      "shot": 10,
+      "id": "s10-03",
+      "startFrame": 4632,
+      "endFrame": 4693,
+      "text": "我们希望模型把相关的文字"
+    },
+    {
+      "shot": 10,
+      "id": "s10-04",
+      "startFrame": 4696,
+      "endFrame": 4749,
+      "text": "变成方向相近的向量，"
+    },
+    {
+      "shot": 10,
+      "id": "s10-05",
+      "startFrame": 4755,
+      "endFrame": 4835,
+      "text": "这样相关资料就有机会排到前面。"
+    },
+    {
+      "shot": 10,
+      "id": "s10-06",
+      "startFrame": 4844,
+      "endFrame": 4897,
+      "text": "现在回到开头的问题。"
+    },
+    {
+      "shot": 10,
+      "id": "s10-07",
+      "startFrame": 4906,
+      "endFrame": 5006,
+      "text": "A 说：“离线时可以查看已下载的笔记。”",
+      "anchors": [
+        {
+          "text": "A 说：“离线时可以查看",
+          "startFrame": 4906
+        },
+        {
+          "text": "已下载的笔记",
+          "startFrame": 4975
+        }
+      ],
+      "valueFrame": 4975
+    },
+    {
+      "shot": 10,
+      "id": "s10-08",
+      "startFrame": 5015,
+      "endFrame": 5108,
+      "text": "B 说：“离线时只能看到笔记标题，",
+      "anchors": [
+        {
+          "text": "B 说：“离线时只能看到",
+          "startFrame": 5015
+        },
+        {
+          "text": "笔记标题",
+          "startFrame": 5082
+        }
+      ],
+      "valueFrame": 5082
+    },
+    {
+      "shot": 10,
+      "id": "s10-09",
+      "startFrame": 5114,
+      "endFrame": 5158,
+      "text": "打开正文需要联网。”"
+    },
+    {
+      "shot": 10,
+      "id": "s10-10",
+      "startFrame": 5167,
+      "endFrame": 5244,
+      "text": "C 说：“给笔记添加标签，",
+      "anchors": [
+        {
+          "text": "C 说：“给笔记",
+          "startFrame": 5167
+        },
+        {
+          "text": "添加标签",
+          "startFrame": 5214
+        }
+      ],
+      "valueFrame": 5214
+    },
+    {
+      "shot": 10,
+      "id": "s10-11",
+      "startFrame": 5250,
+      "endFrame": 5287,
+      "text": "可以按主题整理。”"
+    },
+    {
+      "shot": 10,
+      "id": "s10-12",
+      "startFrame": 5296,
+      "endFrame": 5359,
+      "text": "这是第一课用过的三段资料。"
+    },
+    {
+      "shot": 11,
+      "id": "s11-01",
+      "startFrame": 5374,
+      "endFrame": 5463,
+      "text": "我用 Mac 上同一个简体中文句向量模型"
+    },
+    {
+      "shot": 11,
+      "id": "s11-02",
+      "startFrame": 5466,
+      "endFrame": 5523,
+      "text": "处理问题和这三段资料。"
+    },
+    {
+      "shot": 11,
+      "id": "s11-03",
+      "startFrame": 5532,
+      "endFrame": 5604,
+      "text": "每组向量有六百四十个数。",
+      "anchors": [
+        {
+          "text": "每组向量有",
+          "startFrame": 5532
+        },
+        {
+          "text": "六百四十",
+          "startFrame": 5563
+        },
+        {
+          "text": "个数",
+          "startFrame": 5592
+        }
+      ],
+      "valueFrame": 5563
+    },
+    {
+      "shot": 11,
+      "id": "s11-04",
+      "startFrame": 5613,
+      "endFrame": 5657,
+      "text": "计算方法还是一样，"
+    },
+    {
+      "shot": 11,
+      "id": "s11-05",
+      "startFrame": 5663,
+      "endFrame": 5702,
+      "text": "把对应的数相乘，"
+    },
+    {
+      "shot": 11,
+      "id": "s11-06",
+      "startFrame": 5708,
+      "endFrame": 5750,
+      "text": "再把结果加起来，"
+    },
+    {
+      "shot": 11,
+      "id": "s11-07",
+      "startFrame": 5756,
+      "endFrame": 5828,
+      "text": "最后除以两个向量长度的乘积。"
+    },
+    {
+      "shot": 12,
+      "id": "s12-01",
+      "startFrame": 5843,
+      "endFrame": 5919,
+      "text": "把算出来的相似度从大到小排。"
+    },
+    {
+      "shot": 12,
+      "id": "s12-02",
+      "startFrame": 5928,
+      "endFrame": 6017,
+      "text": "A 得到零点九二三三，",
+      "anchors": [
+        {
+          "text": "A 得到",
+          "startFrame": 5928
+        },
+        {
+          "text": "零点九二三三",
+          "startFrame": 5950
+        }
+      ],
+      "valueFrame": 5950
+    },
+    {
+      "shot": 12,
+      "id": "s12-03",
+      "startFrame": 6023,
+      "endFrame": 6048,
+      "text": "排在第一。"
+    },
+    {
+      "shot": 12,
+      "id": "s12-04",
+      "startFrame": 6057,
+      "endFrame": 6112,
+      "text": "接下来是讲标签的 C，"
+    },
+    {
+      "shot": 12,
+      "id": "s12-05",
+      "startFrame": 6118,
+      "endFrame": 6171,
+      "text": "最后才是讲正文的 B。"
+    },
+    {
+      "shot": 12,
+      "id": "s12-06",
+      "startFrame": 6180,
+      "endFrame": 6247,
+      "text": "第一课用的是系统给出的距离，"
+    },
+    {
+      "shot": 12,
+      "id": "s12-07",
+      "startFrame": 6253,
+      "endFrame": 6292,
+      "text": "按从小到大排。"
+    },
+    {
+      "shot": 12,
+      "id": "s12-08",
+      "startFrame": 6301,
+      "endFrame": 6371,
+      "text": "这次用同一个问题和三段资料，"
+    },
+    {
+      "shot": 12,
+      "id": "s12-09",
+      "startFrame": 6377,
+      "endFrame": 6443,
+      "text": "两种分数排出来的顺序一样。"
+    },
+    {
+      "shot": 13,
+      "id": "s13-01",
+      "startFrame": 6458,
+      "endFrame": 6494,
+      "text": "接着只换问题。"
+    },
+    {
+      "shot": 13,
+      "id": "s13-02",
+      "startFrame": 6503,
+      "endFrame": 6579,
+      "text": "我问：“断网后能读到笔记正文吗？”"
+    },
+    {
+      "shot": 13,
+      "id": "s13-03",
+      "startFrame": 6588,
+      "endFrame": 6614,
+      "text": "再算一遍，"
+    },
+    {
+      "shot": 13,
+      "id": "s13-04",
+      "startFrame": 6620,
+      "endFrame": 6674,
+      "text": "这次 B 升到了第二，",
+      "anchors": [
+        {
+          "text": "这次 B",
+          "startFrame": 6620
+        },
+        {
+          "text": "升到了第二",
+          "startFrame": 6645
+        }
+      ],
+      "valueFrame": 6645
+    },
+    {
+      "shot": 13,
+      "id": "s13-05",
+      "startFrame": 6680,
+      "endFrame": 6711,
+      "text": "A 还是第一。"
+    },
+    {
+      "shot": 14,
+      "id": "s14-01",
+      "startFrame": 6726,
+      "endFrame": 6792,
+      "text": "这个例子里，A 是旧版说明，"
+    },
+    {
+      "shot": 14,
+      "id": "s14-02",
+      "startFrame": 6798,
+      "endFrame": 6848,
+      "text": "提到的是“已下载的笔记”。"
+    },
+    {
+      "shot": 14,
+      "id": "s14-03",
+      "startFrame": 6857,
+      "endFrame": 6927,
+      "text": "要回答新版能不能离线读正文，"
+    },
+    {
+      "shot": 14,
+      "id": "s14-04",
+      "startFrame": 6933,
+      "endFrame": 6983,
+      "text": "就要看新版说明 B。"
+    },
+    {
+      "shot": 14,
+      "id": "s14-05",
+      "startFrame": 6992,
+      "endFrame": 7027,
+      "text": "它虽然排第二，"
+    },
+    {
+      "shot": 14,
+      "id": "s14-06",
+      "startFrame": 7033,
+      "endFrame": 7109,
+      "text": "却写清楚了“打开正文需要联网”。",
+      "anchors": [
+        {
+          "text": "却写清楚了",
+          "startFrame": 7033
+        },
+        {
+          "text": "打开正文需要联网",
+          "startFrame": 7064
+        }
+      ],
+      "valueFrame": 7064
+    },
+    {
+      "shot": 14,
+      "id": "s14-07",
+      "startFrame": 7118,
+      "endFrame": 7214,
+      "text": "这次我们用余弦相似度给候选资料排序，"
+    },
+    {
+      "shot": 14,
+      "id": "s14-08",
+      "startFrame": 7220,
+      "endFrame": 7252,
+      "text": "再打开原文，"
+    },
+    {
+      "shot": 14,
+      "id": "s14-09",
+      "startFrame": 7258,
+      "endFrame": 7325,
+      "text": "确认哪段能回答眼前的问题。"
+    },
+    {
+      "shot": 15,
+      "id": "s15-01",
+      "startFrame": 7340,
+      "endFrame": 7376,
+      "text": "最后留一道题。"
+    },
+    {
+      "shot": 15,
+      "id": "s15-02",
+      "startFrame": 7385,
+      "endFrame": 7471,
+      "text": "把某段资料向量里的每个数都乘以二，",
+      "anchors": [
+        {
+          "text": "把某段资料向量里的每个数都",
+          "startFrame": 7385
+        },
+        {
+          "text": "乘以二",
+          "startFrame": 7453
+        }
+      ],
+      "valueFrame": 7453
+    },
+    {
+      "shot": 15,
+      "id": "s15-03",
+      "startFrame": 7477,
+      "endFrame": 7502,
+      "text": "问题照旧，"
+    },
+    {
+      "shot": 15,
+      "id": "s15-04",
+      "startFrame": 7508,
+      "endFrame": 7562,
+      "text": "它的余弦相似度会变吗？"
+    },
+    {
+      "shot": 15,
+      "id": "s15-05",
+      "startFrame": 7634,
+      "endFrame": 7697,
+      "text": "想想刚才那支拉长的箭头。"
+    },
+    {
+      "shot": 15,
+      "id": "s15-06",
+      "startFrame": 7706,
+      "endFrame": 7798,
+      "text": "下一课，我们来看看换一个 Embedding 模型，"
+    },
+    {
+      "shot": 15,
+      "id": "s15-07",
+      "startFrame": 7804,
+      "endFrame": 7859,
+      "text": "会怎样影响检索结果。"
+    }
+  ]
+}

@@ -1,9 +1,13 @@
 import React from 'react';
 import {Composition, Folder} from 'remotion';
 import {CosineCalculationSample, sampleDuration, sampleFps} from './scenes/CalculationSample';
+import {CosineLesson} from './scenes/FullLesson';
+import timeline from './assets/full-timeline.json';
 
 export function CosineCompositions() {
   return <Folder name="第03课-余弦相似度">
+    <Composition id="CosineLesson" component={CosineLesson}
+      width={1080} height={1920} fps={timeline.fps} durationInFrames={timeline.durationFrames}/>
     <Composition id="CosineCalculationSample" component={CosineCalculationSample}
       width={1080} height={1920} fps={sampleFps} durationInFrames={sampleDuration}/>
   </Folder>;
