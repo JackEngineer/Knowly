@@ -7,7 +7,7 @@
 - 每课放在 `lessons/` 下的独立目录中。第一课的 [video-script.md](lessons/01-embedding/video-script.md) 包含口播和实测结果，[审图索引](lessons/01-embedding/分镜/审图索引.md) 对应十个镜头。实验数字、原文和排名要能回到实验核对。
 - 每课归档[课程原稿](lessons/01-embedding/课程原稿.md)、[定稿口播](lessons/01-embedding/口播稿.txt)和[中文字幕（SRT）](lessons/01-embedding/中文字幕.srt)。保留首稿原文，定稿时逐句核对口播和字幕，按成片帧率检查字幕起止时间。清理废稿时保留这三份文件。
 - 从搭知识库时会遇到的具体问题切入。旁白提到哪个词、数字或段落，就把观众的视线带到那里。预测题先展示材料并留出判断时间，再揭晓结果。
-- 第一课的 Remotion 工程从相邻的 `openmotion/` 读取配音、分镜原图和字幕时间线。清理废稿前先查引用，保留定稿及其制作源文件。新渲染使用独立文件名，用户确认后再替换定稿。
+- 视频工程放在仓库顶层的 `video-projects/<课程目录>/`，目录名与 `lessons/` 下的课程一致。第一课的 `remotion/` 从同级 `openmotion/` 读取配音、分镜原图和字幕时间线。清理废稿前先查引用，保留定稿及其制作源文件。新渲染使用独立文件名，用户确认后再替换定稿。
 
 ## 常用命令
 
@@ -16,12 +16,12 @@
 | 任务 | 命令 |
 | --- | --- |
 | 复跑第一课检索实验（macOS） | `swift lessons/01-embedding/search.swift` |
-| 预览第一课动画 | `npm --prefix lessons/01-embedding/remotion run studio` |
-| 重新导出全片 | `npm --prefix lessons/01-embedding/remotion run render:full` |
+| 预览第一课动画 | `npm --prefix video-projects/01-embedding/remotion run studio` |
+| 重新导出全片 | `npm --prefix video-projects/01-embedding/remotion run render:full` |
 | 导出第一课各平台封面 | `python3 lessons/01-embedding/封面设计/render.py` |
 | 验证第一课网页 | `npm --prefix lessons/01-embedding/web run build && npm --prefix lessons/01-embedding/web run test:sites` |
 
-动画改动按原声回看相关镜头，检查高亮时机、字幕与读屏时间。网页改动再用浏览器检查翻页、分镜选择和检索表格。[Remotion 环境与导出说明](lessons/01-embedding/remotion/README.md)
+动画改动按原声回看相关镜头，检查高亮时机、字幕与读屏时间。网页改动再用浏览器检查翻页、分镜选择和检索表格。[Remotion 环境与导出说明](video-projects/01-embedding/remotion/README.md)
 
 ## 每课发布前
 
