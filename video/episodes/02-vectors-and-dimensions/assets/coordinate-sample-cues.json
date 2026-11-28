@@ -1,0 +1,143 @@
+{
+  "voice": "macOS Tingting（中国大陆普通话）",
+  "duration": 68.33,
+  "scenes": [
+    {
+      "id": "08",
+      "start": 0.0,
+      "end": 26.2
+    },
+    {
+      "id": "09",
+      "start": 26.2,
+      "end": 40.63
+    },
+    {
+      "id": "10",
+      "start": 40.63,
+      "end": 68.33
+    }
+  ],
+  "cues": [
+    {
+      "id": "context",
+      "start": 0.24,
+      "end": 3.49,
+      "text": "再想一个搭知识库时会碰到的情况。"
+    },
+    {
+      "id": "stored",
+      "start": 3.74,
+      "end": 9.0,
+      "text": "资料入库时，我已经用一个模型把说明书变成了向量。"
+    },
+    {
+      "id": "question",
+      "start": 9.25,
+      "end": 11.31,
+      "text": "现在用户问了一句话，"
+    },
+    {
+      "id": "new-model",
+      "start": 11.44,
+      "end": 13.75,
+      "text": "我换了另一个模型来处理，"
+    },
+    {
+      "id": "dimensions",
+      "start": 13.88,
+      "end": 16.8,
+      "text": "它碰巧也输出六百四十个数。"
+    },
+    {
+      "id": "ask",
+      "start": 17.05,
+      "end": 19.48,
+      "text": "这两组数能直接拿来比吗？"
+    },
+    {
+      "id": "guess",
+      "start": 19.73,
+      "end": 22.2,
+      "text": "你可以想想刚才那张图。"
+    },
+    {
+      "id": "other-map",
+      "start": 26.44,
+      "end": 29.75,
+      "text": "假如另一张图约定第一个数管前后，"
+    },
+    {
+      "id": "other-axis",
+      "start": 29.88,
+      "end": 31.5,
+      "text": "第二个数管左右，"
+    },
+    {
+      "id": "same-pair",
+      "start": 31.63,
+      "end": 33.06,
+      "text": "同样是二和五，"
+    },
+    {
+      "id": "routes",
+      "start": 33.19,
+      "end": 34.48,
+      "text": "按两张图走，"
+    },
+    {
+      "id": "different-ends",
+      "start": 36.61,
+      "end": 38.63,
+      "text": "就会走到不同的地方。"
+    },
+    {
+      "id": "same-length",
+      "start": 40.87,
+      "end": 43.69,
+      "text": "光知道两组都是六百四十项，"
+    },
+    {
+      "id": "insufficient",
+      "start": 43.82,
+      "end": 46.24,
+      "text": "还判断不了能不能直接比。"
+    },
+    {
+      "id": "shared-rule",
+      "start": 46.49,
+      "end": 49.8,
+      "text": "得先确认两边用的是同一套坐标。"
+    },
+    {
+      "id": "shared-model",
+      "start": 50.05,
+      "end": 55.25,
+      "text": "我们这次用同一个模型、同样的设置来处理问题和资料，"
+    },
+    {
+      "id": "shared-space",
+      "start": 55.38,
+      "end": 58.04,
+      "text": "它们就在同一个向量空间里。"
+    },
+    {
+      "id": "replace",
+      "start": 58.29,
+      "end": 61.31,
+      "text": "如果新模型用的是另一套坐标，"
+    },
+    {
+      "id": "retrieve",
+      "start": 61.44,
+      "end": 63.01,
+      "text": "要用它做检索，"
+    },
+    {
+      "id": "reencode",
+      "start": 63.14,
+      "end": 66.73,
+      "text": "就得把原来的资料也用新模型算一遍。"
+    }
+  ]
+}
