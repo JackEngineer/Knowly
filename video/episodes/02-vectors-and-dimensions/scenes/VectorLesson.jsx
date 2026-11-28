@@ -4,6 +4,10 @@ import openingVoice from '../assets/lesson-opening.m4a';
 import sampleVoice from '../assets/coordinate-sample.m4a';
 import closingVoice from '../assets/lesson-closing.m4a';
 import timeline from '../assets/lesson-cues.json';
+import revisedOpeningVoice from '../assets/lesson-v2-opening.m4a';
+import revisedSampleVoice from '../assets/lesson-v2-sample.m4a';
+import revisedClosingVoice from '../assets/lesson-v2-closing.m4a';
+import revisedTimeline from '../assets/lesson-v2-cues.json';
 import {ComparisonQuestion, SharedCoordinates} from './ComparisonContext';
 import {LessonFrame, sceneCueTiming} from './LessonFrame';
 import {Recap, NextLesson} from './LessonEnding';
@@ -13,14 +17,17 @@ import {OpeningQuestion, EmbeddingResults, VectorDimensions, VectorPoint} from '
 
 export const lessonFps = 24;
 export const lessonFrames = Math.round(timeline.duration * lessonFps);
+export const revisedLessonFrames = Math.round(revisedTimeline.duration * lessonFps);
 
-const scenes = Object.fromEntries(timeline.scenes.map((scene) => [scene.id, scene]));
-const timing = Object.fromEntries(timeline.scenes.map((scene) => [scene.id, sceneCueTiming(timeline.cues, scene)]));
-const mapTiming = mapCueTiming(timing['09']);
-const [opening, sample, closing] = timeline.audio;
-
-export function VectorLesson() {
+export function VectorLesson({version = 'v1'}) {
   const {fps} = useVideoConfig();
+  const revised = version === 'v2';
+  const activeTimeline = revised ? revisedTimeline : timeline;
+  const scenes = Object.fromEntries(activeTimeline.scenes.map((scene) => [scene.id, scene]));
+  const timing = Object.fromEntries(activeTimeline.scenes.map((scene) =>
+    [scene.id, sceneCueTiming(activeTimeline.cues, scene)]));
+  const mapTiming = mapCueTiming(timing['09']);
+  const [opening, sample, closing] = activeTimeline.audio;
   const interval = ({start, end}) => ({
     from: Math.round(start * fps),
     durationInFrames: Math.round(end * fps) - Math.round(start * fps),
@@ -28,17 +35,17 @@ export function VectorLesson() {
   const shot = (id) => ({...interval(scenes[id]), premountFor: fps});
   const audio = <>
     <Sequence name="01–07 · 旁白" layout="none" {...interval(opening)}>
-      <Html5Audio src={openingVoice}/>
+      <Html5Audio src={revised ? revisedOpeningVoice : openingVoice}/>
     </Sequence>
     <Sequence name="08–10 · 审定样片旁白" layout="none" {...interval(sample)}>
-      <Html5Audio src={sampleVoice}/>
+      <Html5Audio src={revised ? revisedSampleVoice : sampleVoice}/>
     </Sequence>
     <Sequence name="11–12 · 旁白" layout="none" {...interval(closing)}>
-      <Html5Audio src={closingVoice}/>
+      <Html5Audio src={revised ? revisedClosingVoice : closingVoice}/>
     </Sequence>
   </>;
 
-  return <LessonFrame audio={audio} cues={timeline.cues}>
+  return <LessonFrame audio={audio} cues={activeTimeline.cues}>
     <Sequence name="01 · 换句话会变什么" {...shot('01')}>
       <OpeningQuestion timing={timing['01']}/>
     </Sequence>

@@ -52,7 +52,16 @@ function QuestionCard({example}) {
 
 export function OpeningQuestion({timing}) {
   const time = useSceneTime();
+  const introduction = timing.intro !== undefined;
+  const questionVisible = introduction ? progress(time, timing.lead, 0.45) : 1;
+  const introVisible = introduction ? 1 - progress(time, timing.lead - 0.45, 0.45) : 0;
   return <section className="vb-scene vb-opening">
+    {introduction && <div className="vb-introduction" style={{opacity: introVisible}}>
+      <div className="vb-introduction-series">知识库实战学习</div>
+      <div className="vb-introduction-title">向量与维度</div>
+      <div className="vb-introduction-name">吗喽小李 <span>· 第 02 课</span></div>
+    </div>}
+    <div style={{opacity: questionVisible}}>
     <Heading label="向量与维度">换个问法，什么会变？</Heading>
     <div className="vb-questions">
       <Enter time={time} at={timing.original}><QuestionCard example={original}/></Enter>
@@ -67,6 +76,7 @@ export function OpeningQuestion({timing}) {
         key={option} time={time} at={timing.ask + 0.7 + index * 1.24} className="vb-option">
         <i aria-hidden="true"/>{option}
       </Enter>)}
+    </div>
     </div>
   </section>;
 }

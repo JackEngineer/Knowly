@@ -194,3 +194,30 @@
   font-size: 36px;
   font-weight: 650;
 }
+.k2-sample .vb-introduction {
+  position: absolute;
+  top: 165px;
+  left: 0;
+  width: 100%;
+  padding: 55px 40px 62px;
+  border-top: 3px solid var(--k2-line);
+  border-bottom: 3px solid var(--k2-line);
+  text-align: center;
+}
+.k2-sample .vb-introduction-series {
+  color: var(--k2-green);
+  font-size: 37px;
+  letter-spacing: 5px;
+}
+.k2-sample .vb-introduction-title {
+  margin: 30px 0;
+  font: 700 92px/1.2 var(--k2-serif);
+}
+.k2-sample .vb-introduction-name {
+  color: var(--k2-red);
+  font: 700 48px/1.4 var(--k2-serif);
+}
+.k2-sample .vb-introduction-name span {
+  color: var(--k2-ink);
+  font-size: 32px;
+}
