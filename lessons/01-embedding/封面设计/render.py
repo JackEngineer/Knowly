@@ -9,15 +9,16 @@ TITLE = "文字如何变成向量"
 QUESTION = ("我问一句，", "知识库怎么知道", "该找哪段资料？")
 FONT = "/System/Library/Fonts/Hiragino Sans GB.ttc"
 NAVY, IVORY, ORANGE = "#131936", "#fff1d5", "#ff753d"
-# 平台、上传宽高、封面中心区域的预览高度。
+# 发布素材下的文件名、上传宽高、居中裁切后的预览高度。
 FORMATS = (
-    ("01-抖音", 1080, 1440, 1080),
-    ("02-小红书", 1080, 1440, 1080),
-    ("03-微信视频号", 1080, 1260, 1080),
-    ("04-快手", 1080, 1920, 1440),
-    ("05-B站", 1200, 900, 675),
-    ("06-YouTube", 1920, 1080, 1080),
-    ("07-TikTok", 1080, 1920, 1350),
+    ("01-抖音/封面.jpg", 1080, 1440, 1080),
+    ("01-抖音/横版封面-4比3.jpg", 1200, 900, 675),
+    ("02-小红书/封面.jpg", 1080, 1440, 1080),
+    ("03-微信视频号/封面.jpg", 1080, 1260, 1080),
+    ("04-快手/封面.jpg", 1080, 1920, 1440),
+    ("05-B站/封面.jpg", 1200, 900, 675),
+    ("06-YouTube/封面.jpg", 1920, 1080, 1080),
+    ("07-TikTok/封面.jpg", 1080, 1920, 1350),
 )
 
 
@@ -87,7 +88,7 @@ def make_cover(art, width, height, safe_height):
 if __name__ == "__main__":
     with Image.open(HERE / "主图.jpg") as image:
         art = image.convert("RGB")
-    for platform, width, height, safe_height in FORMATS:
+    for filename, width, height, safe_height in FORMATS:
         cover = make_cover(art, width, height, safe_height)
-        output = HERE.parent / "发布素材" / platform / "封面.jpg"
+        output = HERE.parent / "发布素材" / filename
         cover.save(output, quality=94, subsampling=0, optimize=True)
