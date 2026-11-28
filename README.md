@@ -8,7 +8,7 @@ Knowly 是一门给初学者的中文实战课。你会从几段文字的检索�
 
 我问「没网时还能查笔记吗？」，说明书里写的却是「离线」。知识库怎么知道该找哪一段？第一课用三段笔记说明做了两次检索。在 04:09 暂停，先挑出你会留下的两段，再看看电脑选了谁。
 
-**[观看第一课视频（6 分 15 秒）](dist/Knowly-第01课-文字如何变成向量-Remotion完整版.mp4)** · [阅读讲稿与实验结果](lessons/01-embedding/video-script.md)
+**[观看第一课视频（6 分 15 秒）](dist/Knowly-第01课-文字如何变成向量-Remotion完整版.mp4)** · [读口播稿](lessons/01-embedding/口播稿.txt) · [中文字幕（SRT）](lessons/01-embedding/中文字幕.srt)
 
 想亲手试一次？把仓库下载到装有 Swift 和系统简体中文句向量模型的 Mac 上，在仓库根目录运行下面这条命令。
 
@@ -22,4 +22,4 @@ swift lessons/01-embedding/search.swift
 
 - **反馈听不懂的地方。** 提 Issue 时附上课号、视频时间点或讲稿原句，以及你卡住的问题。
 - **补充实验或修正讲解。** 欢迎提交 PR。复现实验时请附问句、运行环境和实际输出，方便其他人对照。
-- **一起制作课程。** 从口播稿、分镜或封面中选一项参与。制作步骤和第一课复盘见[课程制作指南](docs/production.md)，各平台的封面与文案要求见[发布指南](docs/publishing.md)。
+- **一起制作课程。** 从口播稿、分镜或封面中选一项参与。可以先对照第一课的[创作原稿](lessons/01-embedding/课程原稿.md)和[定稿分镜与实验记录](lessons/01-embedding/video-script.md)。制作步骤和第一课复盘见[课程制作指南](docs/production.md)，各平台的封面与文案要求见[发布指南](docs/publishing.md)。
