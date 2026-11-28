@@ -66,6 +66,8 @@ with TemporaryDirectory(dir=bundle.parent) as tmp:
 PY
 ```
 
-## 第三课《余弦相似度》计算样片
+## 第三课《余弦相似度》
+
+[完整审片 MP4](../dist/Knowly-第03课-余弦相似度-完整审片-v1.mp4) 包含 15 镜、婷婷普通话旁白和画面字幕。02:53 算出 B 的余弦相似度，04:29 起对照两次检索的排名，05:06 起是片尾练习。全片合成 ID 为 `CosineLesson`。[全片中文字幕](../lessons/03-cosine-similarity/中文字幕.srt) · [配音与镜头时间线](episodes/03-cosine-similarity/assets/full-timeline.json)
 
 [第 07–09 镜带声样片](../dist/Knowly-第03课-余弦相似度-第07至09镜带声样片.mp4) 使用 macOS 普通话女声「婷婷」审阅计算节奏。第 09 镜从 00:35 开始，00:56 揭晓 B 的得分。Studio 合成 ID 为 `CosineCalculationSample`。[逐帧时间线](episodes/03-cosine-similarity/assets/sample-cues.json) · [独立中文字幕](episodes/03-cosine-similarity/assets/sample.srt) · [分镜表](../lessons/03-cosine-similarity/分镜/分镜表.md)
