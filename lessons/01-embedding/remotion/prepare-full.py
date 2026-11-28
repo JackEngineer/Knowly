@@ -80,8 +80,8 @@ def prepare():
     assets = json.loads((SOURCE / "motion-assets.json").read_text(encoding="utf-8"))
     shots = {row["itemId"]: SOURCE / row["path"] for row in assets}
     PUBLIC.mkdir(parents=True, exist_ok=True)
-    for number in range(1, len(manifest["scenes"]) + 1):
-        shot = f"shot-{number:02d}"
+    # 第一、二镜从分镜原图取插画，其余画面由 React 组件绘制。
+    for shot in ("shot-01", "shot-02"):
         shutil.copyfile(shots[shot], PUBLIC / f"{shot}.png")
     shutil.copyfile(timeline.voice, PUBLIC / "voice.wav")
     text = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"

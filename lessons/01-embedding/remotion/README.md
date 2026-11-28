@@ -29,5 +29,22 @@ npm run render:full -- --browser-executable="/Applications/Google Chrome.app/Con
 从仓库根目录运行以下命令，可将定稿和七个平台的发布文案、封面打成一个压缩包。
 
 ```sh
-python3 -m zipfile -c dist/知识库实战学习-第01课-七平台发布包.zip dist/Knowly-第01课-文字如何变成向量-Remotion完整版.mp4 lessons/01-embedding/发布素材
+python3 - <<'PY'
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZIP_DEFLATED, ZipFile
+
+lesson = Path("lessons/01-embedding")
+video = Path("dist/Knowly-第01课-文字如何变成向量-Remotion完整版.mp4")
+bundle = Path("dist/知识库实战学习-第01课-七平台发布包.zip")
+with TemporaryDirectory(dir=bundle.parent) as tmp:
+    draft = Path(tmp) / bundle.name
+    with ZipFile(draft, "w", ZIP_DEFLATED) as archive:
+        archive.write(video, video.name)
+        for file in sorted((lesson / "发布素材").rglob("*")):
+            name = file.relative_to(lesson)
+            if file.is_file() and not any(part.startswith(".") for part in name.parts):
+                archive.write(file, name)
+    draft.replace(bundle)
+PY
 ```

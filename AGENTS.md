@@ -18,7 +18,7 @@
 | 预览第一课动画 | `npm --prefix lessons/01-embedding/remotion run studio` |
 | 重新导出全片 | `npm --prefix lessons/01-embedding/remotion run render:full` |
 | 导出第一课各平台封面 | `python3 lessons/01-embedding/封面设计/render.py` |
-| 验证第一课网页 | `npm --prefix lessons/01-embedding/web run test:sites` 和 `npm --prefix lessons/01-embedding/web run build` |
+| 验证第一课网页 | `npm --prefix lessons/01-embedding/web run build && npm --prefix lessons/01-embedding/web run test:sites` |
 
 动画改动按原声回看相关镜头，检查高亮时机、字幕与读屏时间。网页改动再用浏览器检查翻页、分镜选择和检索表格。[Remotion 环境与导出说明](lessons/01-embedding/remotion/README.md)
 
