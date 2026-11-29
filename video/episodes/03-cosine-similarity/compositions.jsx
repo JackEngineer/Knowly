@@ -7,6 +7,8 @@ import timeline from './assets/full-timeline.json';
 
 export function CosineCompositions() {
   return <Folder name="第03课-余弦相似度">
+    <Composition id="CosineGridLesson" component={AtlasLesson} defaultProps={{blackGrid: true}}
+      width={1080} height={1920} fps={timeline.fps} durationInFrames={timeline.durationFrames}/>
     <Composition id="CosineAtlasLesson" component={AtlasLesson}
       width={1080} height={1920} fps={timeline.fps} durationInFrames={timeline.durationFrames}/>
     <Composition id="CosineLesson" component={CosineLesson}
