@@ -134,9 +134,9 @@ npm --prefix video run render:composition -- SemanticKeywordQuizOneSample ../dis
 npm --prefix video run render:composition -- SemanticKeywordQuizTwoSample ../dist/Knowly-第05课-第10至11镜重渲染.mp4
 ```
 
-## 第五课《语义检索与关键词检索》完整审片
+## 第五课《语义检索与关键词检索》定稿
 
-审片为 1080 × 1920、24 fps，共 14 镜、4 分 16.917 秒。全片内嵌中文字幕并按镜头分章。Studio 合成为 `SemanticKeywordLesson`。[完整审片 v1](../dist/Knowly-第05课-语义检索与关键词检索-完整审片-v1.mp4) · [独立中文字幕](../lessons/05-semantic-vs-keyword-search/中文字幕.srt) · [分镜表](../lessons/05-semantic-vs-keyword-search/分镜/分镜表.md)
+主公通过的完整审片 v1 即定稿。全片 1080 × 1920、24 fps，共 14 镜、4 分 16.917 秒，内嵌中文字幕并按镜头分章。Studio 合成为 `SemanticKeywordLesson`。定稿 SHA-256 为 `fb34c23d301904217bc47dd62de801ef3c3242e74f179dab87afb7cf112a99d1`。[定稿 MP4](../dist/Knowly-第05课-语义检索与关键词检索-完整审片-v1.mp4) · [独立旁白音轨](episodes/05-semantic-vs-keyword-search/assets/lesson-liufei.m4a) · [独立中文字幕](../lessons/05-semantic-vs-keyword-search/中文字幕.srt) · [分镜表](../lessons/05-semantic-vs-keyword-search/分镜/分镜表.md)
 
 两段样片的画面和内嵌字幕直接拷贝原 H.264 视频流。配音取自同一份样片 MP4，按 48 kHz 样本对齐后与其余十镜的刘飞 2.0 旁白合成一条 AAC 音轨。两次倒计时各占连续 96 帧，课后题另留 3 秒。[全片时间线](episodes/05-semantic-vs-keyword-search/assets/full-timing.json)
 
@@ -152,4 +152,13 @@ npm --prefix video run render:composition -- SemanticKeywordQuizTwoSample ../dis
 ```sh
 node video/episodes/05-semantic-vs-keyword-search/prepare-full.mjs video/episodes/05-semantic-vs-keyword-search/assets/full-voice/source/manifest.json
 node video/episodes/05-semantic-vs-keyword-search/render-full.mjs dist/Knowly-第05课-语义检索与关键词检索-完整重渲染.mp4
+```
+
+### 七平台发布包
+
+本地审阅包共 28 个文件，含定稿、8 张平台封面、15 份文案、发布清单和 3 张审阅参考图。包内 MP4 与定稿逐字节一致。ZIP 的 SHA-256 为 `41baf582ca362651b59f40ee6b433104ff40561a5c89c3ca34f23bd478aa3e55`。[七平台发布包](../dist/知识库实战学习-第05课-七平台发布包.zip) · [发布清单](../lessons/05-semantic-vs-keyword-search/发布素材/发布清单.md)
+
+```sh
+python3 -B lessons/05-semantic-vs-keyword-search/封面设计/render.py
+python3 -B lessons/05-semantic-vs-keyword-search/package-release.py
 ```
