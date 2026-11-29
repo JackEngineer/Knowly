@@ -16,7 +16,7 @@ const timeline = buildTimeline(voiceTiming, sample);
 const {shots, fps, durationInFrames} = timeline;
 const sampleVideo = join(dist, 'Knowly-第04课-Embedding模型-第07至08镜带声样片-v2.mp4');
 const [destination, ...options] = process.argv.slice(2);
-const output = resolve(destination ?? join(dist, 'Knowly-第04课-Embedding模型-完整审片-v1.mp4'));
+const output = resolve(destination ?? join(dist, 'Knowly-第04课-Embedding模型-完整重渲染.mp4'));
 const temp = mkdtempSync(join(dirname(output), '.lesson04-'));
 const stage = name => join(temp, name);
 const run = (program, args) => execFileSync(program, args, {cwd: video, stdio: 'inherit'});

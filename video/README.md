@@ -87,7 +87,9 @@ PY
 
 ## 第四课《Embedding 模型》
 
-**[完整审片 v1（3 分 58 秒）](../dist/Knowly-第04课-Embedding模型-完整审片-v1.mp4)** 包含 16 镜、刘飞 2.0 配音和画面内中文字幕。MP4 可按镜头章节跳转。Studio 合成为 `EmbeddingModelLesson`。[独立中文字幕](../lessons/04-embedding-models/中文字幕.srt) · [口播稿](../lessons/04-embedding-models/口播稿.txt) · [逐镜时间与分镜](../lessons/04-embedding-models/分镜/分镜表.md)
+**第 4 课定稿为刘飞 2.0 配音版，3 分 58.375 秒。** 原审片文件即定稿，发布包内命名为 `Knowly-第04课-Embedding模型-刘飞配音版.mp4`。全片含 16 个镜头章节和画面内中文字幕。Studio 合成为 `EmbeddingModelLesson`。[定稿 MP4](../dist/Knowly-第04课-Embedding模型-完整审片-v1.mp4) · [独立配音](episodes/04-embedding-models/assets/lesson-liufei.m4a) · [独立中文字幕](../lessons/04-embedding-models/中文字幕.srt) · [口播稿](../lessons/04-embedding-models/口播稿.txt) · [逐镜时间与分镜](../lessons/04-embedding-models/分镜/分镜表.md)
+
+[七平台发布包](../dist/知识库实战学习-第04课-七平台发布包.zip)包含定稿、8 张封面、15 份文案、发布清单和 3 张审阅参考图。可从仓库根目录用 `python3 lessons/04-embedding-models/封面设计/render.py` 重绘封面，用 `python3 lessons/04-embedding-models/package-release.py` 重建并逐项核对压缩包。[各平台发布清单](../lessons/04-embedding-models/发布素材/发布清单.md)
 
 全片直接读取下方的第 07–08 镜 v2。01:38.167 至 01:42.167 在题目右侧叠加无声倒计时，4、3、2、1 各占 24 帧。第 15 镜问完后留 3 秒思考。其余镜头从[逐镜录音和词级时标](episodes/04-embedding-models/assets/full-voice/)读取声音、字幕及动画提示。用下列命令另导一份审片，导出脚本也会按同一时间线生成独立字幕。
 
