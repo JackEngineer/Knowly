@@ -1,5 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Easing, Html5Audio, interpolate, useCurrentFrame} from 'remotion';
+import {DepthGrid} from '../../03-cosine-similarity/edition2/DepthGrid';
 import timing from '../assets/sample.json';
 import voice from '../assets/sample.m4a';
 
@@ -168,8 +169,9 @@ export default function BudgetSample() {
   const second = frame >= timing.shot10Start;
   const caption = timing.captions.find(({start, end}) => frame >= start && frame < end);
   return <AbsoluteFill style={{fontFamily: sans, color: ink, fontVariantNumeric:'tabular-nums',
-    background: 'linear-gradient(155deg,#192722,#101e19)'}}>
+    background: '#141a19'}}>
     <Html5Audio src={voice}/>
+    <DepthGrid frame={frame} fps={timing.fps} opacity={0.48}/>
     <div style={{...at(46, 45, 978, 1543), background: paper, borderRadius: 13,
       boxShadow: '5px 9px 0 #0d1712', border:'2px solid #dfdcca'}}/>
     <div style={{...at(90, 80), fontFamily:'Georgia, serif', fontWeight: 700, fontSize: 55}}>Knowly</div>

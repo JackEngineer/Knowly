@@ -171,7 +171,9 @@ python3 -B lessons/05-semantic-vs-keyword-search/package-release.py
 
 ## 第六课《Token 与上下文窗口》第 09–10 镜带声样片
 
-[播放带声样片](../dist/Knowly-第06课-Token与上下文窗口-第09至10镜带声样片.mp4) · [独立中文字幕](episodes/06-tokens-and-context-window/assets/sample.srt) · [两镜分镜表](../lessons/06-tokens-and-context-window/分镜/分镜表.md)
+[播放带声样片 v2](../dist/Knowly-第06课-Token与上下文窗口-第09至10镜带声样片-v2.mp4) · [独立中文字幕](episodes/06-tokens-and-context-window/assets/sample.srt) · [两镜分镜表](../lessons/06-tokens-and-context-window/分镜/分镜表.md)
+
+v2 的纸色课件外侧沿用第 4、5 课的黑色透视网格。网格在两镜之间连续运动，旁白直接复制自首版样片的 AAC 音轨。
 
 两镜使用同一条 100 Token 刻度和刘飞 2.0 旁白。第 09 镜用绿色括线标出基础输入 37 到输入预算 75 之间的位置，整份输入还可增加 38。第 10 镜把三段资料全放进去，整份输入变为 82。右端的两条括线都指向 100，分别从 82 和 75 起算，可以对照实际能留给回答的 18 和原先想留的 25。
 
