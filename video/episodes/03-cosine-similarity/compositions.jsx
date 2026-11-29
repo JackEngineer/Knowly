@@ -2,11 +2,13 @@ import React from 'react';
 import {Composition, Folder} from 'remotion';
 import {CosineCalculationSample, sampleDuration, sampleFps} from './scenes/CalculationSample';
 import {CosineLesson} from './scenes/FullLesson';
-import {AtlasLesson} from './edition2/AtlasLesson';
+import {AtlasLesson, DepthLesson} from './edition2/AtlasLesson';
 import timeline from './assets/full-timeline.json';
 
 export function CosineCompositions() {
   return <Folder name="第03课-余弦相似度">
+    <Composition id="CosineDepthLesson" component={DepthLesson}
+      width={1080} height={1920} fps={timeline.fps} durationInFrames={timeline.durationFrames}/>
     <Composition id="CosineGridLesson" component={AtlasLesson} defaultProps={{blackGrid: true}}
       width={1080} height={1920} fps={timeline.fps} durationInFrames={timeline.durationFrames}/>
     <Composition id="CosineAtlasLesson" component={AtlasLesson}

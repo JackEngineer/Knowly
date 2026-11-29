@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import timeline from '../assets/full-timeline.json';
+import {DepthGrid} from './DepthGrid';
 
 const ink = '#143e39';
 const paper = '#f8f2e6';
@@ -32,7 +33,7 @@ function SpokenCaption({text, cue, frame}) {
   return <>{text.slice(0, start)}<span style={{color: brass}}>{term}</span>{text.slice(start + term.length)}</>;
 }
 
-export function AtlasFrame({number, label, title, headingOpacity = 1, sceneFrame, captions, children, blackGrid = false}) {
+export function AtlasFrame({number, label, title, headingOpacity = 1, sceneFrame, captions, children, background = 'green'}) {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const shot = timeline.shots[Number(number) - 1];
@@ -40,9 +41,12 @@ export function AtlasFrame({number, label, title, headingOpacity = 1, sceneFrame
   const caption = captions.find(c => frame >= Math.round(c.start * fps) && frame < Math.round(c.end * fps));
   const cue = caption && timeline.captions.find(c => globalFrame >= c.startFrame && globalFrame < c.endFrame);
   const step = Math.min(1, sceneFrame / 16);
-  const band = blackGrid ? gridBand : greenBand;
+  const depth = background === 'depth';
+  const blackGrid = background !== 'green';
+  const band = depth ? {backgroundColor:'#090909'} : (blackGrid ? gridBand : greenBand);
   return <AbsoluteFill style={{backgroundColor: paper, color: ink, fontFamily: face}}>
     <header style={{position: 'absolute', inset: '0 0 auto', height: 350, ...band, color: paper}}>
+      {depth && <DepthGrid frame={globalFrame} fps={fps} height={350} placement="top"/>}
       <div style={{position:'absolute', left:80, right:80, top:43, display:'flex', justifyContent:'space-between', alignItems:'baseline'}}>
         <strong style={{font: `bold 49px ${serif}`, letterSpacing:-2}}>Knowly</strong>
         <span style={{fontSize:29, color:blackGrid ? '#e4e3df' : '#e7e8d7'}}>知识库实战学习　/　第 03 课</span>
@@ -55,6 +59,7 @@ export function AtlasFrame({number, label, title, headingOpacity = 1, sceneFrame
     </header>
     {children}
     <footer style={{position:'absolute', left:0, right:0, bottom:0, height:295, ...band, color:paper}}>
+      {depth && <DepthGrid frame={globalFrame} fps={fps} height={295} placement="bottom"/>}
       <div style={{position:'absolute', left:82, right:82, top:35, minHeight:148, display:'grid',
         placeItems:'center', textAlign:'center', fontSize:48, lineHeight:1.43, fontWeight:520, textWrap:'balance'}}>
         {caption && <span><SpokenCaption text={caption.text} cue={cue} frame={globalFrame}/></span>}
@@ -71,5 +76,9 @@ export function AtlasFrame({number, label, title, headingOpacity = 1, sceneFrame
 }
 
 export function GridFrame(props) {
-  return <AtlasFrame {...props} blackGrid/>;
+  return <AtlasFrame {...props} background="grid"/>;
+}
+
+export function DepthFrame(props) {
+  return <AtlasFrame {...props} background="depth"/>;
 }

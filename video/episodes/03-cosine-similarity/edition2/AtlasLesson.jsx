@@ -1,6 +1,6 @@
 import React from 'react';
 import {CosineLesson} from '../scenes/FullLesson';
-import {AtlasFrame, GridFrame} from './AtlasFrame';
+import {AtlasFrame, DepthFrame, GridFrame} from './AtlasFrame';
 import {ArchiveOpening} from './ArchiveOpening';
 import {AngleDial} from './AngleDial';
 import {GeometryLab, UnitLab} from './GeometryLab';
@@ -16,4 +16,8 @@ const views = {
 
 export function AtlasLesson({blackGrid = false}) {
   return <CosineLesson Frame={blackGrid ? GridFrame : AtlasFrame} views={views}/>;
+}
+
+export function DepthLesson() {
+  return <CosineLesson Frame={DepthFrame} views={views}/>;
 }
