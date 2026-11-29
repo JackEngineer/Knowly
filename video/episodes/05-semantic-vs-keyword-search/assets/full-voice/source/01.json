@@ -1,0 +1,204 @@
+[
+  {
+    "text": "大家好，我是吗喽小李。",
+    "words": [
+      {
+        "word": "大",
+        "startTime": 0,
+        "endTime": 0.125,
+        "confidence": 0.8338408
+      },
+      {
+        "word": "家",
+        "startTime": 0.125,
+        "endTime": 0.215,
+        "confidence": 0.9593581
+      },
+      {
+        "word": "好，",
+        "startTime": 0.215,
+        "endTime": 0.415,
+        "confidence": 0.9597231
+      },
+      {
+        "word": "我",
+        "startTime": 0.485,
+        "endTime": 0.645,
+        "confidence": 0.9565094
+      },
+      {
+        "word": "是",
+        "startTime": 0.645,
+        "endTime": 0.825,
+        "confidence": 0.9684291
+      },
+      {
+        "word": "吗",
+        "startTime": 0.825,
+        "endTime": 1.005,
+        "confidence": 0.7879638
+      },
+      {
+        "word": "喽",
+        "startTime": 1.005,
+        "endTime": 1.125,
+        "confidence": 0.8013279
+      },
+      {
+        "word": "小",
+        "startTime": 1.125,
+        "endTime": 1.295,
+        "confidence": 0.94519204
+      },
+      {
+        "word": "李。",
+        "startTime": 1.295,
+        "endTime": 1.475,
+        "confidence": 0.94215083
+      }
+    ]
+  },
+  {
+    "text": "今天是《知识库实战学习》第五课《语义检索与关键词检索》。",
+    "words": [
+      {
+        "word": "今",
+        "startTime": 1.7800417,
+        "endTime": 1.8550417,
+        "confidence": 0.51801217
+      },
+      {
+        "word": "天",
+        "startTime": 1.8550417,
+        "endTime": 1.9150417,
+        "confidence": 0.24484201
+      },
+      {
+        "word": "是《",
+        "startTime": 1.9150417,
+        "endTime": 1.9450417,
+        "confidence": 0.25907123
+      },
+      {
+        "word": "知",
+        "startTime": 2.1250417,
+        "endTime": 2.2450416,
+        "confidence": 0.87397224
+      },
+      {
+        "word": "识",
+        "startTime": 2.2450416,
+        "endTime": 2.3450418,
+        "confidence": 0.83153087
+      },
+      {
+        "word": "库",
+        "startTime": 2.3450418,
+        "endTime": 2.5450416,
+        "confidence": 0.8949037
+      },
+      {
+        "word": "实",
+        "startTime": 2.5450416,
+        "endTime": 2.7350416,
+        "confidence": 0.8272879
+      },
+      {
+        "word": "战",
+        "startTime": 2.7350416,
+        "endTime": 2.8850417,
+        "confidence": 0.87053764
+      },
+      {
+        "word": "学",
+        "startTime": 2.8850417,
+        "endTime": 3.0250416,
+        "confidence": 0.81400573
+      },
+      {
+        "word": "习》",
+        "startTime": 3.0250416,
+        "endTime": 3.0550418,
+        "confidence": 0.18280451
+      },
+      {
+        "word": "第",
+        "startTime": 3.2650418,
+        "endTime": 3.3650417,
+        "confidence": 0.88108796
+      },
+      {
+        "word": "五",
+        "startTime": 3.3650417,
+        "endTime": 3.5450416,
+        "confidence": 0.9062951
+      },
+      {
+        "word": "课《",
+        "startTime": 3.6650417,
+        "endTime": 3.6950417,
+        "confidence": 0.2546397
+      },
+      {
+        "word": "语",
+        "startTime": 3.9050417,
+        "endTime": 4.085042,
+        "confidence": 0.85315734
+      },
+      {
+        "word": "义",
+        "startTime": 4.085042,
+        "endTime": 4.295042,
+        "confidence": 0.89099884
+      },
+      {
+        "word": "检",
+        "startTime": 4.295042,
+        "endTime": 4.5050416,
+        "confidence": 0.8529026
+      },
+      {
+        "word": "索",
+        "startTime": 4.5050416,
+        "endTime": 4.8150415,
+        "confidence": 0.88980085
+      },
+      {
+        "word": "与",
+        "startTime": 4.8150415,
+        "endTime": 4.995042,
+        "confidence": 0.91003245
+      },
+      {
+        "word": "关",
+        "startTime": 4.995042,
+        "endTime": 5.205042,
+        "confidence": 0.9716039
+      },
+      {
+        "word": "键",
+        "startTime": 5.205042,
+        "endTime": 5.3950415,
+        "confidence": 0.9494038
+      },
+      {
+        "word": "词",
+        "startTime": 5.3950415,
+        "endTime": 5.585042,
+        "confidence": 0.9378096
+      },
+      {
+        "word": "检",
+        "startTime": 5.585042,
+        "endTime": 5.7250414,
+        "confidence": 0.7840639
+      },
+      {
+        "word": "索》。",
+        "startTime": 5.7250414,
+        "endTime": 5.7550416,
+        "confidence": 0.21848126
+      }
+    ]
+  }
+]

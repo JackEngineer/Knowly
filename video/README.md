@@ -133,3 +133,23 @@ node video/episodes/05-semantic-vs-keyword-search/prepare-samples.mjs video/epis
 npm --prefix video run render:composition -- SemanticKeywordQuizOneSample ../dist/Knowly-第05课-第07至08镜重渲染.mp4
 npm --prefix video run render:composition -- SemanticKeywordQuizTwoSample ../dist/Knowly-第05课-第10至11镜重渲染.mp4
 ```
+
+## 第五课《语义检索与关键词检索》完整审片
+
+审片为 1080 × 1920、24 fps，共 14 镜、4 分 16.917 秒。全片内嵌中文字幕并按镜头分章。Studio 合成为 `SemanticKeywordLesson`。[完整审片 v1](../dist/Knowly-第05课-语义检索与关键词检索-完整审片-v1.mp4) · [独立中文字幕](../lessons/05-semantic-vs-keyword-search/中文字幕.srt) · [分镜表](../lessons/05-semantic-vs-keyword-search/分镜/分镜表.md)
+
+两段样片的画面和内嵌字幕直接拷贝原 H.264 视频流。配音取自同一份样片 MP4，按 48 kHz 样本对齐后与其余十镜的刘飞 2.0 旁白合成一条 AAC 音轨。两次倒计时各占连续 96 帧，课后题另留 3 秒。[全片时间线](episodes/05-semantic-vs-keyword-search/assets/full-timing.json)
+
+验收完整 MP4 时，两段样片的 1,938 个视频包与各自原片逐包一致，时间戳仅整体平移。每段配音各抽五处对齐检查，均无采样偏移。全片 121 条独立字幕中的 42 条样片字幕按相同帧数平移。
+
+| 样片所在镜头 | 全片中的原样片区间 | 全片中的 4 秒作答区间 | 字幕与名次揭晓 |
+| --- | --- | --- | --- |
+| 07–08 · 没网怎么办 | 01:45.500–02:18.167 | 01:51.958–01:55.958 | A 01:56.708、C 02:03.958、B 第五 02:06.667 |
+| 10–11 · 报错码 4120 | 02:39.083–03:27.167 | 03:05.958–03:09.958 | 关键词 E 03:11.292、向量 D 03:16.708、向量 E 03:17.792 |
+
+从仓库根目录重建十段旁白的帧级音轨、时轴和独立 SRT，再导出一份新的审片。导出脚本按时间线渲染其余画面，将已通过的两段样片按原帧序拼入全片。[逐镜音轨与词级时标清单](episodes/05-semantic-vs-keyword-search/assets/full-voice/source/manifest.json)
+
+```sh
+node video/episodes/05-semantic-vs-keyword-search/prepare-full.mjs video/episodes/05-semantic-vs-keyword-search/assets/full-voice/source/manifest.json
+node video/episodes/05-semantic-vs-keyword-search/render-full.mjs dist/Knowly-第05课-语义检索与关键词检索-完整重渲染.mp4
+```

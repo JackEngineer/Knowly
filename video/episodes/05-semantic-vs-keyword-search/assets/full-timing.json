@@ -1,0 +1,1018 @@
+{
+  "fps": 24,
+  "durationInFrames": 6166,
+  "shots": [
+    {
+      "shot": 1,
+      "from": 0,
+      "durationInFrames": 156,
+      "cues": {
+        "title": 94
+      },
+      "title": "片名"
+    },
+    {
+      "shot": 2,
+      "from": 156,
+      "durationInFrames": 405,
+      "cues": {
+        "query": 167,
+        "queryTerm": 308,
+        "source": 235,
+        "sourceTerm": 331,
+        "question": 352
+      },
+      "title": "没网，还是离线？"
+    },
+    {
+      "shot": 3,
+      "from": 561,
+      "durationInFrames": 607,
+      "cues": {
+        "a": 167,
+        "download": 237,
+        "b": 271,
+        "network": 364,
+        "c": 410,
+        "tag": 461,
+        "errors": 547
+      },
+      "title": "同一批资料"
+    },
+    {
+      "shot": 4,
+      "from": 1168,
+      "durationInFrames": 342,
+      "cues": {
+        "terms": 104,
+        "matchOne": 200,
+        "matchTwo": 243,
+        "zero": 267
+      },
+      "title": "按分出来的词匹配"
+    },
+    {
+      "shot": 5,
+      "from": 1510,
+      "durationInFrames": 463,
+      "cues": {
+        "no": 67,
+        "net": 90,
+        "how": 100,
+        "source": 142,
+        "joined": 241,
+        "compare": 275,
+        "noMatch": 429
+      },
+      "title": "同一个字，分成了不同的词"
+    },
+    {
+      "shot": 6,
+      "from": 1973,
+      "durationInFrames": 559,
+      "cues": {
+        "input": 111,
+        "model": 166,
+        "vectors": 191,
+        "cosine": 248,
+        "closer": 294,
+        "semantic": 468
+      },
+      "title": "用一套向量比方向"
+    },
+    {
+      "shot": 7,
+      "from": 2532,
+      "durationInFrames": 251,
+      "cues": {},
+      "title": "第一次猜题"
+    },
+    {
+      "shot": 8,
+      "from": 2783,
+      "durationInFrames": 533,
+      "cues": {
+        "a": 18,
+        "offlineSource": 28,
+        "c": 192,
+        "b": 238,
+        "fifth": 257,
+        "limit": 300,
+        "condition": 383,
+        "version": 504
+      },
+      "title": "第一名和第五名"
+    },
+    {
+      "shot": 9,
+      "from": 3316,
+      "durationInFrames": 502,
+      "cues": {
+        "exactQuery": 84,
+        "keywordMatches": 136,
+        "vectorFirst": 229,
+        "vectorFifth": 255,
+        "synonym": 396,
+        "synonymSource": 439,
+        "synonymLookup": 473
+      },
+      "title": "改搜原词「离线」"
+    },
+    {
+      "shot": 10,
+      "from": 3818,
+      "durationInFrames": 741,
+      "cues": {
+        "d": 72,
+        "e": 206,
+        "query": 385,
+        "question": 571
+      },
+      "title": "第二次猜题"
+    },
+    {
+      "shot": 11,
+      "from": 4559,
+      "durationInFrames": 413,
+      "cues": {
+        "keywordE": 32,
+        "codeE": 66,
+        "vectorD": 162,
+        "vectorE": 188,
+        "retry": 259,
+        "login": 374
+      },
+      "title": "编号要对得上"
+    },
+    {
+      "shot": 12,
+      "from": 4972,
+      "durationInFrames": 549,
+      "cues": {
+        "oral": 76,
+        "exact": 162,
+        "target": 253,
+        "limit": 343,
+        "check": 363
+      },
+      "title": "用自己的问题自测"
+    },
+    {
+      "shot": 13,
+      "from": 5521,
+      "durationInFrames": 409,
+      "cues": {
+        "query": 67,
+        "notebook": 145,
+        "exercise": 164
+      },
+      "title": "课后题"
+    },
+    {
+      "shot": 14,
+      "from": 5930,
+      "durationInFrames": 236,
+      "cues": {
+        "stack": 68,
+        "model": 127,
+        "next": 165
+      },
+      "title": "下一课"
+    }
+  ],
+  "segments": [
+    {
+      "id": "01",
+      "kind": "shot",
+      "from": 0,
+      "durationInFrames": 156
+    },
+    {
+      "id": "02",
+      "kind": "shot",
+      "from": 156,
+      "durationInFrames": 405
+    },
+    {
+      "id": "03",
+      "kind": "shot",
+      "from": 561,
+      "durationInFrames": 607
+    },
+    {
+      "id": "04",
+      "kind": "shot",
+      "from": 1168,
+      "durationInFrames": 342
+    },
+    {
+      "id": "05",
+      "kind": "shot",
+      "from": 1510,
+      "durationInFrames": 463
+    },
+    {
+      "id": "06",
+      "kind": "shot",
+      "from": 1973,
+      "durationInFrames": 559
+    },
+    {
+      "id": "07-08",
+      "kind": "sample",
+      "from": 2532,
+      "durationInFrames": 784,
+      "pauseStart": 2687,
+      "revealStart": 2783
+    },
+    {
+      "id": "09",
+      "kind": "shot",
+      "from": 3316,
+      "durationInFrames": 502
+    },
+    {
+      "id": "10-11",
+      "kind": "sample",
+      "from": 3818,
+      "durationInFrames": 1154,
+      "pauseStart": 4463,
+      "revealStart": 4559
+    },
+    {
+      "id": "12",
+      "kind": "shot",
+      "from": 4972,
+      "durationInFrames": 549
+    },
+    {
+      "id": "13",
+      "kind": "shot",
+      "from": 5521,
+      "durationInFrames": 409
+    },
+    {
+      "id": "14",
+      "kind": "shot",
+      "from": 5930,
+      "durationInFrames": 236
+    }
+  ],
+  "captions": [
+    {
+      "startFrame": 0,
+      "endFrame": 43,
+      "text": "大家好，我是吗喽小李。"
+    },
+    {
+      "startFrame": 43,
+      "endFrame": 94,
+      "text": "今天是《知识库实战学习》第五课"
+    },
+    {
+      "startFrame": 94,
+      "endFrame": 156,
+      "text": "《语义检索与关键词检索》。"
+    },
+    {
+      "startFrame": 162,
+      "endFrame": 221,
+      "text": "假如你把一个笔记应用的帮助文档"
+    },
+    {
+      "startFrame": 221,
+      "endFrame": 250,
+      "text": "放进了知识库。"
+    },
+    {
+      "startFrame": 250,
+      "endFrame": 305,
+      "text": "有人出门没信号，打开搜索框，"
+    },
+    {
+      "startFrame": 305,
+      "endFrame": 349,
+      "text": "打了一句：“没网怎么办？”"
+    },
+    {
+      "startFrame": 349,
+      "endFrame": 391,
+      "text": "你记得帮助文档里写过："
+    },
+    {
+      "startFrame": 391,
+      "endFrame": 454,
+      "text": "“离线时可以查看已下载的笔记。”"
+    },
+    {
+      "startFrame": 454,
+      "endFrame": 508,
+      "text": "一个说“没网”，一个说“离线”。"
+    },
+    {
+      "startFrame": 508,
+      "endFrame": 561,
+      "text": "这个人能搜到那段说明吗？"
+    },
+    {
+      "startFrame": 561,
+      "endFrame": 633,
+      "text": "我们把同一句话交给两种搜索试试。"
+    },
+    {
+      "startFrame": 633,
+      "endFrame": 675,
+      "text": "库里有五段资料。"
+    },
+    {
+      "startFrame": 675,
+      "endFrame": 728,
+      "text": "先看跟笔记有关的三段。"
+    },
+    {
+      "startFrame": 728,
+      "endFrame": 767,
+      "text": "A 是旧版说明："
+    },
+    {
+      "startFrame": 767,
+      "endFrame": 832,
+      "text": "“离线时可以查看已下载的笔记。”"
+    },
+    {
+      "startFrame": 832,
+      "endFrame": 871,
+      "text": "B 是新版说明："
+    },
+    {
+      "startFrame": 871,
+      "endFrame": 925,
+      "text": "“离线时只能看到笔记标题，"
+    },
+    {
+      "startFrame": 925,
+      "endFrame": 971,
+      "text": "打开正文需要联网。”"
+    },
+    {
+      "startFrame": 971,
+      "endFrame": 1008,
+      "text": "C 讲的是标签："
+    },
+    {
+      "startFrame": 1008,
+      "endFrame": 1084,
+      "text": "“给笔记添加标签，可以按主题整理。”"
+    },
+    {
+      "startFrame": 1084,
+      "endFrame": 1141,
+      "text": "剩下两段是同步报错说明，"
+    },
+    {
+      "startFrame": 1141,
+      "endFrame": 1168,
+      "text": "待会儿会用到。"
+    },
+    {
+      "startFrame": 1171,
+      "endFrame": 1209,
+      "text": "先用关键词检索。"
+    },
+    {
+      "startFrame": 1209,
+      "endFrame": 1240,
+      "text": "这次的规则很简单。"
+    },
+    {
+      "startFrame": 1240,
+      "endFrame": 1302,
+      "text": "它把问句和原文都拆成词，"
+    },
+    {
+      "startFrame": 1302,
+      "endFrame": 1360,
+      "text": "再拿拆出来的原词去匹配。"
+    },
+    {
+      "startFrame": 1360,
+      "endFrame": 1396,
+      "text": "两边每对上一个词，"
+    },
+    {
+      "startFrame": 1396,
+      "endFrame": 1435,
+      "text": "这段原文就得一分。"
+    },
+    {
+      "startFrame": 1435,
+      "endFrame": 1463,
+      "text": "一个词都没对上，"
+    },
+    {
+      "startFrame": 1463,
+      "endFrame": 1510,
+      "text": "这段就不会出现在结果里。"
+    },
+    {
+      "startFrame": 1513,
+      "endFrame": 1577,
+      "text": "“没网怎么办？”拆出来是"
+    },
+    {
+      "startFrame": 1577,
+      "endFrame": 1636,
+      "text": "“没”、“网”和“怎么办”。"
+    },
+    {
+      "startFrame": 1636,
+      "endFrame": 1706,
+      "text": "你可能在 B 的末尾看到了一个“网”字。"
+    },
+    {
+      "startFrame": 1706,
+      "endFrame": 1751,
+      "text": "仔细看，分词时，"
+    },
+    {
+      "startFrame": 1751,
+      "endFrame": 1785,
+      "text": "“联网”是一个词，"
+    },
+    {
+      "startFrame": 1785,
+      "endFrame": 1832,
+      "text": "和单独的“网”对不上。"
+    },
+    {
+      "startFrame": 1832,
+      "endFrame": 1915,
+      "text": "这三个查询词在五段资料里都没匹配上。"
+    },
+    {
+      "startFrame": 1915,
+      "endFrame": 1973,
+      "text": "关键词这边，结果是空的。"
+    },
+    {
+      "startFrame": 1978,
+      "endFrame": 2026,
+      "text": "接着用语义检索。"
+    },
+    {
+      "startFrame": 2026,
+      "endFrame": 2084,
+      "text": "这次我们用的是前几课的向量找法。"
+    },
+    {
+      "startFrame": 2084,
+      "endFrame": 2131,
+      "text": "把完整的问句和每段原文"
+    },
+    {
+      "startFrame": 2131,
+      "endFrame": 2201,
+      "text": "交给同一个模型，各算出一支箭头。"
+    },
+    {
+      "startFrame": 2201,
+      "endFrame": 2267,
+      "text": "再用第三课的余弦相似度比较方向。"
+    },
+    {
+      "startFrame": 2267,
+      "endFrame": 2295,
+      "text": "方向越接近，"
+    },
+    {
+      "startFrame": 2295,
+      "endFrame": 2346,
+      "text": "这段原文就排得越靠前。"
+    },
+    {
+      "startFrame": 2346,
+      "endFrame": 2383,
+      "text": "模型在训练时学到了一些"
+    },
+    {
+      "startFrame": 2383,
+      "endFrame": 2421,
+      "text": "不同说法之间的联系，"
+    },
+    {
+      "startFrame": 2421,
+      "endFrame": 2466,
+      "text": "所以两句话用词不一样，"
+    },
+    {
+      "startFrame": 2466,
+      "endFrame": 2532,
+      "text": "算出来的箭头也可能指向相近的方向。"
+    },
+    {
+      "startFrame": 2532,
+      "endFrame": 2572,
+      "text": "还是“没网怎么办？”，"
+    },
+    {
+      "startFrame": 2572,
+      "endFrame": 2616,
+      "text": "你猜这次排第一的是哪段？"
+    },
+    {
+      "startFrame": 2616,
+      "endFrame": 2651,
+      "text": "想想哪段能告诉你，"
+    },
+    {
+      "startFrame": 2651,
+      "endFrame": 2783,
+      "text": "没网的时候还能做什么。"
+    },
+    {
+      "startFrame": 2786,
+      "endFrame": 2801,
+      "text": "第一名是"
+    },
+    {
+      "startFrame": 2801,
+      "endFrame": 2811,
+      "text": "第一名是 A："
+    },
+    {
+      "startFrame": 2811,
+      "endFrame": 2881,
+      "text": "“离线时可以查看已下载的笔记。”"
+    },
+    {
+      "startFrame": 2881,
+      "endFrame": 2928,
+      "text": "换了个说法，还是搜到了。"
+    },
+    {
+      "startFrame": 2928,
+      "endFrame": 2975,
+      "text": "不过，第二名是讲标签的"
+    },
+    {
+      "startFrame": 2975,
+      "endFrame": 2989,
+      "text": "不过，第二名是讲标签的 C，"
+    },
+    {
+      "startFrame": 2989,
+      "endFrame": 3021,
+      "text": "另一段离线说明"
+    },
+    {
+      "startFrame": 3021,
+      "endFrame": 3040,
+      "text": "另一段离线说明 B 排到了"
+    },
+    {
+      "startFrame": 3040,
+      "endFrame": 3063,
+      "text": "另一段离线说明 B 排到了第五。"
+    },
+    {
+      "startFrame": 3063,
+      "endFrame": 3117,
+      "text": "如果你的页面只显示前两条，"
+    },
+    {
+      "startFrame": 3117,
+      "endFrame": 3166,
+      "text": "用新版的人就看不到那段写着"
+    },
+    {
+      "startFrame": 3166,
+      "endFrame": 3220,
+      "text": "“打开正文需要联网”的说明了。"
+    },
+    {
+      "startFrame": 3220,
+      "endFrame": 3260,
+      "text": "所以搜到了相关内容，"
+    },
+    {
+      "startFrame": 3260,
+      "endFrame": 3316,
+      "text": "还要看它讲的是哪个版本。"
+    },
+    {
+      "startFrame": 3320,
+      "endFrame": 3360,
+      "text": "我们再试一个小改动。"
+    },
+    {
+      "startFrame": 3360,
+      "endFrame": 3424,
+      "text": "直接输入文档里的词，“离线”。"
+    },
+    {
+      "startFrame": 3424,
+      "endFrame": 3473,
+      "text": "关键词这次找到了 A 和 B，"
+    },
+    {
+      "startFrame": 3473,
+      "endFrame": 3508,
+      "text": "两段都有这个词。"
+    },
+    {
+      "startFrame": 3508,
+      "endFrame": 3554,
+      "text": "向量检索的首位还是 A，"
+    },
+    {
+      "startFrame": 3554,
+      "endFrame": 3590,
+      "text": "B 仍排第五。"
+    },
+    {
+      "startFrame": 3590,
+      "endFrame": 3671,
+      "text": "如果用户常说“没网”，文档常写“离线”，"
+    },
+    {
+      "startFrame": 3671,
+      "endFrame": 3745,
+      "text": "关键词搜索也可以加一条同义词规则。"
+    },
+    {
+      "startFrame": 3745,
+      "endFrame": 3769,
+      "text": "下次搜“没网”，"
+    },
+    {
+      "startFrame": 3769,
+      "endFrame": 3818,
+      "text": "就同时拿“离线”去找。"
+    },
+    {
+      "startFrame": 3820,
+      "endFrame": 3890,
+      "text": "再来看刚才那两段报错说明。"
+    },
+    {
+      "startFrame": 3890,
+      "endFrame": 3907,
+      "text": "D 写的是："
+    },
+    {
+      "startFrame": 3907,
+      "endFrame": 3986,
+      "text": "“同步错误四一零二表示连接超时，"
+    },
+    {
+      "startFrame": 3986,
+      "endFrame": 4024,
+      "text": "请稍后重试。”"
+    },
+    {
+      "startFrame": 4024,
+      "endFrame": 4045,
+      "text": "E 写的是："
+    },
+    {
+      "startFrame": 4045,
+      "endFrame": 4123,
+      "text": "“同步错误四一二零表示登录失效，"
+    },
+    {
+      "startFrame": 4123,
+      "endFrame": 4162,
+      "text": "请重新登录。”"
+    },
+    {
+      "startFrame": 4162,
+      "endFrame": 4232,
+      "text": "假设屏幕上弹出的是四一二零，"
+    },
+    {
+      "startFrame": 4232,
+      "endFrame": 4302,
+      "text": "你把这串数字原样输进搜索框。"
+    },
+    {
+      "startFrame": 4302,
+      "endFrame": 4358,
+      "text": "两段开头都在说同步错误，"
+    },
+    {
+      "startFrame": 4358,
+      "endFrame": 4389,
+      "text": "数字也很像。"
+    },
+    {
+      "startFrame": 4389,
+      "endFrame": 4559,
+      "text": "你猜，两种搜索会先给你同一条吗？"
+    },
+    {
+      "startFrame": 4559,
+      "endFrame": 4591,
+      "text": "关键词只找到"
+    },
+    {
+      "startFrame": 4591,
+      "endFrame": 4611,
+      "text": "关键词只找到 E。"
+    },
+    {
+      "startFrame": 4611,
+      "endFrame": 4625,
+      "text": "看编号，"
+    },
+    {
+      "startFrame": 4625,
+      "endFrame": 4657,
+      "text": "看编号，四一二零，"
+    },
+    {
+      "startFrame": 4657,
+      "endFrame": 4695,
+      "text": "一个数字都没差。"
+    },
+    {
+      "startFrame": 4695,
+      "endFrame": 4721,
+      "text": "向量这次把"
+    },
+    {
+      "startFrame": 4721,
+      "endFrame": 4747,
+      "text": "向量这次把 D 排在第一，"
+    },
+    {
+      "startFrame": 4747,
+      "endFrame": 4777,
+      "text": "E 排在第二。"
+    },
+    {
+      "startFrame": 4777,
+      "endFrame": 4809,
+      "text": "如果按第一条做，"
+    },
+    {
+      "startFrame": 4809,
+      "endFrame": 4846,
+      "text": "你会等一会儿再试。"
+    },
+    {
+      "startFrame": 4846,
+      "endFrame": 4887,
+      "text": "对着报错码找回 E，"
+    },
+    {
+      "startFrame": 4887,
+      "endFrame": 4972,
+      "text": "才会看到这一条写的是重新登录。"
+    },
+    {
+      "startFrame": 4975,
+      "endFrame": 5048,
+      "text": "回到你自己的知识库，可以准备两种题。"
+    },
+    {
+      "startFrame": 5048,
+      "endFrame": 5088,
+      "text": "第一种，拿平时说的话"
+    },
+    {
+      "startFrame": 5088,
+      "endFrame": 5134,
+      "text": "去找文档里的正式说法。"
+    },
+    {
+      "startFrame": 5134,
+      "endFrame": 5192,
+      "text": "第二种，拿容易混的型号或编号"
+    },
+    {
+      "startFrame": 5192,
+      "endFrame": 5225,
+      "text": "去找对应说明。"
+    },
+    {
+      "startFrame": 5225,
+      "endFrame": 5296,
+      "text": "先标好每道题应该找到哪段原文，"
+    },
+    {
+      "startFrame": 5296,
+      "endFrame": 5364,
+      "text": "再看看页面前几条里能不能找到它。"
+    },
+    {
+      "startFrame": 5364,
+      "endFrame": 5392,
+      "text": "刚才的两道题，"
+    },
+    {
+      "startFrame": 5392,
+      "endFrame": 5452,
+      "text": "一个考的是换了说法还能不能找回来，"
+    },
+    {
+      "startFrame": 5452,
+      "endFrame": 5521,
+      "text": "一个考的是只差几个数字能不能分清。"
+    },
+    {
+      "startFrame": 5525,
+      "endFrame": 5559,
+      "text": "最后留一道题。"
+    },
+    {
+      "startFrame": 5559,
+      "endFrame": 5636,
+      "text": "把第一问改成“没网还能看笔记吗？”"
+    },
+    {
+      "startFrame": 5636,
+      "endFrame": 5685,
+      "text": "这次问句里多了“笔记”。"
+    },
+    {
+      "startFrame": 5685,
+      "endFrame": 5754,
+      "text": "你猜，关键词会不会把只讲标签的"
+    },
+    {
+      "startFrame": 5754,
+      "endFrame": 5783,
+      "text": "那一段也找出来？"
+    },
+    {
+      "startFrame": 5783,
+      "endFrame": 5930,
+      "text": "如果找到了，是哪个词让它进了结果？"
+    },
+    {
+      "startFrame": 5937,
+      "endFrame": 6024,
+      "text": "下一课，假如知识库找回了几十段原文，"
+    },
+    {
+      "startFrame": 6024,
+      "endFrame": 6081,
+      "text": "能一口气全发给大模型吗？"
+    },
+    {
+      "startFrame": 6081,
+      "endFrame": 6166,
+      "text": "我们来讲 Token 和上下文窗口。"
+    }
+  ],
+  "audio": {
+    "12": {
+      "sourceSha256": "51e412fab6a41326a975eb10cdd3f3eb1bf669ab3ba86b5eac686ee41188324a",
+      "firstWord": 0.095,
+      "lastWordEnd": 22.20521,
+      "trimStart": 0,
+      "voiceEndFrame": 544,
+      "readingFrames": 5,
+      "cueSeconds": {
+        "oral": 3.14004,
+        "exact": 6.71508,
+        "target": 10.54013,
+        "limit": 14.27513,
+        "check": 15.08513
+      }
+    },
+    "13": {
+      "sourceSha256": "fb43a6309acf9f80470864e4298fdaa9e9a2b5b3928334744f15693900ae97cb",
+      "firstWord": 0.165,
+      "lastWordEnd": 13.31517,
+      "trimStart": 0,
+      "voiceEndFrame": 337,
+      "readingFrames": 72,
+      "cueSeconds": {
+        "query": 2.76504,
+        "notebook": 6.02508,
+        "exercise": 6.80013
+      }
+    },
+    "14": {
+      "sourceSha256": "d0e752df40b1d4c0b3997ee1b316b3abdbdd1921542fd67ff88c6c16c6209cc6",
+      "firstWord": 0.275,
+      "lastWordEnd": 8.60504,
+      "trimStart": 0,
+      "voiceEndFrame": 212,
+      "readingFrames": 24,
+      "cueSeconds": {
+        "stack": 2.805,
+        "model": 5.265,
+        "next": 6.85504
+      }
+    },
+    "01": {
+      "sourceSha256": "078d74ff7d5167bc2080501ed24354ee52231aaf442c8ebf6b5ea9e3c81dc393",
+      "firstWord": 0,
+      "lastWordEnd": 5.75504,
+      "trimStart": 0,
+      "voiceEndFrame": 151,
+      "readingFrames": 5,
+      "cueSeconds": {
+        "title": 3.90504
+      }
+    },
+    "02": {
+      "sourceSha256": "e873585c1185207bddb27760ebf92850c58efa4fd90e8cf60741b12da253e5d6",
+      "firstWord": 0.235,
+      "lastWordEnd": 16.45517,
+      "trimStart": 0,
+      "voiceEndFrame": 400,
+      "readingFrames": 5,
+      "cueSeconds": {
+        "query": 6.94504,
+        "queryTerm": 12.79513,
+        "source": 9.76508,
+        "sourceTerm": 13.78513,
+        "question": 14.65017
+      }
+    },
+    "03": {
+      "sourceSha256": "3cb2f2163b7feb185a3a56ef27dcff72cea5be86c129a2b9313d56f2a8fe15dd",
+      "firstWord": 0,
+      "lastWordEnd": 24.93525,
+      "trimStart": 0,
+      "voiceEndFrame": 602,
+      "readingFrames": 5,
+      "cueSeconds": {
+        "a": 6.93013,
+        "download": 9.84513,
+        "b": 11.28017,
+        "network": 15.15017,
+        "c": 17.07021,
+        "tag": 19.20521,
+        "errors": 22.76525
+      }
+    },
+    "04": {
+      "sourceSha256": "a14796d6d990f8ce1d0e7f84d1110e102bc72850c0eed030ee0a7fda0622bf79",
+      "firstWord": 0.095,
+      "lastWordEnd": 13.51517,
+      "trimStart": 0,
+      "voiceEndFrame": 337,
+      "readingFrames": 5,
+      "cueSeconds": {
+        "terms": 4.30508,
+        "matchOne": 8.29513,
+        "matchTwo": 10.09513,
+        "zero": 11.10017
+      }
+    },
+    "05": {
+      "sourceSha256": "88394eebe4856cac04994ac549a69dbd51aaf9113946486f2e08d18870c8a75e",
+      "firstWord": 0.105,
+      "lastWordEnd": 18.38521,
+      "trimStart": 0,
+      "voiceEndFrame": 458,
+      "readingFrames": 5,
+      "cueSeconds": {
+        "no": 2.76504,
+        "net": 3.72504,
+        "how": 4.15504,
+        "source": 5.89508,
+        "joined": 10.00513,
+        "compare": 11.44513,
+        "noMatch": 17.84521
+      }
+    },
+    "06": {
+      "sourceSha256": "8e6df82d04c583c87067c65345236b4a58f1899ce38f1546cc168e8ffa010ad9",
+      "firstWord": 0.175,
+      "lastWordEnd": 22.81529,
+      "trimStart": 0,
+      "voiceEndFrame": 554,
+      "readingFrames": 5,
+      "cueSeconds": {
+        "input": 4.60008,
+        "model": 6.88508,
+        "vectors": 7.95508,
+        "cosine": 10.31513,
+        "closer": 12.21517,
+        "semantic": 19.46525
+      }
+    },
+    "09": {
+      "sourceSha256": "f9806530d9159325db057f6628c1f2ea785e9c7823cda7a3cab0546d89a81d4d",
+      "firstWord": 0.155,
+      "lastWordEnd": 20.51525,
+      "trimStart": 0,
+      "voiceEndFrame": 497,
+      "readingFrames": 5,
+      "cueSeconds": {
+        "exactQuery": 3.48504,
+        "keywordMatches": 5.62508,
+        "vectorFirst": 9.50513,
+        "vectorFifth": 10.59513,
+        "synonym": 16.47521,
+        "synonymSource": 18.25525,
+        "synonymLookup": 19.68525
+      }
+    }
+  }
+}

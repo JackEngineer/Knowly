@@ -1,0 +1,543 @@
+[
+  {
+    "text": "假如你把一个笔记应用的帮助文档放进了知识库。",
+    "words": [
+      {
+        "word": "假",
+        "startTime": 0.235,
+        "endTime": 0.405,
+        "confidence": 0.9305462
+      },
+      {
+        "word": "如",
+        "startTime": 0.405,
+        "endTime": 0.735,
+        "confidence": 0.96437454
+      },
+      {
+        "word": "你",
+        "startTime": 0.815,
+        "endTime": 0.935,
+        "confidence": 0.9400662
+      },
+      {
+        "word": "把",
+        "startTime": 0.935,
+        "endTime": 1.085,
+        "confidence": 0.9295926
+      },
+      {
+        "word": "一",
+        "startTime": 1.085,
+        "endTime": 1.155,
+        "confidence": 0.94980395
+      },
+      {
+        "word": "个",
+        "startTime": 1.155,
+        "endTime": 1.275,
+        "confidence": 0.9373393
+      },
+      {
+        "word": "笔",
+        "startTime": 1.275,
+        "endTime": 1.435,
+        "confidence": 0.967244
+      },
+      {
+        "word": "记",
+        "startTime": 1.435,
+        "endTime": 1.605,
+        "confidence": 0.8985839
+      },
+      {
+        "word": "应",
+        "startTime": 1.605,
+        "endTime": 1.775,
+        "confidence": 0.8445217
+      },
+      {
+        "word": "用",
+        "startTime": 1.775,
+        "endTime": 1.905,
+        "confidence": 0.9587149
+      },
+      {
+        "word": "的",
+        "startTime": 1.905,
+        "endTime": 2.025,
+        "confidence": 0.9738569
+      },
+      {
+        "word": "帮",
+        "startTime": 2.025,
+        "endTime": 2.195,
+        "confidence": 0.9759721
+      },
+      {
+        "word": "助",
+        "startTime": 2.195,
+        "endTime": 2.305,
+        "confidence": 0.88293815
+      },
+      {
+        "word": "文",
+        "startTime": 2.305,
+        "endTime": 2.465,
+        "confidence": 0.9080751
+      },
+      {
+        "word": "档",
+        "startTime": 2.465,
+        "endTime": 2.635,
+        "confidence": 0.7837039
+      },
+      {
+        "word": "放",
+        "startTime": 2.685,
+        "endTime": 2.865,
+        "confidence": 0.9561917
+      },
+      {
+        "word": "进",
+        "startTime": 2.865,
+        "endTime": 2.995,
+        "confidence": 0.85446125
+      },
+      {
+        "word": "了",
+        "startTime": 2.995,
+        "endTime": 3.105,
+        "confidence": 0.95823365
+      },
+      {
+        "word": "知",
+        "startTime": 3.105,
+        "endTime": 3.225,
+        "confidence": 0.9503282
+      },
+      {
+        "word": "识",
+        "startTime": 3.225,
+        "endTime": 3.335,
+        "confidence": 0.8070587
+      },
+      {
+        "word": "库。",
+        "startTime": 3.335,
+        "endTime": 3.575,
+        "confidence": 0.96333295
+      }
+    ]
+  },
+  {
+    "text": "有人出门没信号，打开搜索框，打了一句：“没网怎么办？”",
+    "words": [
+      {
+        "word": "有",
+        "startTime": 3.8800416,
+        "endTime": 3.9250417,
+        "confidence": 0.7158253
+      },
+      {
+        "word": "人",
+        "startTime": 3.9250417,
+        "endTime": 4.075042,
+        "confidence": 0.8133266
+      },
+      {
+        "word": "出",
+        "startTime": 4.075042,
+        "endTime": 4.2350416,
+        "confidence": 0.9419382
+      },
+      {
+        "word": "门",
+        "startTime": 4.2350416,
+        "endTime": 4.3750415,
+        "confidence": 0.96338946
+      },
+      {
+        "word": "没",
+        "startTime": 4.3750415,
+        "endTime": 4.5250416,
+        "confidence": 0.9795968
+      },
+      {
+        "word": "信",
+        "startTime": 4.5250416,
+        "endTime": 4.7050414,
+        "confidence": 0.943874
+      },
+      {
+        "word": "号，",
+        "startTime": 4.7050414,
+        "endTime": 4.8950415,
+        "confidence": 0.96115106
+      },
+      {
+        "word": "打",
+        "startTime": 5.0550413,
+        "endTime": 5.1950417,
+        "confidence": 0.9647475
+      },
+      {
+        "word": "开",
+        "startTime": 5.1950417,
+        "endTime": 5.3650417,
+        "confidence": 0.97941756
+      },
+      {
+        "word": "搜",
+        "startTime": 5.3650417,
+        "endTime": 5.535042,
+        "confidence": 0.86283773
+      },
+      {
+        "word": "索",
+        "startTime": 5.535042,
+        "endTime": 5.6950417,
+        "confidence": 0.94363976
+      },
+      {
+        "word": "框，",
+        "startTime": 5.6950417,
+        "endTime": 5.9250417,
+        "confidence": 0.93038744
+      },
+      {
+        "word": "打",
+        "startTime": 6.1950417,
+        "endTime": 6.3750415,
+        "confidence": 0.9640794
+      },
+      {
+        "word": "了",
+        "startTime": 6.3750415,
+        "endTime": 6.4650416,
+        "confidence": 0.940895
+      },
+      {
+        "word": "一",
+        "startTime": 6.4650416,
+        "endTime": 6.5650415,
+        "confidence": 0.649364
+      },
+      {
+        "word": "句：“",
+        "startTime": 6.6550417,
+        "endTime": 6.6850414,
+        "confidence": 0.17172125
+      },
+      {
+        "word": "没",
+        "startTime": 6.9450417,
+        "endTime": 7.1550417,
+        "confidence": 0.9607534
+      },
+      {
+        "word": "网",
+        "startTime": 7.1550417,
+        "endTime": 7.3350415,
+        "confidence": 0.88065684
+      },
+      {
+        "word": "怎",
+        "startTime": 7.3350415,
+        "endTime": 7.4450417,
+        "confidence": 0.9092635
+      },
+      {
+        "word": "么",
+        "startTime": 7.4450417,
+        "endTime": 7.5650415,
+        "confidence": 0.7861565
+      },
+      {
+        "word": "办？”",
+        "startTime": 7.6550417,
+        "endTime": 7.6850414,
+        "confidence": 0.23912536
+      }
+    ]
+  },
+  {
+    "text": "你记得帮助文档里写过：“离线时可以查看已下载的笔记。”",
+    "words": [
+      {
+        "word": "你",
+        "startTime": 8.020083,
+        "endTime": 8.175083,
+        "confidence": 0.936002
+      },
+      {
+        "word": "记",
+        "startTime": 8.175083,
+        "endTime": 8.335083,
+        "confidence": 0.9408375
+      },
+      {
+        "word": "得",
+        "startTime": 8.335083,
+        "endTime": 8.445084,
+        "confidence": 0.9667058
+      },
+      {
+        "word": "帮",
+        "startTime": 8.445084,
+        "endTime": 8.615084,
+        "confidence": 0.9703176
+      },
+      {
+        "word": "助",
+        "startTime": 8.615084,
+        "endTime": 8.725083,
+        "confidence": 0.89858633
+      },
+      {
+        "word": "文",
+        "startTime": 8.725083,
+        "endTime": 8.835083,
+        "confidence": 0.892509
+      },
+      {
+        "word": "档",
+        "startTime": 8.835083,
+        "endTime": 8.965083,
+        "confidence": 0.7790442
+      },
+      {
+        "word": "里",
+        "startTime": 8.965083,
+        "endTime": 9.0650835,
+        "confidence": 0.8731667
+      },
+      {
+        "word": "写",
+        "startTime": 9.0650835,
+        "endTime": 9.295083,
+        "confidence": 0.82629234
+      },
+      {
+        "word": "过：“",
+        "startTime": 9.415083,
+        "endTime": 9.445084,
+        "confidence": 0.2740809
+      },
+      {
+        "word": "离",
+        "startTime": 9.765083,
+        "endTime": 9.935083,
+        "confidence": 0.844482
+      },
+      {
+        "word": "线",
+        "startTime": 9.935083,
+        "endTime": 10.155084,
+        "confidence": 0.9263534
+      },
+      {
+        "word": "时",
+        "startTime": 10.155084,
+        "endTime": 10.455084,
+        "confidence": 0.9737681
+      },
+      {
+        "word": "可",
+        "startTime": 10.485084,
+        "endTime": 10.605083,
+        "confidence": 0.8475124
+      },
+      {
+        "word": "以",
+        "startTime": 10.605083,
+        "endTime": 10.705084,
+        "confidence": 0.72434175
+      },
+      {
+        "word": "查",
+        "startTime": 10.705084,
+        "endTime": 10.895083,
+        "confidence": 0.97256845
+      },
+      {
+        "word": "看",
+        "startTime": 10.895083,
+        "endTime": 11.135083,
+        "confidence": 0.9297118
+      },
+      {
+        "word": "已",
+        "startTime": 11.135083,
+        "endTime": 11.165083,
+        "confidence": 0.69577223
+      },
+      {
+        "word": "下",
+        "startTime": 11.165083,
+        "endTime": 11.435083,
+        "confidence": 0.9343028
+      },
+      {
+        "word": "载",
+        "startTime": 11.435083,
+        "endTime": 11.525084,
+        "confidence": 0.77637595
+      },
+      {
+        "word": "的",
+        "startTime": 11.525084,
+        "endTime": 11.585083,
+        "confidence": 0.32627094
+      },
+      {
+        "word": "笔",
+        "startTime": 11.585083,
+        "endTime": 11.645083,
+        "confidence": 0.20707127
+      },
+      {
+        "word": "记。”",
+        "startTime": 11.645083,
+        "endTime": 11.675083,
+        "confidence": 0.34966728
+      }
+    ]
+  },
+  {
+    "text": "一个说“没网”，一个说“离线”。",
+    "words": [
+      {
+        "word": "一",
+        "startTime": 12.405126,
+        "endTime": 12.535126,
+        "confidence": 0.9039456
+      },
+      {
+        "word": "个",
+        "startTime": 12.535126,
+        "endTime": 12.635125,
+        "confidence": 0.7393144
+      },
+      {
+        "word": "说“",
+        "startTime": 12.765125,
+        "endTime": 12.795125,
+        "confidence": 0.15046245
+      },
+      {
+        "word": "没",
+        "startTime": 12.795125,
+        "endTime": 13.085125,
+        "confidence": 0.80401915
+      },
+      {
+        "word": "网”，",
+        "startTime": 13.085125,
+        "endTime": 13.225125,
+        "confidence": 0.7118652
+      },
+      {
+        "word": "一",
+        "startTime": 13.425125,
+        "endTime": 13.505125,
+        "confidence": 0.8944683
+      },
+      {
+        "word": "个",
+        "startTime": 13.505125,
+        "endTime": 13.595125,
+        "confidence": 0.7487422
+      },
+      {
+        "word": "说“",
+        "startTime": 13.755125,
+        "endTime": 13.785126,
+        "confidence": 0.21228515
+      },
+      {
+        "word": "离",
+        "startTime": 13.785126,
+        "endTime": 13.945126,
+        "confidence": 0.706056
+      },
+      {
+        "word": "线”。",
+        "startTime": 14.095125,
+        "endTime": 14.125125,
+        "confidence": 0.17977183
+      }
+    ]
+  },
+  {
+    "text": "这个人能搜到那段说明吗？",
+    "words": [
+      {
+        "word": "这",
+        "startTime": 14.650167,
+        "endTime": 14.725167,
+        "confidence": 0.88423723
+      },
+      {
+        "word": "个",
+        "startTime": 14.725167,
+        "endTime": 14.785168,
+        "confidence": 0.5193714
+      },
+      {
+        "word": "人",
+        "startTime": 14.785168,
+        "endTime": 15.015167,
+        "confidence": 0.9310977
+      },
+      {
+        "word": "能",
+        "startTime": 15.075168,
+        "endTime": 15.295168,
+        "confidence": 0.9373582
+      },
+      {
+        "word": "搜",
+        "startTime": 15.295168,
+        "endTime": 15.505167,
+        "confidence": 0.88965154
+      },
+      {
+        "word": "到",
+        "startTime": 15.505167,
+        "endTime": 15.665168,
+        "confidence": 0.9645342
+      },
+      {
+        "word": "那",
+        "startTime": 15.665168,
+        "endTime": 15.795168,
+        "confidence": 0.9342299
+      },
+      {
+        "word": "段",
+        "startTime": 15.795168,
+        "endTime": 15.925167,
+        "confidence": 0.9374641
+      },
+      {
+        "word": "说",
+        "startTime": 15.925167,
+        "endTime": 16.115168,
+        "confidence": 0.9577278
+      },
+      {
+        "word": "明",
+        "startTime": 16.115168,
+        "endTime": 16.265167,
+        "confidence": 0.9458944
+      },
+      {
+        "word": "吗？",
+        "startTime": 16.265167,
+        "endTime": 16.455168,
+        "confidence": 0.9684425
+      }
+    ]
+  }
+]

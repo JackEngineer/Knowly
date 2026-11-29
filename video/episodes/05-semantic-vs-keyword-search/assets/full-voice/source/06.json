@@ -1,0 +1,780 @@
+[
+  {
+    "text": "接着用语义检索。",
+    "words": [
+      {
+        "word": "接",
+        "startTime": 0.175,
+        "endTime": 0.315,
+        "confidence": 0.9450999
+      },
+      {
+        "word": "着",
+        "startTime": 0.315,
+        "endTime": 0.465,
+        "confidence": 0.8784994
+      },
+      {
+        "word": "用",
+        "startTime": 0.625,
+        "endTime": 0.855,
+        "confidence": 0.8985742
+      },
+      {
+        "word": "语",
+        "startTime": 0.855,
+        "endTime": 1.005,
+        "confidence": 0.808893
+      },
+      {
+        "word": "义",
+        "startTime": 1.005,
+        "endTime": 1.195,
+        "confidence": 0.8483967
+      },
+      {
+        "word": "检",
+        "startTime": 1.195,
+        "endTime": 1.405,
+        "confidence": 0.87188655
+      },
+      {
+        "word": "索。",
+        "startTime": 1.405,
+        "endTime": 1.785,
+        "confidence": 0.9504496
+      }
+    ]
+  },
+  {
+    "text": "这次我们用的是前几课的向量找法。",
+    "words": [
+      {
+        "word": "这",
+        "startTime": 2.1800416,
+        "endTime": 2.2550416,
+        "confidence": 0.7381639
+      },
+      {
+        "word": "次",
+        "startTime": 2.2550416,
+        "endTime": 2.3550415,
+        "confidence": 0.7130272
+      },
+      {
+        "word": "我",
+        "startTime": 2.3550415,
+        "endTime": 2.4750416,
+        "confidence": 0.7358782
+      },
+      {
+        "word": "们",
+        "startTime": 2.4750416,
+        "endTime": 2.5950415,
+        "confidence": 0.96558845
+      },
+      {
+        "word": "用",
+        "startTime": 2.5950415,
+        "endTime": 2.7350416,
+        "confidence": 0.97940457
+      },
+      {
+        "word": "的",
+        "startTime": 2.7350416,
+        "endTime": 2.8150415,
+        "confidence": 0.9855588
+      },
+      {
+        "word": "是",
+        "startTime": 2.8150415,
+        "endTime": 2.9550414,
+        "confidence": 0.9834806
+      },
+      {
+        "word": "前",
+        "startTime": 2.9550414,
+        "endTime": 3.1450415,
+        "confidence": 0.9420932
+      },
+      {
+        "word": "几",
+        "startTime": 3.1450415,
+        "endTime": 3.2750416,
+        "confidence": 0.944098
+      },
+      {
+        "word": "课",
+        "startTime": 3.2750416,
+        "endTime": 3.4150414,
+        "confidence": 0.8864433
+      },
+      {
+        "word": "的",
+        "startTime": 3.4150414,
+        "endTime": 3.4950416,
+        "confidence": 0.9263544
+      },
+      {
+        "word": "向",
+        "startTime": 3.4950416,
+        "endTime": 3.7350416,
+        "confidence": 0.9704819
+      },
+      {
+        "word": "量",
+        "startTime": 3.7350416,
+        "endTime": 3.9050417,
+        "confidence": 0.95890874
+      },
+      {
+        "word": "找",
+        "startTime": 3.9050417,
+        "endTime": 4.0850415,
+        "confidence": 0.9498905
+      },
+      {
+        "word": "法。",
+        "startTime": 4.0850415,
+        "endTime": 4.3350415,
+        "confidence": 0.9729057
+      }
+    ]
+  },
+  {
+    "text": "把完整的问句和每段原文交给同一个模型，各算出一支箭头。",
+    "words": [
+      {
+        "word": "把",
+        "startTime": 4.6000834,
+        "endTime": 4.7050834,
+        "confidence": 0.66015244
+      },
+      {
+        "word": "完",
+        "startTime": 4.7050834,
+        "endTime": 4.8950834,
+        "confidence": 0.8718016
+      },
+      {
+        "word": "整",
+        "startTime": 4.8950834,
+        "endTime": 5.0550833,
+        "confidence": 0.9495994
+      },
+      {
+        "word": "的",
+        "startTime": 5.0550833,
+        "endTime": 5.155083,
+        "confidence": 0.92742455
+      },
+      {
+        "word": "问",
+        "startTime": 5.155083,
+        "endTime": 5.3250833,
+        "confidence": 0.93179315
+      },
+      {
+        "word": "句",
+        "startTime": 5.3250833,
+        "endTime": 5.5350833,
+        "confidence": 0.88879156
+      },
+      {
+        "word": "和",
+        "startTime": 5.5350833,
+        "endTime": 5.675083,
+        "confidence": 0.91970193
+      },
+      {
+        "word": "每",
+        "startTime": 5.675083,
+        "endTime": 5.925083,
+        "confidence": 0.9330499
+      },
+      {
+        "word": "段",
+        "startTime": 5.925083,
+        "endTime": 6.115083,
+        "confidence": 0.95177174
+      },
+      {
+        "word": "原",
+        "startTime": 6.115083,
+        "endTime": 6.3250833,
+        "confidence": 0.9490749
+      },
+      {
+        "word": "文",
+        "startTime": 6.3250833,
+        "endTime": 6.5450835,
+        "confidence": 0.9665359
+      },
+      {
+        "word": "交",
+        "startTime": 6.5450835,
+        "endTime": 6.7050834,
+        "confidence": 0.84683985
+      },
+      {
+        "word": "给",
+        "startTime": 6.7050834,
+        "endTime": 6.885083,
+        "confidence": 0.9316591
+      },
+      {
+        "word": "同",
+        "startTime": 6.885083,
+        "endTime": 7.1150837,
+        "confidence": 0.936294
+      },
+      {
+        "word": "一",
+        "startTime": 7.1150837,
+        "endTime": 7.1950836,
+        "confidence": 0.8816425
+      },
+      {
+        "word": "个",
+        "startTime": 7.1950836,
+        "endTime": 7.295083,
+        "confidence": 0.89402527
+      },
+      {
+        "word": "模",
+        "startTime": 7.295083,
+        "endTime": 7.4450836,
+        "confidence": 0.9591707
+      },
+      {
+        "word": "型，",
+        "startTime": 7.4450836,
+        "endTime": 7.6850834,
+        "confidence": 0.92591333
+      },
+      {
+        "word": "各",
+        "startTime": 7.9550834,
+        "endTime": 8.125084,
+        "confidence": 0.9287877
+      },
+      {
+        "word": "算",
+        "startTime": 8.125084,
+        "endTime": 8.335083,
+        "confidence": 0.9487708
+      },
+      {
+        "word": "出",
+        "startTime": 8.335083,
+        "endTime": 8.485084,
+        "confidence": 0.96344787
+      },
+      {
+        "word": "一",
+        "startTime": 8.485084,
+        "endTime": 8.615084,
+        "confidence": 0.9140901
+      },
+      {
+        "word": "支",
+        "startTime": 8.615084,
+        "endTime": 8.745083,
+        "confidence": 0.9379282
+      },
+      {
+        "word": "箭",
+        "startTime": 8.745083,
+        "endTime": 8.925083,
+        "confidence": 0.94004315
+      },
+      {
+        "word": "头。",
+        "startTime": 8.925083,
+        "endTime": 9.225083,
+        "confidence": 0.9781093
+      }
+    ]
+  },
+  {
+    "text": "再用第三课的余弦相似度比较方向。",
+    "words": [
+      {
+        "word": "再",
+        "startTime": 9.480125,
+        "endTime": 9.595125,
+        "confidence": 0.9366708
+      },
+      {
+        "word": "用",
+        "startTime": 9.595125,
+        "endTime": 9.715125,
+        "confidence": 0.95110154
+      },
+      {
+        "word": "第",
+        "startTime": 9.715125,
+        "endTime": 9.845125,
+        "confidence": 0.94372904
+      },
+      {
+        "word": "三",
+        "startTime": 9.845125,
+        "endTime": 10.035126,
+        "confidence": 0.96805495
+      },
+      {
+        "word": "课",
+        "startTime": 10.035126,
+        "endTime": 10.185125,
+        "confidence": 0.92346245
+      },
+      {
+        "word": "的",
+        "startTime": 10.185125,
+        "endTime": 10.315125,
+        "confidence": 0.89865744
+      },
+      {
+        "word": "余",
+        "startTime": 10.315125,
+        "endTime": 10.475125,
+        "confidence": 0.89512503
+      },
+      {
+        "word": "弦",
+        "startTime": 10.475125,
+        "endTime": 10.675125,
+        "confidence": 0.94446313
+      },
+      {
+        "word": "相",
+        "startTime": 10.675125,
+        "endTime": 10.875126,
+        "confidence": 0.97996604
+      },
+      {
+        "word": "似",
+        "startTime": 10.875126,
+        "endTime": 11.015125,
+        "confidence": 0.8833016
+      },
+      {
+        "word": "度",
+        "startTime": 11.015125,
+        "endTime": 11.245126,
+        "confidence": 0.93382293
+      },
+      {
+        "word": "比",
+        "startTime": 11.2751255,
+        "endTime": 11.385125,
+        "confidence": 0.97456485
+      },
+      {
+        "word": "较",
+        "startTime": 11.385125,
+        "endTime": 11.515125,
+        "confidence": 0.971727
+      },
+      {
+        "word": "方",
+        "startTime": 11.515125,
+        "endTime": 11.575126,
+        "confidence": 0.32483992
+      },
+      {
+        "word": "向。",
+        "startTime": 11.575126,
+        "endTime": 11.635125,
+        "confidence": 0.24218717
+      }
+    ]
+  },
+  {
+    "text": "方向越接近，这段原文就排得越靠前。",
+    "words": [
+      {
+        "word": "方",
+        "startTime": 12.215167,
+        "endTime": 12.395167,
+        "confidence": 0.9313373
+      },
+      {
+        "word": "向",
+        "startTime": 12.395167,
+        "endTime": 12.595167,
+        "confidence": 0.94170886
+      },
+      {
+        "word": "越",
+        "startTime": 12.595167,
+        "endTime": 12.775167,
+        "confidence": 0.8154914
+      },
+      {
+        "word": "接",
+        "startTime": 12.775167,
+        "endTime": 12.995167,
+        "confidence": 0.9261877
+      },
+      {
+        "word": "近，",
+        "startTime": 12.995167,
+        "endTime": 13.205168,
+        "confidence": 0.9465397
+      },
+      {
+        "word": "这",
+        "startTime": 13.415167,
+        "endTime": 13.545167,
+        "confidence": 0.9548948
+      },
+      {
+        "word": "段",
+        "startTime": 13.545167,
+        "endTime": 13.675167,
+        "confidence": 0.9374221
+      },
+      {
+        "word": "原",
+        "startTime": 13.675167,
+        "endTime": 13.875167,
+        "confidence": 0.9247326
+      },
+      {
+        "word": "文",
+        "startTime": 13.875167,
+        "endTime": 14.055167,
+        "confidence": 0.9613849
+      },
+      {
+        "word": "就",
+        "startTime": 14.055167,
+        "endTime": 14.165167,
+        "confidence": 0.8468374
+      },
+      {
+        "word": "排",
+        "startTime": 14.165167,
+        "endTime": 14.375167,
+        "confidence": 0.95099914
+      },
+      {
+        "word": "得",
+        "startTime": 14.375167,
+        "endTime": 14.475167,
+        "confidence": 0.9107021
+      },
+      {
+        "word": "越",
+        "startTime": 14.475167,
+        "endTime": 14.615168,
+        "confidence": 0.96229017
+      },
+      {
+        "word": "靠",
+        "startTime": 14.615168,
+        "endTime": 14.805167,
+        "confidence": 0.9313148
+      },
+      {
+        "word": "前。",
+        "startTime": 14.805167,
+        "endTime": 15.145167,
+        "confidence": 0.9738913
+      }
+    ]
+  },
+  {
+    "text": "模型在训练时学到了一些不同说法之间的联系，",
+    "words": [
+      {
+        "word": "模",
+        "startTime": 15.540209,
+        "endTime": 15.645208,
+        "confidence": 0.7006854
+      },
+      {
+        "word": "型",
+        "startTime": 15.645208,
+        "endTime": 15.815208,
+        "confidence": 0.682151
+      },
+      {
+        "word": "在",
+        "startTime": 15.815208,
+        "endTime": 15.935209,
+        "confidence": 0.96179163
+      },
+      {
+        "word": "训",
+        "startTime": 15.935209,
+        "endTime": 16.10521,
+        "confidence": 0.88712627
+      },
+      {
+        "word": "练",
+        "startTime": 16.10521,
+        "endTime": 16.255209,
+        "confidence": 0.842522
+      },
+      {
+        "word": "时",
+        "startTime": 16.255209,
+        "endTime": 16.45521,
+        "confidence": 0.95400375
+      },
+      {
+        "word": "学",
+        "startTime": 16.45521,
+        "endTime": 16.645208,
+        "confidence": 0.9193709
+      },
+      {
+        "word": "到",
+        "startTime": 16.645208,
+        "endTime": 16.795208,
+        "confidence": 0.9441898
+      },
+      {
+        "word": "了",
+        "startTime": 16.795208,
+        "endTime": 16.885208,
+        "confidence": 0.95970166
+      },
+      {
+        "word": "一",
+        "startTime": 16.885208,
+        "endTime": 16.915209,
+        "confidence": 0.8179437
+      },
+      {
+        "word": "些",
+        "startTime": 16.915209,
+        "endTime": 17.075209,
+        "confidence": 0.92487675
+      },
+      {
+        "word": "不",
+        "startTime": 17.075209,
+        "endTime": 17.19521,
+        "confidence": 0.9697208
+      },
+      {
+        "word": "同",
+        "startTime": 17.19521,
+        "endTime": 17.34521,
+        "confidence": 0.9676843
+      },
+      {
+        "word": "说",
+        "startTime": 17.34521,
+        "endTime": 17.505209,
+        "confidence": 0.9436522
+      },
+      {
+        "word": "法",
+        "startTime": 17.505209,
+        "endTime": 17.675209,
+        "confidence": 0.9640275
+      },
+      {
+        "word": "之",
+        "startTime": 17.675209,
+        "endTime": 17.795208,
+        "confidence": 0.9354244
+      },
+      {
+        "word": "间",
+        "startTime": 17.795208,
+        "endTime": 17.905209,
+        "confidence": 0.89294916
+      },
+      {
+        "word": "的",
+        "startTime": 17.905209,
+        "endTime": 18.02521,
+        "confidence": 0.9574279
+      },
+      {
+        "word": "联",
+        "startTime": 18.02521,
+        "endTime": 18.215208,
+        "confidence": 0.89963025
+      },
+      {
+        "word": "系，",
+        "startTime": 18.215208,
+        "endTime": 18.43521,
+        "confidence": 0.98458713
+      }
+    ]
+  },
+  {
+    "text": "所以两句话用词不一样，",
+    "words": [
+      {
+        "word": "所",
+        "startTime": 18.66025,
+        "endTime": 18.80525,
+        "confidence": 0.8522936
+      },
+      {
+        "word": "以",
+        "startTime": 18.80525,
+        "endTime": 18.89525,
+        "confidence": 0.921405
+      },
+      {
+        "word": "两",
+        "startTime": 18.89525,
+        "endTime": 19.09525,
+        "confidence": 0.9503927
+      },
+      {
+        "word": "句",
+        "startTime": 19.09525,
+        "endTime": 19.23525,
+        "confidence": 0.97701883
+      },
+      {
+        "word": "话",
+        "startTime": 19.23525,
+        "endTime": 19.46525,
+        "confidence": 0.9552128
+      },
+      {
+        "word": "用",
+        "startTime": 19.46525,
+        "endTime": 19.665249,
+        "confidence": 0.9065078
+      },
+      {
+        "word": "词",
+        "startTime": 19.665249,
+        "endTime": 19.87525,
+        "confidence": 0.9341131
+      },
+      {
+        "word": "不",
+        "startTime": 19.87525,
+        "endTime": 19.99525,
+        "confidence": 0.93992454
+      },
+      {
+        "word": "一",
+        "startTime": 19.99525,
+        "endTime": 20.10525,
+        "confidence": 0.93993783
+      },
+      {
+        "word": "样，",
+        "startTime": 20.10525,
+        "endTime": 20.26525,
+        "confidence": 0.9880791
+      }
+    ]
+  },
+  {
+    "text": "算出来的箭头也可能指向相近的方向。",
+    "words": [
+      {
+        "word": "算",
+        "startTime": 20.52029,
+        "endTime": 20.595291,
+        "confidence": 0.7174791
+      },
+      {
+        "word": "出",
+        "startTime": 20.595291,
+        "endTime": 20.72529,
+        "confidence": 0.91647094
+      },
+      {
+        "word": "来",
+        "startTime": 20.72529,
+        "endTime": 20.845291,
+        "confidence": 0.95783186
+      },
+      {
+        "word": "的",
+        "startTime": 20.845291,
+        "endTime": 20.91529,
+        "confidence": 0.87552166
+      },
+      {
+        "word": "箭",
+        "startTime": 20.91529,
+        "endTime": 21.10529,
+        "confidence": 0.92338556
+      },
+      {
+        "word": "头",
+        "startTime": 21.10529,
+        "endTime": 21.35529,
+        "confidence": 0.9822379
+      },
+      {
+        "word": "也",
+        "startTime": 21.40529,
+        "endTime": 21.515291,
+        "confidence": 0.96915144
+      },
+      {
+        "word": "可",
+        "startTime": 21.515291,
+        "endTime": 21.64529,
+        "confidence": 0.98641026
+      },
+      {
+        "word": "能",
+        "startTime": 21.64529,
+        "endTime": 21.77529,
+        "confidence": 0.96156
+      },
+      {
+        "word": "指",
+        "startTime": 21.77529,
+        "endTime": 21.925291,
+        "confidence": 0.94430906
+      },
+      {
+        "word": "向",
+        "startTime": 21.925291,
+        "endTime": 22.07529,
+        "confidence": 0.92404336
+      },
+      {
+        "word": "相",
+        "startTime": 22.07529,
+        "endTime": 22.31529,
+        "confidence": 0.974804
+      },
+      {
+        "word": "近",
+        "startTime": 22.31529,
+        "endTime": 22.45529,
+        "confidence": 0.9425581
+      },
+      {
+        "word": "的",
+        "startTime": 22.45529,
+        "endTime": 22.53529,
+        "confidence": 0.9422777
+      },
+      {
+        "word": "方",
+        "startTime": 22.53529,
+        "endTime": 22.685291,
+        "confidence": 0.9881112
+      },
+      {
+        "word": "向。",
+        "startTime": 22.685291,
+        "endTime": 22.81529,
+        "confidence": 0.92130154
+      }
+    ]
+  }
+]

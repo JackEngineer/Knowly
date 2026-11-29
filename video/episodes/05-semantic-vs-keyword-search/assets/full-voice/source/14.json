@@ -1,0 +1,240 @@
+[
+  {
+    "text": "下一课，假如知识库找回了几十段原文，能一口气全发给大模型吗？",
+    "words": [
+      {
+        "word": "下",
+        "startTime": 0.275,
+        "endTime": 0.465,
+        "confidence": 0.86089265
+      },
+      {
+        "word": "一",
+        "startTime": 0.465,
+        "endTime": 0.515,
+        "confidence": 0.52324325
+      },
+      {
+        "word": "课，",
+        "startTime": 0.515,
+        "endTime": 0.625,
+        "confidence": 0.4913544
+      },
+      {
+        "word": "假",
+        "startTime": 1.105,
+        "endTime": 1.335,
+        "confidence": 0.9290685
+      },
+      {
+        "word": "如",
+        "startTime": 1.335,
+        "endTime": 1.645,
+        "confidence": 0.9525707
+      },
+      {
+        "word": "知",
+        "startTime": 1.675,
+        "endTime": 1.795,
+        "confidence": 0.9185249
+      },
+      {
+        "word": "识",
+        "startTime": 1.795,
+        "endTime": 1.945,
+        "confidence": 0.80849844
+      },
+      {
+        "word": "库",
+        "startTime": 1.945,
+        "endTime": 2.245,
+        "confidence": 0.956803
+      },
+      {
+        "word": "找",
+        "startTime": 2.285,
+        "endTime": 2.505,
+        "confidence": 0.9145532
+      },
+      {
+        "word": "回",
+        "startTime": 2.505,
+        "endTime": 2.675,
+        "confidence": 0.96320593
+      },
+      {
+        "word": "了",
+        "startTime": 2.675,
+        "endTime": 2.805,
+        "confidence": 0.9437829
+      },
+      {
+        "word": "几",
+        "startTime": 2.805,
+        "endTime": 2.995,
+        "confidence": 0.91577816
+      },
+      {
+        "word": "十",
+        "startTime": 2.995,
+        "endTime": 3.135,
+        "confidence": 0.9383124
+      },
+      {
+        "word": "段",
+        "startTime": 3.135,
+        "endTime": 3.295,
+        "confidence": 0.956287
+      },
+      {
+        "word": "原",
+        "startTime": 3.295,
+        "endTime": 3.505,
+        "confidence": 0.92020786
+      },
+      {
+        "word": "文，",
+        "startTime": 3.505,
+        "endTime": 3.735,
+        "confidence": 0.9769045
+      },
+      {
+        "word": "能",
+        "startTime": 3.895,
+        "endTime": 4.095,
+        "confidence": 0.96288
+      },
+      {
+        "word": "一",
+        "startTime": 4.095,
+        "endTime": 4.255,
+        "confidence": 0.92087924
+      },
+      {
+        "word": "口",
+        "startTime": 4.255,
+        "endTime": 4.435,
+        "confidence": 0.9775355
+      },
+      {
+        "word": "气",
+        "startTime": 4.435,
+        "endTime": 4.655,
+        "confidence": 0.9185666
+      },
+      {
+        "word": "全",
+        "startTime": 4.655,
+        "endTime": 4.935,
+        "confidence": 0.9489235
+      },
+      {
+        "word": "发",
+        "startTime": 4.935,
+        "endTime": 5.165,
+        "confidence": 0.9762992
+      },
+      {
+        "word": "给",
+        "startTime": 5.165,
+        "endTime": 5.265,
+        "confidence": 0.96909684
+      },
+      {
+        "word": "大",
+        "startTime": 5.265,
+        "endTime": 5.395,
+        "confidence": 0.9281792
+      },
+      {
+        "word": "模",
+        "startTime": 5.395,
+        "endTime": 5.515,
+        "confidence": 0.98132956
+      },
+      {
+        "word": "型",
+        "startTime": 5.515,
+        "endTime": 5.675,
+        "confidence": 0.9391739
+      },
+      {
+        "word": "吗？",
+        "startTime": 5.675,
+        "endTime": 5.885,
+        "confidence": 0.96815103
+      }
+    ]
+  },
+  {
+    "text": "我们来讲 Token 和上下文窗口。",
+    "words": [
+      {
+        "word": "我",
+        "startTime": 6.2550416,
+        "endTime": 6.335042,
+        "confidence": 0.91692555
+      },
+      {
+        "word": "们",
+        "startTime": 6.335042,
+        "endTime": 6.415042,
+        "confidence": 0.9427251
+      },
+      {
+        "word": "来",
+        "startTime": 6.415042,
+        "endTime": 6.515042,
+        "confidence": 0.96282536
+      },
+      {
+        "word": "讲",
+        "startTime": 6.515042,
+        "endTime": 6.6950417,
+        "confidence": 0.9008889
+      },
+      {
+        "word": "Token",
+        "startTime": 6.8550415,
+        "endTime": 7.185042,
+        "confidence": 0.7763848
+      },
+      {
+        "word": "和",
+        "startTime": 7.3150415,
+        "endTime": 7.535042,
+        "confidence": 0.9269424
+      },
+      {
+        "word": "上",
+        "startTime": 7.535042,
+        "endTime": 7.7750416,
+        "confidence": 0.86996394
+      },
+      {
+        "word": "下",
+        "startTime": 7.7750416,
+        "endTime": 7.9850416,
+        "confidence": 0.94628775
+      },
+      {
+        "word": "文",
+        "startTime": 7.9850416,
+        "endTime": 8.155042,
+        "confidence": 0.92454183
+      },
+      {
+        "word": "窗",
+        "startTime": 8.155042,
+        "endTime": 8.345041,
+        "confidence": 0.85001326
+      },
+      {
+        "word": "口。",
+        "startTime": 8.345041,
+        "endTime": 8.6050415,
+        "confidence": 0.9729358
+      }
+    ]
+  }
+]

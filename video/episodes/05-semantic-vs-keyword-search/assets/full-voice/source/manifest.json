@@ -1,0 +1,42 @@
+{
+  "01": {
+    "audio": "01.mp3",
+    "subtitles": "01.json"
+  },
+  "02": {
+    "audio": "02.mp3",
+    "subtitles": "02.json"
+  },
+  "03": {
+    "audio": "03.mp3",
+    "subtitles": "03.json"
+  },
+  "04": {
+    "audio": "04.mp3",
+    "subtitles": "04.json"
+  },
+  "05": {
+    "audio": "05.mp3",
+    "subtitles": "05.json"
+  },
+  "06": {
+    "audio": "06.mp3",
+    "subtitles": "06.json"
+  },
+  "09": {
+    "audio": "09.mp3",
+    "subtitles": "09.json"
+  },
+  "12": {
+    "audio": "12.mp3",
+    "subtitles": "12.json"
+  },
+  "13": {
+    "audio": "13.mp3",
+    "subtitles": "13.json"
+  },
+  "14": {
+    "audio": "14.mp3",
+    "subtitles": "14.json"
+  }
+}
