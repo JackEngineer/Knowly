@@ -1,3 +1,4 @@
+import math
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageOps
@@ -102,6 +103,17 @@ def two_maps(im):
         for dy in range(0, 550, 55):
             line(im, [(left + 35, chart_top + dy), (left + 398, chart_top + dy)], GRID, 2)
         origin = (left + 67, chart_top + 507)
+        nearer_label = coordinates[1][0]
+        query_angle, nearer_angle = (
+            math.degrees(math.atan2(chart_top + dy - origin[1], left + dx - origin[0]))
+            for _, (dx, dy) in coordinates[:2]
+        )
+        ox, oy = origin
+        ImageDraw.Draw(im).arc(
+            (ox - 130, oy - 130, ox + 130, oy + 130),
+            start=min(query_angle, nearer_angle), end=max(query_angle, nearer_angle),
+            fill=color, width=6,
+        )
         for label, (dx, dy) in coordinates:
             x, y = left + dx, chart_top + dy
             arrow(im, origin, (x, y), topic_colors[label], 9, 28)
@@ -109,7 +121,7 @@ def two_maps(im):
         ImageDraw.Draw(im).ellipse(
             (origin[0] - 8, origin[1] - 8, origin[0] + 8, origin[1] + 8), fill=INK
         )
-        txt(im, (left + 216, 1250), f"{coordinates[1][0]} 的方向更接近问题",
+        txt(im, (left + 216, 1250), f"问题和 {nearer_label} 的夹角更小",
             33, color, True, "mt")
     txt(im, (540, 1434), "二维方向示意，位置和角度为教学示例。", 36, MUTED, anchor="mt")
 

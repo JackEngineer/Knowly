@@ -19,7 +19,7 @@ def question_band(im, label, question):
 
 
 def candidates(im):
-    txt(im, (92, 669), "候选原文", 32, MUTED, True, "lm")
+    txt(im, (92, 669), "候选资料", 32, MUTED, True, "lm")
     for x, (key, label) in zip((269, 515, 761), PASSAGE_TITLES.items()):
         box(im, (x, 626, x + 224, 711), fill=SHEET, outline=GRID, radius=12)
         txt(im, (x + 20, 668), key, 36, TEAL, True, "lm")
