@@ -101,8 +101,14 @@ node video/episodes/04-embedding-models/render-full.mjs dist/Knowly-第04课-Emb
 
 第 07–08 镜带声审阅样片为 1080 × 1920、24 fps，共 24.04 秒。第 07 镜的「候选资料」用短标签指代三段原文。读完提问后，从 00:11.875 到 00:15.875 留出连续 96 帧给观众判断。第 08 镜依次揭晓 Mac 榜首 A、Mac 第二名 B 和 BGE 榜首 B，最后用金线连起两处 B。[带声样片 v2](../dist/Knowly-第04课-Embedding模型-第07至08镜带声样片-v2.mp4) · [独立字幕](episodes/04-embedding-models/assets/sample.srt) · [分镜表](../lessons/04-embedding-models/分镜/分镜表.md)
 
-Studio 合成为 `EmbeddingModelRankingSample`。旁白用方舟 `doubao-seed-tts-2.0` 的刘飞 2.0（`zh_male_liufei_uranus_bigtts`），按镜合成并根据词级时标及波形校对。画面和内嵌字幕共用[样片时间线](episodes/04-embedding-models/assets/sample-timing.json)。v2 重导画面后直接复制了[首版样片](../dist/Knowly-第04课-Embedding模型-第07至08镜带声样片.mp4)的 AAC 音轨，逐包核对了音频内容与时间戳。
+Studio 合成为 `EmbeddingModelRankingSample`。旁白用方舟 `doubao-seed-tts-2.0` 的刘飞 2.0（`zh_male_liufei_uranus_bigtts`），按镜合成并根据词级时标及波形校对。画面和内嵌字幕共用[样片时间线](episodes/04-embedding-models/assets/sample-timing.json)。v2 重导画面后沿用了首版的 AAC，两个文件的 1,129 个音频包及其时间戳逐一相同。
 
 ```sh
 npm --prefix video run render:composition -- EmbeddingModelRankingSample ../dist/Knowly-第04课-Embedding模型-第07至08镜重渲染.mp4
 ```
+
+### 第四课定稿消融记录
+
+- 移除一份已被 v2 替代的第 07–08 镜首版样片，提交 `3472fe3` 保留其完整内容。定稿直接读取 v2 的画面与配音。在隔离工程移走 v2 后，正式导出在读取音频时报缺少文件。
+- 分别移走、恢复首版，从正式入口重建全课。两种状态在同一路径禁用缓存后生成的 278 个运行文件逐字节一致。移走首版后核对了 5,721 帧、16 个章节、11,175 个 AAC 音频包的内容和时间戳，以及 111 条独立字幕。两次重渲染与通过版均有细微像素差异，全片平均 SSIM 分别为 0.999243 和 0.999253。针对差异最大的一帧和倒计时揭晓处，在同一路径分别移走、恢复首版重导两个 19 帧片段，两组各自的 MP4 均逐字节一致。
+- 从源文件重绘的 16 张分镜、4 张总览、8 张封面和 3 张封面审阅图均逐字节一致。使用已审原片重新打包，28 项内容及整个 ZIP 均与交付版一致。定稿 MP4 的 SHA-256 为 `b660737797d877b07e628ea39f4e6dcc4e7c67d34041ab89c1d0a5a8b939a2e7`，发布包为 `a621582f785c05267a7cc4150ccdfb130b2d86bf4e99b1460b0c4c0efe3fa7d7`。
