@@ -9,6 +9,11 @@ const brass = '#dbb277';
 const face = '"Hiragino Sans GB", "PingFang SC", sans-serif';
 const serif = 'Georgia, "Songti SC", "STSong", serif';
 const greenBand = {backgroundColor: ink};
+const spacePalette = {
+  '--space-ink': '#f5f0e5', '--space-muted': '#b6c3c0', '--space-teal': '#87dbca',
+  '--space-red': '#ffa084', '--space-gold': '#e7be83', '--space-rule': '#62706e',
+  '--space-surface': '#202725',
+};
 const gridBand = {
   backgroundColor: '#141414',
   backgroundImage: [
@@ -43,23 +48,23 @@ export function AtlasFrame({number, label, title, headingOpacity = 1, sceneFrame
   const step = Math.min(1, sceneFrame / 16);
   const depth = background === 'depth';
   const blackGrid = background !== 'green';
-  const band = depth ? {backgroundColor:'#090909'} : (blackGrid ? gridBand : greenBand);
-  return <AbsoluteFill style={{backgroundColor: paper, color: ink, fontFamily: face}}>
+  const band = depth ? {} : (blackGrid ? gridBand : greenBand);
+  return <AbsoluteFill style={{backgroundColor: depth ? '#090909' : paper,
+    color: depth ? spacePalette['--space-ink'] : ink, fontFamily: face, ...(depth ? spacePalette : {})}}>
+    {depth && <DepthGrid frame={globalFrame} fps={fps}/>}
     <header style={{position: 'absolute', inset: '0 0 auto', height: 350, ...band, color: paper}}>
-      {depth && <DepthGrid frame={globalFrame} fps={fps} height={350} placement="top"/>}
       <div style={{position:'absolute', left:80, right:80, top:43, display:'flex', justifyContent:'space-between', alignItems:'baseline'}}>
         <strong style={{font: `bold 49px ${serif}`, letterSpacing:-2}}>Knowly</strong>
         <span style={{fontSize:29, color:blackGrid ? '#e4e3df' : '#e7e8d7'}}>知识库实战学习　/　第 03 课</span>
       </div>
-      <div style={{position:'absolute', left:82, right:82, top:119, height:1, background:blackGrid ? '#585858' : '#638078'}}/>
+      {!depth && <div style={{position:'absolute', left:82, right:82, top:119, height:1, background:blackGrid ? '#585858' : '#638078'}}/>}
       <div style={{position:'absolute', left:82, top:151, color:brass, fontSize:33, fontWeight:650, opacity:headingOpacity}}>{label}</div>
       <div style={{position:'absolute', left:78, top:210, fontFamily:serif, fontSize:76, lineHeight:1.2, fontWeight:700,
         transform:`translateY(${(1-step)*7}px)`, opacity:headingOpacity}}>{title}</div>
-      <div style={{position:'absolute', bottom:0, left:0, right:0, height:blackGrid ? 2 : 5, background:'#b79766'}}/>
+      {!depth && <div style={{position:'absolute', bottom:0, left:0, right:0, height:blackGrid ? 2 : 5, background:'#b79766'}}/>}
     </header>
     {children}
     <footer style={{position:'absolute', left:0, right:0, bottom:0, height:295, ...band, color:paper}}>
-      {depth && <DepthGrid frame={globalFrame} fps={fps} height={295} placement="bottom"/>}
       <div style={{position:'absolute', left:82, right:82, top:35, minHeight:148, display:'grid',
         placeItems:'center', textAlign:'center', fontSize:48, lineHeight:1.43, fontWeight:520, textWrap:'balance'}}>
         {caption && <span><SpokenCaption text={caption.text} cue={cue} frame={globalFrame}/></span>}

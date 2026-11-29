@@ -4,9 +4,9 @@ import closedDrawer from './archive/closed.jpg';
 import drawerMotion from './archive/opening.mp4';
 import openDrawer from './archive/open.jpg';
 
-const ink = '#143e39';
-const vermilion = '#bd4a2e';
-const brass = '#bc8b4e';
+const ink = 'var(--space-ink, #143e39)';
+const vermilion = 'var(--space-red, #bd4a2e)';
+const brass = 'var(--space-gold, #bc8b4e)';
 const plate = {width: '100%', height: '100%', display: 'block', objectFit: 'cover'};
 const framesInDrawerMove = 72;
 

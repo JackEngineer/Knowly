@@ -1,10 +1,10 @@
 import React from 'react';
 
-const ink = '#1a342e';
-const muted = '#51685e';
-const red = '#b44527';
-const teal = '#17685c';
-const grid = '#c8d3c4';
+const ink = 'var(--space-ink, #1a342e)';
+const muted = 'var(--space-muted, #51685e)';
+const teal = 'var(--space-teal, #17685c)';
+const red = 'var(--space-red, #b44527)';
+const grid = 'var(--space-rule, #c8d3c4)';
 
 function Arrow({x, y, direction = 0, length, color}) {
   return <g transform={`translate(${x} ${y}) rotate(${direction})`}>
@@ -30,7 +30,7 @@ export function ClosingExercise({progress}) {
       <circle cx={550} cy={659} r={8} fill={ink}/>
       <text x={716} y={473} fill={red} fontSize={37}>问题</text>
       <text x={705 + 144 * stretch} y={668} fill={teal} fontSize={37}>资料 B</text>
-      <circle cx={694} cy={659} r={9} fill="#faf5e9" stroke={teal}
+      <circle cx={694} cy={659} r={9} fill="var(--space-surface, #faf5e9)" stroke={teal}
         strokeWidth={4} opacity={stretch}/>
       <path d="M610 659 A60 60 0 0 0 586 611" stroke={red} strokeWidth={5}
         fill="none" opacity={arc} pathLength="1" strokeDasharray="1" strokeDashoffset={1 - arc}/>

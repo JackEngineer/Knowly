@@ -3,11 +3,11 @@ import {OffthreadVideo, Sequence, useCurrentFrame} from 'remotion';
 import drawing from './geometry-table.mp4';
 import normalization from './unit-normalization.mp4';
 
-const ink = '#143e39';
-const red = '#bd4a2e';
-const brass = '#bc8b4e';
-const paper = '#f8f2e6';
-const rule = '#c9c4af';
+const ink = 'var(--space-ink, #143e39)';
+const red = 'var(--space-red, #bd4a2e)';
+const brass = 'var(--space-gold, #bc8b4e)';
+const paper = 'var(--space-surface, #f8f2e6)';
+const rule = 'var(--space-rule, #c9c4af)';
 
 function GeometryFilm({frame, firstFrame, src, name}) {
   // The same diagram can be placed in the full lesson or in the standalone sample.
@@ -26,7 +26,7 @@ export function UnitLab({frame, at, progress}) {
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" fill={ink}
       dominantBaseline="central" style={{position: 'absolute', inset: 0, pointerEvents: 'none',
         fontFamily: '"Hiragino Sans GB", "PingFang SC", sans-serif'}}>
-      <g fontSize="34" fill="#5a675a">
+      <g fontSize="34" fill="var(--space-muted, #5a675a)">
         <text x="269" y="1017">原坐标</text>
         <text x="671" y="1017" opacity={coordinates}>新坐标</text>
       </g>

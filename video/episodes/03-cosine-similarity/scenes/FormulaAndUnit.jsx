@@ -1,10 +1,10 @@
 import React from 'react';
 
-const ink = '#1a342e';
-const teal = '#17685c';
-const red = '#b44527';
-const muted = '#51685e';
-const grid = '#c8d3c4';
+const ink = 'var(--space-ink, #1a342e)';
+const muted = 'var(--space-muted, #51685e)';
+const teal = 'var(--space-teal, #17685c)';
+const red = 'var(--space-red, #b44527)';
+const grid = 'var(--space-rule, #c8d3c4)';
 const overlay = {position: 'absolute', inset: 0, width: '100%', height: '100%'};
 
 function Diagram({label, children}) {

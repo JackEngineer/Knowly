@@ -1,6 +1,9 @@
 import React from 'react';
 
 const green='#143e39', red='#bc4a2e', brass='#a9834d', quiet='#68766b';
+const legendInk = 'var(--space-ink, #143e39)';
+const legendRed = 'var(--space-red, #bc4a2e)';
+const legendTeal = 'var(--space-teal, #397d71)';
 const step=72, ox=245, oy=1150;
 const point=(x,y)=>[ox+step*x,oy-step*y];
 
@@ -80,29 +83,29 @@ export function LibraryPlan({shot,progress}) {
     </>}
     {answer && <path d={`M${ox+88} ${oy} A88 88 0 0 0 ${ox+52.8} ${oy-70.4}`} fill="none"
       stroke={brass} strokeWidth="6" pathLength="1" strokeDasharray="1" strokeDashoffset={1-showAngle} opacity={showAngle}/>}
-    {initial && [['问题','(3, 4)',qy,red],['资料 A','(6, 8)',ay,green],['资料 B','(3, 0)',bx,'#397d71']].map(([label,coords,p,color],i)=>
-      <g key={label} transform={`translate(${86+312*i} 1318)`} opacity={p}>
+    {initial && [['问题','(3, 4)',qy,legendRed],['资料 A','(6, 8)',ay,legendInk],['资料 B','(3, 0)',bx,legendTeal]].map(([label,coords,p,color],i)=>
+      <g key={label} transform={`translate(${86+312*i} 1318)`} opacity={p} fill={legendInk}>
         <path d="M0 0 h265" stroke={color} strokeWidth="3"/>
         <text x="0" y="67" fill={color} fontSize="42">{label}</text>
         <text x="0" y="170" fontSize="75" fontWeight="700" fontFamily="Georgia,serif">{coords}</text>
       </g>)}
-    {quiz && <g opacity={quizFocus}>
+    {quiz && <g opacity={quizFocus} fill={legendInk}>
       <text x="86" y="1362" fontSize="56" fontWeight="650">只看方向，你会选谁？</text>
       {['资料 A','资料 B'].map((name,i)=><g key={name} transform={`translate(${92+i*469} 1410)`} opacity={progress('s04-04',12)}>
-        <rect width="420" height="113" rx="4" fill="none" stroke="#92a999" strokeWidth="3"/>
-        <circle cx="62" cy="56" r="14" fill="none" stroke={green} strokeWidth="3"/>
+        <rect width="420" height="113" rx="4" fill="none" stroke="var(--space-rule, #92a999)" strokeWidth="3"/>
+        <circle cx="62" cy="56" r="14" fill="none" stroke={legendInk} strokeWidth="3"/>
         <text x="105" y="75" fontSize="52">{name}</text>
       </g>)}
     </g>}
-    {answer && <g opacity={chosen}>
-      <text x="87" y="1348" fontSize="41" fill={red}>问题</text>
+    {answer && <g opacity={chosen} fill={legendInk}>
+      <text x="87" y="1348" fontSize="41" fill={legendRed}>问题</text>
       <text x="870" y="1348" textAnchor="end" fontSize="41">资料 A</text>
       <text x="83" y="1464" fontSize="84" fontFamily="Georgia,serif">(3, 4)</text>
       <g opacity={extend}>
-        <text x="483" y="1448" textAnchor="middle" fontSize="54" fill={brass}>× 2 →</text>
+        <text x="483" y="1448" textAnchor="middle" fontSize="54" fill="var(--space-gold, #a9834d)">× 2 →</text>
         <text x="877" y="1464" textAnchor="end" fontSize="84" fontFamily="Georgia,serif">(6, 8)</text>
       </g>
-      <text x="87" y="1552" fontSize="43" fill={quiet} opacity={progress('s05-04',10)}>问题和 A 同向，夹角为 0°</text>
+      <text x="87" y="1552" fontSize="43" fill="var(--space-muted, #68766b)" opacity={progress('s05-04',10)}>问题和 A 同向，夹角为 0°</text>
     </g>}
   </svg>;
 }

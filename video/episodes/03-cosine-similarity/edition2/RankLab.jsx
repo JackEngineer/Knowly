@@ -130,10 +130,10 @@ function Ledger({m}) {
   return <>
     <QueryStrip y={397} label="原问" question={firstQuestion}/>
     <QueryStrip y={529} label="新问" question={newQuestion} p={m.question} active underline={m.underline}/>
-    <Type x={93} y={726} size={32} color={secondary}>余弦相似度</Type>
-    <path d="M290 730 H988" stroke={line} strokeWidth="2"/>
+    <Type x={93} y={726} size={32} color="var(--space-muted, #526962)">余弦相似度</Type>
+    <path d="M290 730 H988" stroke="var(--space-rule, #c9c4aa)" strokeWidth="2"/>
     {rackX.map((rx, col) => <g key={rx} opacity={col ? m.rack : 1}>
-      <Type x={rx} y={793} size={38} color={col ? red : dark} bold>{col ? '新问排名' : '原问排名'}</Type>
+      <Type x={rx} y={793} size={38} color={col ? 'var(--space-red, #bd4a2e)' : 'var(--space-ink, #143e39)'} bold>{col ? '新问排名' : '原问排名'}</Type>
       {oldRows.map((r,i)=><Pocket key={r.key} x={rx} y={slotY(i)}
         rank={['第一','第二','第三'][i]} imprint={col === 0 && i === 2 ? 0 : 1}/>)}
     </g>)}
@@ -187,10 +187,10 @@ function Evidence({m}) {
       rotation={2.5*(1-m.newPage)+.85-.85*m.focus} tag="新版说明" rank="二" newer
       focus={m.read} stamp={m.rank*(1-.52*m.focus)} appear={m.newPage}/>}
     <g opacity={m.compare}>
-      <path d="M117 1475 h855" stroke={brass} strokeWidth="2"/>
-      <Type x={121} y={1515} size={37} color={secondary}>检索排序</Type>
-      <path d="M305 1516 h98 l-12 -7 m12 7 -12 7" stroke={brass} strokeWidth="3" fill="none"/>
-      <Type x={440} y={1515} size={37} bold={m.focus > 0} color={m.focus > 0 ? red : secondary}>核对新版原文</Type>
+      <path d="M117 1475 h855" stroke="var(--space-gold, #bc8b4e)" strokeWidth="2"/>
+      <Type x={121} y={1515} size={37} color="var(--space-muted, #526962)">检索排序</Type>
+      <path d="M305 1516 h98 l-12 -7 m12 7 -12 7" stroke="var(--space-gold, #bc8b4e)" strokeWidth="3" fill="none"/>
+      <Type x={440} y={1515} size={37} bold={m.focus > 0} color={m.focus > 0 ? 'var(--space-red, #bd4a2e)' : 'var(--space-muted, #526962)'}>核对新版原文</Type>
     </g>
   </>;
 }

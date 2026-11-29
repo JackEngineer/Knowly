@@ -1,13 +1,13 @@
 import React from 'react';
 
-const ink = '#1a342e';
-const teal = '#17685c';
-const red = '#b44527';
-const muted = '#51685e';
-const grid = '#c8d3c4';
+const ink = 'var(--space-ink, #1a342e)';
+const muted = 'var(--space-muted, #51685e)';
+const teal = 'var(--space-teal, #17685c)';
+const red = 'var(--space-red, #b44527)';
+const grid = 'var(--space-rule, #c8d3c4)';
 const paper = '#faf5e9';
-const wash = '#e2ebe6';
-const warm = '#f5e3d7';
+const wash = 'var(--space-surface, #e2ebe6)';
+const warm = 'var(--space-surface, #f5e3d7)';
 const firstQuestion = '没网时还能查笔记吗？';
 const nextQuestion = '断网后能读到笔记正文吗？';
 
@@ -63,7 +63,7 @@ function MaterialIntro({progress}) {
         </Label>
         <Trace d={i ? 'M383 760 Q451 760 490 681' : 'M383 760 Q451 760 490 839'} p={model} color={muted}/>
       </g>)}
-      <Slide p={model}><rect x="492" y="779" width="362" height="184" rx="8" fill={teal}/>
+      <Slide p={model}><rect x="492" y="779" width="362" height="184" rx="8" fill="#17685c"/>
         <Label x={673} y={871} anchor="middle" color={paper} size={52} bold>句向量模型</Label></Slide>
       <g opacity={pair} transform="translate(250 1380)">
         <Trace d="M0 0 L335 -209" p={pair} color={red} width={8}/>

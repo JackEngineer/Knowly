@@ -2,8 +2,12 @@ import React from 'react';
 import {Img} from 'remotion';
 import drawerImage from '../../../../lessons/03-cosine-similarity/分镜/资料抽屉.jpg';
 
-const ink = '#1a342e', teal = '#17685c', red = '#b44527';
-const muted = '#51685e', grid = '#c8d3c4', paper = '#faf5e9';
+const ink = 'var(--space-ink, #1a342e)';
+const muted = 'var(--space-muted, #51685e)';
+const teal = 'var(--space-teal, #17685c)';
+const red = 'var(--space-red, #b44527)';
+const grid = 'var(--space-rule, #c8d3c4)';
+const paper = '#faf5e9';
 const origin = [225, 1152];
 const gridStep = 78;
 const point = (x, y) => [origin[0] + gridStep * x, origin[1] - gridStep * y];
