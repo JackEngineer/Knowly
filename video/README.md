@@ -112,3 +112,24 @@ npm --prefix video run render:composition -- EmbeddingModelRankingSample ../dist
 - 移除一份已被 v2 替代的第 07–08 镜首版样片，提交 `3472fe3` 保留其完整内容。定稿直接读取 v2 的画面与配音。在隔离工程移走 v2 后，正式导出在读取音频时报缺少文件。
 - 分别移走、恢复首版，从正式入口重建全课。两种状态在同一路径禁用缓存后生成的 278 个运行文件逐字节一致。移走首版后核对了 5,721 帧、16 个章节、11,175 个 AAC 音频包的内容和时间戳，以及 111 条独立字幕。两次重渲染与通过版均有细微像素差异，全片平均 SSIM 分别为 0.999243 和 0.999253。针对差异最大的一帧和倒计时揭晓处，在同一路径分别移走、恢复首版重导两个 19 帧片段，两组各自的 MP4 均逐字节一致。
 - 从源文件重绘的 16 张分镜、4 张总览、8 张封面和 3 张封面审阅图均逐字节一致。使用已审原片重新打包，28 项内容及整个 ZIP 均与交付版一致。定稿 MP4 的 SHA-256 为 `b660737797d877b07e628ea39f4e6dcc4e7c67d34041ab89c1d0a5a8b939a2e7`，发布包为 `a621582f785c05267a7cc4150ccdfb130b2d86bf4e99b1460b0c4c0efe3fa7d7`。
+
+## 第五课《语义检索与关键词检索》带声样片
+
+样片为 1080 × 1920、24 fps，使用方舟刘飞 2.0（`doubao-seed-tts-2.0`，`zh_male_liufei_uranus_bigtts`）。两道题均在最后一句念完后倒计时，4、3、2、1 各占 24 帧。倒计时期间，候选和问号持续可见。
+
+| 镜头 | 审阅视频 | 4 秒作答区间 | 字幕与名次的揭晓时刻 |
+| --- | --- | --- | --- |
+| 07–08 · 没网怎么办 | [32.667 秒样片](../dist/Knowly-第05课-语义检索与关键词检索-第07至08镜带声样片.mp4) | 00:06.458–00:10.458 | A 第一 00:11.208，C 第二 00:18.458，B 第五 00:21.167 |
+| 10–11 · 报错码 4120 | [48.083 秒样片](../dist/Knowly-第05课-语义检索与关键词检索-第10至11镜带声样片.mp4) | 00:26.875–00:30.875 | 关键词 E 00:32.208，向量 D 第一 00:37.625，向量 E 第二 00:38.708 |
+
+第一题五段候选从首帧到切镜共 10.458 秒，包含最后 4 秒。让观众边听提问边看候选，最后 4 秒用来选择。从倒计时才开始读，五段共 84 个字和数字，时间偏紧。第二题的两段原文已读过一遍，从查询码 `4120` 出现在两段原文上方到切镜共 14.833 秒，末尾 4 秒用于核对编号。这是按候选同屏时间做的读屏估计，实际观感请看样片。
+
+答案落点用原音轨频谱校正方舟的词级时标，再取起音之后的首个视频帧。画面和字幕共享该帧，提前一帧仍保留问号或未揭晓的行。数字读法以本地离线语音识别辅助核对。两段均可在 Studio 预览。[分镜表](../lessons/05-semantic-vs-keyword-search/分镜/分镜表.md) · [第一段时间线](episodes/05-semantic-vs-keyword-search/assets/07-08.json) · [第二段时间线](episodes/05-semantic-vs-keyword-search/assets/10-11.json)
+
+从仓库根目录复建分段音轨、时轴和独立 SRT，再导出两个合成。原始录音和方舟逐字时标保存在本课工程中，校正值按原始音频的 SHA-256 绑定。
+
+```sh
+node video/episodes/05-semantic-vs-keyword-search/prepare-samples.mjs video/episodes/05-semantic-vs-keyword-search/assets/source/manifest.json
+npm --prefix video run render:composition -- SemanticKeywordQuizOneSample ../dist/Knowly-第05课-第07至08镜重渲染.mp4
+npm --prefix video run render:composition -- SemanticKeywordQuizTwoSample ../dist/Knowly-第05课-第10至11镜重渲染.mp4
+```

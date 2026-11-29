@@ -1,0 +1,152 @@
+{
+  "fps": 24,
+  "durationFrames": 784,
+  "pauseStart": 155,
+  "revealStart": 251,
+  "shots": [
+    {
+      "shot": 7,
+      "from": 0,
+      "durationFrames": 251,
+      "cues": {}
+    },
+    {
+      "shot": 8,
+      "from": 251,
+      "durationFrames": 533,
+      "cues": {
+        "a": 18,
+        "offlineSource": 28,
+        "c": 192,
+        "b": 238,
+        "fifth": 257,
+        "limit": 300,
+        "condition": 383,
+        "version": 504
+      }
+    }
+  ],
+  "captions": [
+    {
+      "startFrame": 0,
+      "endFrame": 40,
+      "text": "还是“没网怎么办？”，"
+    },
+    {
+      "startFrame": 40,
+      "endFrame": 84,
+      "text": "你猜这次排第一的是哪段？"
+    },
+    {
+      "startFrame": 84,
+      "endFrame": 119,
+      "text": "想想哪段能告诉你，"
+    },
+    {
+      "startFrame": 119,
+      "endFrame": 251,
+      "text": "没网的时候还能做什么。"
+    },
+    {
+      "startFrame": 254,
+      "endFrame": 269,
+      "text": "第一名是"
+    },
+    {
+      "startFrame": 269,
+      "endFrame": 279,
+      "text": "第一名是 A："
+    },
+    {
+      "startFrame": 279,
+      "endFrame": 349,
+      "text": "“离线时可以查看已下载的笔记。”"
+    },
+    {
+      "startFrame": 349,
+      "endFrame": 396,
+      "text": "换了个说法，还是搜到了。"
+    },
+    {
+      "startFrame": 396,
+      "endFrame": 443,
+      "text": "不过，第二名是讲标签的"
+    },
+    {
+      "startFrame": 443,
+      "endFrame": 457,
+      "text": "不过，第二名是讲标签的 C，"
+    },
+    {
+      "startFrame": 457,
+      "endFrame": 489,
+      "text": "另一段离线说明"
+    },
+    {
+      "startFrame": 489,
+      "endFrame": 508,
+      "text": "另一段离线说明 B 排到了"
+    },
+    {
+      "startFrame": 508,
+      "endFrame": 531,
+      "text": "另一段离线说明 B 排到了第五。"
+    },
+    {
+      "startFrame": 531,
+      "endFrame": 585,
+      "text": "如果你的页面只显示前两条，"
+    },
+    {
+      "startFrame": 585,
+      "endFrame": 634,
+      "text": "用新版的人就看不到那段写着"
+    },
+    {
+      "startFrame": 634,
+      "endFrame": 688,
+      "text": "“打开正文需要联网”的说明了。"
+    },
+    {
+      "startFrame": 688,
+      "endFrame": 728,
+      "text": "所以搜到了相关内容，"
+    },
+    {
+      "startFrame": 728,
+      "endFrame": 784,
+      "text": "还要看它讲的是哪个版本。"
+    }
+  ],
+  "audio": {
+    "07": {
+      "sourceSha256": "ad64d13584ca0141431fd89864333665ccc9f128afd14aa3ac4949ee4b74b1ff",
+      "speechStart": 0.05,
+      "speechEnd": 6.43,
+      "measuredStart": 0.05,
+      "measuredEnd": 6.43,
+      "lastWordEnd": 6.19508,
+      "trimStart": 0,
+      "cueSeconds": {}
+    },
+    "08": {
+      "sourceSha256": "c9529cf4135a4859d284c2679b9ea31b7f280e607cd901605f939a5d0d49a41d",
+      "speechStart": 0.06,
+      "speechEnd": 21.64,
+      "measuredStart": 0.06,
+      "measuredEnd": 21.64,
+      "lastWordEnd": 21.15521,
+      "trimStart": 0.05,
+      "cueSeconds": {
+        "a": 0.766,
+        "offlineSource": 1.205,
+        "c": 8.017,
+        "b": 9.943,
+        "fifth": 10.718,
+        "limit": 12.52513,
+        "condition": 16.00517,
+        "version": 21.03521
+      }
+    }
+  }
+}

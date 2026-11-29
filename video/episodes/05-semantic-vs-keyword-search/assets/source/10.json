@@ -1,0 +1,716 @@
+[
+  {
+    "text": "再来看刚才那两段报错说明。",
+    "words": [
+      {
+        "word": "再",
+        "startTime": 0.065,
+        "endTime": 0.205,
+        "confidence": 0.8740358
+      },
+      {
+        "word": "来",
+        "startTime": 0.205,
+        "endTime": 0.295,
+        "confidence": 0.879198
+      },
+      {
+        "word": "看",
+        "startTime": 0.295,
+        "endTime": 0.575,
+        "confidence": 0.83682764
+      },
+      {
+        "word": "刚",
+        "startTime": 0.625,
+        "endTime": 0.815,
+        "confidence": 0.97520804
+      },
+      {
+        "word": "才",
+        "startTime": 0.815,
+        "endTime": 1.115,
+        "confidence": 0.955061
+      },
+      {
+        "word": "那",
+        "startTime": 1.115,
+        "endTime": 1.255,
+        "confidence": 0.8079957
+      },
+      {
+        "word": "两",
+        "startTime": 1.255,
+        "endTime": 1.495,
+        "confidence": 0.95696586
+      },
+      {
+        "word": "段",
+        "startTime": 1.495,
+        "endTime": 1.755,
+        "confidence": 0.9071376
+      },
+      {
+        "word": "报",
+        "startTime": 1.755,
+        "endTime": 1.935,
+        "confidence": 0.94159913
+      },
+      {
+        "word": "错",
+        "startTime": 1.935,
+        "endTime": 2.095,
+        "confidence": 0.93993354
+      },
+      {
+        "word": "说",
+        "startTime": 2.095,
+        "endTime": 2.265,
+        "confidence": 0.90646994
+      },
+      {
+        "word": "明。",
+        "startTime": 2.265,
+        "endTime": 2.515,
+        "confidence": 0.97519165
+      }
+    ]
+  },
+  {
+    "text": "D 写的是：“同步错误四一零二表示连接超时，请稍后重试。”",
+    "words": [
+      {
+        "word": "D",
+        "startTime": 2.9600418,
+        "endTime": 3.0950418,
+        "confidence": 0.70014113
+      },
+      {
+        "word": "写",
+        "startTime": 3.0950418,
+        "endTime": 3.2950418,
+        "confidence": 0.8129022
+      },
+      {
+        "word": "的",
+        "startTime": 3.2950418,
+        "endTime": 3.4750419,
+        "confidence": 0.9536497
+      },
+      {
+        "word": "是：“",
+        "startTime": 3.6150417,
+        "endTime": 3.6450417,
+        "confidence": 0.22334622
+      },
+      {
+        "word": "同",
+        "startTime": 3.685042,
+        "endTime": 3.9250417,
+        "confidence": 0.9325045
+      },
+      {
+        "word": "步",
+        "startTime": 3.9250417,
+        "endTime": 4.0950418,
+        "confidence": 0.9466396
+      },
+      {
+        "word": "错",
+        "startTime": 4.0950418,
+        "endTime": 4.305042,
+        "confidence": 0.9461757
+      },
+      {
+        "word": "误",
+        "startTime": 4.305042,
+        "endTime": 4.4650416,
+        "confidence": 0.9567741
+      },
+      {
+        "word": "四",
+        "startTime": 4.515042,
+        "endTime": 4.805042,
+        "confidence": 0.87550104
+      },
+      {
+        "word": "一",
+        "startTime": 4.805042,
+        "endTime": 4.915042,
+        "confidence": 0.76037085
+      },
+      {
+        "word": "零",
+        "startTime": 4.915042,
+        "endTime": 5.075042,
+        "confidence": 0.95356023
+      },
+      {
+        "word": "二",
+        "startTime": 5.075042,
+        "endTime": 5.3150415,
+        "confidence": 0.95047194
+      },
+      {
+        "word": "表",
+        "startTime": 5.3850417,
+        "endTime": 5.5650415,
+        "confidence": 0.9551544
+      },
+      {
+        "word": "示",
+        "startTime": 5.5650415,
+        "endTime": 5.8850417,
+        "confidence": 0.9753137
+      },
+      {
+        "word": "连",
+        "startTime": 5.9250417,
+        "endTime": 6.1450415,
+        "confidence": 0.8878501
+      },
+      {
+        "word": "接",
+        "startTime": 6.1450415,
+        "endTime": 6.335042,
+        "confidence": 0.9532256
+      },
+      {
+        "word": "超",
+        "startTime": 6.335042,
+        "endTime": 6.555042,
+        "confidence": 0.96918106
+      },
+      {
+        "word": "时，",
+        "startTime": 6.555042,
+        "endTime": 6.9050417,
+        "confidence": 0.953601
+      },
+      {
+        "word": "请",
+        "startTime": 6.9850416,
+        "endTime": 7.1850414,
+        "confidence": 0.9159381
+      },
+      {
+        "word": "稍",
+        "startTime": 7.1850414,
+        "endTime": 7.375042,
+        "confidence": 0.9630033
+      },
+      {
+        "word": "后",
+        "startTime": 7.375042,
+        "endTime": 7.5150414,
+        "confidence": 0.96835953
+      },
+      {
+        "word": "重",
+        "startTime": 7.5150414,
+        "endTime": 7.6850414,
+        "confidence": 0.88664997
+      },
+      {
+        "word": "试。”",
+        "startTime": 7.8650417,
+        "endTime": 7.8950415,
+        "confidence": 0.1669852
+      }
+    ]
+  },
+  {
+    "text": "E 写的是：“同步错误四一二零表示登录失效，请重新登录。”",
+    "words": [
+      {
+        "word": "E",
+        "startTime": 8.575084,
+        "endTime": 8.785084,
+        "confidence": 0.82046217
+      },
+      {
+        "word": "写",
+        "startTime": 8.785084,
+        "endTime": 8.975083,
+        "confidence": 0.81358993
+      },
+      {
+        "word": "的",
+        "startTime": 8.975083,
+        "endTime": 9.085083,
+        "confidence": 0.8032263
+      },
+      {
+        "word": "是：“",
+        "startTime": 9.085083,
+        "endTime": 9.155084,
+        "confidence": 0.5444161
+      },
+      {
+        "word": "同",
+        "startTime": 9.435083,
+        "endTime": 9.665083,
+        "confidence": 0.94126225
+      },
+      {
+        "word": "步",
+        "startTime": 9.665083,
+        "endTime": 9.825084,
+        "confidence": 0.9652138
+      },
+      {
+        "word": "错",
+        "startTime": 9.825084,
+        "endTime": 10.0650835,
+        "confidence": 0.95397234
+      },
+      {
+        "word": "误",
+        "startTime": 10.0650835,
+        "endTime": 10.195084,
+        "confidence": 0.92562026
+      },
+      {
+        "word": "四",
+        "startTime": 10.295083,
+        "endTime": 10.675083,
+        "confidence": 0.9077005
+      },
+      {
+        "word": "一",
+        "startTime": 10.675083,
+        "endTime": 10.805083,
+        "confidence": 0.7754177
+      },
+      {
+        "word": "二",
+        "startTime": 10.805083,
+        "endTime": 10.975083,
+        "confidence": 0.96292585
+      },
+      {
+        "word": "零",
+        "startTime": 10.975083,
+        "endTime": 11.255083,
+        "confidence": 0.95958364
+      },
+      {
+        "word": "表",
+        "startTime": 11.345083,
+        "endTime": 11.495083,
+        "confidence": 0.9782549
+      },
+      {
+        "word": "示",
+        "startTime": 11.495083,
+        "endTime": 11.755083,
+        "confidence": 0.9412145
+      },
+      {
+        "word": "登",
+        "startTime": 11.795084,
+        "endTime": 11.985084,
+        "confidence": 0.8385075
+      },
+      {
+        "word": "录",
+        "startTime": 11.985084,
+        "endTime": 12.135083,
+        "confidence": 0.9323066
+      },
+      {
+        "word": "失",
+        "startTime": 12.135083,
+        "endTime": 12.345083,
+        "confidence": 0.82461977
+      },
+      {
+        "word": "效，",
+        "startTime": 12.345083,
+        "endTime": 12.585083,
+        "confidence": 0.9398763
+      },
+      {
+        "word": "请",
+        "startTime": 12.705084,
+        "endTime": 12.945084,
+        "confidence": 0.94116396
+      },
+      {
+        "word": "重",
+        "startTime": 12.945084,
+        "endTime": 13.085083,
+        "confidence": 0.8984896
+      },
+      {
+        "word": "新",
+        "startTime": 13.085083,
+        "endTime": 13.145083,
+        "confidence": 0.19497322
+      },
+      {
+        "word": "登",
+        "startTime": 13.145083,
+        "endTime": 13.205084,
+        "confidence": 0.099863224
+      },
+      {
+        "word": "录。”",
+        "startTime": 13.205084,
+        "endTime": 13.235084,
+        "confidence": 0.3053603
+      }
+    ]
+  },
+  {
+    "text": "假设屏幕上弹出的是四一二零，你把这串数字原样输进搜索框。",
+    "words": [
+      {
+        "word": "假",
+        "startTime": 14.295126,
+        "endTime": 14.475125,
+        "confidence": 0.9276764
+      },
+      {
+        "word": "设",
+        "startTime": 14.475125,
+        "endTime": 14.745126,
+        "confidence": 0.89821005
+      },
+      {
+        "word": "屏",
+        "startTime": 14.865126,
+        "endTime": 15.055126,
+        "confidence": 0.95879644
+      },
+      {
+        "word": "幕",
+        "startTime": 15.055126,
+        "endTime": 15.165126,
+        "confidence": 0.9207775
+      },
+      {
+        "word": "上",
+        "startTime": 15.165126,
+        "endTime": 15.325126,
+        "confidence": 0.94161516
+      },
+      {
+        "word": "弹",
+        "startTime": 15.325126,
+        "endTime": 15.5251255,
+        "confidence": 0.89738697
+      },
+      {
+        "word": "出",
+        "startTime": 15.5251255,
+        "endTime": 15.695126,
+        "confidence": 0.9695043
+      },
+      {
+        "word": "的",
+        "startTime": 15.695126,
+        "endTime": 15.785126,
+        "confidence": 0.98968095
+      },
+      {
+        "word": "是",
+        "startTime": 15.785126,
+        "endTime": 15.975125,
+        "confidence": 0.95497227
+      },
+      {
+        "word": "四",
+        "startTime": 16.005125,
+        "endTime": 16.315126,
+        "confidence": 0.89333713
+      },
+      {
+        "word": "一",
+        "startTime": 16.315126,
+        "endTime": 16.465126,
+        "confidence": 0.8084053
+      },
+      {
+        "word": "二",
+        "startTime": 16.465126,
+        "endTime": 16.625126,
+        "confidence": 0.968398
+      },
+      {
+        "word": "零，",
+        "startTime": 16.625126,
+        "endTime": 16.895126,
+        "confidence": 0.96973807
+      },
+      {
+        "word": "你",
+        "startTime": 17.225126,
+        "endTime": 17.335125,
+        "confidence": 0.9769443
+      },
+      {
+        "word": "把",
+        "startTime": 17.335125,
+        "endTime": 17.475126,
+        "confidence": 0.9367065
+      },
+      {
+        "word": "这",
+        "startTime": 17.475126,
+        "endTime": 17.605125,
+        "confidence": 0.9581762
+      },
+      {
+        "word": "串",
+        "startTime": 17.605125,
+        "endTime": 17.745125,
+        "confidence": 0.7785563
+      },
+      {
+        "word": "数",
+        "startTime": 17.745125,
+        "endTime": 17.945126,
+        "confidence": 0.9183121
+      },
+      {
+        "word": "字",
+        "startTime": 17.945126,
+        "endTime": 18.165127,
+        "confidence": 0.9649184
+      },
+      {
+        "word": "原",
+        "startTime": 18.245125,
+        "endTime": 18.545126,
+        "confidence": 0.8459127
+      },
+      {
+        "word": "样",
+        "startTime": 18.545126,
+        "endTime": 18.685125,
+        "confidence": 0.87176424
+      },
+      {
+        "word": "输",
+        "startTime": 18.685125,
+        "endTime": 18.915127,
+        "confidence": 0.9629912
+      },
+      {
+        "word": "进",
+        "startTime": 18.915127,
+        "endTime": 19.075127,
+        "confidence": 0.9585667
+      },
+      {
+        "word": "搜",
+        "startTime": 19.075127,
+        "endTime": 19.245125,
+        "confidence": 0.96563923
+      },
+      {
+        "word": "索",
+        "startTime": 19.245125,
+        "endTime": 19.395126,
+        "confidence": 0.89556646
+      },
+      {
+        "word": "框。",
+        "startTime": 19.395126,
+        "endTime": 19.635126,
+        "confidence": 0.90556526
+      }
+    ]
+  },
+  {
+    "text": "两段开头都在说同步错误，数字也很像。",
+    "words": [
+      {
+        "word": "两",
+        "startTime": 20.150167,
+        "endTime": 20.335167,
+        "confidence": 0.9120982
+      },
+      {
+        "word": "段",
+        "startTime": 20.335167,
+        "endTime": 20.505167,
+        "confidence": 0.9724137
+      },
+      {
+        "word": "开",
+        "startTime": 20.505167,
+        "endTime": 20.695168,
+        "confidence": 0.93923146
+      },
+      {
+        "word": "头",
+        "startTime": 20.695168,
+        "endTime": 20.965168,
+        "confidence": 0.97523284
+      },
+      {
+        "word": "都",
+        "startTime": 20.995167,
+        "endTime": 21.125168,
+        "confidence": 0.9411943
+      },
+      {
+        "word": "在",
+        "startTime": 21.125168,
+        "endTime": 21.245167,
+        "confidence": 0.95171946
+      },
+      {
+        "word": "说",
+        "startTime": 21.245167,
+        "endTime": 21.465168,
+        "confidence": 0.89942557
+      },
+      {
+        "word": "同",
+        "startTime": 21.465168,
+        "endTime": 21.745167,
+        "confidence": 0.9310732
+      },
+      {
+        "word": "步",
+        "startTime": 21.745167,
+        "endTime": 21.925167,
+        "confidence": 0.9614899
+      },
+      {
+        "word": "错",
+        "startTime": 21.925167,
+        "endTime": 22.145168,
+        "confidence": 0.9603845
+      },
+      {
+        "word": "误，",
+        "startTime": 22.145168,
+        "endTime": 22.305168,
+        "confidence": 0.9431548
+      },
+      {
+        "word": "数",
+        "startTime": 22.465168,
+        "endTime": 22.725168,
+        "confidence": 0.97732645
+      },
+      {
+        "word": "字",
+        "startTime": 22.725168,
+        "endTime": 22.995167,
+        "confidence": 0.9165043
+      },
+      {
+        "word": "也",
+        "startTime": 22.995167,
+        "endTime": 23.055168,
+        "confidence": 0.75020564
+      },
+      {
+        "word": "很",
+        "startTime": 23.055168,
+        "endTime": 23.205168,
+        "confidence": 0.9280501
+      },
+      {
+        "word": "像。",
+        "startTime": 23.205168,
+        "endTime": 23.465168,
+        "confidence": 0.93377817
+      }
+    ]
+  },
+  {
+    "text": "你猜，两种搜索会先给你同一条吗？",
+    "words": [
+      {
+        "word": "你",
+        "startTime": 23.75021,
+        "endTime": 23.90521,
+        "confidence": 0.90290755
+      },
+      {
+        "word": "猜，",
+        "startTime": 23.90521,
+        "endTime": 24.15521,
+        "confidence": 0.9038239
+      },
+      {
+        "word": "两",
+        "startTime": 24.37521,
+        "endTime": 24.57521,
+        "confidence": 0.9441861
+      },
+      {
+        "word": "种",
+        "startTime": 24.57521,
+        "endTime": 24.72521,
+        "confidence": 0.98236126
+      },
+      {
+        "word": "搜",
+        "startTime": 24.72521,
+        "endTime": 24.90521,
+        "confidence": 0.8948346
+      },
+      {
+        "word": "索",
+        "startTime": 24.90521,
+        "endTime": 25.14521,
+        "confidence": 0.9647991
+      },
+      {
+        "word": "会",
+        "startTime": 25.19521,
+        "endTime": 25.38521,
+        "confidence": 0.9528398
+      },
+      {
+        "word": "先",
+        "startTime": 25.38521,
+        "endTime": 25.585209,
+        "confidence": 0.96068436
+      },
+      {
+        "word": "给",
+        "startTime": 25.585209,
+        "endTime": 25.72521,
+        "confidence": 0.9752198
+      },
+      {
+        "word": "你",
+        "startTime": 25.72521,
+        "endTime": 25.89521,
+        "confidence": 0.9179175
+      },
+      {
+        "word": "同",
+        "startTime": 25.89521,
+        "endTime": 26.13521,
+        "confidence": 0.93976897
+      },
+      {
+        "word": "一",
+        "startTime": 26.13521,
+        "endTime": 26.16521,
+        "confidence": 0.37035626
+      },
+      {
+        "word": "条",
+        "startTime": 26.16521,
+        "endTime": 26.22521,
+        "confidence": 0.13170965
+      },
+      {
+        "word": "吗？",
+        "startTime": 26.22521,
+        "endTime": 26.28521,
+        "confidence": 0.20156378
+      }
+    ]
+  }
+]

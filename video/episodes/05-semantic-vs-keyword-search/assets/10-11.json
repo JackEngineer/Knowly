@@ -1,0 +1,188 @@
+{
+  "fps": 24,
+  "durationFrames": 1154,
+  "pauseStart": 645,
+  "revealStart": 741,
+  "shots": [
+    {
+      "shot": 10,
+      "from": 0,
+      "durationFrames": 741,
+      "cues": {
+        "d": 72,
+        "e": 206,
+        "query": 385,
+        "question": 571
+      }
+    },
+    {
+      "shot": 11,
+      "from": 741,
+      "durationFrames": 413,
+      "cues": {
+        "keywordE": 32,
+        "codeE": 66,
+        "vectorD": 162,
+        "vectorE": 188,
+        "retry": 259,
+        "login": 374
+      }
+    }
+  ],
+  "captions": [
+    {
+      "startFrame": 2,
+      "endFrame": 72,
+      "text": "再来看刚才那两段报错说明。"
+    },
+    {
+      "startFrame": 72,
+      "endFrame": 89,
+      "text": "D 写的是："
+    },
+    {
+      "startFrame": 89,
+      "endFrame": 168,
+      "text": "“同步错误四一零二表示连接超时，"
+    },
+    {
+      "startFrame": 168,
+      "endFrame": 206,
+      "text": "请稍后重试。”"
+    },
+    {
+      "startFrame": 206,
+      "endFrame": 227,
+      "text": "E 写的是："
+    },
+    {
+      "startFrame": 227,
+      "endFrame": 305,
+      "text": "“同步错误四一二零表示登录失效，"
+    },
+    {
+      "startFrame": 305,
+      "endFrame": 344,
+      "text": "请重新登录。”"
+    },
+    {
+      "startFrame": 344,
+      "endFrame": 414,
+      "text": "假设屏幕上弹出的是四一二零，"
+    },
+    {
+      "startFrame": 414,
+      "endFrame": 484,
+      "text": "你把这串数字原样输进搜索框。"
+    },
+    {
+      "startFrame": 484,
+      "endFrame": 540,
+      "text": "两段开头都在说同步错误，"
+    },
+    {
+      "startFrame": 540,
+      "endFrame": 571,
+      "text": "数字也很像。"
+    },
+    {
+      "startFrame": 571,
+      "endFrame": 741,
+      "text": "你猜，两种搜索会先给你同一条吗？"
+    },
+    {
+      "startFrame": 741,
+      "endFrame": 773,
+      "text": "关键词只找到"
+    },
+    {
+      "startFrame": 773,
+      "endFrame": 793,
+      "text": "关键词只找到 E。"
+    },
+    {
+      "startFrame": 793,
+      "endFrame": 807,
+      "text": "看编号，"
+    },
+    {
+      "startFrame": 807,
+      "endFrame": 839,
+      "text": "看编号，四一二零，"
+    },
+    {
+      "startFrame": 839,
+      "endFrame": 877,
+      "text": "一个数字都没差。"
+    },
+    {
+      "startFrame": 877,
+      "endFrame": 903,
+      "text": "向量这次把"
+    },
+    {
+      "startFrame": 903,
+      "endFrame": 929,
+      "text": "向量这次把 D 排在第一，"
+    },
+    {
+      "startFrame": 929,
+      "endFrame": 959,
+      "text": "E 排在第二。"
+    },
+    {
+      "startFrame": 959,
+      "endFrame": 991,
+      "text": "如果按第一条做，"
+    },
+    {
+      "startFrame": 991,
+      "endFrame": 1028,
+      "text": "你会等一会儿再试。"
+    },
+    {
+      "startFrame": 1028,
+      "endFrame": 1069,
+      "text": "对着报错码找回 E，"
+    },
+    {
+      "startFrame": 1069,
+      "endFrame": 1154,
+      "text": "才会看到这一条写的是重新登录。"
+    }
+  ],
+  "audio": {
+    "10": {
+      "sourceSha256": "65ae3ad68775448ac5551b63bda932334a0ccf9ed06de51ad680eb1eb79bee49",
+      "speechStart": 0.11,
+      "speechEnd": 26.84,
+      "measuredStart": 0.11,
+      "measuredEnd": 26.84,
+      "lastWordEnd": 26.28521,
+      "trimStart": 0,
+      "cueSeconds": {
+        "d": 2.96004,
+        "e": 8.57508,
+        "query": 16.00513,
+        "question": 23.75021
+      }
+    },
+    "11": {
+      "sourceSha256": "9b57a067576181ae6f84f993880d1604689480a3f570b571baec135289426f3e",
+      "speechStart": 0.09,
+      "speechEnd": 16.68,
+      "measuredStart": 0.09,
+      "measuredEnd": 16.68,
+      "lastWordEnd": 16.07517,
+      "trimStart": 0.08,
+      "cueSeconds": {
+        "keywordE": 1.406,
+        "codeE": 2.81,
+        "vectorD": 6.802,
+        "vectorE": 7.878,
+        "retry": 10.86513,
+        "login": 15.64517
+      }
+    }
+  }
+}

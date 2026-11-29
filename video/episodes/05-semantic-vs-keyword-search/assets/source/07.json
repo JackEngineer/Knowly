@@ -1,0 +1,239 @@
+[
+  {
+    "text": "还是“没网怎么办？”",
+    "words": [
+      {
+        "word": "还",
+        "startTime": 0,
+        "endTime": 0.125,
+        "confidence": 0.7240709
+      },
+      {
+        "word": "是“",
+        "startTime": 0.125,
+        "endTime": 0.155,
+        "confidence": 0.14311118
+      },
+      {
+        "word": "没",
+        "startTime": 0.415,
+        "endTime": 0.575,
+        "confidence": 0.90609425
+      },
+      {
+        "word": "网",
+        "startTime": 0.575,
+        "endTime": 0.745,
+        "confidence": 0.91786265
+      },
+      {
+        "word": "怎",
+        "startTime": 0.745,
+        "endTime": 0.855,
+        "confidence": 0.8653277
+      },
+      {
+        "word": "么",
+        "startTime": 0.855,
+        "endTime": 0.955,
+        "confidence": 0.75281787
+      },
+      {
+        "word": "办？”",
+        "startTime": 1.045,
+        "endTime": 1.075,
+        "confidence": 0.17178524
+      }
+    ]
+  },
+  {
+    "text": "，你猜这次排第一的是哪段？",
+    "words": [
+      {
+        "word": "，",
+        "startTime": 1.6200416,
+        "endTime": 1.6650416,
+        "confidence": 0.502766
+      },
+      {
+        "word": "你",
+        "startTime": 1.6650416,
+        "endTime": 1.7250416,
+        "confidence": 0.30325076
+      },
+      {
+        "word": "猜",
+        "startTime": 1.7250416,
+        "endTime": 1.8850416,
+        "confidence": 0.92011386
+      },
+      {
+        "word": "这",
+        "startTime": 1.8850416,
+        "endTime": 2.0350416,
+        "confidence": 0.93606573
+      },
+      {
+        "word": "次",
+        "startTime": 2.0350416,
+        "endTime": 2.1850417,
+        "confidence": 0.9074273
+      },
+      {
+        "word": "排",
+        "startTime": 2.1850417,
+        "endTime": 2.3550415,
+        "confidence": 0.94451904
+      },
+      {
+        "word": "第",
+        "startTime": 2.3550415,
+        "endTime": 2.4550416,
+        "confidence": 0.9043928
+      },
+      {
+        "word": "一",
+        "startTime": 2.4550416,
+        "endTime": 2.5750415,
+        "confidence": 0.85949856
+      },
+      {
+        "word": "的",
+        "startTime": 2.5750415,
+        "endTime": 2.6850417,
+        "confidence": 0.96435946
+      },
+      {
+        "word": "是",
+        "startTime": 2.6850417,
+        "endTime": 2.7950416,
+        "confidence": 0.9493501
+      },
+      {
+        "word": "哪",
+        "startTime": 2.7950416,
+        "endTime": 2.9350417,
+        "confidence": 0.8453543
+      },
+      {
+        "word": "段？",
+        "startTime": 2.9350417,
+        "endTime": 3.1350417,
+        "confidence": 0.8481407
+      }
+    ]
+  },
+  {
+    "text": "想想哪段能告诉你，没网的时候还能做什么。",
+    "words": [
+      {
+        "word": "想",
+        "startTime": 3.4600832,
+        "endTime": 3.5350833,
+        "confidence": 0.6785732
+      },
+      {
+        "word": "想",
+        "startTime": 3.5350833,
+        "endTime": 3.6550832,
+        "confidence": 0.9178181
+      },
+      {
+        "word": "哪",
+        "startTime": 3.6550832,
+        "endTime": 3.8450832,
+        "confidence": 0.7744303
+      },
+      {
+        "word": "段",
+        "startTime": 3.8450832,
+        "endTime": 4.0350833,
+        "confidence": 0.90525556
+      },
+      {
+        "word": "能",
+        "startTime": 4.0350833,
+        "endTime": 4.1650834,
+        "confidence": 0.94112235
+      },
+      {
+        "word": "告",
+        "startTime": 4.1650834,
+        "endTime": 4.3250833,
+        "confidence": 0.9114427
+      },
+      {
+        "word": "诉",
+        "startTime": 4.3250833,
+        "endTime": 4.445083,
+        "confidence": 0.9815092
+      },
+      {
+        "word": "你，",
+        "startTime": 4.445083,
+        "endTime": 4.635083,
+        "confidence": 0.971889
+      },
+      {
+        "word": "没",
+        "startTime": 4.945083,
+        "endTime": 5.1450834,
+        "confidence": 0.9132912
+      },
+      {
+        "word": "网",
+        "startTime": 5.1450834,
+        "endTime": 5.3050833,
+        "confidence": 0.94973457
+      },
+      {
+        "word": "的",
+        "startTime": 5.3050833,
+        "endTime": 5.405083,
+        "confidence": 0.89647377
+      },
+      {
+        "word": "时",
+        "startTime": 5.405083,
+        "endTime": 5.505083,
+        "confidence": 0.96391886
+      },
+      {
+        "word": "候",
+        "startTime": 5.505083,
+        "endTime": 5.6050835,
+        "confidence": 0.7469499
+      },
+      {
+        "word": "还",
+        "startTime": 5.6050835,
+        "endTime": 5.705083,
+        "confidence": 0.9003719
+      },
+      {
+        "word": "能",
+        "startTime": 5.705083,
+        "endTime": 5.8250833,
+        "confidence": 0.9493751
+      },
+      {
+        "word": "做",
+        "startTime": 5.8250833,
+        "endTime": 5.9750834,
+        "confidence": 0.972158
+      },
+      {
+        "word": "什",
+        "startTime": 5.9750834,
+        "endTime": 6.0750833,
+        "confidence": 0.9784879
+      },
+      {
+        "word": "么。",
+        "startTime": 6.0750833,
+        "endTime": 6.195083,
+        "confidence": 0.8808029
+      }
+    ]
+  }
+]
