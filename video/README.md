@@ -87,9 +87,9 @@ PY
 
 ## 第四课《Embedding 模型》
 
-第 07–08 镜带声审阅样片为 1080 × 1920、24 fps，共 24.04 秒。第 07 镜读完后，从 00:11.875 到 00:15.875 留出连续 96 帧给观众判断。第 08 镜依次揭晓 Mac 榜首 A、Mac 第二名 B 和 BGE 榜首 B，最后用金线连起两处 B。[带声样片](../dist/Knowly-第04课-Embedding模型-第07至08镜带声样片.mp4) · [独立字幕](episodes/04-embedding-models/assets/sample.srt) · [分镜表](../lessons/04-embedding-models/分镜/分镜表.md)
+第 07–08 镜带声审阅样片为 1080 × 1920、24 fps，共 24.04 秒。第 07 镜的「候选资料」用短标签指代三段原文。读完提问后，从 00:11.875 到 00:15.875 留出连续 96 帧给观众判断。第 08 镜依次揭晓 Mac 榜首 A、Mac 第二名 B 和 BGE 榜首 B，最后用金线连起两处 B。[带声样片 v2](../dist/Knowly-第04课-Embedding模型-第07至08镜带声样片-v2.mp4) · [独立字幕](episodes/04-embedding-models/assets/sample.srt) · [分镜表](../lessons/04-embedding-models/分镜/分镜表.md)
 
-Studio 合成为 `EmbeddingModelRankingSample`。旁白用方舟 `doubao-seed-tts-2.0` 的刘飞 2.0（`zh_male_liufei_uranus_bigtts`），按镜合成并根据词级时标及波形校对。画面和内嵌字幕共用[样片时间线](episodes/04-embedding-models/assets/sample-timing.json)。
+Studio 合成为 `EmbeddingModelRankingSample`。旁白用方舟 `doubao-seed-tts-2.0` 的刘飞 2.0（`zh_male_liufei_uranus_bigtts`），按镜合成并根据词级时标及波形校对。画面和内嵌字幕共用[样片时间线](episodes/04-embedding-models/assets/sample-timing.json)。v2 重导画面后直接复制了[首版样片](../dist/Knowly-第04课-Embedding模型-第07至08镜带声样片.mp4)的 AAC 音轨，逐包核对了音频内容与时间戳。
 
 ```sh
 npm --prefix video run render:composition -- EmbeddingModelRankingSample ../dist/Knowly-第04课-Embedding模型-第07至08镜重渲染.mp4

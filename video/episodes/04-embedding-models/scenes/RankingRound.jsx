@@ -84,7 +84,7 @@ function Candidates({progress}) {
   }}>
     <div style={{
       position: 'absolute', left: 92, top: 646, fontSize: 32, fontWeight: 700, color: MUTED,
-    }}>候选原文</div>
+    }}>候选资料</div>
     {Object.entries(PASSAGES).map(([letter, title], index) => <div key={letter} style={{
       position: 'absolute', left: 269 + 246 * index, top: 626, width: 224, height: 85,
       boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 18, paddingLeft: 19,
