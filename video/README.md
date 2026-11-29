@@ -86,4 +86,8 @@ PY
 
 **第三课背景已定稿**，以 Studio 合成 `CosineBaseLesson` 为准。原课件的纸色与图文保留在前景，低对比度的黑色网格铺在最底层，每 5.5 秒向同一个消失点移进一格。纸面完全遮住下方网格，黑色留白处可见运动。
 
-v4 和对应节选使用婷婷配音。第三课已选用与第二课相同的刘飞 2.0 男声，新配音待合成。[35 秒带声节选](../dist/Knowly-第03课-底层空间-效果节选.mp4) · [v4 完整审片](../dist/Knowly-第03课-余弦相似度-底层空间审片-v4.mp4)
+v4 和对应节选使用婷婷配音。[35 秒带声节选](../dist/Knowly-第03课-底层空间-效果节选.mp4) · [v4 完整审片](../dist/Knowly-第03课-余弦相似度-底层空间审片-v4.mp4)
+
+**刘飞 2.0 配音版**使用与第二课相同的男声。第三课通过火山方舟 `ve arkcli +gen` 合成，模型为 `doubao-seed-tts-2.0`，音色为 `zh_male_liufei_uranus_bigtts`。全片 15 镜分 17 段录制，第 09、15 镜在需要观众读数和思考的地方分段。Studio 中打开 `CosineLiufeiLesson` 可复看换声后的字幕和画面。[完整视频](../dist/Knowly-第03课-余弦相似度-刘飞配音版.mp4) · [独立配音](episodes/03-cosine-similarity/assets/lesson-liufei.m4a) · [中文字幕](../lessons/03-cosine-similarity/中文字幕.srt)
+
+从仓库根目录运行 `node video/episodes/03-cosine-similarity/render-liufei.mjs` 可用已归档的画面、配音和帧映射重新导出带章节的 MP4。审片时可跳到 **02:25.917**，画面在刘飞读到“零”时揭晓 0.6，随后留约两秒看分式。
