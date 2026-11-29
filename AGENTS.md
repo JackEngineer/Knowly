@@ -6,13 +6,14 @@
 
 制作或续做本系列课程视频时，使用仓库技能 [$knowly-video-production](.agents/skills/knowly-video-production/SKILL.md)，从该课已确认的阶段继续。
 
-- 每课首次审稿只提交完整口播稿。有反馈就修订并再次送审，等主公明确确认讲清楚后，才开始拆镜头、写分镜表和出分镜图。[每课制作顺序](docs/production.md#从实验到成片)
+- 初稿和每次改稿都先完整通读、润色，再送审。每课首次只提交完整口播稿，等主公明确确认讲清楚后，才开始拆镜头、写分镜表和出分镜图。[每课制作顺序](docs/production.md#从实验到成片)
 - 每课放在 `lessons/` 下的独立目录中。第一课的 [video-script.md](lessons/01-embedding/video-script.md) 包含口播和实测结果，[审图索引](lessons/01-embedding/分镜/审图索引.md) 对应十个镜头。实验数字、原文和排名要能回到实验核对。
 - 每课归档[课程原稿](lessons/01-embedding/课程原稿.md)、[定稿口播](lessons/01-embedding/口播稿.txt)和[中文字幕（SRT）](lessons/01-embedding/中文字幕.srt)。保留首稿原文，定稿时逐句核对口播和字幕，按成片帧率检查字幕起止时间。清理废稿时保留这三份文件。
 - 从搭知识库时会遇到的具体问题切入。旁白提到哪个词、数字或段落，就把观众的视线带到那里。预测题先展示材料并留出判断时间，再揭晓结果。
 - 全系列共用 `video/` 下的 Remotion 工程和 `video/package.json` 中的依赖。新增课程时，在 `video/episodes/<课程目录>/` 添加合成、镜头和素材，目录名与 `lessons/` 下的课程一致。合成统一在 `video/src/index.jsx` 注册。
 - 第一课的配音、分镜原图和字幕时间线来自该课的 [OpenMotion 源文件](video/episodes/01-embedding/openmotion/)。清理废稿前先查引用，保留定稿及其制作源文件。新渲染使用独立文件名，用户确认后再替换定稿。
-- 每课定稿交付时，自动执行[定稿后的消融实验](docs/production.md#定稿后的消融实验)，核验后清理本课废弃文件并单独提交。
+- 难点样片和完整成片统一通过 `$volcengine-cli` 使用刘飞 2.0 配音。
+- 整课定稿且本次约定的交付物全部完成后，最后自动执行[定稿后的消融实验](docs/production.md#定稿后的消融实验)，核验后清理本课废弃文件并单独提交。
 
 ## 常用命令
 
