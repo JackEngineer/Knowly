@@ -1,0 +1,20 @@
+{
+  "09a": {
+    "audio": "09a.mp3",
+    "subtitles": "09a.json",
+    "model": "doubao-seed-tts-2.0",
+    "speaker": "zh_male_liufei_uranus_bigtts"
+  },
+  "09b": {
+    "audio": "09b.mp3",
+    "subtitles": "09b.json",
+    "model": "doubao-seed-tts-2.0",
+    "speaker": "zh_male_liufei_uranus_bigtts"
+  },
+  "10": {
+    "audio": "10.mp3",
+    "subtitles": "10.json",
+    "model": "doubao-seed-tts-2.0",
+    "speaker": "zh_male_liufei_uranus_bigtts"
+  }
+}

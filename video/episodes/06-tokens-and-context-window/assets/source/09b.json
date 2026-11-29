@@ -1,0 +1,436 @@
+[
+  {
+    "text": "把三行拼起来，连同行首的“规则”“上一轮”“问题”和换行，",
+    "words": [
+      {
+        "word": "把",
+        "startTime": 0.175,
+        "endTime": 0.285,
+        "confidence": 0.91348493
+      },
+      {
+        "word": "三",
+        "startTime": 0.285,
+        "endTime": 0.485,
+        "confidence": 0.86571765
+      },
+      {
+        "word": "行",
+        "startTime": 0.485,
+        "endTime": 0.625,
+        "confidence": 0.8254334
+      },
+      {
+        "word": "拼",
+        "startTime": 0.625,
+        "endTime": 0.795,
+        "confidence": 0.95313925
+      },
+      {
+        "word": "起",
+        "startTime": 0.795,
+        "endTime": 0.915,
+        "confidence": 0.8743018
+      },
+      {
+        "word": "来，",
+        "startTime": 0.915,
+        "endTime": 1.155,
+        "confidence": 0.9743996
+      },
+      {
+        "word": "连",
+        "startTime": 1.335,
+        "endTime": 1.475,
+        "confidence": 0.87413037
+      },
+      {
+        "word": "同",
+        "startTime": 1.475,
+        "endTime": 1.595,
+        "confidence": 0.8955363
+      },
+      {
+        "word": "行",
+        "startTime": 1.595,
+        "endTime": 1.785,
+        "confidence": 0.90735865
+      },
+      {
+        "word": "首",
+        "startTime": 1.785,
+        "endTime": 2.015,
+        "confidence": 0.7409659
+      },
+      {
+        "word": "的“",
+        "startTime": 2.015,
+        "endTime": 2.045,
+        "confidence": 0.31308454
+      },
+      {
+        "word": "规",
+        "startTime": 2.045,
+        "endTime": 2.325,
+        "confidence": 0.7570756
+      },
+      {
+        "word": "则”“",
+        "startTime": 2.325,
+        "endTime": 2.355,
+        "confidence": 0.14648432
+      },
+      {
+        "word": "上",
+        "startTime": 2.505,
+        "endTime": 2.755,
+        "confidence": 0.8385219
+      },
+      {
+        "word": "一",
+        "startTime": 2.755,
+        "endTime": 2.855,
+        "confidence": 0.69290006
+      },
+      {
+        "word": "轮”“",
+        "startTime": 2.855,
+        "endTime": 2.885,
+        "confidence": 0.22807239
+      },
+      {
+        "word": "问",
+        "startTime": 2.885,
+        "endTime": 3.275,
+        "confidence": 0.7057131
+      },
+      {
+        "word": "题”",
+        "startTime": 3.275,
+        "endTime": 3.305,
+        "confidence": 0.09693579
+      },
+      {
+        "word": "和",
+        "startTime": 3.475,
+        "endTime": 3.575,
+        "confidence": 0.62862647
+      },
+      {
+        "word": "换",
+        "startTime": 3.575,
+        "endTime": 3.785,
+        "confidence": 0.84536034
+      },
+      {
+        "word": "行，",
+        "startTime": 3.785,
+        "endTime": 4.045,
+        "confidence": 0.8538195
+      }
+    ]
+  },
+  {
+    "text": "一共三十七个 Token。",
+    "words": [
+      {
+        "word": "一",
+        "startTime": 4.3200417,
+        "endTime": 4.3650417,
+        "confidence": 0.5811887
+      },
+      {
+        "word": "共",
+        "startTime": 4.3650417,
+        "endTime": 4.5050416,
+        "confidence": 0.8584687
+      },
+      {
+        "word": "三",
+        "startTime": 4.5050416,
+        "endTime": 4.6850414,
+        "confidence": 0.95448387
+      },
+      {
+        "word": "十",
+        "startTime": 4.6850414,
+        "endTime": 4.785042,
+        "confidence": 0.9414885
+      },
+      {
+        "word": "七",
+        "startTime": 4.785042,
+        "endTime": 4.9650416,
+        "confidence": 0.9658095
+      },
+      {
+        "word": "个",
+        "startTime": 4.9650416,
+        "endTime": 5.055042,
+        "confidence": 0.88206476
+      },
+      {
+        "word": "Token。",
+        "startTime": 5.055042,
+        "endTime": 5.325042,
+        "confidence": 0.42553058
+      }
+    ]
+  },
+  {
+    "text": "还记得输入最多用七十五个吗？",
+    "words": [
+      {
+        "word": "还",
+        "startTime": 6.5600834,
+        "endTime": 6.635083,
+        "confidence": 0.45339116
+      },
+      {
+        "word": "记",
+        "startTime": 6.635083,
+        "endTime": 6.7050834,
+        "confidence": 0.36503515
+      },
+      {
+        "word": "得",
+        "startTime": 6.7050834,
+        "endTime": 6.7650833,
+        "confidence": 0.32290885
+      },
+      {
+        "word": "输",
+        "startTime": 6.7650833,
+        "endTime": 6.8250833,
+        "confidence": 0.2697661
+      },
+      {
+        "word": "入",
+        "startTime": 6.8250833,
+        "endTime": 6.885083,
+        "confidence": 0.23894283
+      },
+      {
+        "word": "最",
+        "startTime": 6.885083,
+        "endTime": 6.9450836,
+        "confidence": 0.23602086
+      },
+      {
+        "word": "多",
+        "startTime": 6.9450836,
+        "endTime": 7.0050836,
+        "confidence": 0.16790915
+      },
+      {
+        "word": "用",
+        "startTime": 7.0050836,
+        "endTime": 7.0350833,
+        "confidence": 0.4129495
+      },
+      {
+        "word": "七",
+        "startTime": 7.0350833,
+        "endTime": 7.2050834,
+        "confidence": 0.8639752
+      },
+      {
+        "word": "十",
+        "startTime": 7.2050834,
+        "endTime": 7.2650833,
+        "confidence": 0.8662315
+      },
+      {
+        "word": "五",
+        "startTime": 7.2650833,
+        "endTime": 7.4350834,
+        "confidence": 0.9011951
+      },
+      {
+        "word": "个",
+        "startTime": 7.4350834,
+        "endTime": 7.5550833,
+        "confidence": 0.8627674
+      },
+      {
+        "word": "吗？",
+        "startTime": 7.5550833,
+        "endTime": 7.7550836,
+        "confidence": 0.9349349
+      }
+    ]
+  },
+  {
+    "text": "七十五减三十七，接下来加资料，整份输入最多还能增加三十八个 Token。",
+    "words": [
+      {
+        "word": "七",
+        "startTime": 8.100125,
+        "endTime": 8.225125,
+        "confidence": 0.84126115
+      },
+      {
+        "word": "十",
+        "startTime": 8.225125,
+        "endTime": 8.345125,
+        "confidence": 0.93865335
+      },
+      {
+        "word": "五",
+        "startTime": 8.345125,
+        "endTime": 8.565125,
+        "confidence": 0.96662754
+      },
+      {
+        "word": "减",
+        "startTime": 8.565125,
+        "endTime": 8.715125,
+        "confidence": 0.8881167
+      },
+      {
+        "word": "三",
+        "startTime": 8.715125,
+        "endTime": 8.895125,
+        "confidence": 0.95452493
+      },
+      {
+        "word": "十",
+        "startTime": 8.895125,
+        "endTime": 9.005125,
+        "confidence": 0.91432756
+      },
+      {
+        "word": "七，",
+        "startTime": 9.005125,
+        "endTime": 9.2751255,
+        "confidence": 0.9709796
+      },
+      {
+        "word": "接",
+        "startTime": 9.415125,
+        "endTime": 9.555125,
+        "confidence": 0.93771726
+      },
+      {
+        "word": "下",
+        "startTime": 9.555125,
+        "endTime": 9.675125,
+        "confidence": 0.96759003
+      },
+      {
+        "word": "来",
+        "startTime": 9.675125,
+        "endTime": 9.815125,
+        "confidence": 0.9736011
+      },
+      {
+        "word": "加",
+        "startTime": 9.815125,
+        "endTime": 9.975125,
+        "confidence": 0.9590717
+      },
+      {
+        "word": "资",
+        "startTime": 9.975125,
+        "endTime": 10.125126,
+        "confidence": 0.80353683
+      },
+      {
+        "word": "料，",
+        "startTime": 10.125126,
+        "endTime": 10.305125,
+        "confidence": 0.8814767
+      },
+      {
+        "word": "整",
+        "startTime": 10.635125,
+        "endTime": 10.865126,
+        "confidence": 0.91327244
+      },
+      {
+        "word": "份",
+        "startTime": 10.865126,
+        "endTime": 11.055125,
+        "confidence": 0.9497838
+      },
+      {
+        "word": "输",
+        "startTime": 11.055125,
+        "endTime": 11.285126,
+        "confidence": 0.9107113
+      },
+      {
+        "word": "入",
+        "startTime": 11.285126,
+        "endTime": 11.435125,
+        "confidence": 0.78162515
+      },
+      {
+        "word": "最",
+        "startTime": 11.475125,
+        "endTime": 11.625126,
+        "confidence": 0.96940553
+      },
+      {
+        "word": "多",
+        "startTime": 11.625126,
+        "endTime": 11.7751255,
+        "confidence": 0.95785683
+      },
+      {
+        "word": "还",
+        "startTime": 11.7751255,
+        "endTime": 11.885125,
+        "confidence": 0.83188236
+      },
+      {
+        "word": "能",
+        "startTime": 11.885125,
+        "endTime": 12.015125,
+        "confidence": 0.9739477
+      },
+      {
+        "word": "增",
+        "startTime": 12.015125,
+        "endTime": 12.165125,
+        "confidence": 0.8907162
+      },
+      {
+        "word": "加",
+        "startTime": 12.165125,
+        "endTime": 12.315125,
+        "confidence": 0.9167022
+      },
+      {
+        "word": "三",
+        "startTime": 12.315125,
+        "endTime": 12.475125,
+        "confidence": 0.9343933
+      },
+      {
+        "word": "十",
+        "startTime": 12.475125,
+        "endTime": 12.585125,
+        "confidence": 0.9726866
+      },
+      {
+        "word": "八",
+        "startTime": 12.585125,
+        "endTime": 12.765125,
+        "confidence": 0.98566407
+      },
+      {
+        "word": "个",
+        "startTime": 12.765125,
+        "endTime": 12.855125,
+        "confidence": 0.8917269
+      },
+      {
+        "word": "Token。",
+        "startTime": 12.855125,
+        "endTime": 13.125126,
+        "confidence": 0.44042993
+      }
+    ]
+  }
+]

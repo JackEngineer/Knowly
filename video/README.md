@@ -168,3 +168,18 @@ python3 -B lessons/05-semantic-vs-keyword-search/package-release.py
 - 从提交 `4f77d13` 建隔离副本，移开 14 张静态逐镜审图和 4 张分镜总览，保留开场插画。禁用 Remotion 的打包缓存，从正式入口重建 6,166 帧全片和独立字幕。14 章、121 条 SRT、12,044 个 AAC 包及其时间戳和两段通过样片的 1,938 个视频包与定稿一致。
 - 隔离全片重新编码的画面与定稿存在轻微像素差异，全片 SSIM 为 0.999608。最小值出现在第 155 帧，文字、插画和字幕位置对照一致。在同一路径移走、恢复审阅图后，第 139–172 帧的片段重导逐字节一致。第 2158–2191 帧的压缩片段有轻微波动，另对其中第 2175、2191 帧做了两态无损 PNG 导出，两帧像素均一致。帧号从 0 起算。
 - 同一隔离副本用定稿、原插画和发布文案重建 8 张封面、3 张审阅参考图及发布包，整个 ZIP 与交付包逐字节一致。两段通过样片用于全片直接拼接，静态逐镜图和总览作为分镜确认资料归档。
+
+## 第六课《Token 与上下文窗口》第 09–10 镜带声样片
+
+[播放带声样片](../dist/Knowly-第06课-Token与上下文窗口-第09至10镜带声样片.mp4) · [独立中文字幕](episodes/06-tokens-and-context-window/assets/sample.srt) · [两镜分镜表](../lessons/06-tokens-and-context-window/分镜/分镜表.md)
+
+两镜使用同一条 100 Token 刻度和刘飞 2.0 旁白。第 09 镜用绿色括线标出基础输入 37 到输入预算 75 之间的位置，整份输入还可增加 38。第 10 镜把三段资料全放进去，整份输入变为 82。右端的两条括线都指向 100，分别从 82 和 75 起算，可以对照实际能留给回答的 18 和原先想留的 25。
+
+样片有 1,147 帧画面。两个答案分别在 00:28.958 和 00:43.208 随旁白起音出现。第 10 镜在 00:30.917 开始，问完后约 1.35 秒才开始算式，供观众先心算。已抽查导出视频里的两个揭晓点，前一帧均保留问号，下一帧数字与字幕一同出现。
+
+合成名为 `TokenWindowBudgetSample`，1080 × 1920、24 fps。字幕和容量条共用[逐帧时间线](episodes/06-tokens-and-context-window/assets/sample.json)。从仓库根目录可用已保存的[配音及词级时标](episodes/06-tokens-and-context-window/assets/source/manifest.json)重建音轨、字幕和视频。
+
+```sh
+python3 video/episodes/06-tokens-and-context-window/prepare-sample.py
+npm --prefix video run render:composition -- TokenWindowBudgetSample ../dist/Knowly-第06课-第09至10镜重渲染.mp4 --crf=17
+```

@@ -1,0 +1,212 @@
+{
+  "fps": 24,
+  "durationInFrames": 1147,
+  "shot10Start": 742,
+  "cues": {
+    "rule": 135,
+    "history": 253,
+    "question": 342,
+    "joinLines": 403,
+    "base37": 507,
+    "budget75": 567,
+    "calc38": 593,
+    "addDocs": 624,
+    "result38": 695,
+    "all82": 830,
+    "window100": 897,
+    "ask18": 928,
+    "calc18": 1000,
+    "result18": 1037,
+    "reserve25": 1076,
+    "short7": 1095
+  },
+  "captions": [
+    {
+      "start": 10,
+      "text": "先把资料放在一边，",
+      "end": 43
+    },
+    {
+      "start": 43,
+      "text": "看看已经要发哪些文字。",
+      "end": 91
+    },
+    {
+      "start": 91,
+      "text": "应用有一条答题要求：",
+      "end": 135
+    },
+    {
+      "start": 135,
+      "text": "“只根据资料回答。",
+      "end": 166
+    },
+    {
+      "start": 166,
+      "text": "资料不足就说无法确认。”",
+      "end": 217
+    },
+    {
+      "start": 217,
+      "text": "再带上你上一轮说的：",
+      "end": 253
+    },
+    {
+      "start": 253,
+      "text": "“我用的是新版笔记应用。”",
+      "end": 298
+    },
+    {
+      "start": 298,
+      "text": "最后放进你这次问的：",
+      "end": 342
+    },
+    {
+      "start": 342,
+      "text": "“没网时能打开笔记正文吗？”",
+      "end": 398
+    },
+    {
+      "start": 403,
+      "text": "把三行拼起来，",
+      "end": 431
+    },
+    {
+      "start": 431,
+      "text": "连同行首的“规则”“上一轮”“问题”和换行，",
+      "end": 502
+    },
+    {
+      "start": 502,
+      "text": "一共",
+      "end": 507
+    },
+    {
+      "start": 507,
+      "text": "一共三十七个 Token。",
+      "end": 556
+    },
+    {
+      "start": 556,
+      "text": "还记得输入最多用",
+      "end": 567
+    },
+    {
+      "start": 567,
+      "text": "还记得输入最多用七十五个吗？",
+      "end": 593
+    },
+    {
+      "start": 593,
+      "text": "七十五减三十七，",
+      "end": 624
+    },
+    {
+      "start": 624,
+      "text": "接下来加资料，",
+      "end": 654
+    },
+    {
+      "start": 654,
+      "text": "整份输入最多还能增加",
+      "end": 695
+    },
+    {
+      "start": 695,
+      "text": "三十八个 Token。",
+      "end": 742
+    },
+    {
+      "start": 742,
+      "text": "现在把三段原文都加进去，",
+      "end": 788
+    },
+    {
+      "start": 788,
+      "text": "再数整份输入，是",
+      "end": 830
+    },
+    {
+      "start": 830,
+      "text": "再数整份输入，是八十二个。",
+      "end": 854
+    },
+    {
+      "start": 854,
+      "text": "光看输入，",
+      "end": 874
+    },
+    {
+      "start": 874,
+      "text": "八十二个装得进",
+      "end": 897
+    },
+    {
+      "start": 897,
+      "text": "八十二个装得进一百个的窗口。",
+      "end": 928
+    },
+    {
+      "start": 928,
+      "text": "可给回答还能留多少？",
+      "end": 1000
+    },
+    {
+      "start": 1000,
+      "text": "一百减八十二，",
+      "end": 1028
+    },
+    {
+      "start": 1028,
+      "text": "只剩",
+      "end": 1037
+    },
+    {
+      "start": 1037,
+      "text": "只剩十八个，",
+      "end": 1056
+    },
+    {
+      "start": 1056,
+      "text": "比原先想留的",
+      "end": 1076
+    },
+    {
+      "start": 1076,
+      "text": "比原先想留的二十五个",
+      "end": 1088
+    },
+    {
+      "start": 1088,
+      "text": "少了",
+      "end": 1095
+    },
+    {
+      "start": 1095,
+      "text": "少了七个。",
+      "end": 1147
+    }
+  ],
+  "takes": [
+    {
+      "source": "09a.mp3",
+      "sha256": "214f4baca986bd2913f49ae8ad95d662ace0f412488a7c7c2bc8bc2f0406d3ca",
+      "from": 0,
+      "end": 398
+    },
+    {
+      "source": "09b.mp3",
+      "sha256": "bbb71784e8c3341ab5254ef5c4de4e9eb5341ae0a80d27ea178b5bc15496b8b7",
+      "from": 398,
+      "end": 742
+    },
+    {
+      "source": "10.mp3",
+      "sha256": "bdf9ddb9d22425979b1f72e12695fabf6301c1a9b497df1fc26fa5bd8ccdb4a7",
+      "from": 742,
+      "end": 1147,
+      "questionGapAtSourceSeconds": 9.460104166666667,
+      "questionExtraFrames": 26
+    }
+  ]
+}

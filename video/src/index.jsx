@@ -5,6 +5,7 @@ import {VectorCompositions} from '../episodes/02-vectors-and-dimensions/composit
 import {CosineCompositions} from '../episodes/03-cosine-similarity/compositions';
 import {EmbeddingModelCompositions} from '../episodes/04-embedding-models/compositions';
 import {SemanticKeywordCompositions} from '../episodes/05-semantic-vs-keyword-search/compositions';
+import {TokenWindowCompositions} from '../episodes/06-tokens-and-context-window/compositions';
 
 function VideoSeries() {
   return <>
@@ -13,6 +14,7 @@ function VideoSeries() {
     <CosineCompositions/>
     <EmbeddingModelCompositions/>
     <SemanticKeywordCompositions/>
+    <TokenWindowCompositions/>
   </>;
 }
 

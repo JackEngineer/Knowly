@@ -1,0 +1,460 @@
+[
+  {
+    "text": "现在把三段原文都加进去，再数整份输入，是八十二个。",
+    "words": [
+      {
+        "word": "现",
+        "startTime": 0,
+        "endTime": 0.175,
+        "confidence": 0.9606261
+      },
+      {
+        "word": "在",
+        "startTime": 0.175,
+        "endTime": 0.345,
+        "confidence": 0.94865173
+      },
+      {
+        "word": "把",
+        "startTime": 0.345,
+        "endTime": 0.505,
+        "confidence": 0.9099161
+      },
+      {
+        "word": "三",
+        "startTime": 0.505,
+        "endTime": 0.665,
+        "confidence": 0.89493406
+      },
+      {
+        "word": "段",
+        "startTime": 0.665,
+        "endTime": 0.795,
+        "confidence": 0.88523436
+      },
+      {
+        "word": "原",
+        "startTime": 0.795,
+        "endTime": 0.985,
+        "confidence": 0.94612604
+      },
+      {
+        "word": "文",
+        "startTime": 0.985,
+        "endTime": 1.075,
+        "confidence": 0.89317214
+      },
+      {
+        "word": "都",
+        "startTime": 1.075,
+        "endTime": 1.225,
+        "confidence": 0.9092661
+      },
+      {
+        "word": "加",
+        "startTime": 1.225,
+        "endTime": 1.385,
+        "confidence": 0.9728458
+      },
+      {
+        "word": "进",
+        "startTime": 1.385,
+        "endTime": 1.505,
+        "confidence": 0.9556962
+      },
+      {
+        "word": "去，",
+        "startTime": 1.505,
+        "endTime": 1.725,
+        "confidence": 0.96660125
+      },
+      {
+        "word": "再",
+        "startTime": 1.905,
+        "endTime": 2.045,
+        "confidence": 0.9561454
+      },
+      {
+        "word": "数",
+        "startTime": 2.045,
+        "endTime": 2.325,
+        "confidence": 0.91495794
+      },
+      {
+        "word": "整",
+        "startTime": 2.325,
+        "endTime": 2.535,
+        "confidence": 0.86185753
+      },
+      {
+        "word": "份",
+        "startTime": 2.535,
+        "endTime": 2.765,
+        "confidence": 0.9331133
+      },
+      {
+        "word": "输",
+        "startTime": 2.765,
+        "endTime": 2.995,
+        "confidence": 0.90357643
+      },
+      {
+        "word": "入，",
+        "startTime": 2.995,
+        "endTime": 3.135,
+        "confidence": 0.6907681
+      },
+      {
+        "word": "是",
+        "startTime": 3.275,
+        "endTime": 3.625,
+        "confidence": 0.9667492
+      },
+      {
+        "word": "八",
+        "startTime": 3.655,
+        "endTime": 3.765,
+        "confidence": 0.95737004
+      },
+      {
+        "word": "十",
+        "startTime": 3.765,
+        "endTime": 3.905,
+        "confidence": 0.93831635
+      },
+      {
+        "word": "二",
+        "startTime": 3.905,
+        "endTime": 4.085,
+        "confidence": 0.97111285
+      },
+      {
+        "word": "个。",
+        "startTime": 4.085,
+        "endTime": 4.235,
+        "confidence": 0.95334905
+      }
+    ]
+  },
+  {
+    "text": "光看输入，八十二个装得进一百个的窗口。",
+    "words": [
+      {
+        "word": "光",
+        "startTime": 4.640042,
+        "endTime": 4.7150416,
+        "confidence": 0.74068266
+      },
+      {
+        "word": "看",
+        "startTime": 4.7150416,
+        "endTime": 4.8850417,
+        "confidence": 0.88920486
+      },
+      {
+        "word": "输",
+        "startTime": 4.8850417,
+        "endTime": 5.145042,
+        "confidence": 0.9300981
+      },
+      {
+        "word": "入，",
+        "startTime": 5.145042,
+        "endTime": 5.295042,
+        "confidence": 0.8310352
+      },
+      {
+        "word": "八",
+        "startTime": 5.475042,
+        "endTime": 5.605042,
+        "confidence": 0.8707131
+      },
+      {
+        "word": "十",
+        "startTime": 5.605042,
+        "endTime": 5.755042,
+        "confidence": 0.9388127
+      },
+      {
+        "word": "二",
+        "startTime": 5.755042,
+        "endTime": 5.9050417,
+        "confidence": 0.977897
+      },
+      {
+        "word": "个",
+        "startTime": 5.9050417,
+        "endTime": 6.035042,
+        "confidence": 0.9484337
+      },
+      {
+        "word": "装",
+        "startTime": 6.035042,
+        "endTime": 6.205042,
+        "confidence": 0.955843
+      },
+      {
+        "word": "得",
+        "startTime": 6.205042,
+        "endTime": 6.3150415,
+        "confidence": 0.94647425
+      },
+      {
+        "word": "进",
+        "startTime": 6.3150415,
+        "endTime": 6.4250417,
+        "confidence": 0.9199746
+      },
+      {
+        "word": "一",
+        "startTime": 6.4250417,
+        "endTime": 6.575042,
+        "confidence": 0.8583424
+      },
+      {
+        "word": "百",
+        "startTime": 6.575042,
+        "endTime": 6.7350416,
+        "confidence": 0.978221
+      },
+      {
+        "word": "个",
+        "startTime": 6.7350416,
+        "endTime": 6.835042,
+        "confidence": 0.9315752
+      },
+      {
+        "word": "的",
+        "startTime": 6.835042,
+        "endTime": 6.9050417,
+        "confidence": 0.78146887
+      },
+      {
+        "word": "窗",
+        "startTime": 6.9050417,
+        "endTime": 7.0950418,
+        "confidence": 0.9008284
+      },
+      {
+        "word": "口。",
+        "startTime": 7.0950418,
+        "endTime": 7.3650417,
+        "confidence": 0.9679904
+      }
+    ]
+  },
+  {
+    "text": "可给回答还能留多少？",
+    "words": [
+      {
+        "word": "可",
+        "startTime": 7.735083,
+        "endTime": 7.885083,
+        "confidence": 0.7491448
+      },
+      {
+        "word": "给",
+        "startTime": 7.885083,
+        "endTime": 8.035083,
+        "confidence": 0.8100114
+      },
+      {
+        "word": "回",
+        "startTime": 8.035083,
+        "endTime": 8.295083,
+        "confidence": 0.9260797
+      },
+      {
+        "word": "答",
+        "startTime": 8.295083,
+        "endTime": 8.545083,
+        "confidence": 0.91416633
+      },
+      {
+        "word": "还",
+        "startTime": 8.615084,
+        "endTime": 8.725083,
+        "confidence": 0.90277064
+      },
+      {
+        "word": "能",
+        "startTime": 8.725083,
+        "endTime": 8.855083,
+        "confidence": 0.9617513
+      },
+      {
+        "word": "留",
+        "startTime": 8.855083,
+        "endTime": 9.025084,
+        "confidence": 0.949719
+      },
+      {
+        "word": "多",
+        "startTime": 9.025084,
+        "endTime": 9.155084,
+        "confidence": 0.95981634
+      },
+      {
+        "word": "少？",
+        "startTime": 9.155084,
+        "endTime": 9.375083,
+        "confidence": 0.96522075
+      }
+    ]
+  },
+  {
+    "text": "一百减八十二，只剩十八个，比原先想留的二十五个少了七个。",
+    "words": [
+      {
+        "word": "一",
+        "startTime": 9.640125,
+        "endTime": 9.7751255,
+        "confidence": 0.9085806
+      },
+      {
+        "word": "百",
+        "startTime": 9.7751255,
+        "endTime": 9.965125,
+        "confidence": 0.9680329
+      },
+      {
+        "word": "减",
+        "startTime": 9.965125,
+        "endTime": 10.115126,
+        "confidence": 0.9502543
+      },
+      {
+        "word": "八",
+        "startTime": 10.115126,
+        "endTime": 10.265125,
+        "confidence": 0.9636302
+      },
+      {
+        "word": "十",
+        "startTime": 10.265125,
+        "endTime": 10.405126,
+        "confidence": 0.86926824
+      },
+      {
+        "word": "二，",
+        "startTime": 10.405126,
+        "endTime": 10.535126,
+        "confidence": 0.82958597
+      },
+      {
+        "word": "只",
+        "startTime": 10.805125,
+        "endTime": 10.945126,
+        "confidence": 0.9541454
+      },
+      {
+        "word": "剩",
+        "startTime": 10.945126,
+        "endTime": 11.125125,
+        "confidence": 0.950114
+      },
+      {
+        "word": "十",
+        "startTime": 11.125125,
+        "endTime": 11.325125,
+        "confidence": 0.88892406
+      },
+      {
+        "word": "八",
+        "startTime": 11.325125,
+        "endTime": 11.515125,
+        "confidence": 0.98500293
+      },
+      {
+        "word": "个，",
+        "startTime": 11.515125,
+        "endTime": 11.655126,
+        "confidence": 0.9468642
+      },
+      {
+        "word": "比",
+        "startTime": 11.965125,
+        "endTime": 12.095125,
+        "confidence": 0.89305663
+      },
+      {
+        "word": "原",
+        "startTime": 12.095125,
+        "endTime": 12.245125,
+        "confidence": 0.9574058
+      },
+      {
+        "word": "先",
+        "startTime": 12.245125,
+        "endTime": 12.375125,
+        "confidence": 0.9375286
+      },
+      {
+        "word": "想",
+        "startTime": 12.375125,
+        "endTime": 12.565125,
+        "confidence": 0.9378094
+      },
+      {
+        "word": "留",
+        "startTime": 12.565125,
+        "endTime": 12.715125,
+        "confidence": 0.9578226
+      },
+      {
+        "word": "的",
+        "startTime": 12.715125,
+        "endTime": 12.805125,
+        "confidence": 0.8314689
+      },
+      {
+        "word": "二",
+        "startTime": 12.805125,
+        "endTime": 12.895125,
+        "confidence": 0.9637264
+      },
+      {
+        "word": "十",
+        "startTime": 12.895125,
+        "endTime": 13.035126,
+        "confidence": 0.9820203
+      },
+      {
+        "word": "五",
+        "startTime": 13.035126,
+        "endTime": 13.195126,
+        "confidence": 0.9052822
+      },
+      {
+        "word": "个",
+        "startTime": 13.195126,
+        "endTime": 13.315125,
+        "confidence": 0.79822934
+      },
+      {
+        "word": "少",
+        "startTime": 13.315125,
+        "endTime": 13.375125,
+        "confidence": 0.24930507
+      },
+      {
+        "word": "了",
+        "startTime": 13.535126,
+        "endTime": 13.595125,
+        "confidence": 0.1729245
+      },
+      {
+        "word": "七",
+        "startTime": 13.595125,
+        "endTime": 13.655125,
+        "confidence": 0.13420387
+      },
+      {
+        "word": "个。",
+        "startTime": 13.655125,
+        "endTime": 13.715125,
+        "confidence": 0.17992465
+      }
+    ]
+  }
+]
