@@ -87,6 +87,16 @@ PY
 
 ## 第四课《Embedding 模型》
 
+**[完整审片 v1（3 分 58 秒）](../dist/Knowly-第04课-Embedding模型-完整审片-v1.mp4)** 包含 16 镜、刘飞 2.0 配音和画面内中文字幕。MP4 可按镜头章节跳转。Studio 合成为 `EmbeddingModelLesson`。[独立中文字幕](../lessons/04-embedding-models/中文字幕.srt) · [口播稿](../lessons/04-embedding-models/口播稿.txt) · [逐镜时间与分镜](../lessons/04-embedding-models/分镜/分镜表.md)
+
+全片直接读取下方的第 07–08 镜 v2。01:38.167 至 01:42.167 在题目右侧叠加无声倒计时，4、3、2、1 各占 24 帧。第 15 镜问完后留 3 秒思考。其余镜头从[逐镜录音和词级时标](episodes/04-embedding-models/assets/full-voice/)读取声音、字幕及动画提示。用下列命令另导一份审片，导出脚本也会按同一时间线生成独立字幕。
+
+```sh
+node video/episodes/04-embedding-models/render-full.mjs dist/Knowly-第04课-Embedding模型-完整重渲染.mp4
+```
+
+### 第 07–08 镜样片
+
 第 07–08 镜带声审阅样片为 1080 × 1920、24 fps，共 24.04 秒。第 07 镜的「候选资料」用短标签指代三段原文。读完提问后，从 00:11.875 到 00:15.875 留出连续 96 帧给观众判断。第 08 镜依次揭晓 Mac 榜首 A、Mac 第二名 B 和 BGE 榜首 B，最后用金线连起两处 B。[带声样片 v2](../dist/Knowly-第04课-Embedding模型-第07至08镜带声样片-v2.mp4) · [独立字幕](episodes/04-embedding-models/assets/sample.srt) · [分镜表](../lessons/04-embedding-models/分镜/分镜表.md)
 
 Studio 合成为 `EmbeddingModelRankingSample`。旁白用方舟 `doubao-seed-tts-2.0` 的刘飞 2.0（`zh_male_liufei_uranus_bigtts`），按镜合成并根据词级时标及波形校对。画面和内嵌字幕共用[样片时间线](episodes/04-embedding-models/assets/sample-timing.json)。v2 重导画面后直接复制了[首版样片](../dist/Knowly-第04课-Embedding模型-第07至08镜带声样片.mp4)的 AAC 音轨，逐包核对了音频内容与时间戳。

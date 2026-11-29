@@ -31,7 +31,7 @@ function enter(frame, start, duration, settledBy = Infinity) {
   });
 }
 
-function Paper({revealing}) {
+export function LessonPaper({section, title}) {
   return <>
     <div style={{
       position: 'absolute', left: 53, top: 48, width: 972, height: 1546,
@@ -49,9 +49,9 @@ function Paper({revealing}) {
       }}>知识库实战学习 &nbsp;/&nbsp; 第 04 课</div>
       <div style={{
         position: 'absolute', left: 92, top: 163, color: TEAL, fontSize: 35, fontWeight: 700,
-      }}>第二轮</div>
+      }}>{section}</div>
       <div style={{position: 'absolute', left: 88, top: 223, fontFamily: SERIF, fontSize: 73}}>
-        {revealing ? '第二轮排名' : '猜猜谁排第一'}
+        {title}
       </div>
       <div style={{position: 'absolute', left: 92, top: 347, width: 129, height: 5, background: RED}}/>
     </header>
@@ -161,7 +161,7 @@ export function RankingRound({frame, cues}) {
   const revealing = frame >= cues.revealStart;
   return <AbsoluteFill style={{background: '#141a19', color: INK, fontFamily: SANS}}>
     <DepthGrid frame={frame} fps={fps} opacity={0.48}/>
-    <Paper revealing={revealing}/>
+    <LessonPaper section="第二轮" title={revealing ? '第二轮排名' : '猜猜谁排第一'}/>
     <Question emphasized={frame >= cues.questionEmphasis}/>
     <Candidates progress={enter(frame, cues.candidates, 12, cues.pauseStart)}/>
     <Ranking frame={frame} cues={cues}/>
