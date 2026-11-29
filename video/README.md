@@ -84,3 +84,13 @@ PY
 - 在四份隔离副本中分别保留全部文件、仅移除旧全片、仅移除节选、同时移除两组。从正式入口导出的音视频流、逐包时间戳和 15 个章节均与定稿一致。联合移除后再按定稿时的方式无损封装，MP4 的 SHA-256 与定稿完全相同（`d3ddfac16409bcbc526133f4311e0850a025843cdd5c6ec88d86796327131a04`）。
 - 重新生成的 8 张封面、3 张预览图和发布包的全部 28 个文件均与交付版逐字节一致。114 条字幕与口播一致，15 张分镜图和 3 张总览也可从源文件重建。
 - 在隔离副本中分别抽掉 v4 母版、刘飞配音或帧映射，三次均导致定稿导出失败。保留这三项，并实测母版、定稿和第 07–09 镜样片三个 Studio 入口均可渲染「零点六」关键帧。
+
+## 第四课《Embedding 模型》
+
+第 07–08 镜带声审阅样片为 1080 × 1920、24 fps，共 24.04 秒。第 07 镜读完后，从 00:11.875 到 00:15.875 留出连续 96 帧给观众判断。第 08 镜依次揭晓 Mac 榜首 A、Mac 第二名 B 和 BGE 榜首 B，最后用金线连起两处 B。[带声样片](../dist/Knowly-第04课-Embedding模型-第07至08镜带声样片.mp4) · [独立字幕](episodes/04-embedding-models/assets/sample.srt) · [分镜表](../lessons/04-embedding-models/分镜/分镜表.md)
+
+Studio 合成为 `EmbeddingModelRankingSample`。旁白用方舟 `doubao-seed-tts-2.0` 的刘飞 2.0（`zh_male_liufei_uranus_bigtts`），按镜合成并根据词级时标及波形校对。画面和内嵌字幕共用[样片时间线](episodes/04-embedding-models/assets/sample-timing.json)。
+
+```sh
+npm --prefix video run render:composition -- EmbeddingModelRankingSample ../dist/Knowly-第04课-Embedding模型-第07至08镜重渲染.mp4
+```

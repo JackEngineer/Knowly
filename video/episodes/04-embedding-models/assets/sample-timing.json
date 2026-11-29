@@ -1,0 +1,64 @@
+{
+  "fps": 24,
+  "durationFrames": 577,
+  "cues": {
+    "questionEmphasis": 97,
+    "candidates": 128,
+    "prediction": 166,
+    "pauseStart": 285,
+    "revealStart": 381,
+    "macFirst": 417,
+    "macSecond": 455,
+    "bgeFirst": 521,
+    "complete": 531,
+    "trackB": 536
+  },
+  "captions": [
+    {
+      "startFrame": 4,
+      "endFrame": 66,
+      "text": "第二轮，我们把问题问得更具体一点："
+    },
+    {
+      "startFrame": 66,
+      "endFrame": 128,
+      "text": "“断网后能读到笔记正文吗？”"
+    },
+    {
+      "startFrame": 128,
+      "endFrame": 166,
+      "text": "还是刚才那三段原文。"
+    },
+    {
+      "startFrame": 166,
+      "endFrame": 253,
+      "text": "你猜，两个模型还会都把 A 排在第一吗？"
+    },
+    {
+      "startFrame": 253,
+      "endFrame": 381,
+      "text": "先在心里选一下。"
+    },
+    {
+      "startFrame": 381,
+      "endFrame": 428,
+      "text": "Mac 模型的第一名还是 A，",
+      "revealFrame": 417,
+      "prefix": "Mac 模型的第一名还是"
+    },
+    {
+      "startFrame": 428,
+      "endFrame": 473,
+      "text": "新版的 B 排第二。",
+      "revealFrame": 455,
+      "prefix": "新版的 B 排"
+    },
+    {
+      "startFrame": 473,
+      "endFrame": 543,
+      "text": "BGE 这次把 B 排到了第一。",
+      "revealFrame": 521,
+      "prefix": "BGE 这次把 B 排到了"
+    }
+  ]
+}
