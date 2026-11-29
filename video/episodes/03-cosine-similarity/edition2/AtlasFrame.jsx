@@ -47,11 +47,14 @@ export function AtlasFrame({number, label, title, headingOpacity = 1, sceneFrame
   const cue = caption && timeline.captions.find(c => globalFrame >= c.startFrame && globalFrame < c.endFrame);
   const step = Math.min(1, sceneFrame / 16);
   const depth = background === 'depth';
+  const baseOnly = background === 'base';
   const blackGrid = background !== 'green';
-  const band = depth ? {} : (blackGrid ? gridBand : greenBand);
-  return <AbsoluteFill style={{backgroundColor: depth ? '#090909' : paper,
+  const band = depth || baseOnly ? {} : (blackGrid ? gridBand : greenBand);
+  return <AbsoluteFill style={{backgroundColor: baseOnly ? '#101010' : depth ? '#090909' : paper,
     color: depth ? spacePalette['--space-ink'] : ink, fontFamily: face, ...(depth ? spacePalette : {})}}>
-    {depth && <DepthGrid frame={globalFrame} fps={fps}/>}
+    {(depth || baseOnly) && <DepthGrid frame={globalFrame} fps={fps} opacity={baseOnly ? 0.34 : 1}/>}
+    {baseOnly && <div style={{position:'absolute', top:350, bottom:295, left:28, right:28,
+      backgroundColor:paper, borderRadius:6}}/>}
     <header style={{position: 'absolute', inset: '0 0 auto', height: 350, ...band, color: paper}}>
       <div style={{position:'absolute', left:80, right:80, top:43, display:'flex', justifyContent:'space-between', alignItems:'baseline'}}>
         <strong style={{font: `bold 49px ${serif}`, letterSpacing:-2}}>Knowly</strong>
@@ -61,7 +64,7 @@ export function AtlasFrame({number, label, title, headingOpacity = 1, sceneFrame
       <div style={{position:'absolute', left:82, top:151, color:brass, fontSize:33, fontWeight:650, opacity:headingOpacity}}>{label}</div>
       <div style={{position:'absolute', left:78, top:210, fontFamily:serif, fontSize:76, lineHeight:1.2, fontWeight:700,
         transform:`translateY(${(1-step)*7}px)`, opacity:headingOpacity}}>{title}</div>
-      {!depth && <div style={{position:'absolute', bottom:0, left:0, right:0, height:blackGrid ? 2 : 5, background:'#b79766'}}/>}
+      {!depth && !baseOnly && <div style={{position:'absolute', bottom:0, left:0, right:0, height:blackGrid ? 2 : 5, background:'#b79766'}}/>}
     </header>
     {children}
     <footer style={{position:'absolute', left:0, right:0, bottom:0, height:295, ...band, color:paper}}>
@@ -86,4 +89,8 @@ export function GridFrame(props) {
 
 export function DepthFrame(props) {
   return <AtlasFrame {...props} background="depth"/>;
+}
+
+export function BaseFrame(props) {
+  return <AtlasFrame {...props} background="base"/>;
 }

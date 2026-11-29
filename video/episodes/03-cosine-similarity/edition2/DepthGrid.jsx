@@ -8,7 +8,7 @@ const farScale = 0.13;
 
 // A ring is a cross section of a rectangular corridor. Increasing its
 // distance moves all four edges towards the same vanishing point.
-export function DepthGrid({frame, fps}) {
+export function DepthGrid({frame, fps, opacity = 1}) {
   const eyeX = 578;
   const eyeY = 902;
   const left = -66, right = width + 66, top = -26, bottom = height + 26;
@@ -18,7 +18,7 @@ export function DepthGrid({frame, fps}) {
   const project = ([x, y], scale) => [eyeX + (x - eyeX) * scale, eyeY + (y - eyeY) * scale];
 
   return <svg aria-hidden="true" width="100%" height={height} viewBox={`0 0 ${width} ${height}`}
-    style={{position:'absolute', inset:0, display:'block', pointerEvents:'none'}}>
+    style={{position:'absolute', inset:0, display:'block', opacity, pointerEvents:'none'}}>
     <rect width={width} height={height} fill="#090909"/>
     {corners.map((start, wall) => {
       const end = corners[(wall + 1) % corners.length];
