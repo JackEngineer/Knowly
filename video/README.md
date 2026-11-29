@@ -81,3 +81,5 @@ PY
 - **00:12** 抽屉拉开，三张索引签依次升起。要调整木纹、灯光、相机或运动曲线，打开 [Blender 场景](episodes/03-cosine-similarity/edition2/archive/index-drawer.blend)。
 - **02:19** 两支箭头沿原方向缩到单位圆，**02:53** 点积和长度乘积移入分式，揭晓 0.6。[Manim 绘图源文件](episodes/03-cosine-similarity/edition2/geometry_lab.py)
 - **04:36** 同一张 B 资料签从第三格移入第二格，随后翻到新版原文。两段 GSAP 动画按配音帧定位。[排名与原文动画](episodes/03-cosine-similarity/edition2/RankLab.jsx)
+
+黑色网格审片在标题区和字幕区使用炭黑底和灰色细网格。Studio 合成 ID 为 `CosineGridLesson`，可按相同时间点与绿色版比较。[35 秒带声节选](../dist/Knowly-第03课-黑色网格版-效果节选.mp4) · [完整审片](../dist/Knowly-第03课-余弦相似度-黑色网格审片-v3.mp4)
