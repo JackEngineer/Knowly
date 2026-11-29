@@ -186,9 +186,9 @@ python3 video/episodes/06-tokens-and-context-window/prepare-sample.py
 npm --prefix video run render:composition -- TokenWindowBudgetSample ../dist/Knowly-第06课-第09至10镜重渲染.mp4 --crf=17
 ```
 
-## 第六课《Token 与上下文窗口》完整审片
+## 第六课《Token 与上下文窗口》定稿
 
-[完整审片 v1](../dist/Knowly-第06课-Token与上下文窗口-完整审片-v1.mp4) · [完整口播](../lessons/06-tokens-and-context-window/口播稿.txt) · [中文字幕 SRT](../lessons/06-tokens-and-context-window/中文字幕.srt) · [逐镜时间线](episodes/06-tokens-and-context-window/assets/full-timing.json)
+主公通过的完整审片 v1 即定稿，时长 5 分 39.458 秒。定稿 MP4 的 SHA-256 为 `de012a430c8f870f76a4f9f21740b49163d099d1891859ea69777cbce42f017a`。[定稿 MP4](../dist/Knowly-第06课-Token与上下文窗口-完整审片-v1.mp4) · [完整口播](../lessons/06-tokens-and-context-window/口播稿.txt) · [中文字幕 SRT](../lessons/06-tokens-and-context-window/中文字幕.srt) · [逐镜时间线](episodes/06-tokens-and-context-window/assets/full-timing.json)
 
 全片按 18 个镜头分章。第 09–10 镜直接接入已通过的黑色网格样片 v2。其余镜头沿用同一纸色课件和黑色透视网格，用刘飞 2.0 的分镜录音定时。第 05 镜问完“知识库”占几个 Token 后留 2 秒。第 14 镜选原文时留 4 秒，第 17 镜核对两份输入时留 6 秒。
 
@@ -201,4 +201,15 @@ Studio 合成为 `TokenWindowLesson`。从仓库根目录运行以下命令可�
 ```sh
 python3 video/episodes/06-tokens-and-context-window/prepare-full.py
 python3 video/episodes/06-tokens-and-context-window/render-full.py dist/Knowly-第06课-Token与上下文窗口-完整重渲染.mp4
+```
+
+### 第六课七平台发布包
+
+本地审阅包共 28 个文件，含通过的成片、8 张平台封面、15 份发布文案、发布清单和 3 张审阅参考图。包内 MP4 与通过的完整审片逐字节一致。ZIP 的 SHA-256 为 `8cec8b16c1a088704fe8a911257c3d935b6d10bea8a9e53574f654ad0750fd95`。[七平台发布包](../dist/知识库实战学习-第06课-七平台发布包.zip) · [发布清单](../lessons/06-tokens-and-context-window/发布素材/发布清单.md)
+
+从仓库根目录可用已审开场插画重建平台封面与审阅图，再以定稿原片打包。
+
+```sh
+python3 -B lessons/06-tokens-and-context-window/封面设计/render.py
+python3 -B lessons/06-tokens-and-context-window/package-release.py
 ```
