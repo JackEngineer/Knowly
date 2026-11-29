@@ -185,3 +185,20 @@ v2 的纸色课件外侧沿用第 4、5 课的黑色透视网格。网格在两�
 python3 video/episodes/06-tokens-and-context-window/prepare-sample.py
 npm --prefix video run render:composition -- TokenWindowBudgetSample ../dist/Knowly-第06课-第09至10镜重渲染.mp4 --crf=17
 ```
+
+## 第六课《Token 与上下文窗口》完整审片
+
+[完整审片 v1](../dist/Knowly-第06课-Token与上下文窗口-完整审片-v1.mp4) · [完整口播](../lessons/06-tokens-and-context-window/口播稿.txt) · [中文字幕 SRT](../lessons/06-tokens-and-context-window/中文字幕.srt) · [逐镜时间线](episodes/06-tokens-and-context-window/assets/full-timing.json)
+
+全片按 18 个镜头分章。第 09–10 镜直接接入已通过的黑色网格样片 v2。其余镜头沿用同一纸色课件和黑色透视网格，用刘飞 2.0 的分镜录音定时。第 05 镜问完“知识库”占几个 Token 后留 2 秒。第 14 镜选原文时留 4 秒，第 17 镜核对两份输入时留 6 秒。
+
+审阅时间线共 8,147 帧、192 条字幕。v2 占全片 02:13.333–03:01.125；38 在 02:42.292 随旁白出现，18 在 02:56.542 出现。第 12 镜和第 18 镜的原录音偏轻，分别提高 3.5 dB 和 7.3 dB。[校音与揭晓时标](episodes/06-tokens-and-context-window/full-cue-calibration.json)
+
+已从完整 MP4 核对 v2 对应区间的 1,147 帧画面、2,243 个 AAC 包和 33 条字幕。解码画面与原片逐帧一致，左右声道各 2,294,000 个采样逐值一致。第 15 章在播放器内显示为「核对原文依据」，揭晓前可保持选材悬念。
+
+Studio 合成为 `TokenWindowLesson`。从仓库根目录运行以下命令可用归档录音和词级时标重建音轨、字幕和时间线，再导出独立的审片文件。音轨准备使用 FFmpeg 和 Python 的 PyAV（本机 14.3.0），直接复制 v2 的 AAC 音频包。正式导出直接复制 v2 的 H.264 画面与内嵌字幕，并接入准备好的全课音轨。
+
+```sh
+python3 video/episodes/06-tokens-and-context-window/prepare-full.py
+python3 video/episodes/06-tokens-and-context-window/render-full.py dist/Knowly-第06课-Token与上下文窗口-完整重渲染.mp4
+```

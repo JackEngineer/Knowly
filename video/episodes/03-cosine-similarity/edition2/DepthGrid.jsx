@@ -14,7 +14,8 @@ export function DepthGrid({frame, fps, opacity = 1}) {
   const left = -66, right = width + 66, top = -26, bottom = height + 26;
   const corners = [[left, top], [right, top], [right, bottom], [left, bottom]];
   const wallColors = ['#1b1b1b', '#242424', '#202020', '#202020'];
-  const phase = (frame / (fps * cellSeconds)) % 1;
+  const travel = frame / (fps * cellSeconds);
+  const phase = travel - Math.floor(travel);
   const project = ([x, y], scale) => [eyeX + (x - eyeX) * scale, eyeY + (y - eyeY) * scale];
 
   return <svg aria-hidden="true" width="100%" height={height} viewBox={`0 0 ${width} ${height}`}
