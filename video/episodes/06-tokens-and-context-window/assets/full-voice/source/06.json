@@ -1,0 +1,371 @@
+[
+  {
+    "text": "接下来都用把“知识库”数成两个的那套规则。",
+    "words": [
+      {
+        "word": "接",
+        "startTime": 0.075,
+        "endTime": 0.205,
+        "confidence": 0.93833154
+      },
+      {
+        "word": "下",
+        "startTime": 0.205,
+        "endTime": 0.315,
+        "confidence": 0.9478496
+      },
+      {
+        "word": "来",
+        "startTime": 0.315,
+        "endTime": 0.495,
+        "confidence": 0.97065574
+      },
+      {
+        "word": "都",
+        "startTime": 0.495,
+        "endTime": 0.645,
+        "confidence": 0.86783916
+      },
+      {
+        "word": "用",
+        "startTime": 0.645,
+        "endTime": 0.955,
+        "confidence": 0.90589935
+      },
+      {
+        "word": "把“",
+        "startTime": 1.115,
+        "endTime": 1.145,
+        "confidence": 0.38144916
+      },
+      {
+        "word": "知",
+        "startTime": 1.145,
+        "endTime": 1.295,
+        "confidence": 0.9287584
+      },
+      {
+        "word": "识",
+        "startTime": 1.295,
+        "endTime": 1.405,
+        "confidence": 0.7808043
+      },
+      {
+        "word": "库”",
+        "startTime": 1.405,
+        "endTime": 1.435,
+        "confidence": 0.18077554
+      },
+      {
+        "word": "数",
+        "startTime": 1.665,
+        "endTime": 1.905,
+        "confidence": 0.8339271
+      },
+      {
+        "word": "成",
+        "startTime": 1.905,
+        "endTime": 2.155,
+        "confidence": 0.926048
+      },
+      {
+        "word": "两",
+        "startTime": 2.155,
+        "endTime": 2.455,
+        "confidence": 0.9005228
+      },
+      {
+        "word": "个",
+        "startTime": 2.455,
+        "endTime": 2.635,
+        "confidence": 0.95984995
+      },
+      {
+        "word": "的",
+        "startTime": 2.635,
+        "endTime": 2.765,
+        "confidence": 0.96450984
+      },
+      {
+        "word": "那",
+        "startTime": 2.765,
+        "endTime": 2.905,
+        "confidence": 0.9415102
+      },
+      {
+        "word": "套",
+        "startTime": 2.905,
+        "endTime": 3.065,
+        "confidence": 0.9165893
+      },
+      {
+        "word": "规",
+        "startTime": 3.065,
+        "endTime": 3.255,
+        "confidence": 0.93783426
+      },
+      {
+        "word": "则。",
+        "startTime": 3.255,
+        "endTime": 3.435,
+        "confidence": 0.93684274
+      }
+    ]
+  },
+  {
+    "text": "就在“库”后面添一个句号，再数，变成了三个。",
+    "words": [
+      {
+        "word": "就",
+        "startTime": 3.8200417,
+        "endTime": 3.9650416,
+        "confidence": 0.76641315
+      },
+      {
+        "word": "在“",
+        "startTime": 3.9650416,
+        "endTime": 3.9950416,
+        "confidence": 0.15956585
+      },
+      {
+        "word": "库”",
+        "startTime": 4.3150415,
+        "endTime": 4.3450418,
+        "confidence": 0.1681121
+      },
+      {
+        "word": "后",
+        "startTime": 4.3450418,
+        "endTime": 4.495042,
+        "confidence": 0.91975963
+      },
+      {
+        "word": "面",
+        "startTime": 4.495042,
+        "endTime": 4.6950417,
+        "confidence": 0.9674766
+      },
+      {
+        "word": "添",
+        "startTime": 4.7250414,
+        "endTime": 4.9350414,
+        "confidence": 0.95652556
+      },
+      {
+        "word": "一",
+        "startTime": 4.9350414,
+        "endTime": 5.0050416,
+        "confidence": 0.8559961
+      },
+      {
+        "word": "个",
+        "startTime": 5.0050416,
+        "endTime": 5.1250415,
+        "confidence": 0.92661965
+      },
+      {
+        "word": "句",
+        "startTime": 5.1250415,
+        "endTime": 5.3150415,
+        "confidence": 0.89859766
+      },
+      {
+        "word": "号，",
+        "startTime": 5.3150415,
+        "endTime": 5.535042,
+        "confidence": 0.9177637
+      },
+      {
+        "word": "再",
+        "startTime": 5.745042,
+        "endTime": 5.875042,
+        "confidence": 0.9801002
+      },
+      {
+        "word": "数，",
+        "startTime": 5.875042,
+        "endTime": 6.1550417,
+        "confidence": 0.9258476
+      },
+      {
+        "word": "变",
+        "startTime": 6.2650414,
+        "endTime": 6.3850417,
+        "confidence": 0.9425814
+      },
+      {
+        "word": "成",
+        "startTime": 6.3850417,
+        "endTime": 6.5250416,
+        "confidence": 0.9846126
+      },
+      {
+        "word": "了",
+        "startTime": 6.5250416,
+        "endTime": 6.625042,
+        "confidence": 0.95507973
+      },
+      {
+        "word": "三",
+        "startTime": 6.625042,
+        "endTime": 6.825042,
+        "confidence": 0.98057574
+      },
+      {
+        "word": "个。",
+        "startTime": 6.825042,
+        "endTime": 7.0050416,
+        "confidence": 0.9736075
+      }
+    ]
+  },
+  {
+    "text": "等会儿算一整段话，我们会连标点和换行一起交给分词器。",
+    "words": [
+      {
+        "word": "等",
+        "startTime": 7.465083,
+        "endTime": 7.595083,
+        "confidence": 0.82830054
+      },
+      {
+        "word": "会",
+        "startTime": 7.595083,
+        "endTime": 7.735083,
+        "confidence": 0.71990347
+      },
+      {
+        "word": "儿",
+        "startTime": 7.735083,
+        "endTime": 7.7650833,
+        "confidence": 0.44562608
+      },
+      {
+        "word": "算",
+        "startTime": 7.985083,
+        "endTime": 8.185083,
+        "confidence": 0.85765934
+      },
+      {
+        "word": "一",
+        "startTime": 8.185083,
+        "endTime": 8.355083,
+        "confidence": 0.91105413
+      },
+      {
+        "word": "整",
+        "startTime": 8.355083,
+        "endTime": 8.545083,
+        "confidence": 0.9182119
+      },
+      {
+        "word": "段",
+        "startTime": 8.545083,
+        "endTime": 8.715083,
+        "confidence": 0.792677
+      },
+      {
+        "word": "话，",
+        "startTime": 8.715083,
+        "endTime": 8.975083,
+        "confidence": 0.96932787
+      },
+      {
+        "word": "我",
+        "startTime": 9.135083,
+        "endTime": 9.215083,
+        "confidence": 0.9686037
+      },
+      {
+        "word": "们",
+        "startTime": 9.215083,
+        "endTime": 9.345083,
+        "confidence": 0.97062206
+      },
+      {
+        "word": "会",
+        "startTime": 9.345083,
+        "endTime": 9.545083,
+        "confidence": 0.96475923
+      },
+      {
+        "word": "连",
+        "startTime": 9.545083,
+        "endTime": 9.755083,
+        "confidence": 0.94282687
+      },
+      {
+        "word": "标",
+        "startTime": 9.755083,
+        "endTime": 10.025084,
+        "confidence": 0.9378594
+      },
+      {
+        "word": "点",
+        "startTime": 10.025084,
+        "endTime": 10.285083,
+        "confidence": 0.92450863
+      },
+      {
+        "word": "和",
+        "startTime": 10.285083,
+        "endTime": 10.405083,
+        "confidence": 0.801614
+      },
+      {
+        "word": "换",
+        "startTime": 10.405083,
+        "endTime": 10.615084,
+        "confidence": 0.88790673
+      },
+      {
+        "word": "行",
+        "startTime": 10.615084,
+        "endTime": 10.815083,
+        "confidence": 0.86253214
+      },
+      {
+        "word": "一",
+        "startTime": 10.815083,
+        "endTime": 10.955083,
+        "confidence": 0.8885708
+      },
+      {
+        "word": "起",
+        "startTime": 10.955083,
+        "endTime": 11.155083,
+        "confidence": 0.9626225
+      },
+      {
+        "word": "交",
+        "startTime": 11.155083,
+        "endTime": 11.335083,
+        "confidence": 0.93561727
+      },
+      {
+        "word": "给",
+        "startTime": 11.335083,
+        "endTime": 11.455083,
+        "confidence": 0.9620833
+      },
+      {
+        "word": "分",
+        "startTime": 11.455083,
+        "endTime": 11.625083,
+        "confidence": 0.9520432
+      },
+      {
+        "word": "词",
+        "startTime": 11.625083,
+        "endTime": 11.785084,
+        "confidence": 0.8949161
+      },
+      {
+        "word": "器。",
+        "startTime": 11.785084,
+        "endTime": 12.015083,
+        "confidence": 0.8960076
+      }
+    ]
+  }
+]

@@ -1,0 +1,1336 @@
+{
+  "fps": 24,
+  "durationInFrames": 8147,
+  "shots": [
+    {
+      "shot": 1,
+      "title": "片名",
+      "from": 0,
+      "durationInFrames": 154,
+      "cues": {
+        "lesson": 83,
+        "title": 99
+      }
+    },
+    {
+      "shot": 2,
+      "title": "用户说过什么",
+      "from": 154,
+      "durationInFrames": 394,
+      "cues": {
+        "question": 119,
+        "history": 183,
+        "version": 235,
+        "refocus": 355
+      }
+    },
+    {
+      "shot": 3,
+      "title": "搜到的三段资料",
+      "from": 548,
+      "durationInFrames": 403,
+      "cues": {
+        "old": 81,
+        "newer": 115,
+        "tag": 160,
+        "choose": 236,
+        "send": 244,
+        "room": 365
+      }
+    },
+    {
+      "shot": 4,
+      "title": "文字怎样变成编号",
+      "from": 951,
+      "durationInFrames": 336,
+      "cues": {
+        "tokenizer": 115,
+        "chunks": 159,
+        "token": 204,
+        "ids": 244,
+        "sequence": 301
+      }
+    },
+    {
+      "shot": 5,
+      "title": "三个字，几枚 Token",
+      "from": 1287,
+      "durationInFrames": 722,
+      "cues": {
+        "questionEnd": 59,
+        "rules": 107,
+        "first": 178,
+        "last": 219,
+        "two": 258,
+        "other": 275,
+        "four": 330,
+        "singles": 392,
+        "center": 465,
+        "bytes": 512,
+        "split": 596,
+        "conclusion": 650
+      }
+    },
+    {
+      "shot": 6,
+      "title": "添上句号",
+      "from": 2009,
+      "durationInFrames": 303,
+      "cues": {
+        "period": 114,
+        "three": 160,
+        "full": 180,
+        "newline": 250
+      }
+    },
+    {
+      "shot": 7,
+      "title": "窗口由谁共用",
+      "from": 2312,
+      "durationInFrames": 546,
+      "cues": {
+        "window": 59,
+        "model": 124,
+        "size": 169,
+        "share": 209,
+        "question": 282,
+        "history": 326,
+        "docs": 345,
+        "answer": 389,
+        "some": 436,
+        "reasoning": 474
+      }
+    },
+    {
+      "shot": 8,
+      "title": "给生成留位置",
+      "from": 2858,
+      "durationInFrames": 342,
+      "cues": {
+        "total": 117,
+        "reserve": 180,
+        "subtract": 201,
+        "max": 311
+      }
+    },
+    {
+      "shot": 9,
+      "title": "资料还能增加多少",
+      "from": 3200,
+      "durationInFrames": 742,
+      "cues": {
+        "rule": 135,
+        "history": 253,
+        "question": 342,
+        "joinLines": 403,
+        "base37": 507,
+        "budget75": 567,
+        "calc38": 593,
+        "addDocs": 624,
+        "result38": 695
+      }
+    },
+    {
+      "shot": 10,
+      "title": "三段全放以后",
+      "from": 3942,
+      "durationInFrames": 405,
+      "cues": {
+        "all82": 88,
+        "window100": 155,
+        "ask18": 186,
+        "calc18": 258,
+        "result18": 295,
+        "reserve25": 334,
+        "short7": 353
+      }
+    },
+    {
+      "shot": 11,
+      "title": "只省掉上一轮",
+      "from": 4347,
+      "durationInFrames": 265,
+      "cues": {
+        "docs": 67,
+        "remove": 97,
+        "from82": 167,
+        "to71": 184,
+        "budget": 217
+      }
+    },
+    {
+      "shot": 12,
+      "title": "用户用的是哪一版",
+      "from": 4612,
+      "durationInFrames": 576,
+      "cues": {
+        "question": 77,
+        "old": 142,
+        "newer": 154,
+        "unknown": 207,
+        "absent": 245,
+        "split": 301,
+        "ask": 341,
+        "history": 397,
+        "bring": 542
+      }
+    },
+    {
+      "shot": 13,
+      "title": "把三段原文读一遍",
+      "from": 5188,
+      "durationInFrames": 484,
+      "cues": {
+        "returnVersion": 16,
+        "showDocs": 99,
+        "old": 139,
+        "newer": 238,
+        "tags": 364,
+        "clear": 472
+      }
+    },
+    {
+      "shot": 14,
+      "title": "你选哪段，依据在哪",
+      "from": 5672,
+      "durationInFrames": 285,
+      "cues": {
+        "choose": 61,
+        "evidence": 123,
+        "pause": 189
+      }
+    },
+    {
+      "shot": 15,
+      "title": "新版的哪句话能作答",
+      "from": 5957,
+      "durationInFrames": 610,
+      "cues": {
+        "choose": 19,
+        "version": 50,
+        "question": 94,
+        "quote": 155,
+        "network": 173,
+        "answer": 256,
+        "reconnect": 321,
+        "assemble": 349,
+        "count": 481,
+        "source": 567
+      }
+    },
+    {
+      "shot": 16,
+      "title": "把影响答案的条件带进来",
+      "from": 6567,
+      "durationInFrames": 594,
+      "cues": {
+        "switch": 68,
+        "version": 158,
+        "model": 208,
+        "date": 223,
+        "proof": 286,
+        "message": 356,
+        "tool": 388,
+        "max": 487,
+        "limit": 525
+      }
+    },
+    {
+      "shot": 17,
+      "title": "哪份放得下，哪份能回答",
+      "from": 7161,
+      "durationInFrames": 769,
+      "cues": {
+        "total": 54,
+        "reserve": 99,
+        "version": 208,
+        "first": 255,
+        "count65": 330,
+        "second": 379,
+        "count54": 416,
+        "fit": 458,
+        "answer": 488,
+        "evidence": 595,
+        "pause": 625
+      }
+    },
+    {
+      "shot": 18,
+      "title": "下一课 · RAG 工作原理",
+      "from": 7930,
+      "durationInFrames": 217,
+      "cues": {
+        "search": 38,
+        "pick": 57,
+        "reply": 87,
+        "rag": 157
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "01",
+      "kind": "shot",
+      "from": 0,
+      "durationInFrames": 154
+    },
+    {
+      "id": "02",
+      "kind": "shot",
+      "from": 154,
+      "durationInFrames": 394
+    },
+    {
+      "id": "03",
+      "kind": "shot",
+      "from": 548,
+      "durationInFrames": 403
+    },
+    {
+      "id": "04",
+      "kind": "shot",
+      "from": 951,
+      "durationInFrames": 336
+    },
+    {
+      "id": "05",
+      "kind": "shot",
+      "from": 1287,
+      "durationInFrames": 722
+    },
+    {
+      "id": "06",
+      "kind": "shot",
+      "from": 2009,
+      "durationInFrames": 303
+    },
+    {
+      "id": "07",
+      "kind": "shot",
+      "from": 2312,
+      "durationInFrames": 546
+    },
+    {
+      "id": "08",
+      "kind": "shot",
+      "from": 2858,
+      "durationInFrames": 342
+    },
+    {
+      "id": "09-10",
+      "kind": "sample",
+      "from": 3200,
+      "durationInFrames": 1147
+    },
+    {
+      "id": "11",
+      "kind": "shot",
+      "from": 4347,
+      "durationInFrames": 265
+    },
+    {
+      "id": "12",
+      "kind": "shot",
+      "from": 4612,
+      "durationInFrames": 576
+    },
+    {
+      "id": "13",
+      "kind": "shot",
+      "from": 5188,
+      "durationInFrames": 484
+    },
+    {
+      "id": "14",
+      "kind": "shot",
+      "from": 5672,
+      "durationInFrames": 285
+    },
+    {
+      "id": "15",
+      "kind": "shot",
+      "from": 5957,
+      "durationInFrames": 610
+    },
+    {
+      "id": "16",
+      "kind": "shot",
+      "from": 6567,
+      "durationInFrames": 594
+    },
+    {
+      "id": "17",
+      "kind": "shot",
+      "from": 7161,
+      "durationInFrames": 769
+    },
+    {
+      "id": "18",
+      "kind": "shot",
+      "from": 7930,
+      "durationInFrames": 217
+    }
+  ],
+  "captions": [
+    {
+      "startFrame": 0,
+      "text": "大家好，我是吗喽小李。",
+      "endFrame": 44
+    },
+    {
+      "startFrame": 44,
+      "text": "今天是《知识库实战学习》第六课",
+      "endFrame": 99
+    },
+    {
+      "startFrame": 99,
+      "text": "《Token 与上下文窗口》。",
+      "endFrame": 154
+    },
+    {
+      "startFrame": 154,
+      "text": "上一课，",
+      "endFrame": 168
+    },
+    {
+      "startFrame": 168,
+      "text": "我们从笔记应用的帮助文档里找资料。",
+      "endFrame": 239
+    },
+    {
+      "startFrame": 239,
+      "text": "今天接着问一句：",
+      "endFrame": 273
+    },
+    {
+      "startFrame": 273,
+      "text": "“没网时能打开笔记正文吗？”",
+      "endFrame": 337
+    },
+    {
+      "startFrame": 337,
+      "text": "在这之前，你还说过：",
+      "endFrame": 374
+    },
+    {
+      "startFrame": 374,
+      "text": "“我用的是新版笔记应用。”",
+      "endFrame": 424
+    },
+    {
+      "startFrame": 424,
+      "text": "假如应用省掉了前面这句话，",
+      "endFrame": 480
+    },
+    {
+      "startFrame": 480,
+      "text": "模型还能判断该看哪份说明吗？",
+      "endFrame": 548
+    },
+    {
+      "startFrame": 558,
+      "text": "假设搜索找回了三段资料。",
+      "endFrame": 616
+    },
+    {
+      "startFrame": 616,
+      "text": "一段是旧版说明，",
+      "endFrame": 652
+    },
+    {
+      "startFrame": 652,
+      "text": "一段是新版说明，",
+      "endFrame": 686
+    },
+    {
+      "startFrame": 686,
+      "text": "还有一段教你给笔记加标签。",
+      "endFrame": 745
+    },
+    {
+      "startFrame": 745,
+      "text": "三段原文都存在库里，",
+      "endFrame": 779
+    },
+    {
+      "startFrame": 779,
+      "text": "应用可以挑出其中几段，",
+      "endFrame": 792
+    },
+    {
+      "startFrame": 792,
+      "text": "跟问题一起发给模型。",
+      "endFrame": 881
+    },
+    {
+      "startFrame": 881,
+      "text": "那三段全带上，",
+      "endFrame": 913
+    },
+    {
+      "startFrame": 913,
+      "text": "够不够地方写回答？",
+      "endFrame": 951
+    },
+    {
+      "startFrame": 956,
+      "text": "先看“知识库”这三个字。",
+      "endFrame": 998
+    },
+    {
+      "startFrame": 998,
+      "text": "模型处理文字时，有一步叫分词。",
+      "endFrame": 1066
+    },
+    {
+      "startFrame": 1066,
+      "text": "分词器按规则把文字切成小块，",
+      "endFrame": 1134
+    },
+    {
+      "startFrame": 1134,
+      "text": "每一块叫一个 Token，",
+      "endFrame": 1174
+    },
+    {
+      "startFrame": 1174,
+      "text": "在这套规则里有自己的编号。",
+      "endFrame": 1223
+    },
+    {
+      "startFrame": 1223,
+      "text": "模型接收到的就是这样一串编号。",
+      "endFrame": 1287
+    },
+    {
+      "startFrame": 1289,
+      "text": "你猜，“知识库”会占几个 Token？",
+      "endFrame": 1394
+    },
+    {
+      "startFrame": 1394,
+      "text": "我用两种分词规则各数了一遍。",
+      "endFrame": 1447
+    },
+    {
+      "startFrame": 1447,
+      "text": "一种规则把“知识”合成一块，",
+      "endFrame": 1506
+    },
+    {
+      "startFrame": 1506,
+      "text": "“库”单独一块，",
+      "endFrame": 1529
+    },
+    {
+      "startFrame": 1529,
+      "text": "合起来是",
+      "endFrame": 1545
+    },
+    {
+      "startFrame": 1545,
+      "text": "合起来是两个。",
+      "endFrame": 1562
+    },
+    {
+      "startFrame": 1562,
+      "text": "换一种规则，",
+      "endFrame": 1584
+    },
+    {
+      "startFrame": 1584,
+      "text": "同样三个字占了",
+      "endFrame": 1617
+    },
+    {
+      "startFrame": 1617,
+      "text": "同样三个字占了四个。",
+      "endFrame": 1634
+    },
+    {
+      "startFrame": 1634,
+      "text": "怎么会比字数还多？",
+      "endFrame": 1673
+    },
+    {
+      "startFrame": 1673,
+      "text": "这次，“知”和“库”各占一个。",
+      "endFrame": 1735
+    },
+    {
+      "startFrame": 1735,
+      "text": "中间的“识”用 UTF-8 编码时",
+      "endFrame": 1794
+    },
+    {
+      "startFrame": 1794,
+      "text": "占",
+      "endFrame": 1799
+    },
+    {
+      "startFrame": 1799,
+      "text": "占三个字节。",
+      "endFrame": 1826
+    },
+    {
+      "startFrame": 1826,
+      "text": "这套分词规则把这三个字节",
+      "endFrame": 1870
+    },
+    {
+      "startFrame": 1870,
+      "text": "分进了",
+      "endFrame": 1883
+    },
+    {
+      "startFrame": 1883,
+      "text": "分进了两个 Token。",
+      "endFrame": 1937
+    },
+    {
+      "startFrame": 1937,
+      "text": "所以光看有几个汉字，",
+      "endFrame": 1955
+    },
+    {
+      "startFrame": 1955,
+      "text": "推不出准确的 Token 数。",
+      "endFrame": 2009
+    },
+    {
+      "startFrame": 2011,
+      "text": "接下来都用把“知识库”",
+      "endFrame": 2049
+    },
+    {
+      "startFrame": 2049,
+      "text": "数成两个的那套规则。",
+      "endFrame": 2101
+    },
+    {
+      "startFrame": 2101,
+      "text": "就在“库”后面添一个句号，",
+      "endFrame": 2147
+    },
+    {
+      "startFrame": 2147,
+      "text": "再数，变成了",
+      "endFrame": 2169
+    },
+    {
+      "startFrame": 2169,
+      "text": "再数，变成了三个。",
+      "endFrame": 2189
+    },
+    {
+      "startFrame": 2189,
+      "text": "等会儿算一整段话，",
+      "endFrame": 2229
+    },
+    {
+      "startFrame": 2229,
+      "text": "我们会连标点和换行一起交给分词器。",
+      "endFrame": 2312
+    },
+    {
+      "startFrame": 2312,
+      "text": "那模型一次能处理多少内容？",
+      "endFrame": 2363
+    },
+    {
+      "startFrame": 2363,
+      "text": "要看它的上下文窗口有多大。",
+      "endFrame": 2406
+    },
+    {
+      "startFrame": 2406,
+      "text": "比如 GPT-4o 的接口文档里，",
+      "endFrame": 2462
+    },
+    {
+      "startFrame": 2462,
+      "text": "窗口大小是",
+      "endFrame": 2481
+    },
+    {
+      "startFrame": 2481,
+      "text": "窗口大小是十二万八千个 Token。",
+      "endFrame": 2521
+    },
+    {
+      "startFrame": 2521,
+      "text": "这个容量要由输入和生成的内容共用。",
+      "endFrame": 2594
+    },
+    {
+      "startFrame": 2594,
+      "text": "你问的问题、",
+      "endFrame": 2620
+    },
+    {
+      "startFrame": 2620,
+      "text": "应用带进来的聊天记录和参考资料，",
+      "endFrame": 2676
+    },
+    {
+      "startFrame": 2676,
+      "text": "都算输入。",
+      "endFrame": 2701
+    },
+    {
+      "startFrame": 2701,
+      "text": "模型写回答也要占空间。",
+      "endFrame": 2748
+    },
+    {
+      "startFrame": 2748,
+      "text": "有些模型还会用 Token 做内部推理，",
+      "endFrame": 2807
+    },
+    {
+      "startFrame": 2807,
+      "text": "这部分也算在生成用量里。",
+      "endFrame": 2858
+    },
+    {
+      "startFrame": 2863,
+      "text": "为了看清每一步，",
+      "endFrame": 2891
+    },
+    {
+      "startFrame": 2891,
+      "text": "我们在本地数一段纯文本，",
+      "endFrame": 2947
+    },
+    {
+      "startFrame": 2947,
+      "text": "假设窗口只有",
+      "endFrame": 2975
+    },
+    {
+      "startFrame": 2975,
+      "text": "假设窗口只有一百个 Token。",
+      "endFrame": 3013
+    },
+    {
+      "startFrame": 3013,
+      "text": "我们想给生成回答留",
+      "endFrame": 3038
+    },
+    {
+      "startFrame": 3038,
+      "text": "我们想给生成回答留二十五个。",
+      "endFrame": 3059
+    },
+    {
+      "startFrame": 3059,
+      "text": "一百减二十五，",
+      "endFrame": 3090
+    },
+    {
+      "startFrame": 3090,
+      "text": "这次发给模型的全部文字，",
+      "endFrame": 3140
+    },
+    {
+      "startFrame": 3140,
+      "text": "合起来最多用",
+      "endFrame": 3169
+    },
+    {
+      "startFrame": 3169,
+      "text": "合起来最多用七十五个。",
+      "endFrame": 3200
+    },
+    {
+      "startFrame": 3210,
+      "endFrame": 3243,
+      "text": "先把资料放在一边，"
+    },
+    {
+      "startFrame": 3243,
+      "endFrame": 3291,
+      "text": "看看已经要发哪些文字。"
+    },
+    {
+      "startFrame": 3291,
+      "endFrame": 3335,
+      "text": "应用有一条答题要求："
+    },
+    {
+      "startFrame": 3335,
+      "endFrame": 3366,
+      "text": "“只根据资料回答。"
+    },
+    {
+      "startFrame": 3366,
+      "endFrame": 3417,
+      "text": "资料不足就说无法确认。”"
+    },
+    {
+      "startFrame": 3417,
+      "endFrame": 3453,
+      "text": "再带上你上一轮说的："
+    },
+    {
+      "startFrame": 3453,
+      "endFrame": 3498,
+      "text": "“我用的是新版笔记应用。”"
+    },
+    {
+      "startFrame": 3498,
+      "endFrame": 3542,
+      "text": "最后放进你这次问的："
+    },
+    {
+      "startFrame": 3542,
+      "endFrame": 3598,
+      "text": "“没网时能打开笔记正文吗？”"
+    },
+    {
+      "startFrame": 3603,
+      "endFrame": 3631,
+      "text": "把三行拼起来，"
+    },
+    {
+      "startFrame": 3631,
+      "endFrame": 3702,
+      "text": "连同行首的“规则”“上一轮”“问题”和换行，"
+    },
+    {
+      "startFrame": 3702,
+      "endFrame": 3707,
+      "text": "一共"
+    },
+    {
+      "startFrame": 3707,
+      "endFrame": 3756,
+      "text": "一共三十七个 Token。"
+    },
+    {
+      "startFrame": 3756,
+      "endFrame": 3767,
+      "text": "还记得输入最多用"
+    },
+    {
+      "startFrame": 3767,
+      "endFrame": 3793,
+      "text": "还记得输入最多用七十五个吗？"
+    },
+    {
+      "startFrame": 3793,
+      "endFrame": 3824,
+      "text": "七十五减三十七，"
+    },
+    {
+      "startFrame": 3824,
+      "endFrame": 3854,
+      "text": "接下来加资料，"
+    },
+    {
+      "startFrame": 3854,
+      "endFrame": 3895,
+      "text": "整份输入最多还能增加"
+    },
+    {
+      "startFrame": 3895,
+      "endFrame": 3942,
+      "text": "三十八个 Token。"
+    },
+    {
+      "startFrame": 3942,
+      "endFrame": 3988,
+      "text": "现在把三段原文都加进去，"
+    },
+    {
+      "startFrame": 3988,
+      "endFrame": 4030,
+      "text": "再数整份输入，是"
+    },
+    {
+      "startFrame": 4030,
+      "endFrame": 4054,
+      "text": "再数整份输入，是八十二个。"
+    },
+    {
+      "startFrame": 4054,
+      "endFrame": 4074,
+      "text": "光看输入，"
+    },
+    {
+      "startFrame": 4074,
+      "endFrame": 4097,
+      "text": "八十二个装得进"
+    },
+    {
+      "startFrame": 4097,
+      "endFrame": 4128,
+      "text": "八十二个装得进一百个的窗口。"
+    },
+    {
+      "startFrame": 4128,
+      "endFrame": 4200,
+      "text": "可给回答还能留多少？"
+    },
+    {
+      "startFrame": 4200,
+      "endFrame": 4228,
+      "text": "一百减八十二，"
+    },
+    {
+      "startFrame": 4228,
+      "endFrame": 4237,
+      "text": "只剩"
+    },
+    {
+      "startFrame": 4237,
+      "endFrame": 4256,
+      "text": "只剩十八个，"
+    },
+    {
+      "startFrame": 4256,
+      "endFrame": 4276,
+      "text": "比原先想留的"
+    },
+    {
+      "startFrame": 4276,
+      "endFrame": 4288,
+      "text": "比原先想留的二十五个"
+    },
+    {
+      "startFrame": 4288,
+      "endFrame": 4295,
+      "text": "少了"
+    },
+    {
+      "startFrame": 4295,
+      "endFrame": 4347,
+      "text": "少了七个。"
+    },
+    {
+      "startFrame": 4352,
+      "text": "有个省空间的办法，看起来很划算。",
+      "endFrame": 4414
+    },
+    {
+      "startFrame": 4414,
+      "text": "三段原文都留着，",
+      "endFrame": 4444
+    },
+    {
+      "startFrame": 4444,
+      "text": "只把上一轮的话拿掉。",
+      "endFrame": 4478
+    },
+    {
+      "startFrame": 4478,
+      "text": "我们试了一次，",
+      "endFrame": 4500
+    },
+    {
+      "startFrame": 4500,
+      "text": "输入从",
+      "endFrame": 4514
+    },
+    {
+      "startFrame": 4514,
+      "text": "输入从八十二个降到",
+      "endFrame": 4531
+    },
+    {
+      "startFrame": 4531,
+      "text": "输入从八十二个降到七十一个，",
+      "endFrame": 4552
+    },
+    {
+      "startFrame": 4552,
+      "text": "已经落在",
+      "endFrame": 4564
+    },
+    {
+      "startFrame": 4564,
+      "text": "已经落在七十五个的输入预算里了。",
+      "endFrame": 4612
+    },
+    {
+      "startFrame": 4616,
+      "text": "这时再读一遍准备发给模型的问题：",
+      "endFrame": 4689
+    },
+    {
+      "startFrame": 4689,
+      "text": "“没网时能打开笔记正文吗？”",
+      "endFrame": 4754
+    },
+    {
+      "startFrame": 4754,
+      "text": "旧版和新版的说明都在，",
+      "endFrame": 4800
+    },
+    {
+      "startFrame": 4800,
+      "text": "用户用的是哪个版本呢？",
+      "endFrame": 4844
+    },
+    {
+      "startFrame": 4844,
+      "text": "这份输入里找不到。",
+      "endFrame": 4881
+    },
+    {
+      "startFrame": 4881,
+      "text": "根据这些材料，可以分版本说明，",
+      "endFrame": 4943
+    },
+    {
+      "startFrame": 4943,
+      "text": "也可以先问你用的是哪一版。",
+      "endFrame": 5001
+    },
+    {
+      "startFrame": 5001,
+      "text": "你在聊天页面里或许还能翻到那句话，",
+      "endFrame": 5071
+    },
+    {
+      "startFrame": 5071,
+      "text": "要让模型用上这个条件，",
+      "endFrame": 5117
+    },
+    {
+      "startFrame": 5117,
+      "text": "应用得把版本信息带进这一轮。",
+      "endFrame": 5188
+    },
+    {
+      "startFrame": 5193,
+      "text": "我们把“我用的是新版笔记应用”",
+      "endFrame": 5244
+    },
+    {
+      "startFrame": 5244,
+      "text": "放回来，改选资料。",
+      "endFrame": 5287
+    },
+    {
+      "startFrame": 5287,
+      "text": "听听这三段原文。",
+      "endFrame": 5327
+    },
+    {
+      "startFrame": 5327,
+      "text": "旧版说明写的是：",
+      "endFrame": 5363
+    },
+    {
+      "startFrame": 5363,
+      "text": "“离线时可以查看已下载的笔记。”",
+      "endFrame": 5426
+    },
+    {
+      "startFrame": 5426,
+      "text": "新版说明写的是：",
+      "endFrame": 5459
+    },
+    {
+      "startFrame": 5459,
+      "text": "“离线时只能看到笔记标题，",
+      "endFrame": 5513
+    },
+    {
+      "startFrame": 5513,
+      "text": "打开正文需要联网。”",
+      "endFrame": 5552
+    },
+    {
+      "startFrame": 5552,
+      "text": "标签说明写的是：",
+      "endFrame": 5588
+    },
+    {
+      "startFrame": 5588,
+      "text": "“给笔记添加标签，",
+      "endFrame": 5626
+    },
+    {
+      "startFrame": 5626,
+      "text": "可以按主题整理。”",
+      "endFrame": 5672
+    },
+    {
+      "startFrame": 5678,
+      "text": "如果只挑一段给这位用户，",
+      "endFrame": 5726
+    },
+    {
+      "startFrame": 5726,
+      "text": "你会挑哪一段？",
+      "endFrame": 5761
+    },
+    {
+      "startFrame": 5761,
+      "text": "再找一找，",
+      "endFrame": 5782
+    },
+    {
+      "startFrame": 5782,
+      "text": "原文里哪几个字能直接回答他的问题？",
+      "endFrame": 5957
+    },
+    {
+      "startFrame": 5957,
+      "text": "我会挑",
+      "endFrame": 5976
+    },
+    {
+      "startFrame": 5976,
+      "text": "我会挑新版说明。",
+      "endFrame": 6007
+    },
+    {
+      "startFrame": 6007,
+      "text": "用户说的是新版，",
+      "endFrame": 6042
+    },
+    {
+      "startFrame": 6042,
+      "text": "问的是能不能打开正文。",
+      "endFrame": 6084
+    },
+    {
+      "startFrame": 6084,
+      "text": "原文里有一句",
+      "endFrame": 6112
+    },
+    {
+      "startFrame": 6112,
+      "text": "“打开正文",
+      "endFrame": 6130
+    },
+    {
+      "startFrame": 6130,
+      "text": "“打开正文需要联网”。",
+      "endFrame": 6156
+    },
+    {
+      "startFrame": 6156,
+      "text": "所以给这位用户的回答可以很短：",
+      "endFrame": 6213
+    },
+    {
+      "startFrame": 6213,
+      "text": "“没网时只能看到标题。",
+      "endFrame": 6259
+    },
+    {
+      "startFrame": 6259,
+      "text": "要打开正文，得联网。”",
+      "endFrame": 6306
+    },
+    {
+      "startFrame": 6306,
+      "text": "保留答题要求、版本和问题，",
+      "endFrame": 6369
+    },
+    {
+      "startFrame": 6369,
+      "text": "资料只放新版这一段，",
+      "endFrame": 6413
+    },
+    {
+      "startFrame": 6413,
+      "text": "整份输入是",
+      "endFrame": 6438
+    },
+    {
+      "startFrame": 6438,
+      "text": "整份输入是五十四个 Token。",
+      "endFrame": 6468
+    },
+    {
+      "startFrame": 6468,
+      "text": "这样既留足了回答空间，",
+      "endFrame": 6510
+    },
+    {
+      "startFrame": 6510,
+      "text": "也能指出答案出自哪句话。",
+      "endFrame": 6567
+    },
+    {
+      "startFrame": 6567,
+      "text": "做自己的知识库时，",
+      "endFrame": 6605
+    },
+    {
+      "startFrame": 6605,
+      "text": "可以问自己一句：",
+      "endFrame": 6635
+    },
+    {
+      "startFrame": 6635,
+      "text": "“换掉哪个条件，答案也可能跟着变？”",
+      "endFrame": 6708
+    },
+    {
+      "startFrame": 6708,
+      "text": "这道题里是版本，换一道题，",
+      "endFrame": 6763
+    },
+    {
+      "startFrame": 6763,
+      "text": "也可能是设备型号或日期。",
+      "endFrame": 6814
+    },
+    {
+      "startFrame": 6814,
+      "text": "把这个条件带进来，",
+      "endFrame": 6844
+    },
+    {
+      "startFrame": 6844,
+      "text": "再选支持答案的原文。",
+      "endFrame": 6892
+    },
+    {
+      "startFrame": 6892,
+      "text": "实际接入模型时，",
+      "endFrame": 6923
+    },
+    {
+      "startFrame": 6923,
+      "text": "消息格式和用到的工具说明",
+      "endFrame": 6973
+    },
+    {
+      "startFrame": 6973,
+      "text": "也可能占用输入空间。",
+      "endFrame": 7017
+    },
+    {
+      "startFrame": 7017,
+      "text": "模型文档里还有一个数叫“",
+      "endFrame": 7054
+    },
+    {
+      "startFrame": 7054,
+      "text": "模型文档里还有一个数叫“最大输出”，",
+      "endFrame": 7080
+    },
+    {
+      "startFrame": 7080,
+      "text": "说的是单次回答最多能生成多少个 Token。",
+      "endFrame": 7161
+    },
+    {
+      "startFrame": 7166,
+      "text": "最后留一道题。",
+      "endFrame": 7198
+    },
+    {
+      "startFrame": 7198,
+      "text": "窗口还是",
+      "endFrame": 7215
+    },
+    {
+      "startFrame": 7215,
+      "text": "窗口还是一百个，",
+      "endFrame": 7231
+    },
+    {
+      "startFrame": 7231,
+      "text": "这次给回答留",
+      "endFrame": 7260
+    },
+    {
+      "startFrame": 7260,
+      "text": "这次给回答留三十个。",
+      "endFrame": 7283
+    },
+    {
+      "startFrame": 7283,
+      "text": "我们准备了两份输入，",
+      "endFrame": 7323
+    },
+    {
+      "startFrame": 7323,
+      "text": "两份都带着用户说的那句",
+      "endFrame": 7369
+    },
+    {
+      "startFrame": 7369,
+      "text": "“我用的是新版笔记应用”。",
+      "endFrame": 7416
+    },
+    {
+      "startFrame": 7416,
+      "text": "第一份附上旧版说明和标签说明，",
+      "endFrame": 7480
+    },
+    {
+      "startFrame": 7480,
+      "text": "合计",
+      "endFrame": 7491
+    },
+    {
+      "startFrame": 7491,
+      "text": "合计六十五个 Token。",
+      "endFrame": 7540
+    },
+    {
+      "startFrame": 7540,
+      "text": "第二份只附新版说明，",
+      "endFrame": 7566
+    },
+    {
+      "startFrame": 7566,
+      "text": "合计",
+      "endFrame": 7577
+    },
+    {
+      "startFrame": 7577,
+      "text": "合计五十四个。",
+      "endFrame": 7600
+    },
+    {
+      "startFrame": 7600,
+      "text": "先算算，哪几份放得下？",
+      "endFrame": 7649
+    },
+    {
+      "startFrame": 7649,
+      "text": "再看原文，你会用哪一份回答",
+      "endFrame": 7704
+    },
+    {
+      "startFrame": 7704,
+      "text": "“没网时能打开笔记正文吗”？",
+      "endFrame": 7756
+    },
+    {
+      "startFrame": 7756,
+      "text": "你的依据是哪句话？",
+      "endFrame": 7930
+    },
+    {
+      "startFrame": 7930,
+      "text": "下一课，我们把找资料、选原文、",
+      "endFrame": 8017
+    },
+    {
+      "startFrame": 8017,
+      "text": "根据原文回答这几步连起来，",
+      "endFrame": 8071
+    },
+    {
+      "startFrame": 8071,
+      "text": "看看",
+      "endFrame": 8087
+    },
+    {
+      "startFrame": 8087,
+      "text": "看看 RAG 是怎么工作的。",
+      "endFrame": 8147
+    }
+  ]
+}

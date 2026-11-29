@@ -1,0 +1,751 @@
+[
+  {
+    "text": "那模型一次能处理多少内容？",
+    "words": [
+      {
+        "word": "那",
+        "startTime": 0,
+        "endTime": 0.145,
+        "confidence": 0.93454194
+      },
+      {
+        "word": "模",
+        "startTime": 0.145,
+        "endTime": 0.315,
+        "confidence": 0.9198618
+      },
+      {
+        "word": "型",
+        "startTime": 0.315,
+        "endTime": 0.595,
+        "confidence": 0.87964845
+      },
+      {
+        "word": "一",
+        "startTime": 0.595,
+        "endTime": 0.725,
+        "confidence": 0.7808448
+      },
+      {
+        "word": "次",
+        "startTime": 0.725,
+        "endTime": 0.905,
+        "confidence": 0.9695877
+      },
+      {
+        "word": "能",
+        "startTime": 0.905,
+        "endTime": 1.045,
+        "confidence": 0.9084604
+      },
+      {
+        "word": "处",
+        "startTime": 1.045,
+        "endTime": 1.205,
+        "confidence": 0.9057425
+      },
+      {
+        "word": "理",
+        "startTime": 1.205,
+        "endTime": 1.285,
+        "confidence": 0.9604783
+      },
+      {
+        "word": "多",
+        "startTime": 1.285,
+        "endTime": 1.405,
+        "confidence": 0.98059297
+      },
+      {
+        "word": "少",
+        "startTime": 1.405,
+        "endTime": 1.525,
+        "confidence": 0.9592261
+      },
+      {
+        "word": "内",
+        "startTime": 1.525,
+        "endTime": 1.695,
+        "confidence": 0.8842387
+      },
+      {
+        "word": "容？",
+        "startTime": 1.695,
+        "endTime": 1.865,
+        "confidence": 0.88525295
+      }
+    ]
+  },
+  {
+    "text": "要看它的上下文窗口有多大。",
+    "words": [
+      {
+        "word": "要",
+        "startTime": 2.1000416,
+        "endTime": 2.1450417,
+        "confidence": 0.41625637
+      },
+      {
+        "word": "看",
+        "startTime": 2.1450417,
+        "endTime": 2.2850416,
+        "confidence": 0.89496446
+      },
+      {
+        "word": "它",
+        "startTime": 2.2850416,
+        "endTime": 2.3750417,
+        "confidence": 0.9757899
+      },
+      {
+        "word": "的",
+        "startTime": 2.3750417,
+        "endTime": 2.4550416,
+        "confidence": 0.98130304
+      },
+      {
+        "word": "上",
+        "startTime": 2.4550416,
+        "endTime": 2.5950418,
+        "confidence": 0.9693852
+      },
+      {
+        "word": "下",
+        "startTime": 2.5950418,
+        "endTime": 2.7450416,
+        "confidence": 0.8862288
+      },
+      {
+        "word": "文",
+        "startTime": 2.7450416,
+        "endTime": 2.8750415,
+        "confidence": 0.90762395
+      },
+      {
+        "word": "窗",
+        "startTime": 2.8750415,
+        "endTime": 3.0550416,
+        "confidence": 0.841669
+      },
+      {
+        "word": "口",
+        "startTime": 3.0550416,
+        "endTime": 3.2550416,
+        "confidence": 0.9615746
+      },
+      {
+        "word": "有",
+        "startTime": 3.2550416,
+        "endTime": 3.3250418,
+        "confidence": 0.89039844
+      },
+      {
+        "word": "多",
+        "startTime": 3.3250418,
+        "endTime": 3.4650416,
+        "confidence": 0.9805985
+      },
+      {
+        "word": "大。",
+        "startTime": 3.4650416,
+        "endTime": 3.6350417,
+        "confidence": 0.945658
+      }
+    ]
+  },
+  {
+    "text": "比如 GPT-4o 的接口文档里，窗口大小是十二万八千个 Token。",
+    "words": [
+      {
+        "word": "比",
+        "startTime": 3.9000833,
+        "endTime": 3.9750834,
+        "confidence": 0.80757385
+      },
+      {
+        "word": "如",
+        "startTime": 3.9750834,
+        "endTime": 4.2250834,
+        "confidence": 0.85953736
+      },
+      {
+        "word": "GPT-4o",
+        "startTime": 5.1250834,
+        "endTime": 5.155083,
+        "confidence": 0.2772894
+      },
+      {
+        "word": "的",
+        "startTime": 5.155083,
+        "endTime": 5.2750835,
+        "confidence": 0.8399644
+      },
+      {
+        "word": "接",
+        "startTime": 5.2750835,
+        "endTime": 5.4350834,
+        "confidence": 0.91992694
+      },
+      {
+        "word": "口",
+        "startTime": 5.4350834,
+        "endTime": 5.6450834,
+        "confidence": 0.95270723
+      },
+      {
+        "word": "文",
+        "startTime": 5.6450834,
+        "endTime": 5.7450833,
+        "confidence": 0.89958644
+      },
+      {
+        "word": "档",
+        "startTime": 5.7450833,
+        "endTime": 5.8950834,
+        "confidence": 0.8862817
+      },
+      {
+        "word": "里，",
+        "startTime": 5.8950834,
+        "endTime": 6.0650835,
+        "confidence": 0.92663985
+      },
+      {
+        "word": "窗",
+        "startTime": 6.2250834,
+        "endTime": 6.385083,
+        "confidence": 0.8912612
+      },
+      {
+        "word": "口",
+        "startTime": 6.385083,
+        "endTime": 6.5350833,
+        "confidence": 0.98023224
+      },
+      {
+        "word": "大",
+        "startTime": 6.5350833,
+        "endTime": 6.6650834,
+        "confidence": 0.96753407
+      },
+      {
+        "word": "小",
+        "startTime": 6.6650834,
+        "endTime": 6.845083,
+        "confidence": 0.9510368
+      },
+      {
+        "word": "是",
+        "startTime": 6.845083,
+        "endTime": 7.005083,
+        "confidence": 0.88631433
+      },
+      {
+        "word": "十",
+        "startTime": 7.005083,
+        "endTime": 7.2450833,
+        "confidence": 0.87335
+      },
+      {
+        "word": "二",
+        "startTime": 7.2450833,
+        "endTime": 7.3950834,
+        "confidence": 0.92841214
+      },
+      {
+        "word": "万",
+        "startTime": 7.3950834,
+        "endTime": 7.5650835,
+        "confidence": 0.9473049
+      },
+      {
+        "word": "八",
+        "startTime": 7.5650835,
+        "endTime": 7.7750835,
+        "confidence": 0.92879486
+      },
+      {
+        "word": "千",
+        "startTime": 7.7750835,
+        "endTime": 7.9450836,
+        "confidence": 0.9539707
+      },
+      {
+        "word": "个",
+        "startTime": 7.9450836,
+        "endTime": 8.045083,
+        "confidence": 0.89127344
+      },
+      {
+        "word": "Token。",
+        "startTime": 8.045083,
+        "endTime": 8.355083,
+        "confidence": 0.46359652
+      }
+    ]
+  },
+  {
+    "text": "这个容量要由输入和生成的内容共用。",
+    "words": [
+      {
+        "word": "这",
+        "startTime": 8.700125,
+        "endTime": 8.825125,
+        "confidence": 0.9118009
+      },
+      {
+        "word": "个",
+        "startTime": 8.825125,
+        "endTime": 8.895124,
+        "confidence": 0.5747929
+      },
+      {
+        "word": "容",
+        "startTime": 8.895124,
+        "endTime": 9.085125,
+        "confidence": 0.9254887
+      },
+      {
+        "word": "量",
+        "startTime": 9.085125,
+        "endTime": 9.3151245,
+        "confidence": 0.9397394
+      },
+      {
+        "word": "要",
+        "startTime": 9.365125,
+        "endTime": 9.505125,
+        "confidence": 0.8956957
+      },
+      {
+        "word": "由",
+        "startTime": 9.505125,
+        "endTime": 9.675125,
+        "confidence": 0.83869034
+      },
+      {
+        "word": "输",
+        "startTime": 9.675125,
+        "endTime": 9.935124,
+        "confidence": 0.9024357
+      },
+      {
+        "word": "入",
+        "startTime": 9.935124,
+        "endTime": 10.095125,
+        "confidence": 0.88767946
+      },
+      {
+        "word": "和",
+        "startTime": 10.095125,
+        "endTime": 10.245125,
+        "confidence": 0.9720835
+      },
+      {
+        "word": "生",
+        "startTime": 10.245125,
+        "endTime": 10.425125,
+        "confidence": 0.95532143
+      },
+      {
+        "word": "成",
+        "startTime": 10.425125,
+        "endTime": 10.545125,
+        "confidence": 0.87083083
+      },
+      {
+        "word": "的",
+        "startTime": 10.545125,
+        "endTime": 10.645124,
+        "confidence": 0.8549281
+      },
+      {
+        "word": "内",
+        "startTime": 10.645124,
+        "endTime": 10.745125,
+        "confidence": 0.92636067
+      },
+      {
+        "word": "容",
+        "startTime": 10.745125,
+        "endTime": 10.905125,
+        "confidence": 0.9530418
+      },
+      {
+        "word": "共",
+        "startTime": 10.905125,
+        "endTime": 10.965125,
+        "confidence": 0.20125479
+      },
+      {
+        "word": "用。",
+        "startTime": 10.965125,
+        "endTime": 10.995125,
+        "confidence": 0.3536015
+      }
+    ]
+  },
+  {
+    "text": "你问的问题、应用带进来的聊天记录和参考资料，都算输入。",
+    "words": [
+      {
+        "word": "你",
+        "startTime": 11.745166,
+        "endTime": 11.875166,
+        "confidence": 0.9029604
+      },
+      {
+        "word": "问",
+        "startTime": 11.875166,
+        "endTime": 11.985166,
+        "confidence": 0.85674644
+      },
+      {
+        "word": "的",
+        "startTime": 11.985166,
+        "endTime": 12.065166,
+        "confidence": 0.78512245
+      },
+      {
+        "word": "问",
+        "startTime": 12.065166,
+        "endTime": 12.255166,
+        "confidence": 0.8887688
+      },
+      {
+        "word": "题、",
+        "startTime": 12.255166,
+        "endTime": 12.285166,
+        "confidence": 0.08440321
+      },
+      {
+        "word": "应",
+        "startTime": 12.815166,
+        "endTime": 12.925166,
+        "confidence": 0.8482364
+      },
+      {
+        "word": "用",
+        "startTime": 12.925166,
+        "endTime": 13.095166,
+        "confidence": 0.97177744
+      },
+      {
+        "word": "带",
+        "startTime": 13.095166,
+        "endTime": 13.255166,
+        "confidence": 0.95446646
+      },
+      {
+        "word": "进",
+        "startTime": 13.255166,
+        "endTime": 13.365166,
+        "confidence": 0.7593905
+      },
+      {
+        "word": "来",
+        "startTime": 13.365166,
+        "endTime": 13.475166,
+        "confidence": 0.9580728
+      },
+      {
+        "word": "的",
+        "startTime": 13.475166,
+        "endTime": 13.575166,
+        "confidence": 0.9402374
+      },
+      {
+        "word": "聊",
+        "startTime": 13.575166,
+        "endTime": 13.695166,
+        "confidence": 0.93693924
+      },
+      {
+        "word": "天",
+        "startTime": 13.695166,
+        "endTime": 13.8551655,
+        "confidence": 0.9864851
+      },
+      {
+        "word": "记",
+        "startTime": 13.8551655,
+        "endTime": 14.025166,
+        "confidence": 0.89012027
+      },
+      {
+        "word": "录",
+        "startTime": 14.025166,
+        "endTime": 14.225166,
+        "confidence": 0.96026295
+      },
+      {
+        "word": "和",
+        "startTime": 14.255166,
+        "endTime": 14.3551655,
+        "confidence": 0.905924
+      },
+      {
+        "word": "参",
+        "startTime": 14.3551655,
+        "endTime": 14.485166,
+        "confidence": 0.8513337
+      },
+      {
+        "word": "考",
+        "startTime": 14.485166,
+        "endTime": 14.655166,
+        "confidence": 0.88871145
+      },
+      {
+        "word": "资",
+        "startTime": 14.655166,
+        "endTime": 14.795166,
+        "confidence": 0.80488235
+      },
+      {
+        "word": "料，",
+        "startTime": 14.795166,
+        "endTime": 15.005166,
+        "confidence": 0.96121967
+      },
+      {
+        "word": "都",
+        "startTime": 15.135166,
+        "endTime": 15.265165,
+        "confidence": 0.8948507
+      },
+      {
+        "word": "算",
+        "startTime": 15.265165,
+        "endTime": 15.405167,
+        "confidence": 0.86541516
+      },
+      {
+        "word": "输",
+        "startTime": 15.405167,
+        "endTime": 15.625166,
+        "confidence": 0.9227495
+      },
+      {
+        "word": "入。",
+        "startTime": 15.625166,
+        "endTime": 15.815166,
+        "confidence": 0.95676166
+      }
+    ]
+  },
+  {
+    "text": "模型写回答也要占空间。",
+    "words": [
+      {
+        "word": "模",
+        "startTime": 16.190208,
+        "endTime": 16.26521,
+        "confidence": 0.4507826
+      },
+      {
+        "word": "型",
+        "startTime": 16.26521,
+        "endTime": 16.415209,
+        "confidence": 0.87151027
+      },
+      {
+        "word": "写",
+        "startTime": 16.415209,
+        "endTime": 16.59521,
+        "confidence": 0.8070219
+      },
+      {
+        "word": "回",
+        "startTime": 16.59521,
+        "endTime": 16.805208,
+        "confidence": 0.9160423
+      },
+      {
+        "word": "答",
+        "startTime": 16.805208,
+        "endTime": 17.035208,
+        "confidence": 0.896321
+      },
+      {
+        "word": "也",
+        "startTime": 17.035208,
+        "endTime": 17.175209,
+        "confidence": 0.8895426
+      },
+      {
+        "word": "要",
+        "startTime": 17.175209,
+        "endTime": 17.26521,
+        "confidence": 0.7769975
+      },
+      {
+        "word": "占",
+        "startTime": 17.26521,
+        "endTime": 17.415209,
+        "confidence": 0.8599699
+      },
+      {
+        "word": "空",
+        "startTime": 17.415209,
+        "endTime": 17.59521,
+        "confidence": 0.90575945
+      },
+      {
+        "word": "间。",
+        "startTime": 17.59521,
+        "endTime": 17.825209,
+        "confidence": 0.96823066
+      }
+    ]
+  },
+  {
+    "text": "有些模型还会用 Token 做内部推理，这部分也算在生成用量里。",
+    "words": [
+      {
+        "word": "有",
+        "startTime": 18.15025,
+        "endTime": 18.26525,
+        "confidence": 0.86000466
+      },
+      {
+        "word": "些",
+        "startTime": 18.26525,
+        "endTime": 18.38525,
+        "confidence": 0.91218793
+      },
+      {
+        "word": "模",
+        "startTime": 18.38525,
+        "endTime": 18.53525,
+        "confidence": 0.96480733
+      },
+      {
+        "word": "型",
+        "startTime": 18.53525,
+        "endTime": 18.81525,
+        "confidence": 0.9448852
+      },
+      {
+        "word": "还",
+        "startTime": 18.84525,
+        "endTime": 18.93525,
+        "confidence": 0.8707433
+      },
+      {
+        "word": "会",
+        "startTime": 18.93525,
+        "endTime": 19.06525,
+        "confidence": 0.9489564
+      },
+      {
+        "word": "用",
+        "startTime": 19.06525,
+        "endTime": 19.18525,
+        "confidence": 0.9759119
+      },
+      {
+        "word": "Token",
+        "startTime": 19.18525,
+        "endTime": 19.54525,
+        "confidence": 0.64790374
+      },
+      {
+        "word": "做",
+        "startTime": 19.54525,
+        "endTime": 19.72525,
+        "confidence": 0.94951
+      },
+      {
+        "word": "内",
+        "startTime": 19.72525,
+        "endTime": 19.87525,
+        "confidence": 0.94496596
+      },
+      {
+        "word": "部",
+        "startTime": 19.87525,
+        "endTime": 19.985249,
+        "confidence": 0.94551414
+      },
+      {
+        "word": "推",
+        "startTime": 19.985249,
+        "endTime": 20.19525,
+        "confidence": 0.97430736
+      },
+      {
+        "word": "理，",
+        "startTime": 20.19525,
+        "endTime": 20.36525,
+        "confidence": 0.9388679
+      },
+      {
+        "word": "这",
+        "startTime": 20.585249,
+        "endTime": 20.735249,
+        "confidence": 0.96202487
+      },
+      {
+        "word": "部",
+        "startTime": 20.735249,
+        "endTime": 20.835249,
+        "confidence": 0.9571358
+      },
+      {
+        "word": "分",
+        "startTime": 20.835249,
+        "endTime": 21.02525,
+        "confidence": 0.9790984
+      },
+      {
+        "word": "也",
+        "startTime": 21.075249,
+        "endTime": 21.22525,
+        "confidence": 0.9055141
+      },
+      {
+        "word": "算",
+        "startTime": 21.22525,
+        "endTime": 21.40525,
+        "confidence": 0.85814553
+      },
+      {
+        "word": "在",
+        "startTime": 21.40525,
+        "endTime": 21.51525,
+        "confidence": 0.9515603
+      },
+      {
+        "word": "生",
+        "startTime": 21.51525,
+        "endTime": 21.70525,
+        "confidence": 0.9636616
+      },
+      {
+        "word": "成",
+        "startTime": 21.70525,
+        "endTime": 21.88525,
+        "confidence": 0.97390336
+      },
+      {
+        "word": "用",
+        "startTime": 21.88525,
+        "endTime": 22.02525,
+        "confidence": 0.963713
+      },
+      {
+        "word": "量",
+        "startTime": 22.02525,
+        "endTime": 22.21525,
+        "confidence": 0.960372
+      },
+      {
+        "word": "里。",
+        "startTime": 22.21525,
+        "endTime": 22.36525,
+        "confidence": 0.8912397
+      }
+    ]
+  }
+]

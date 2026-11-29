@@ -1,0 +1,496 @@
+[
+  {
+    "text": "假设搜索找回了三段资料。",
+    "words": [
+      {
+        "word": "假",
+        "startTime": 0.395,
+        "endTime": 0.555,
+        "confidence": 0.89314437
+      },
+      {
+        "word": "设",
+        "startTime": 0.555,
+        "endTime": 0.815,
+        "confidence": 0.89953345
+      },
+      {
+        "word": "搜",
+        "startTime": 0.945,
+        "endTime": 1.165,
+        "confidence": 0.91313446
+      },
+      {
+        "word": "索",
+        "startTime": 1.165,
+        "endTime": 1.365,
+        "confidence": 0.9656202
+      },
+      {
+        "word": "找",
+        "startTime": 1.365,
+        "endTime": 1.545,
+        "confidence": 0.96670014
+      },
+      {
+        "word": "回",
+        "startTime": 1.545,
+        "endTime": 1.705,
+        "confidence": 0.96087086
+      },
+      {
+        "word": "了",
+        "startTime": 1.705,
+        "endTime": 1.785,
+        "confidence": 0.9052098
+      },
+      {
+        "word": "三",
+        "startTime": 1.785,
+        "endTime": 1.965,
+        "confidence": 0.9620452
+      },
+      {
+        "word": "段",
+        "startTime": 1.965,
+        "endTime": 2.145,
+        "confidence": 0.9541204
+      },
+      {
+        "word": "资",
+        "startTime": 2.145,
+        "endTime": 2.275,
+        "confidence": 0.87682915
+      },
+      {
+        "word": "料。",
+        "startTime": 2.275,
+        "endTime": 2.465,
+        "confidence": 0.8989507
+      }
+    ]
+  },
+  {
+    "text": "一段是旧版说明，一段是新版说明，还有一段教你给笔记加标签。",
+    "words": [
+      {
+        "word": "一",
+        "startTime": 2.8300416,
+        "endTime": 2.8850417,
+        "confidence": 0.5836324
+      },
+      {
+        "word": "段",
+        "startTime": 2.8850417,
+        "endTime": 3.0650415,
+        "confidence": 0.76763415
+      },
+      {
+        "word": "是",
+        "startTime": 3.0650415,
+        "endTime": 3.3350415,
+        "confidence": 0.8744688
+      },
+      {
+        "word": "旧",
+        "startTime": 3.3350415,
+        "endTime": 3.4950416,
+        "confidence": 0.87255585
+      },
+      {
+        "word": "版",
+        "startTime": 3.4950416,
+        "endTime": 3.6450417,
+        "confidence": 0.868272
+      },
+      {
+        "word": "说",
+        "startTime": 3.6450417,
+        "endTime": 3.8650417,
+        "confidence": 0.9231621
+      },
+      {
+        "word": "明，",
+        "startTime": 3.8650417,
+        "endTime": 4.1150417,
+        "confidence": 0.98229647
+      },
+      {
+        "word": "一",
+        "startTime": 4.2950416,
+        "endTime": 4.4050417,
+        "confidence": 0.8900394
+      },
+      {
+        "word": "段",
+        "startTime": 4.4050417,
+        "endTime": 4.6050415,
+        "confidence": 0.93858624
+      },
+      {
+        "word": "是",
+        "startTime": 4.6050415,
+        "endTime": 4.785042,
+        "confidence": 0.9359548
+      },
+      {
+        "word": "新",
+        "startTime": 4.785042,
+        "endTime": 5.0150414,
+        "confidence": 0.95203865
+      },
+      {
+        "word": "版",
+        "startTime": 5.0150414,
+        "endTime": 5.1450415,
+        "confidence": 0.88413894
+      },
+      {
+        "word": "说",
+        "startTime": 5.1450415,
+        "endTime": 5.325042,
+        "confidence": 0.9233647
+      },
+      {
+        "word": "明，",
+        "startTime": 5.325042,
+        "endTime": 5.5250416,
+        "confidence": 0.975122
+      },
+      {
+        "word": "还",
+        "startTime": 5.745042,
+        "endTime": 5.8950415,
+        "confidence": 0.9612519
+      },
+      {
+        "word": "有",
+        "startTime": 5.8950415,
+        "endTime": 5.9750414,
+        "confidence": 0.96886814
+      },
+      {
+        "word": "一",
+        "startTime": 5.9750414,
+        "endTime": 6.0950418,
+        "confidence": 0.89251673
+      },
+      {
+        "word": "段",
+        "startTime": 6.0950418,
+        "endTime": 6.325042,
+        "confidence": 0.9373148
+      },
+      {
+        "word": "教",
+        "startTime": 6.325042,
+        "endTime": 6.495042,
+        "confidence": 0.9330611
+      },
+      {
+        "word": "你",
+        "startTime": 6.495042,
+        "endTime": 6.6450415,
+        "confidence": 0.86800677
+      },
+      {
+        "word": "给",
+        "startTime": 6.6450415,
+        "endTime": 6.8150415,
+        "confidence": 0.90385675
+      },
+      {
+        "word": "笔",
+        "startTime": 6.8150415,
+        "endTime": 6.9750414,
+        "confidence": 0.89459944
+      },
+      {
+        "word": "记",
+        "startTime": 6.9750414,
+        "endTime": 7.1550417,
+        "confidence": 0.93325216
+      },
+      {
+        "word": "加",
+        "startTime": 7.1550417,
+        "endTime": 7.3450413,
+        "confidence": 0.97545886
+      },
+      {
+        "word": "标",
+        "startTime": 7.3450413,
+        "endTime": 7.5250416,
+        "confidence": 0.98002017
+      },
+      {
+        "word": "签。",
+        "startTime": 7.5250416,
+        "endTime": 7.7750416,
+        "confidence": 0.9687963
+      }
+    ]
+  },
+  {
+    "text": "三段原文都存在库里，应用可以挑出其中几段，跟问题一起发给模型。",
+    "words": [
+      {
+        "word": "三",
+        "startTime": 8.195084,
+        "endTime": 8.335084,
+        "confidence": 0.8541747
+      },
+      {
+        "word": "段",
+        "startTime": 8.335084,
+        "endTime": 8.485084,
+        "confidence": 0.92815846
+      },
+      {
+        "word": "原",
+        "startTime": 8.485084,
+        "endTime": 8.665084,
+        "confidence": 0.9367567
+      },
+      {
+        "word": "文",
+        "startTime": 8.665084,
+        "endTime": 8.835084,
+        "confidence": 0.9598328
+      },
+      {
+        "word": "都",
+        "startTime": 8.835084,
+        "endTime": 9.005083,
+        "confidence": 0.940809
+      },
+      {
+        "word": "存",
+        "startTime": 9.005083,
+        "endTime": 9.175083,
+        "confidence": 0.9106955
+      },
+      {
+        "word": "在",
+        "startTime": 9.175083,
+        "endTime": 9.325084,
+        "confidence": 0.9422079
+      },
+      {
+        "word": "库",
+        "startTime": 9.325084,
+        "endTime": 9.535084,
+        "confidence": 0.92465204
+      },
+      {
+        "word": "里，",
+        "startTime": 9.535084,
+        "endTime": 9.615084,
+        "confidence": 0.7296012
+      },
+      {
+        "word": "应",
+        "startTime": 9.615084,
+        "endTime": 9.645083,
+        "confidence": 0.25267005
+      },
+      {
+        "word": "用",
+        "startTime": 9.645083,
+        "endTime": 9.675083,
+        "confidence": 0.21520345
+      },
+      {
+        "word": "可",
+        "startTime": 9.715084,
+        "endTime": 9.775084,
+        "confidence": 0.17082536
+      },
+      {
+        "word": "以",
+        "startTime": 9.775084,
+        "endTime": 9.805083,
+        "confidence": 0.1935739
+      },
+      {
+        "word": "挑",
+        "startTime": 9.805083,
+        "endTime": 9.865084,
+        "confidence": 0.17749141
+      },
+      {
+        "word": "出",
+        "startTime": 9.865084,
+        "endTime": 9.925083,
+        "confidence": 0.15923722
+      },
+      {
+        "word": "其",
+        "startTime": 9.925083,
+        "endTime": 9.985084,
+        "confidence": 0.23233344
+      },
+      {
+        "word": "中",
+        "startTime": 9.985084,
+        "endTime": 10.045084,
+        "confidence": 0.24450313
+      },
+      {
+        "word": "几",
+        "startTime": 10.045084,
+        "endTime": 10.105083,
+        "confidence": 0.18348813
+      },
+      {
+        "word": "段，",
+        "startTime": 10.105083,
+        "endTime": 10.165084,
+        "confidence": 0.15887545
+      },
+      {
+        "word": "跟",
+        "startTime": 10.165084,
+        "endTime": 10.225083,
+        "confidence": 0.1884741
+      },
+      {
+        "word": "问",
+        "startTime": 10.225083,
+        "endTime": 10.255083,
+        "confidence": 0.12888958
+      },
+      {
+        "word": "题",
+        "startTime": 10.305083,
+        "endTime": 10.375084,
+        "confidence": 0.17894958
+      },
+      {
+        "word": "一",
+        "startTime": 10.375084,
+        "endTime": 10.405084,
+        "confidence": 0.22364639
+      },
+      {
+        "word": "起",
+        "startTime": 10.405084,
+        "endTime": 10.505083,
+        "confidence": 0.44349656
+      },
+      {
+        "word": "发",
+        "startTime": 10.505083,
+        "endTime": 10.5650835,
+        "confidence": 0.15576483
+      },
+      {
+        "word": "给",
+        "startTime": 11.795084,
+        "endTime": 11.905084,
+        "confidence": 0.61381686
+      },
+      {
+        "word": "模",
+        "startTime": 11.975083,
+        "endTime": 12.035084,
+        "confidence": 0.22461677
+      },
+      {
+        "word": "型。",
+        "startTime": 12.035084,
+        "endTime": 12.095083,
+        "confidence": 0.15688908
+      }
+    ]
+  },
+  {
+    "text": "那三段全带上，够不够地方写回答？",
+    "words": [
+      {
+        "word": "那",
+        "startTime": 13.845125,
+        "endTime": 13.975125,
+        "confidence": 0.953906
+      },
+      {
+        "word": "三",
+        "startTime": 13.975125,
+        "endTime": 14.175125,
+        "confidence": 0.77963656
+      },
+      {
+        "word": "段",
+        "startTime": 14.175125,
+        "endTime": 14.355125,
+        "confidence": 0.897918
+      },
+      {
+        "word": "全",
+        "startTime": 14.355125,
+        "endTime": 14.585125,
+        "confidence": 0.9732972
+      },
+      {
+        "word": "带",
+        "startTime": 14.585125,
+        "endTime": 14.755125,
+        "confidence": 0.8848856
+      },
+      {
+        "word": "上，",
+        "startTime": 14.755125,
+        "endTime": 14.975125,
+        "confidence": 0.9688048
+      },
+      {
+        "word": "够",
+        "startTime": 15.205125,
+        "endTime": 15.315125,
+        "confidence": 0.9095656
+      },
+      {
+        "word": "不",
+        "startTime": 15.315125,
+        "endTime": 15.415125,
+        "confidence": 0.953369
+      },
+      {
+        "word": "够",
+        "startTime": 15.415125,
+        "endTime": 15.555125,
+        "confidence": 0.9394739
+      },
+      {
+        "word": "地",
+        "startTime": 15.555125,
+        "endTime": 15.675125,
+        "confidence": 0.9495121
+      },
+      {
+        "word": "方",
+        "startTime": 15.675125,
+        "endTime": 15.785126,
+        "confidence": 0.9733637
+      },
+      {
+        "word": "写",
+        "startTime": 15.785126,
+        "endTime": 15.955125,
+        "confidence": 0.8515766
+      },
+      {
+        "word": "回",
+        "startTime": 15.955125,
+        "endTime": 16.135124,
+        "confidence": 0.9770434
+      },
+      {
+        "word": "答？",
+        "startTime": 16.135124,
+        "endTime": 16.345125,
+        "confidence": 0.93981177
+      }
+    ]
+  }
+]

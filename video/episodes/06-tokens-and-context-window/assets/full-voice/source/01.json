@@ -1,0 +1,186 @@
+[
+  {
+    "text": "大家好，我是吗喽小李。",
+    "words": [
+      {
+        "word": "大",
+        "startTime": 0,
+        "endTime": 0.075,
+        "confidence": 0.85690814
+      },
+      {
+        "word": "家",
+        "startTime": 0.075,
+        "endTime": 0.175,
+        "confidence": 0.96650696
+      },
+      {
+        "word": "好，",
+        "startTime": 0.175,
+        "endTime": 0.385,
+        "confidence": 0.9578662
+      },
+      {
+        "word": "我",
+        "startTime": 0.425,
+        "endTime": 0.555,
+        "confidence": 0.9612216
+      },
+      {
+        "word": "是",
+        "startTime": 0.555,
+        "endTime": 0.785,
+        "confidence": 0.9194168
+      },
+      {
+        "word": "吗",
+        "startTime": 0.785,
+        "endTime": 0.925,
+        "confidence": 0.72631097
+      },
+      {
+        "word": "喽",
+        "startTime": 0.925,
+        "endTime": 1.025,
+        "confidence": 0.734773
+      },
+      {
+        "word": "小",
+        "startTime": 1.025,
+        "endTime": 1.205,
+        "confidence": 0.9409956
+      },
+      {
+        "word": "李。",
+        "startTime": 1.205,
+        "endTime": 1.415,
+        "confidence": 0.964167
+      }
+    ]
+  },
+  {
+    "text": "今天是《知识库实战学习》第六课《Token 与上下文窗口》。",
+    "words": [
+      {
+        "word": "今",
+        "startTime": 1.8000417,
+        "endTime": 1.8750417,
+        "confidence": 0.8345097
+      },
+      {
+        "word": "天",
+        "startTime": 1.8750417,
+        "endTime": 1.9850416,
+        "confidence": 0.8580328
+      },
+      {
+        "word": "是《",
+        "startTime": 1.9850416,
+        "endTime": 2.0150416,
+        "confidence": 0.18720923
+      },
+      {
+        "word": "知",
+        "startTime": 2.2750416,
+        "endTime": 2.3850417,
+        "confidence": 0.87080026
+      },
+      {
+        "word": "识",
+        "startTime": 2.3850417,
+        "endTime": 2.4850416,
+        "confidence": 0.79851323
+      },
+      {
+        "word": "库",
+        "startTime": 2.4850416,
+        "endTime": 2.6650417,
+        "confidence": 0.80312234
+      },
+      {
+        "word": "实",
+        "startTime": 2.6650417,
+        "endTime": 2.8850417,
+        "confidence": 0.9308616
+      },
+      {
+        "word": "战",
+        "startTime": 2.8850417,
+        "endTime": 3.0450416,
+        "confidence": 0.92857134
+      },
+      {
+        "word": "学",
+        "startTime": 3.0450416,
+        "endTime": 3.2350416,
+        "confidence": 0.7351136
+      },
+      {
+        "word": "习》",
+        "startTime": 3.3050418,
+        "endTime": 3.3350415,
+        "confidence": 0.18543197
+      },
+      {
+        "word": "第",
+        "startTime": 3.4350417,
+        "endTime": 3.5550418,
+        "confidence": 0.93133336
+      },
+      {
+        "word": "六",
+        "startTime": 3.5550418,
+        "endTime": 3.7150416,
+        "confidence": 0.9397537
+      },
+      {
+        "word": "课《",
+        "startTime": 3.8350418,
+        "endTime": 3.8650417,
+        "confidence": 0.22180034
+      },
+      {
+        "word": "Token",
+        "startTime": 4.0950418,
+        "endTime": 4.4750414,
+        "confidence": 0.7393387
+      },
+      {
+        "word": "与",
+        "startTime": 4.5950418,
+        "endTime": 4.745042,
+        "confidence": 0.88616955
+      },
+      {
+        "word": "上",
+        "startTime": 4.745042,
+        "endTime": 4.9450417,
+        "confidence": 0.95282364
+      },
+      {
+        "word": "下",
+        "startTime": 4.9450417,
+        "endTime": 5.125042,
+        "confidence": 0.92127335
+      },
+      {
+        "word": "文",
+        "startTime": 5.125042,
+        "endTime": 5.285042,
+        "confidence": 0.9449402
+      },
+      {
+        "word": "窗",
+        "startTime": 5.285042,
+        "endTime": 5.4650416,
+        "confidence": 0.86319816
+      },
+      {
+        "word": "口》。",
+        "startTime": 5.4650416,
+        "endTime": 5.495042,
+        "confidence": 0.19247316
+      }
+    ]
+  }
+]

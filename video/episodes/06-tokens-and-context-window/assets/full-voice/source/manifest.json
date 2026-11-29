@@ -1,0 +1,98 @@
+{
+  "01": {
+    "audio": "01.mp3",
+    "subtitles": "01.json",
+    "model": "doubao-seed-tts-2.0",
+    "speaker": "zh_male_liufei_uranus_bigtts"
+  },
+  "02": {
+    "audio": "02.mp3",
+    "subtitles": "02.json",
+    "model": "doubao-seed-tts-2.0",
+    "speaker": "zh_male_liufei_uranus_bigtts"
+  },
+  "03": {
+    "audio": "03.mp3",
+    "subtitles": "03.json",
+    "model": "doubao-seed-tts-2.0",
+    "speaker": "zh_male_liufei_uranus_bigtts"
+  },
+  "04": {
+    "audio": "04.mp3",
+    "subtitles": "04.json",
+    "model": "doubao-seed-tts-2.0",
+    "speaker": "zh_male_liufei_uranus_bigtts"
+  },
+  "05": {
+    "audio": "05.mp3",
+    "subtitles": "05.json",
+    "model": "doubao-seed-tts-2.0",
+    "speaker": "zh_male_liufei_uranus_bigtts"
+  },
+  "06": {
+    "audio": "06.mp3",
+    "subtitles": "06.json",
+    "model": "doubao-seed-tts-2.0",
+    "speaker": "zh_male_liufei_uranus_bigtts"
+  },
+  "07": {
+    "audio": "07.mp3",
+    "subtitles": "07.json",
+    "model": "doubao-seed-tts-2.0",
+    "speaker": "zh_male_liufei_uranus_bigtts"
+  },
+  "08": {
+    "audio": "08.mp3",
+    "subtitles": "08.json",
+    "model": "doubao-seed-tts-2.0",
+    "speaker": "zh_male_liufei_uranus_bigtts"
+  },
+  "11": {
+    "audio": "11.mp3",
+    "subtitles": "11.json",
+    "model": "doubao-seed-tts-2.0",
+    "speaker": "zh_male_liufei_uranus_bigtts"
+  },
+  "12": {
+    "audio": "12.mp3",
+    "subtitles": "12.json",
+    "model": "doubao-seed-tts-2.0",
+    "speaker": "zh_male_liufei_uranus_bigtts"
+  },
+  "13": {
+    "audio": "13.mp3",
+    "subtitles": "13.json",
+    "model": "doubao-seed-tts-2.0",
+    "speaker": "zh_male_liufei_uranus_bigtts"
+  },
+  "14": {
+    "audio": "14.mp3",
+    "subtitles": "14.json",
+    "model": "doubao-seed-tts-2.0",
+    "speaker": "zh_male_liufei_uranus_bigtts"
+  },
+  "15": {
+    "audio": "15.mp3",
+    "subtitles": "15.json",
+    "model": "doubao-seed-tts-2.0",
+    "speaker": "zh_male_liufei_uranus_bigtts"
+  },
+  "16": {
+    "audio": "16.mp3",
+    "subtitles": "16.json",
+    "model": "doubao-seed-tts-2.0",
+    "speaker": "zh_male_liufei_uranus_bigtts"
+  },
+  "17": {
+    "audio": "17.mp3",
+    "subtitles": "17.json",
+    "model": "doubao-seed-tts-2.0",
+    "speaker": "zh_male_liufei_uranus_bigtts"
+  },
+  "18": {
+    "audio": "18.mp3",
+    "subtitles": "18.json",
+    "model": "doubao-seed-tts-2.0",
+    "speaker": "zh_male_liufei_uranus_bigtts"
+  }
+}

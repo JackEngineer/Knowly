@@ -1,0 +1,406 @@
+[
+  {
+    "text": "有个省空间的办法，看起来很划算。",
+    "words": [
+      {
+        "word": "有",
+        "startTime": 0.195,
+        "endTime": 0.315,
+        "confidence": 0.8229689
+      },
+      {
+        "word": "个",
+        "startTime": 0.315,
+        "endTime": 0.385,
+        "confidence": 0.90047014
+      },
+      {
+        "word": "省",
+        "startTime": 0.385,
+        "endTime": 0.575,
+        "confidence": 0.9122366
+      },
+      {
+        "word": "空",
+        "startTime": 0.575,
+        "endTime": 0.735,
+        "confidence": 0.9038182
+      },
+      {
+        "word": "间",
+        "startTime": 0.735,
+        "endTime": 0.855,
+        "confidence": 0.97251153
+      },
+      {
+        "word": "的",
+        "startTime": 0.855,
+        "endTime": 0.925,
+        "confidence": 0.9409359
+      },
+      {
+        "word": "办",
+        "startTime": 0.925,
+        "endTime": 1.085,
+        "confidence": 0.9164811
+      },
+      {
+        "word": "法，",
+        "startTime": 1.085,
+        "endTime": 1.285,
+        "confidence": 0.9730321
+      },
+      {
+        "word": "看",
+        "startTime": 1.475,
+        "endTime": 1.675,
+        "confidence": 0.9766378
+      },
+      {
+        "word": "起",
+        "startTime": 1.675,
+        "endTime": 1.805,
+        "confidence": 0.9515298
+      },
+      {
+        "word": "来",
+        "startTime": 1.805,
+        "endTime": 1.935,
+        "confidence": 0.9570897
+      },
+      {
+        "word": "很",
+        "startTime": 1.935,
+        "endTime": 2.065,
+        "confidence": 0.87365264
+      },
+      {
+        "word": "划",
+        "startTime": 2.065,
+        "endTime": 2.245,
+        "confidence": 0.86425936
+      },
+      {
+        "word": "算。",
+        "startTime": 2.245,
+        "endTime": 2.455,
+        "confidence": 0.960463
+      }
+    ]
+  },
+  {
+    "text": "三段原文都留着，只把上一轮的话拿掉。",
+    "words": [
+      {
+        "word": "三",
+        "startTime": 2.7600417,
+        "endTime": 2.8550417,
+        "confidence": 0.80485886
+      },
+      {
+        "word": "段",
+        "startTime": 2.8550417,
+        "endTime": 2.9950416,
+        "confidence": 0.77320457
+      },
+      {
+        "word": "原",
+        "startTime": 2.9950416,
+        "endTime": 3.1750417,
+        "confidence": 0.89768195
+      },
+      {
+        "word": "文",
+        "startTime": 3.1750417,
+        "endTime": 3.2750416,
+        "confidence": 0.8837786
+      },
+      {
+        "word": "都",
+        "startTime": 3.2750416,
+        "endTime": 3.4150417,
+        "confidence": 0.8746806
+      },
+      {
+        "word": "留",
+        "startTime": 3.4150417,
+        "endTime": 3.6150417,
+        "confidence": 0.93899876
+      },
+      {
+        "word": "着，",
+        "startTime": 3.6150417,
+        "endTime": 3.7250416,
+        "confidence": 0.8969781
+      },
+      {
+        "word": "只",
+        "startTime": 4.0250416,
+        "endTime": 4.1350417,
+        "confidence": 0.9071766
+      },
+      {
+        "word": "把",
+        "startTime": 4.1350417,
+        "endTime": 4.225042,
+        "confidence": 0.826269
+      },
+      {
+        "word": "上",
+        "startTime": 4.225042,
+        "endTime": 4.495042,
+        "confidence": 0.9388349
+      },
+      {
+        "word": "一",
+        "startTime": 4.495042,
+        "endTime": 4.555042,
+        "confidence": 0.76259017
+      },
+      {
+        "word": "轮",
+        "startTime": 4.555042,
+        "endTime": 4.6950417,
+        "confidence": 0.80943584
+      },
+      {
+        "word": "的",
+        "startTime": 4.6950417,
+        "endTime": 4.765042,
+        "confidence": 0.79009557
+      },
+      {
+        "word": "话",
+        "startTime": 4.765042,
+        "endTime": 4.9450417,
+        "confidence": 0.9589564
+      },
+      {
+        "word": "拿",
+        "startTime": 4.9450417,
+        "endTime": 5.1150417,
+        "confidence": 0.82786995
+      },
+      {
+        "word": "掉。",
+        "startTime": 5.1150417,
+        "endTime": 5.305042,
+        "confidence": 0.95995927
+      }
+    ]
+  },
+  {
+    "text": "我们试了一次，输入从八十二个降到七十一个，",
+    "words": [
+      {
+        "word": "我",
+        "startTime": 5.4400835,
+        "endTime": 5.5150833,
+        "confidence": 0.97145456
+      },
+      {
+        "word": "们",
+        "startTime": 5.5150833,
+        "endTime": 5.6050835,
+        "confidence": 0.97098035
+      },
+      {
+        "word": "试",
+        "startTime": 5.6050835,
+        "endTime": 5.8050833,
+        "confidence": 0.9064969
+      },
+      {
+        "word": "了",
+        "startTime": 5.8050833,
+        "endTime": 5.8950834,
+        "confidence": 0.93594843
+      },
+      {
+        "word": "一",
+        "startTime": 5.8950834,
+        "endTime": 5.9650836,
+        "confidence": 0.7996633
+      },
+      {
+        "word": "次，",
+        "startTime": 5.9650836,
+        "endTime": 6.2050834,
+        "confidence": 0.9782695
+      },
+      {
+        "word": "输",
+        "startTime": 6.3650837,
+        "endTime": 6.6150837,
+        "confidence": 0.8991899
+      },
+      {
+        "word": "入",
+        "startTime": 6.6150837,
+        "endTime": 6.7350836,
+        "confidence": 0.6554093
+      },
+      {
+        "word": "从",
+        "startTime": 6.7350836,
+        "endTime": 6.9250836,
+        "confidence": 0.9329827
+      },
+      {
+        "word": "八",
+        "startTime": 6.9250836,
+        "endTime": 7.0650835,
+        "confidence": 0.95681804
+      },
+      {
+        "word": "十",
+        "startTime": 7.0650835,
+        "endTime": 7.1650834,
+        "confidence": 0.8218074
+      },
+      {
+        "word": "二",
+        "startTime": 7.1650834,
+        "endTime": 7.3050833,
+        "confidence": 0.9044626
+      },
+      {
+        "word": "个",
+        "startTime": 7.3050833,
+        "endTime": 7.4150834,
+        "confidence": 0.93873763
+      },
+      {
+        "word": "降",
+        "startTime": 7.4150834,
+        "endTime": 7.535084,
+        "confidence": 0.9358822
+      },
+      {
+        "word": "到",
+        "startTime": 7.535084,
+        "endTime": 7.6650834,
+        "confidence": 0.962759
+      },
+      {
+        "word": "七",
+        "startTime": 7.6650834,
+        "endTime": 7.8350835,
+        "confidence": 0.89733285
+      },
+      {
+        "word": "十",
+        "startTime": 7.8350835,
+        "endTime": 7.955084,
+        "confidence": 0.93053484
+      },
+      {
+        "word": "一",
+        "startTime": 7.955084,
+        "endTime": 8.055083,
+        "confidence": 0.82880986
+      },
+      {
+        "word": "个，",
+        "startTime": 8.055083,
+        "endTime": 8.235084,
+        "confidence": 0.9685981
+      }
+    ]
+  },
+  {
+    "text": "已经落在七十五个的输入预算里了。",
+    "words": [
+      {
+        "word": "已",
+        "startTime": 8.505125,
+        "endTime": 8.585126,
+        "confidence": 0.8494501
+      },
+      {
+        "word": "经",
+        "startTime": 8.585126,
+        "endTime": 8.725125,
+        "confidence": 0.8461754
+      },
+      {
+        "word": "落",
+        "startTime": 8.725125,
+        "endTime": 8.885125,
+        "confidence": 0.8818753
+      },
+      {
+        "word": "在",
+        "startTime": 8.885125,
+        "endTime": 9.0251255,
+        "confidence": 0.9582368
+      },
+      {
+        "word": "七",
+        "startTime": 9.0251255,
+        "endTime": 9.195126,
+        "confidence": 0.8308267
+      },
+      {
+        "word": "十",
+        "startTime": 9.195126,
+        "endTime": 9.265125,
+        "confidence": 0.94592077
+      },
+      {
+        "word": "五",
+        "startTime": 9.265125,
+        "endTime": 9.415126,
+        "confidence": 0.96622473
+      },
+      {
+        "word": "个",
+        "startTime": 9.415126,
+        "endTime": 9.515125,
+        "confidence": 0.953333
+      },
+      {
+        "word": "的",
+        "startTime": 9.515125,
+        "endTime": 9.605125,
+        "confidence": 0.904757
+      },
+      {
+        "word": "输",
+        "startTime": 9.605125,
+        "endTime": 9.685125,
+        "confidence": 0.52508336
+      },
+      {
+        "word": "入",
+        "startTime": 9.685125,
+        "endTime": 9.745126,
+        "confidence": 0.17615508
+      },
+      {
+        "word": "预",
+        "startTime": 9.745126,
+        "endTime": 9.7751255,
+        "confidence": 0.12810835
+      },
+      {
+        "word": "算",
+        "startTime": 9.7751255,
+        "endTime": 9.835125,
+        "confidence": 0.15090746
+      },
+      {
+        "word": "里",
+        "startTime": 9.835125,
+        "endTime": 9.895125,
+        "confidence": 0.18764883
+      },
+      {
+        "word": "了。",
+        "startTime": 9.895125,
+        "endTime": 9.955126,
+        "confidence": 0.2516691
+      }
+    ]
+  }
+]

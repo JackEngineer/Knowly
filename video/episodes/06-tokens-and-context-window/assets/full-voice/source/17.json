@@ -1,0 +1,815 @@
+[
+  {
+    "text": "最后留一道题。",
+    "words": [
+      {
+        "word": "最",
+        "startTime": 0.185,
+        "endTime": 0.325,
+        "confidence": 0.79391503
+      },
+      {
+        "word": "后",
+        "startTime": 0.325,
+        "endTime": 0.465,
+        "confidence": 0.9701647
+      },
+      {
+        "word": "留",
+        "startTime": 0.465,
+        "endTime": 0.595,
+        "confidence": 0.92515045
+      },
+      {
+        "word": "一",
+        "startTime": 0.595,
+        "endTime": 0.625,
+        "confidence": 0.73648953
+      },
+      {
+        "word": "道",
+        "startTime": 0.625,
+        "endTime": 0.765,
+        "confidence": 0.9180411
+      },
+      {
+        "word": "题。",
+        "startTime": 0.765,
+        "endTime": 1.045,
+        "confidence": 0.93731916
+      }
+    ]
+  },
+  {
+    "text": "窗口还是一百个，这次给回答留三十个。",
+    "words": [
+      {
+        "word": "窗",
+        "startTime": 1.5400417,
+        "endTime": 1.6150417,
+        "confidence": 0.39326745
+      },
+      {
+        "word": "口",
+        "startTime": 1.6150417,
+        "endTime": 1.6950417,
+        "confidence": 0.6083397
+      },
+      {
+        "word": "还",
+        "startTime": 1.9250417,
+        "endTime": 2.0450416,
+        "confidence": 0.9113881
+      },
+      {
+        "word": "是",
+        "startTime": 2.0450416,
+        "endTime": 2.2250416,
+        "confidence": 0.9321123
+      },
+      {
+        "word": "一",
+        "startTime": 2.2250416,
+        "endTime": 2.3050418,
+        "confidence": 0.9506764
+      },
+      {
+        "word": "百",
+        "startTime": 2.3050418,
+        "endTime": 2.4950416,
+        "confidence": 0.9327119
+      },
+      {
+        "word": "个，",
+        "startTime": 2.4950416,
+        "endTime": 2.7150416,
+        "confidence": 0.9255885
+      },
+      {
+        "word": "这",
+        "startTime": 2.8750417,
+        "endTime": 3.0150418,
+        "confidence": 0.9812918
+      },
+      {
+        "word": "次",
+        "startTime": 3.0150418,
+        "endTime": 3.2450418,
+        "confidence": 0.9413203
+      },
+      {
+        "word": "给",
+        "startTime": 3.2750416,
+        "endTime": 3.4550416,
+        "confidence": 0.948914
+      },
+      {
+        "word": "回",
+        "startTime": 3.4550416,
+        "endTime": 3.6550417,
+        "confidence": 0.94412977
+      },
+      {
+        "word": "答",
+        "startTime": 3.6550417,
+        "endTime": 3.8850417,
+        "confidence": 0.8890145
+      },
+      {
+        "word": "留",
+        "startTime": 3.8850417,
+        "endTime": 4.0950418,
+        "confidence": 0.9471468
+      },
+      {
+        "word": "三",
+        "startTime": 4.0950418,
+        "endTime": 4.285042,
+        "confidence": 0.9527756
+      },
+      {
+        "word": "十",
+        "startTime": 4.285042,
+        "endTime": 4.4250417,
+        "confidence": 0.98836756
+      },
+      {
+        "word": "个。",
+        "startTime": 4.4250417,
+        "endTime": 4.585042,
+        "confidence": 0.8812639
+      }
+    ]
+  },
+  {
+    "text": "我们准备了两份输入，",
+    "words": [
+      {
+        "word": "我",
+        "startTime": 5.0750837,
+        "endTime": 5.1650834,
+        "confidence": 0.90278476
+      },
+      {
+        "word": "们",
+        "startTime": 5.1650834,
+        "endTime": 5.2750835,
+        "confidence": 0.98312503
+      },
+      {
+        "word": "准",
+        "startTime": 5.2750835,
+        "endTime": 5.4550834,
+        "confidence": 0.98313093
+      },
+      {
+        "word": "备",
+        "startTime": 5.4550834,
+        "endTime": 5.5850835,
+        "confidence": 0.97457635
+      },
+      {
+        "word": "了",
+        "startTime": 5.5850835,
+        "endTime": 5.7350836,
+        "confidence": 0.92270464
+      },
+      {
+        "word": "两",
+        "startTime": 5.7350836,
+        "endTime": 5.9250836,
+        "confidence": 0.9561078
+      },
+      {
+        "word": "份",
+        "startTime": 5.9250836,
+        "endTime": 6.1150837,
+        "confidence": 0.9379308
+      },
+      {
+        "word": "输",
+        "startTime": 6.1150837,
+        "endTime": 6.3150835,
+        "confidence": 0.9317883
+      },
+      {
+        "word": "入，",
+        "startTime": 6.3150835,
+        "endTime": 6.4850836,
+        "confidence": 0.8943585
+      }
+    ]
+  },
+  {
+    "text": "两份都带着用户说的那句“我用的是新版笔记应用”。",
+    "words": [
+      {
+        "word": "两",
+        "startTime": 6.720125,
+        "endTime": 6.8751254,
+        "confidence": 0.9036481
+      },
+      {
+        "word": "份",
+        "startTime": 6.8751254,
+        "endTime": 7.1651254,
+        "confidence": 0.90491396
+      },
+      {
+        "word": "都",
+        "startTime": 7.195125,
+        "endTime": 7.345125,
+        "confidence": 0.9073255
+      },
+      {
+        "word": "带",
+        "startTime": 7.345125,
+        "endTime": 7.5151253,
+        "confidence": 0.9490124
+      },
+      {
+        "word": "着",
+        "startTime": 7.5151253,
+        "endTime": 7.615125,
+        "confidence": 0.9287764
+      },
+      {
+        "word": "用",
+        "startTime": 7.615125,
+        "endTime": 7.755125,
+        "confidence": 0.948085
+      },
+      {
+        "word": "户",
+        "startTime": 7.755125,
+        "endTime": 7.865125,
+        "confidence": 0.9356348
+      },
+      {
+        "word": "说",
+        "startTime": 7.865125,
+        "endTime": 8.045125,
+        "confidence": 0.90886116
+      },
+      {
+        "word": "的",
+        "startTime": 8.045125,
+        "endTime": 8.125125,
+        "confidence": 0.9713077
+      },
+      {
+        "word": "那",
+        "startTime": 8.125125,
+        "endTime": 8.285126,
+        "confidence": 0.7459741
+      },
+      {
+        "word": "句“",
+        "startTime": 8.285126,
+        "endTime": 8.315125,
+        "confidence": 0.16795078
+      },
+      {
+        "word": "我",
+        "startTime": 8.635125,
+        "endTime": 8.805125,
+        "confidence": 0.9542926
+      },
+      {
+        "word": "用",
+        "startTime": 8.805125,
+        "endTime": 8.935125,
+        "confidence": 0.97463596
+      },
+      {
+        "word": "的",
+        "startTime": 8.935125,
+        "endTime": 9.0251255,
+        "confidence": 0.9863304
+      },
+      {
+        "word": "是",
+        "startTime": 9.0251255,
+        "endTime": 9.155125,
+        "confidence": 0.97183454
+      },
+      {
+        "word": "新",
+        "startTime": 9.155125,
+        "endTime": 9.335125,
+        "confidence": 0.9629266
+      },
+      {
+        "word": "版",
+        "startTime": 9.335125,
+        "endTime": 9.495125,
+        "confidence": 0.93269086
+      },
+      {
+        "word": "笔",
+        "startTime": 9.495125,
+        "endTime": 9.635125,
+        "confidence": 0.9571831
+      },
+      {
+        "word": "记",
+        "startTime": 9.635125,
+        "endTime": 9.755125,
+        "confidence": 0.8684894
+      },
+      {
+        "word": "应",
+        "startTime": 9.755125,
+        "endTime": 10.005125,
+        "confidence": 0.686603
+      },
+      {
+        "word": "用”。",
+        "startTime": 10.005125,
+        "endTime": 10.035126,
+        "confidence": 0.2605406
+      }
+    ]
+  },
+  {
+    "text": "第一份附上旧版说明和标签说明，合计六十五个 Token。",
+    "words": [
+      {
+        "word": "第",
+        "startTime": 10.595167,
+        "endTime": 10.735167,
+        "confidence": 0.8938064
+      },
+      {
+        "word": "一",
+        "startTime": 10.735167,
+        "endTime": 10.7751665,
+        "confidence": 0.72620165
+      },
+      {
+        "word": "份",
+        "startTime": 10.7751665,
+        "endTime": 11.015167,
+        "confidence": 0.92456615
+      },
+      {
+        "word": "附",
+        "startTime": 11.065166,
+        "endTime": 11.245167,
+        "confidence": 0.9421671
+      },
+      {
+        "word": "上",
+        "startTime": 11.245167,
+        "endTime": 11.465167,
+        "confidence": 0.9408029
+      },
+      {
+        "word": "旧",
+        "startTime": 11.465167,
+        "endTime": 11.665167,
+        "confidence": 0.9098288
+      },
+      {
+        "word": "版",
+        "startTime": 11.665167,
+        "endTime": 11.815166,
+        "confidence": 0.92624414
+      },
+      {
+        "word": "说",
+        "startTime": 11.815166,
+        "endTime": 12.015167,
+        "confidence": 0.9413551
+      },
+      {
+        "word": "明",
+        "startTime": 12.015167,
+        "endTime": 12.225166,
+        "confidence": 0.9647129
+      },
+      {
+        "word": "和",
+        "startTime": 12.225166,
+        "endTime": 12.395166,
+        "confidence": 0.95251125
+      },
+      {
+        "word": "标",
+        "startTime": 12.395166,
+        "endTime": 12.555166,
+        "confidence": 0.9812138
+      },
+      {
+        "word": "签",
+        "startTime": 12.555166,
+        "endTime": 12.705167,
+        "confidence": 0.96609616
+      },
+      {
+        "word": "说",
+        "startTime": 12.705167,
+        "endTime": 12.875167,
+        "confidence": 0.95695144
+      },
+      {
+        "word": "明，",
+        "startTime": 12.875167,
+        "endTime": 13.095167,
+        "confidence": 0.9693108
+      },
+      {
+        "word": "合",
+        "startTime": 13.285167,
+        "endTime": 13.545167,
+        "confidence": 0.8939572
+      },
+      {
+        "word": "计",
+        "startTime": 13.545167,
+        "endTime": 13.725166,
+        "confidence": 0.8434966
+      },
+      {
+        "word": "六",
+        "startTime": 13.725166,
+        "endTime": 13.895166,
+        "confidence": 0.9551986
+      },
+      {
+        "word": "十",
+        "startTime": 13.895166,
+        "endTime": 13.995167,
+        "confidence": 0.9769931
+      },
+      {
+        "word": "五",
+        "startTime": 13.995167,
+        "endTime": 14.155167,
+        "confidence": 0.92256325
+      },
+      {
+        "word": "个",
+        "startTime": 14.155167,
+        "endTime": 14.285167,
+        "confidence": 0.9010265
+      },
+      {
+        "word": "Token。",
+        "startTime": 14.285167,
+        "endTime": 14.585167,
+        "confidence": 0.505529
+      }
+    ]
+  },
+  {
+    "text": "第二份只附新版说明，合计五十四个。",
+    "words": [
+      {
+        "word": "第",
+        "startTime": 15.780209,
+        "endTime": 15.855208,
+        "confidence": 0.43093622
+      },
+      {
+        "word": "二",
+        "startTime": 15.855208,
+        "endTime": 15.885208,
+        "confidence": 0.17333949
+      },
+      {
+        "word": "份",
+        "startTime": 15.885208,
+        "endTime": 15.945209,
+        "confidence": 0.23573637
+      },
+      {
+        "word": "只",
+        "startTime": 15.945209,
+        "endTime": 16.005209,
+        "confidence": 0.14803015
+      },
+      {
+        "word": "附",
+        "startTime": 16.005209,
+        "endTime": 16.065208,
+        "confidence": 0.22876173
+      },
+      {
+        "word": "新",
+        "startTime": 16.065208,
+        "endTime": 16.255209,
+        "confidence": 0.947842
+      },
+      {
+        "word": "版",
+        "startTime": 16.255209,
+        "endTime": 16.375208,
+        "confidence": 0.89212465
+      },
+      {
+        "word": "说",
+        "startTime": 16.375208,
+        "endTime": 16.555208,
+        "confidence": 0.88459903
+      },
+      {
+        "word": "明，",
+        "startTime": 16.555208,
+        "endTime": 16.725208,
+        "confidence": 0.9603564
+      },
+      {
+        "word": "合",
+        "startTime": 16.85521,
+        "endTime": 17.085209,
+        "confidence": 0.8888699
+      },
+      {
+        "word": "计",
+        "startTime": 17.085209,
+        "endTime": 17.295208,
+        "confidence": 0.9113267
+      },
+      {
+        "word": "五",
+        "startTime": 17.295208,
+        "endTime": 17.405209,
+        "confidence": 0.91227543
+      },
+      {
+        "word": "十",
+        "startTime": 17.405209,
+        "endTime": 17.52521,
+        "confidence": 0.972931
+      },
+      {
+        "word": "四",
+        "startTime": 17.52521,
+        "endTime": 17.725208,
+        "confidence": 0.95708686
+      },
+      {
+        "word": "个。",
+        "startTime": 17.725208,
+        "endTime": 17.885208,
+        "confidence": 0.975929
+      }
+    ]
+  },
+  {
+    "text": "先算算，哪几份放得下？",
+    "words": [
+      {
+        "word": "先",
+        "startTime": 18.26025,
+        "endTime": 18.43525,
+        "confidence": 0.87825817
+      },
+      {
+        "word": "算",
+        "startTime": 18.43525,
+        "endTime": 18.59525,
+        "confidence": 0.92041576
+      },
+      {
+        "word": "算，",
+        "startTime": 18.59525,
+        "endTime": 18.77525,
+        "confidence": 0.8232899
+      },
+      {
+        "word": "哪",
+        "startTime": 19.07525,
+        "endTime": 19.25525,
+        "confidence": 0.75676185
+      },
+      {
+        "word": "几",
+        "startTime": 19.25525,
+        "endTime": 19.40525,
+        "confidence": 0.7566962
+      },
+      {
+        "word": "份",
+        "startTime": 19.40525,
+        "endTime": 19.53525,
+        "confidence": 0.86123246
+      },
+      {
+        "word": "放",
+        "startTime": 19.53525,
+        "endTime": 19.59525,
+        "confidence": 0.2619286
+      },
+      {
+        "word": "得",
+        "startTime": 19.59525,
+        "endTime": 19.65525,
+        "confidence": 0.14859514
+      },
+      {
+        "word": "下？",
+        "startTime": 19.65525,
+        "endTime": 19.71525,
+        "confidence": 0.1263855
+      }
+    ]
+  },
+  {
+    "text": "再看原文，你会用哪一份回答“没网时能打开笔记正文吗”？",
+    "words": [
+      {
+        "word": "再",
+        "startTime": 20.32529,
+        "endTime": 20.455292,
+        "confidence": 0.9685022
+      },
+      {
+        "word": "看",
+        "startTime": 20.455292,
+        "endTime": 20.605291,
+        "confidence": 0.9524814
+      },
+      {
+        "word": "原",
+        "startTime": 20.605291,
+        "endTime": 20.795292,
+        "confidence": 0.92557824
+      },
+      {
+        "word": "文，",
+        "startTime": 20.795292,
+        "endTime": 21.015291,
+        "confidence": 0.93976337
+      },
+      {
+        "word": "你",
+        "startTime": 21.275291,
+        "endTime": 21.41529,
+        "confidence": 0.9806072
+      },
+      {
+        "word": "会",
+        "startTime": 21.41529,
+        "endTime": 21.57529,
+        "confidence": 0.95890933
+      },
+      {
+        "word": "用",
+        "startTime": 21.57529,
+        "endTime": 21.705292,
+        "confidence": 0.8851467
+      },
+      {
+        "word": "哪",
+        "startTime": 21.705292,
+        "endTime": 21.82529,
+        "confidence": 0.8777413
+      },
+      {
+        "word": "一",
+        "startTime": 21.82529,
+        "endTime": 21.945292,
+        "confidence": 0.81894314
+      },
+      {
+        "word": "份",
+        "startTime": 21.945292,
+        "endTime": 22.14529,
+        "confidence": 0.9626473
+      },
+      {
+        "word": "回",
+        "startTime": 22.14529,
+        "endTime": 22.33529,
+        "confidence": 0.9072412
+      },
+      {
+        "word": "答“",
+        "startTime": 22.33529,
+        "endTime": 22.55529,
+        "confidence": 0.494699
+      },
+      {
+        "word": "没",
+        "startTime": 22.605291,
+        "endTime": 22.80529,
+        "confidence": 0.9375345
+      },
+      {
+        "word": "网",
+        "startTime": 22.80529,
+        "endTime": 22.955292,
+        "confidence": 0.90918434
+      },
+      {
+        "word": "时",
+        "startTime": 22.955292,
+        "endTime": 23.185291,
+        "confidence": 0.8864183
+      },
+      {
+        "word": "能",
+        "startTime": 23.185291,
+        "endTime": 23.345291,
+        "confidence": 0.97096926
+      },
+      {
+        "word": "打",
+        "startTime": 23.345291,
+        "endTime": 23.48529,
+        "confidence": 0.9748094
+      },
+      {
+        "word": "开",
+        "startTime": 23.48529,
+        "endTime": 23.685291,
+        "confidence": 0.98498476
+      },
+      {
+        "word": "笔",
+        "startTime": 23.685291,
+        "endTime": 23.83529,
+        "confidence": 0.92885095
+      },
+      {
+        "word": "记",
+        "startTime": 23.83529,
+        "endTime": 23.975292,
+        "confidence": 0.866785
+      },
+      {
+        "word": "正",
+        "startTime": 23.975292,
+        "endTime": 24.115292,
+        "confidence": 0.87800336
+      },
+      {
+        "word": "文",
+        "startTime": 24.115292,
+        "endTime": 24.31529,
+        "confidence": 0.7809484
+      },
+      {
+        "word": "吗”？",
+        "startTime": 24.31529,
+        "endTime": 24.39529,
+        "confidence": 0.56889933
+      }
+    ]
+  },
+  {
+    "text": "你的依据是哪句话？",
+    "words": [
+      {
+        "word": "你",
+        "startTime": 24.780333,
+        "endTime": 24.855333,
+        "confidence": 0.45770714
+      },
+      {
+        "word": "的",
+        "startTime": 24.855333,
+        "endTime": 24.915333,
+        "confidence": 0.3073937
+      },
+      {
+        "word": "依",
+        "startTime": 24.915333,
+        "endTime": 25.055332,
+        "confidence": 0.8586179
+      },
+      {
+        "word": "据",
+        "startTime": 25.055332,
+        "endTime": 25.245333,
+        "confidence": 0.9523475
+      },
+      {
+        "word": "是",
+        "startTime": 25.325333,
+        "endTime": 25.475332,
+        "confidence": 0.937254
+      },
+      {
+        "word": "哪",
+        "startTime": 25.475332,
+        "endTime": 25.585333,
+        "confidence": 0.8253082
+      },
+      {
+        "word": "句",
+        "startTime": 25.585333,
+        "endTime": 25.705332,
+        "confidence": 0.82790846
+      },
+      {
+        "word": "话？",
+        "startTime": 25.705332,
+        "endTime": 25.955332,
+        "confidence": 0.93203443
+      }
+    ]
+  }
+]

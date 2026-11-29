@@ -1,0 +1,210 @@
+[
+  {
+    "text": "下一课，我们把找资料、选原文、",
+    "words": [
+      {
+        "word": "下",
+        "startTime": 0,
+        "endTime": 0.195,
+        "confidence": 0.8940424
+      },
+      {
+        "word": "一",
+        "startTime": 0.195,
+        "endTime": 0.245,
+        "confidence": 0.5346925
+      },
+      {
+        "word": "课，",
+        "startTime": 0.245,
+        "endTime": 0.535,
+        "confidence": 0.95635587
+      },
+      {
+        "word": "我",
+        "startTime": 0.885,
+        "endTime": 1.005,
+        "confidence": 0.9246034
+      },
+      {
+        "word": "们",
+        "startTime": 1.005,
+        "endTime": 1.155,
+        "confidence": 0.9802535
+      },
+      {
+        "word": "把",
+        "startTime": 1.155,
+        "endTime": 1.495,
+        "confidence": 0.8977435
+      },
+      {
+        "word": "找",
+        "startTime": 1.565,
+        "endTime": 1.755,
+        "confidence": 0.9080343
+      },
+      {
+        "word": "资",
+        "startTime": 1.755,
+        "endTime": 1.985,
+        "confidence": 0.6761928
+      },
+      {
+        "word": "料、",
+        "startTime": 1.985,
+        "endTime": 2.075,
+        "confidence": 0.35705358
+      },
+      {
+        "word": "选",
+        "startTime": 2.375,
+        "endTime": 2.705,
+        "confidence": 0.9104279
+      },
+      {
+        "word": "原",
+        "startTime": 2.705,
+        "endTime": 3.185,
+        "confidence": 0.6230735
+      },
+      {
+        "word": "文、",
+        "startTime": 3.185,
+        "endTime": 3.215,
+        "confidence": 0.2607472
+      }
+    ]
+  },
+  {
+    "text": "根据原文回答这几步连起来，看看 RAG 是怎么工作的。",
+    "words": [
+      {
+        "word": "根",
+        "startTime": 3.6200416,
+        "endTime": 3.6950417,
+        "confidence": 0.5078609
+      },
+      {
+        "word": "据",
+        "startTime": 3.6950417,
+        "endTime": 3.8250415,
+        "confidence": 0.76730597
+      },
+      {
+        "word": "原",
+        "startTime": 3.8250415,
+        "endTime": 4.055042,
+        "confidence": 0.8270206
+      },
+      {
+        "word": "文",
+        "startTime": 4.055042,
+        "endTime": 4.1550417,
+        "confidence": 0.7922144
+      },
+      {
+        "word": "回",
+        "startTime": 4.1550417,
+        "endTime": 4.3750415,
+        "confidence": 0.9225502
+      },
+      {
+        "word": "答",
+        "startTime": 4.3750415,
+        "endTime": 4.575042,
+        "confidence": 0.9745887
+      },
+      {
+        "word": "这",
+        "startTime": 4.575042,
+        "endTime": 4.705042,
+        "confidence": 0.96755564
+      },
+      {
+        "word": "几",
+        "startTime": 4.705042,
+        "endTime": 4.8750415,
+        "confidence": 0.92782277
+      },
+      {
+        "word": "步",
+        "startTime": 4.8750415,
+        "endTime": 5.0450416,
+        "confidence": 0.90981406
+      },
+      {
+        "word": "连",
+        "startTime": 5.0450416,
+        "endTime": 5.2650414,
+        "confidence": 0.91318965
+      },
+      {
+        "word": "起",
+        "startTime": 5.2650414,
+        "endTime": 5.4250417,
+        "confidence": 0.92480713
+      },
+      {
+        "word": "来，",
+        "startTime": 5.4250417,
+        "endTime": 5.6050415,
+        "confidence": 0.9268364
+      },
+      {
+        "word": "看",
+        "startTime": 5.8350415,
+        "endTime": 5.9850416,
+        "confidence": 0.98409164
+      },
+      {
+        "word": "看",
+        "startTime": 5.9850416,
+        "endTime": 6.1750417,
+        "confidence": 0.9653873
+      },
+      {
+        "word": "RAG",
+        "startTime": 6.535042,
+        "endTime": 6.625042,
+        "confidence": 0.24547814
+      },
+      {
+        "word": "是",
+        "startTime": 6.9650416,
+        "endTime": 7.1350417,
+        "confidence": 0.9696402
+      },
+      {
+        "word": "怎",
+        "startTime": 7.1350417,
+        "endTime": 7.2350416,
+        "confidence": 0.9895565
+      },
+      {
+        "word": "么",
+        "startTime": 7.2350416,
+        "endTime": 7.3450413,
+        "confidence": 0.9870495
+      },
+      {
+        "word": "工",
+        "startTime": 7.3450413,
+        "endTime": 7.5250416,
+        "confidence": 0.96892595
+      },
+      {
+        "word": "作",
+        "startTime": 7.5250416,
+        "endTime": 7.6550417,
+        "confidence": 0.8911843
+      },
+      {
+        "word": "的。",
+        "startTime": 7.6550417,
+        "endTime": 7.715041,
+        "confidence": 0.40192404
+      }
+    ]
+  }
+]
