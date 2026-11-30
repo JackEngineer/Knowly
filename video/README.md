@@ -240,3 +240,26 @@ Studio 合成为 `RagEvidenceSample`。刘飞 2.0 原声、词级时标和按录
 python3 video/episodes/07-rag-basics/prepare-sample.py
 python3 video/episodes/07-rag-basics/render-sample.py dist/Knowly-第07课-第11至14镜重渲染.mp4
 ```
+
+## 第七课《RAG 工作原理》完整带声审片
+
+[播放完整审片 v1](../dist/Knowly-第07课-RAG工作原理-完整审片-v1.mp4) · [独立中文字幕](../lessons/07-rag-basics/中文字幕.srt) · [完整旁白](episodes/07-rag-basics/assets/lesson-liufei.m4a) · [逐镜时间线](episodes/07-rag-basics/assets/full-timing.json)
+
+全片 4 分 11.625 秒，1080 × 1920、24 fps，共 17 镜、154 条字幕。开场问好取自第六课已审的同一句录音。从第 02 镜定义检索增强生成，第 03 镜演示检索、选择材料和生成回答，第 04 镜用开卷考试作类比，第 05 镜开始笔记案例。
+
+| 全片时间 | 审阅位置 |
+| --- | --- |
+| 01:15.667–01:19.667 | 第 06 镜问完“你会拿哪一段”后留下 4 秒。新版用户的问题和三份原文同时可读。 |
+| 02:21.333–03:24.875 | 第 11–14 镜直接使用已通过的样片。四镜的视频流、随画面的字幕和 AAC 原声按同一时间偏移接入，独立 SRT 中的 44 条字幕同时平移。 |
+| 03:53.625–03:59.625 | 第 16 镜是一个假设练习。问句收音后，B 原文、假设回答、引用和两道问题同屏保留 6 秒，再转入下一课。 |
+
+Studio 合成为 `RagLesson`。从仓库根目录运行以下命令，使用归档的刘飞 2.0 录音、词级时标和已通过样片重建。准备脚本需要 FFmpeg 和 Python 的 PyAV。导出时只渲染样片前后的镜头，封装后逐包校验样片的画面、音频及其时间偏移。[录音清单](episodes/07-rag-basics/assets/full-voice/source/manifest.json) · [题目停顿与关键词起音](episodes/07-rag-basics/full-cue-calibration.json)
+
+新录的部分在 AAC 编码时关闭感知噪声替代（PNS）。连续解码整条旁白时，进入已审片段的解码器因此保留了与单独播放样片一致的噪声状态。导出脚本还会从完整 MP4 的开头解码，核对样片区间的 3,050,000 个音频采样。
+
+审片 v1 的 SHA-256 为 `7140f91a3afbdd59a2b35ac812dc034f0d224df06200d60b36fe9b0729d59e6b`。
+
+```sh
+python3 video/episodes/07-rag-basics/prepare-full.py
+python3 video/episodes/07-rag-basics/render-full.py dist/Knowly-第07课-RAG工作原理-完整重渲染.mp4
+```

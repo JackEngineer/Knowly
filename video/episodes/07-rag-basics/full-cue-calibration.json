@@ -1,0 +1,77 @@
+{
+  "01": {
+    "sha256": "2a6ea285785f76145e8acb02043040db6832f63aa092c6be146a35f48b581a37",
+    "onsets": {
+      "lesson": 4.089,
+      "title": 4.87,
+      "seven": 4.206,
+      "lessonEnd": 4.396,
+      "letterA": 5.11,
+      "letterG": 5.333
+    }
+  },
+  "02": {
+    "sha256": "e433f34c9e2a1f49fa2431d122da2c9d0dba3c17f21b7f56a04019149b94b9b7",
+    "onsets": {
+      "name": 1.772
+    }
+  },
+  "03": {
+    "sha256": "a48b0fae0b1de50031c8c5154b2e92c428910580f7a110308005df51423fdb7a"
+  },
+  "04": {
+    "sha256": "4d60c19b52a482dba27ad2ce54a54e32597c381cd3aff60b39a0fe67149dd23d"
+  },
+  "05": {
+    "sha256": "d4e09543dffc0fb54f96a07104ffa16aed317a9e2062f601ac0346d1148018d2"
+  },
+  "06": {
+    "sha256": "73680a96ba955a1c548b6237f750c5b87f96586d8b3e9855f0e5515085d26fa0",
+    "speechEnd": 18.507
+  },
+  "07": {
+    "sha256": "fca1722c837c5c7c35d9ae1a1410996209dd0f9597c544a3edbdf723c88ed2cd",
+    "onsets": {
+      "rankA": 14.171,
+      "rankB": 15.679,
+      "rankC": 17.221,
+      "topTwo": 17.94
+    }
+  },
+  "08": {
+    "sha256": "2000219cb9375a394aa9f04e4e769d0756b38598548ef613c4100e13478c5260",
+    "onsets": {
+      "onlyB": 12.049,
+      "questionB": 2.644
+    }
+  },
+  "09": {
+    "sha256": "9dc57b4c237adfa0a4d1964b5daf0b6afc577308108a914c956e9f1f449e103c"
+  },
+  "10": {
+    "sha256": "ccb56f2228eef53f944b04d4239438137e17fb935db9e42ab01040e50c2d8910",
+    "onsets": {
+      "answer": 1.955,
+      "citeB": 7.229,
+      "quote": 10.001,
+      "heading": 2.485
+    }
+  },
+  "15": {
+    "sha256": "475e1ad18cc2ab400aea3d1bf28d786fdb51815bcc1abbfd75382a9e01a3d79b"
+  },
+  "16": {
+    "sha256": "94b087c1b63015fba9867d793c2b7477cbd8427ba38679f8c01210e3bbf24ba4",
+    "onsets": {
+      "foundB": 2.854,
+      "sentB": 4.345,
+      "wrongAnswer": 5.808,
+      "citeB": 8.148
+    },
+    "speechEnd": 12.686
+  },
+  "17": {
+    "sha256": "b3bd5ca59ade707a47c1c4ad0109c52daf00ad2d88a2269c6433e3b2f44d86a8"
+  },
+  "method": "onsets 记录原始各镜 MP3 中关键词首音的频谱位置，speechEnd 记录练习问句最后音节的尾音。首镜先按本镜原声校正课号和题名，随后按已审问好录音的实际长度统一平移；时标按不早于起音的首帧取整。"
+}

@@ -1,0 +1,186 @@
+[
+  {
+    "text": "大家好，我是吗喽小李。",
+    "words": [
+      {
+        "word": "大",
+        "startTime": 0,
+        "endTime": 0.075,
+        "confidence": 0.8022796
+      },
+      {
+        "word": "家",
+        "startTime": 0.075,
+        "endTime": 0.185,
+        "confidence": 0.9643821
+      },
+      {
+        "word": "好，",
+        "startTime": 0.185,
+        "endTime": 0.445,
+        "confidence": 0.9623141
+      },
+      {
+        "word": "我",
+        "startTime": 0.535,
+        "endTime": 0.685,
+        "confidence": 0.9694374
+      },
+      {
+        "word": "是",
+        "startTime": 0.685,
+        "endTime": 1.015,
+        "confidence": 0.9477191
+      },
+      {
+        "word": "吗",
+        "startTime": 1.045,
+        "endTime": 1.185,
+        "confidence": 0.68174326
+      },
+      {
+        "word": "喽",
+        "startTime": 1.185,
+        "endTime": 1.305,
+        "confidence": 0.642951
+      },
+      {
+        "word": "小",
+        "startTime": 1.305,
+        "endTime": 1.485,
+        "confidence": 0.90793395
+      },
+      {
+        "word": "李。",
+        "startTime": 1.485,
+        "endTime": 1.815,
+        "confidence": 0.8277328
+      }
+    ]
+  },
+  {
+    "text": "今天是《知识库实战学习》第七课《R A G 工作原理》。",
+    "words": [
+      {
+        "word": "今",
+        "startTime": 2.0800416,
+        "endTime": 2.1550417,
+        "confidence": 0.82305163
+      },
+      {
+        "word": "天",
+        "startTime": 2.1550417,
+        "endTime": 2.2850416,
+        "confidence": 0.8143584
+      },
+      {
+        "word": "是《",
+        "startTime": 2.2850416,
+        "endTime": 2.3150415,
+        "confidence": 0.17524162
+      },
+      {
+        "word": "知",
+        "startTime": 2.5650415,
+        "endTime": 2.6950417,
+        "confidence": 0.8735501
+      },
+      {
+        "word": "识",
+        "startTime": 2.6950417,
+        "endTime": 2.8250418,
+        "confidence": 0.8909645
+      },
+      {
+        "word": "库",
+        "startTime": 2.8250418,
+        "endTime": 3.0250416,
+        "confidence": 0.86933064
+      },
+      {
+        "word": "实",
+        "startTime": 3.0250416,
+        "endTime": 3.2750416,
+        "confidence": 0.9043699
+      },
+      {
+        "word": "战",
+        "startTime": 3.2750416,
+        "endTime": 3.4350417,
+        "confidence": 0.90035534
+      },
+      {
+        "word": "学",
+        "startTime": 3.4350417,
+        "endTime": 3.6350417,
+        "confidence": 0.8433721
+      },
+      {
+        "word": "习》",
+        "startTime": 3.8450418,
+        "endTime": 3.8750415,
+        "confidence": 0.25278
+      },
+      {
+        "word": "第",
+        "startTime": 4.0150414,
+        "endTime": 4.1350417,
+        "confidence": 0.94852334
+      },
+      {
+        "word": "七",
+        "startTime": 4.1350417,
+        "endTime": 4.335042,
+        "confidence": 0.8513655
+      },
+      {
+        "word": "课《",
+        "startTime": 4.8650417,
+        "endTime": 5.0150414,
+        "confidence": 0.84210134
+      },
+      {
+        "word": "R",
+        "startTime": 5.085042,
+        "endTime": 5.1450415,
+        "confidence": 0.27386484
+      },
+      {
+        "word": "A",
+        "startTime": 5.1450415,
+        "endTime": 5.245042,
+        "confidence": 0.7815982
+      },
+      {
+        "word": "G",
+        "startTime": 5.245042,
+        "endTime": 5.495042,
+        "confidence": 0.89998853
+      },
+      {
+        "word": "工",
+        "startTime": 5.535042,
+        "endTime": 5.7250414,
+        "confidence": 0.96774805
+      },
+      {
+        "word": "作",
+        "startTime": 5.7250414,
+        "endTime": 5.9050417,
+        "confidence": 0.9753534
+      },
+      {
+        "word": "原",
+        "startTime": 5.9050417,
+        "endTime": 6.165042,
+        "confidence": 0.78415823
+      },
+      {
+        "word": "理》。",
+        "startTime": 6.165042,
+        "endTime": 6.1950417,
+        "confidence": 0.27981725
+      }
+    ]
+  }
+]

@@ -1,0 +1,375 @@
+[
+  {
+    "text": "留一道题。",
+    "words": [
+      {
+        "word": "留",
+        "startTime": 0.045,
+        "endTime": 0.265,
+        "confidence": 0.9131114
+      },
+      {
+        "word": "一",
+        "startTime": 0.265,
+        "endTime": 0.305,
+        "confidence": 0.9120063
+      },
+      {
+        "word": "道",
+        "startTime": 0.305,
+        "endTime": 0.455,
+        "confidence": 0.9754337
+      },
+      {
+        "word": "题。",
+        "startTime": 0.455,
+        "endTime": 0.765,
+        "confidence": 0.9548499
+      }
+    ]
+  },
+  {
+    "text": "假设这次搜到了 B，发给模型的也是 B，",
+    "words": [
+      {
+        "word": "假",
+        "startTime": 1.4600416,
+        "endTime": 1.5450417,
+        "confidence": 0.67341286
+      },
+      {
+        "word": "设",
+        "startTime": 1.5450417,
+        "endTime": 1.8350416,
+        "confidence": 0.8537715
+      },
+      {
+        "word": "这",
+        "startTime": 1.9250417,
+        "endTime": 2.0850415,
+        "confidence": 0.96892416
+      },
+      {
+        "word": "次",
+        "startTime": 2.0850415,
+        "endTime": 2.2550416,
+        "confidence": 0.94345874
+      },
+      {
+        "word": "搜",
+        "startTime": 2.2550416,
+        "endTime": 2.4550416,
+        "confidence": 0.8466685
+      },
+      {
+        "word": "到",
+        "startTime": 2.4550416,
+        "endTime": 2.5750418,
+        "confidence": 0.9665273
+      },
+      {
+        "word": "了",
+        "startTime": 2.5750418,
+        "endTime": 2.7150416,
+        "confidence": 0.87283486
+      },
+      {
+        "word": "B，",
+        "startTime": 2.7750416,
+        "endTime": 2.9850416,
+        "confidence": 0.8965813
+      },
+      {
+        "word": "发",
+        "startTime": 3.2450416,
+        "endTime": 3.4450417,
+        "confidence": 0.9690141
+      },
+      {
+        "word": "给",
+        "startTime": 3.4450417,
+        "endTime": 3.5550418,
+        "confidence": 0.96415603
+      },
+      {
+        "word": "模",
+        "startTime": 3.5550418,
+        "endTime": 3.7150416,
+        "confidence": 0.966785
+      },
+      {
+        "word": "型",
+        "startTime": 3.7150416,
+        "endTime": 3.8850417,
+        "confidence": 0.95709884
+      },
+      {
+        "word": "的",
+        "startTime": 3.8850417,
+        "endTime": 3.9850416,
+        "confidence": 0.88766897
+      },
+      {
+        "word": "也",
+        "startTime": 3.9850416,
+        "endTime": 4.075042,
+        "confidence": 0.9456289
+      },
+      {
+        "word": "是",
+        "startTime": 4.075042,
+        "endTime": 4.2550416,
+        "confidence": 0.88854975
+      },
+      {
+        "word": "B，",
+        "startTime": 4.2550416,
+        "endTime": 4.4350414,
+        "confidence": 0.8683754
+      }
+    ]
+  },
+  {
+    "text": "模型却回答“没网也能打开正文”，还标了 B。",
+    "words": [
+      {
+        "word": "模",
+        "startTime": 4.820083,
+        "endTime": 4.895083,
+        "confidence": 0.5002902
+      },
+      {
+        "word": "型",
+        "startTime": 4.895083,
+        "endTime": 5.135083,
+        "confidence": 0.8541042
+      },
+      {
+        "word": "却",
+        "startTime": 5.135083,
+        "endTime": 5.2850833,
+        "confidence": 0.8758648
+      },
+      {
+        "word": "回",
+        "startTime": 5.2850833,
+        "endTime": 5.505083,
+        "confidence": 0.93390083
+      },
+      {
+        "word": "答“",
+        "startTime": 5.505083,
+        "endTime": 5.665083,
+        "confidence": 0.5846258
+      },
+      {
+        "word": "没",
+        "startTime": 5.735083,
+        "endTime": 6.025083,
+        "confidence": 0.94354624
+      },
+      {
+        "word": "网",
+        "startTime": 6.025083,
+        "endTime": 6.235083,
+        "confidence": 0.91033953
+      },
+      {
+        "word": "也",
+        "startTime": 6.235083,
+        "endTime": 6.345083,
+        "confidence": 0.9529619
+      },
+      {
+        "word": "能",
+        "startTime": 6.345083,
+        "endTime": 6.495083,
+        "confidence": 0.97235364
+      },
+      {
+        "word": "打",
+        "startTime": 6.495083,
+        "endTime": 6.6450834,
+        "confidence": 0.9728379
+      },
+      {
+        "word": "开",
+        "startTime": 6.6450834,
+        "endTime": 6.835083,
+        "confidence": 0.97974104
+      },
+      {
+        "word": "正",
+        "startTime": 6.835083,
+        "endTime": 7.0750833,
+        "confidence": 0.8975086
+      },
+      {
+        "word": "文”，",
+        "startTime": 7.0750833,
+        "endTime": 7.1050835,
+        "confidence": 0.2198248
+      },
+      {
+        "word": "还",
+        "startTime": 7.1050835,
+        "endTime": 7.2650833,
+        "confidence": 0.41795567
+      },
+      {
+        "word": "标",
+        "startTime": 7.7250834,
+        "endTime": 7.8950834,
+        "confidence": 0.79822505
+      },
+      {
+        "word": "了",
+        "startTime": 7.8950834,
+        "endTime": 8.035083,
+        "confidence": 0.89355993
+      },
+      {
+        "word": "B。",
+        "startTime": 8.075083,
+        "endTime": 8.265083,
+        "confidence": 0.8729523
+      }
+    ]
+  },
+  {
+    "text": "你会去查哪一步？",
+    "words": [
+      {
+        "word": "你",
+        "startTime": 8.600124,
+        "endTime": 8.755124,
+        "confidence": 0.9572974
+      },
+      {
+        "word": "会",
+        "startTime": 8.755124,
+        "endTime": 8.895124,
+        "confidence": 0.97898024
+      },
+      {
+        "word": "去",
+        "startTime": 8.895124,
+        "endTime": 9.005124,
+        "confidence": 0.96931803
+      },
+      {
+        "word": "查",
+        "startTime": 9.005124,
+        "endTime": 9.215124,
+        "confidence": 0.9739291
+      },
+      {
+        "word": "哪",
+        "startTime": 9.215124,
+        "endTime": 9.375124,
+        "confidence": 0.9011751
+      },
+      {
+        "word": "一",
+        "startTime": 9.375124,
+        "endTime": 9.505124,
+        "confidence": 0.81062
+      },
+      {
+        "word": "步？",
+        "startTime": 9.505124,
+        "endTime": 9.715124,
+        "confidence": 0.9709841
+      }
+    ]
+  },
+  {
+    "text": "原文里哪几个字能看出它答反了？",
+    "words": [
+      {
+        "word": "原",
+        "startTime": 10.115166,
+        "endTime": 10.155166,
+        "confidence": 0.50979954
+      },
+      {
+        "word": "文",
+        "startTime": 10.155166,
+        "endTime": 10.345166,
+        "confidence": 0.82242864
+      },
+      {
+        "word": "里",
+        "startTime": 10.345166,
+        "endTime": 10.475166,
+        "confidence": 0.93402743
+      },
+      {
+        "word": "哪",
+        "startTime": 10.475166,
+        "endTime": 10.695166,
+        "confidence": 0.83151287
+      },
+      {
+        "word": "几",
+        "startTime": 10.695166,
+        "endTime": 10.875166,
+        "confidence": 0.7594482
+      },
+      {
+        "word": "个",
+        "startTime": 10.875166,
+        "endTime": 10.975166,
+        "confidence": 0.96538544
+      },
+      {
+        "word": "字",
+        "startTime": 10.975166,
+        "endTime": 11.165166,
+        "confidence": 0.92864215
+      },
+      {
+        "word": "能",
+        "startTime": 11.195166,
+        "endTime": 11.3551655,
+        "confidence": 0.94202405
+      },
+      {
+        "word": "看",
+        "startTime": 11.3551655,
+        "endTime": 11.585166,
+        "confidence": 0.9628291
+      },
+      {
+        "word": "出",
+        "startTime": 11.585166,
+        "endTime": 11.735166,
+        "confidence": 0.9659388
+      },
+      {
+        "word": "它",
+        "startTime": 11.735166,
+        "endTime": 11.865166,
+        "confidence": 0.9644364
+      },
+      {
+        "word": "答",
+        "startTime": 11.865166,
+        "endTime": 12.085166,
+        "confidence": 0.9158715
+      },
+      {
+        "word": "反",
+        "startTime": 12.085166,
+        "endTime": 12.175166,
+        "confidence": 0.50294393
+      },
+      {
+        "word": "了？",
+        "startTime": 12.175166,
+        "endTime": 12.235166,
+        "confidence": 0.2777318
+      }
+    ]
+  }
+]

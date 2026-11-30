@@ -1,0 +1,228 @@
+[
+  {
+    "text": "R A G 的中文名是检索增强生成。",
+    "words": [
+      {
+        "word": "R",
+        "startTime": 0.175,
+        "endTime": 0.415,
+        "confidence": 0.8860209
+      },
+      {
+        "word": "A",
+        "startTime": 0.415,
+        "endTime": 0.535,
+        "confidence": 0.90085644
+      },
+      {
+        "word": "G",
+        "startTime": 0.535,
+        "endTime": 0.705,
+        "confidence": 0.9022084
+      },
+      {
+        "word": "的",
+        "startTime": 0.705,
+        "endTime": 0.825,
+        "confidence": 0.9434747
+      },
+      {
+        "word": "中",
+        "startTime": 0.825,
+        "endTime": 1.025,
+        "confidence": 0.969243
+      },
+      {
+        "word": "文",
+        "startTime": 1.025,
+        "endTime": 1.125,
+        "confidence": 0.8713958
+      },
+      {
+        "word": "名",
+        "startTime": 1.125,
+        "endTime": 1.315,
+        "confidence": 0.8445381
+      },
+      {
+        "word": "是",
+        "startTime": 1.315,
+        "endTime": 1.595,
+        "confidence": 0.92536646
+      },
+      {
+        "word": "检",
+        "startTime": 1.685,
+        "endTime": 1.975,
+        "confidence": 0.89574724
+      },
+      {
+        "word": "索",
+        "startTime": 1.975,
+        "endTime": 2.285,
+        "confidence": 0.9130738
+      },
+      {
+        "word": "增",
+        "startTime": 2.285,
+        "endTime": 2.515,
+        "confidence": 0.85401297
+      },
+      {
+        "word": "强",
+        "startTime": 2.515,
+        "endTime": 2.745,
+        "confidence": 0.9761115
+      },
+      {
+        "word": "生",
+        "startTime": 2.745,
+        "endTime": 2.975,
+        "confidence": 0.959681
+      },
+      {
+        "word": "成。",
+        "startTime": 2.975,
+        "endTime": 3.305,
+        "confidence": 0.9592769
+      }
+    ]
+  },
+  {
+    "text": "它是一种让大模型参考外部资料来回答问题的方法。",
+    "words": [
+      {
+        "word": "它",
+        "startTime": 3.7750416,
+        "endTime": 3.8950415,
+        "confidence": 0.8798271
+      },
+      {
+        "word": "是",
+        "startTime": 3.8950415,
+        "endTime": 4.0250416,
+        "confidence": 0.929196
+      },
+      {
+        "word": "一",
+        "startTime": 4.0250416,
+        "endTime": 4.1050415,
+        "confidence": 0.9215912
+      },
+      {
+        "word": "种",
+        "startTime": 4.1050415,
+        "endTime": 4.3050413,
+        "confidence": 0.9360379
+      },
+      {
+        "word": "让",
+        "startTime": 4.3350415,
+        "endTime": 4.5250416,
+        "confidence": 0.9521774
+      },
+      {
+        "word": "大",
+        "startTime": 4.5250416,
+        "endTime": 4.6750417,
+        "confidence": 0.95590603
+      },
+      {
+        "word": "模",
+        "startTime": 4.6750417,
+        "endTime": 4.8150415,
+        "confidence": 0.980183
+      },
+      {
+        "word": "型",
+        "startTime": 4.8150415,
+        "endTime": 5.035042,
+        "confidence": 0.8995738
+      },
+      {
+        "word": "参",
+        "startTime": 5.075042,
+        "endTime": 5.245042,
+        "confidence": 0.7490097
+      },
+      {
+        "word": "考",
+        "startTime": 5.245042,
+        "endTime": 5.5050416,
+        "confidence": 0.851087
+      },
+      {
+        "word": "外",
+        "startTime": 5.5050416,
+        "endTime": 5.6750417,
+        "confidence": 0.9430216
+      },
+      {
+        "word": "部",
+        "startTime": 5.6750417,
+        "endTime": 5.8350415,
+        "confidence": 0.89298064
+      },
+      {
+        "word": "资",
+        "startTime": 5.8350415,
+        "endTime": 6.0150414,
+        "confidence": 0.77961504
+      },
+      {
+        "word": "料",
+        "startTime": 6.0150414,
+        "endTime": 6.2150416,
+        "confidence": 0.95637596
+      },
+      {
+        "word": "来",
+        "startTime": 6.2650414,
+        "endTime": 6.385041,
+        "confidence": 0.96218276
+      },
+      {
+        "word": "回",
+        "startTime": 6.385041,
+        "endTime": 6.5450416,
+        "confidence": 0.95694596
+      },
+      {
+        "word": "答",
+        "startTime": 6.5450416,
+        "endTime": 6.675041,
+        "confidence": 0.9414806
+      },
+      {
+        "word": "问",
+        "startTime": 6.675041,
+        "endTime": 6.7750416,
+        "confidence": 0.96491283
+      },
+      {
+        "word": "题",
+        "startTime": 6.7750416,
+        "endTime": 6.8950415,
+        "confidence": 0.97150314
+      },
+      {
+        "word": "的",
+        "startTime": 6.8950415,
+        "endTime": 6.955042,
+        "confidence": 0.3582261
+      },
+      {
+        "word": "方",
+        "startTime": 6.955042,
+        "endTime": 7.0150414,
+        "confidence": 0.22191718
+      },
+      {
+        "word": "法。",
+        "startTime": 7.0150414,
+        "endTime": 7.075042,
+        "confidence": 0.43962294
+      }
+    ]
+  }
+]

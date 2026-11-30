@@ -1,0 +1,346 @@
+[
+  {
+    "text": "到这里，我们把第一周的检索实验接到了问答上。",
+    "words": [
+      {
+        "word": "到",
+        "startTime": 0,
+        "endTime": 0.125,
+        "confidence": 0.8779811
+      },
+      {
+        "word": "这",
+        "startTime": 0.125,
+        "endTime": 0.265,
+        "confidence": 0.9582717
+      },
+      {
+        "word": "里，",
+        "startTime": 0.265,
+        "endTime": 0.485,
+        "confidence": 0.9697238
+      },
+      {
+        "word": "我",
+        "startTime": 0.615,
+        "endTime": 0.765,
+        "confidence": 0.83983946
+      },
+      {
+        "word": "们",
+        "startTime": 0.765,
+        "endTime": 0.955,
+        "confidence": 0.9812997
+      },
+      {
+        "word": "把",
+        "startTime": 0.955,
+        "endTime": 1.265,
+        "confidence": 0.8058319
+      },
+      {
+        "word": "第",
+        "startTime": 1.265,
+        "endTime": 1.405,
+        "confidence": 0.8776169
+      },
+      {
+        "word": "一",
+        "startTime": 1.405,
+        "endTime": 1.535,
+        "confidence": 0.95910025
+      },
+      {
+        "word": "周",
+        "startTime": 1.535,
+        "endTime": 1.715,
+        "confidence": 0.93957794
+      },
+      {
+        "word": "的",
+        "startTime": 1.715,
+        "endTime": 1.855,
+        "confidence": 0.9732884
+      },
+      {
+        "word": "检",
+        "startTime": 1.855,
+        "endTime": 2.025,
+        "confidence": 0.91163844
+      },
+      {
+        "word": "索",
+        "startTime": 2.025,
+        "endTime": 2.175,
+        "confidence": 0.73620063
+      },
+      {
+        "word": "实",
+        "startTime": 2.175,
+        "endTime": 2.345,
+        "confidence": 0.91302854
+      },
+      {
+        "word": "验",
+        "startTime": 2.345,
+        "endTime": 2.505,
+        "confidence": 0.87910056
+      },
+      {
+        "word": "接",
+        "startTime": 2.505,
+        "endTime": 2.655,
+        "confidence": 0.94324255
+      },
+      {
+        "word": "到",
+        "startTime": 2.655,
+        "endTime": 2.765,
+        "confidence": 0.9767868
+      },
+      {
+        "word": "了",
+        "startTime": 2.765,
+        "endTime": 2.875,
+        "confidence": 0.94548607
+      },
+      {
+        "word": "问",
+        "startTime": 2.875,
+        "endTime": 3.005,
+        "confidence": 0.9734435
+      },
+      {
+        "word": "答",
+        "startTime": 3.005,
+        "endTime": 3.165,
+        "confidence": 0.918218
+      },
+      {
+        "word": "上。",
+        "startTime": 3.165,
+        "endTime": 3.375,
+        "confidence": 0.97488546
+      }
+    ]
+  },
+  {
+    "text": "下一课，我们从资料的源头开始，",
+    "words": [
+      {
+        "word": "下",
+        "startTime": 3.7400417,
+        "endTime": 3.8950417,
+        "confidence": 0.87495655
+      },
+      {
+        "word": "一",
+        "startTime": 3.8950417,
+        "endTime": 3.9450417,
+        "confidence": 0.61101866
+      },
+      {
+        "word": "课，",
+        "startTime": 3.9450417,
+        "endTime": 4.1750417,
+        "confidence": 0.94924235
+      },
+      {
+        "word": "我",
+        "startTime": 4.495042,
+        "endTime": 4.6050415,
+        "confidence": 0.95221895
+      },
+      {
+        "word": "们",
+        "startTime": 4.6050415,
+        "endTime": 4.705042,
+        "confidence": 0.9633533
+      },
+      {
+        "word": "从",
+        "startTime": 4.705042,
+        "endTime": 4.8650417,
+        "confidence": 0.88585156
+      },
+      {
+        "word": "资",
+        "startTime": 4.8650417,
+        "endTime": 5.015042,
+        "confidence": 0.8442608
+      },
+      {
+        "word": "料",
+        "startTime": 5.015042,
+        "endTime": 5.1550417,
+        "confidence": 0.9489755
+      },
+      {
+        "word": "的",
+        "startTime": 5.1550417,
+        "endTime": 5.285042,
+        "confidence": 0.96203566
+      },
+      {
+        "word": "源",
+        "startTime": 5.285042,
+        "endTime": 5.475042,
+        "confidence": 0.9438262
+      },
+      {
+        "word": "头",
+        "startTime": 5.475042,
+        "endTime": 5.6550417,
+        "confidence": 0.9757121
+      },
+      {
+        "word": "开",
+        "startTime": 5.6550417,
+        "endTime": 5.835042,
+        "confidence": 0.940524
+      },
+      {
+        "word": "始，",
+        "startTime": 5.835042,
+        "endTime": 6.0950418,
+        "confidence": 0.96271384
+      }
+    ]
+  },
+  {
+    "text": "看看文档、网页和扫描件里的内容，",
+    "words": [
+      {
+        "word": "看",
+        "startTime": 6.260083,
+        "endTime": 6.385083,
+        "confidence": 0.8779355
+      },
+      {
+        "word": "看",
+        "startTime": 6.385083,
+        "endTime": 6.595083,
+        "confidence": 0.81839216
+      },
+      {
+        "word": "文",
+        "startTime": 6.595083,
+        "endTime": 6.8050833,
+        "confidence": 0.8615107
+      },
+      {
+        "word": "档、",
+        "startTime": 6.915083,
+        "endTime": 6.945083,
+        "confidence": 0.21533449
+      },
+      {
+        "word": "网",
+        "startTime": 7.2650833,
+        "endTime": 7.465083,
+        "confidence": 0.93918025
+      },
+      {
+        "word": "页",
+        "startTime": 7.465083,
+        "endTime": 7.735083,
+        "confidence": 0.9413172
+      },
+      {
+        "word": "和",
+        "startTime": 7.7850833,
+        "endTime": 7.9950833,
+        "confidence": 0.92345935
+      },
+      {
+        "word": "扫",
+        "startTime": 7.9950833,
+        "endTime": 8.215083,
+        "confidence": 0.8540122
+      },
+      {
+        "word": "描",
+        "startTime": 8.215083,
+        "endTime": 8.415083,
+        "confidence": 0.915849
+      },
+      {
+        "word": "件",
+        "startTime": 8.415083,
+        "endTime": 8.635083,
+        "confidence": 0.9382475
+      },
+      {
+        "word": "里",
+        "startTime": 8.635083,
+        "endTime": 8.755083,
+        "confidence": 0.95587045
+      },
+      {
+        "word": "的",
+        "startTime": 8.755083,
+        "endTime": 8.855083,
+        "confidence": 0.9714621
+      },
+      {
+        "word": "内",
+        "startTime": 8.855083,
+        "endTime": 8.975083,
+        "confidence": 0.94152546
+      },
+      {
+        "word": "容，",
+        "startTime": 8.975083,
+        "endTime": 9.205083,
+        "confidence": 0.98090273
+      }
+    ]
+  },
+  {
+    "text": "怎样进入知识库。",
+    "words": [
+      {
+        "word": "怎",
+        "startTime": 9.480125,
+        "endTime": 9.735126,
+        "confidence": 0.7526408
+      },
+      {
+        "word": "样",
+        "startTime": 9.735126,
+        "endTime": 9.965125,
+        "confidence": 0.93154746
+      },
+      {
+        "word": "进",
+        "startTime": 9.995126,
+        "endTime": 10.175125,
+        "confidence": 0.95686346
+      },
+      {
+        "word": "入",
+        "startTime": 10.175125,
+        "endTime": 10.425125,
+        "confidence": 0.9652378
+      },
+      {
+        "word": "知",
+        "startTime": 10.5251255,
+        "endTime": 10.685125,
+        "confidence": 0.8916803
+      },
+      {
+        "word": "识",
+        "startTime": 10.685125,
+        "endTime": 10.835125,
+        "confidence": 0.7643723
+      },
+      {
+        "word": "库。",
+        "startTime": 10.835125,
+        "endTime": 11.095125,
+        "confidence": 0.9030438
+      }
+    ]
+  }
+]
