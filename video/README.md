@@ -241,9 +241,9 @@ python3 video/episodes/07-rag-basics/prepare-sample.py
 python3 video/episodes/07-rag-basics/render-sample.py dist/Knowly-第07课-第11至14镜重渲染.mp4
 ```
 
-## 第七课《RAG 工作原理》完整带声审片
+## 第七课《RAG 工作原理》定稿
 
-[播放完整审片 v1](../dist/Knowly-第07课-RAG工作原理-完整审片-v1.mp4) · [独立中文字幕](../lessons/07-rag-basics/中文字幕.srt) · [完整旁白](episodes/07-rag-basics/assets/lesson-liufei.m4a) · [逐镜时间线](episodes/07-rag-basics/assets/full-timing.json)
+主公确认的完整审片 v1 即第七课定稿，沿用提交 `8e948d1` 中的原文件。[播放定稿 MP4](../dist/Knowly-第07课-RAG工作原理-完整审片-v1.mp4) · [独立中文字幕](../lessons/07-rag-basics/中文字幕.srt) · [完整旁白](episodes/07-rag-basics/assets/lesson-liufei.m4a) · [逐镜时间线](episodes/07-rag-basics/assets/full-timing.json) · [制作复盘](../docs/production.md#第七课定稿复盘)
 
 全片 4 分 11.625 秒，1080 × 1920、24 fps，共 17 镜、154 条字幕。开场问好取自第六课已审的同一句录音。从第 02 镜定义检索增强生成，第 03 镜演示检索、选择材料和生成回答，第 04 镜用开卷考试作类比，第 05 镜开始笔记案例。
 
@@ -257,9 +257,17 @@ Studio 合成为 `RagLesson`。从仓库根目录运行以下命令，使用归�
 
 新录的部分在 AAC 编码时关闭感知噪声替代（PNS）。连续解码整条旁白时，进入已审片段的解码器因此保留了与单独播放样片一致的噪声状态。导出脚本还会从完整 MP4 的开头解码，核对样片区间的 3,050,000 个音频采样。
 
-审片 v1 的 SHA-256 为 `7140f91a3afbdd59a2b35ac812dc034f0d224df06200d60b36fe9b0729d59e6b`。
+定稿 MP4 的 SHA-256 为 `7140f91a3afbdd59a2b35ac812dc034f0d224df06200d60b36fe9b0729d59e6b`。
 
 ```sh
 python3 video/episodes/07-rag-basics/prepare-full.py
 python3 video/episodes/07-rag-basics/render-full.py dist/Knowly-第07课-RAG工作原理-完整重渲染.mp4
 ```
+
+### 第七课定稿隔离复验
+
+在提交 `8e948d1` 的隔离副本中，移开 17 张逐镜审图、3 张总览和 1 张首镜网格对照图，保留开场插画与已审样片。从归档录音重建样片与全片的音轨、字幕及时标，6 个文件均与原件逐字节一致。在同一路径分别移开和恢复这 21 张图，禁用 Remotion 打包缓存，两次生成的 296 个文件逐一相同。分镜表仍链接这些图，作为审阅记录保留。
+
+从全片导出入口重建的 6,039 帧与定稿逐帧显示时刻一致，17 章、154 条字幕、11,796 个 AAC 包及整轨解码后的音频采样一致。第 11–14 镜的 1,525 帧画面、3,050,000 个音频采样及 44 条平移后的字幕也与独立样片一致。
+
+重导画面与定稿有轻微像素差异，全片 SSIM 为 0.999550，最低值 0.995823 出现在第 120 帧（帧号从 0 起算）。在同一路径保留所有审阅图，重复导出这一帧的无损图像，开场插画区域也有微差。第 08 镜 B 卡片刚移动的第 2706 帧，移图和恢复后的无损画面逐像素一致。
