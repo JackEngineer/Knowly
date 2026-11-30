@@ -4,7 +4,7 @@
 
 ## 开始制作
 
-本机需要 Node.js、Python 3 和 FFmpeg。在仓库根目录执行下面的命令。首次使用或锁文件更新后安装一次依赖，以后预览各课只需第二条命令。
+本机需要 Node.js、Python 3 和 FFmpeg。清理后，共享 Studio 入口依赖已移出的历史素材；预览前请先按[清理后的重导](#清理后的重导)建立隔离副本，再在副本根目录执行下面的命令。首次使用或锁文件更新后安装一次依赖，以后预览各课只需第二条命令。
 
 ```sh
 npm --prefix video ci
@@ -16,6 +16,19 @@ npm --prefix video run studio
 ```sh
 npm --prefix video run render:composition -- RankingChange ../dist/第一课-排名样片.mp4
 ```
+
+## 清理后的重导
+
+每课在 `dist/` 只保留通过的最终成片，独立样片和第三课 v4 画面母版已从当前工作区移除。第三至第七课的共享 Studio 入口及部分正式导出脚本仍引用这些文件，直接在当前工作区预览或重导会缺文件。需要重导时，从清理前的提交 `fee5256` 建隔离副本；该提交包含所需样片、第三课 v4 母版和当时的工程文件。先在当前仓库根目录运行：
+
+```sh
+workdir=$(mktemp -d "${TMPDIR:-/tmp}/knowly-render.XXXXXXXX")
+git archive fee5256 | tar -x -C "$workdir"
+ln -s "$PWD/video/node_modules" "$workdir/video/node_modules"
+cd "$workdir"
+```
+
+以上复用当前工作区已安装的 `video/node_modules`；如果尚未安装，跳过软链接并在隔离副本运行 `npm --prefix video ci`。第六、七课还需要 FFmpeg 和 Python 的 PyAV。然后在隔离副本执行下文相应命令，并将重导结果写到独立路径；第三课的重导脚本会覆盖隔离副本内的定稿，不能在原工作区直接运行。完成后可删除隔离副本。此方法恢复的是 `fee5256` 时的工程，不包含其后的源码变动。
 
 ## 添加下一课
 
@@ -72,9 +85,9 @@ PY
 
 ### 后期修改与重导
 
-- **重导成片。** 从仓库根目录运行 `node video/episodes/03-cosine-similarity/render-liufei.mjs`。脚本读取[底层空间 v4 画面母版](../dist/Knowly-第03课-余弦相似度-底层空间审片-v4.mp4)、刘飞音轨及[配音帧映射](episodes/03-cosine-similarity/assets/lesson-liufei-timing.json)，输出带 15 个章节的 MP4 到原定稿路径。试导请使用隔离副本。
+- **重导成片。** 从仓库根目录运行 `node video/episodes/03-cosine-similarity/render-liufei.mjs`。脚本读取底层空间 v4 画面母版、刘飞音轨及[配音帧映射](episodes/03-cosine-similarity/assets/lesson-liufei-timing.json)，输出带 15 个章节的 MP4 到原定稿路径。试导请使用隔离副本。
 - **修改画面。** 在 Studio 打开 `CosineBaseLesson`。纸色课件下方是一张缓慢收拢的黑色网格。开场抽屉可回到 [Blender 场景](episodes/03-cosine-similarity/edition2/archive/index-drawer.blend) 修改，单位圆与分式可用 [Manim 源码](episodes/03-cosine-similarity/edition2/geometry_lab.py) 重绘，实验排名与原文高亮在[排名动画](episodes/03-cosine-similarity/edition2/RankLab.jsx)中调整。
-- **核对计算节奏。** [第 07–09 镜带声样片](../dist/Knowly-第03课-余弦相似度-第07至09镜带声样片.mp4)是已确认的停顿基准。对应 Studio 合成为 `CosineCalculationSample`。[样片逐帧时间线](episodes/03-cosine-similarity/assets/sample-cues.json) · [样片字幕](episodes/03-cosine-similarity/assets/sample.srt) · [分镜表](../lessons/03-cosine-similarity/分镜/分镜表.md)
+- **核对计算节奏。** 第 07–09 镜带声样片曾作为已确认的停顿基准；现可在定稿中核对，独立样片可从 `fee5256` 的隔离副本恢复。对应 Studio 合成为 `CosineCalculationSample`。[样片逐帧时间线](episodes/03-cosine-similarity/assets/sample-cues.json) · [样片字幕](episodes/03-cosine-similarity/assets/sample.srt) · [分镜表](../lessons/03-cosine-similarity/分镜/分镜表.md)
 - **重配旁白。** 本课用火山方舟 `ve arkcli +gen` 分 17 段合成，模型为 `doubao-seed-tts-2.0`，音色为 `zh_male_liufei_uranus_bigtts`。如有改词，以新音轨重新校对 114 条字幕及画面落点。
 
 ### 定稿消融记录
@@ -83,7 +96,7 @@ PY
 
 - 在四份隔离副本中分别保留全部文件、仅移除旧全片、仅移除节选、同时移除两组。从正式入口导出的音视频流、逐包时间戳和 15 个章节均与定稿一致。联合移除后再按定稿时的方式无损封装，MP4 的 SHA-256 与定稿完全相同（`d3ddfac16409bcbc526133f4311e0850a025843cdd5c6ec88d86796327131a04`）。
 - 重新生成的 8 张封面、3 张预览图和发布包的全部 28 个文件均与交付版逐字节一致。114 条字幕与口播一致，15 张分镜图和 3 张总览也可从源文件重建。
-- 在隔离副本中分别抽掉 v4 母版、刘飞配音或帧映射，三次均导致定稿导出失败。保留这三项，并实测母版、定稿和第 07–09 镜样片三个 Studio 入口均可渲染「零点六」关键帧。
+- 在隔离副本中分别抽掉 v4 母版、刘飞配音或帧映射，三次均导致定稿导出失败。当时保留这三项，并实测母版、定稿和第 07–09 镜样片三个 Studio 入口均可渲染「零点六」关键帧。
 
 ## 第四课《Embedding 模型》
 
@@ -91,7 +104,7 @@ PY
 
 [七平台发布包](../dist/知识库实战学习-第04课-七平台发布包.zip)包含定稿、8 张封面、15 份文案、发布清单和 3 张审阅参考图。可从仓库根目录用 `python3 lessons/04-embedding-models/封面设计/render.py` 重绘封面，用 `python3 lessons/04-embedding-models/package-release.py` 重建并逐项核对压缩包。[各平台发布清单](../lessons/04-embedding-models/发布素材/发布清单.md)
 
-全片直接读取下方的第 07–08 镜 v2。01:38.167 至 01:42.167 在题目右侧叠加无声倒计时，4、3、2、1 各占 24 帧。第 15 镜问完后留 3 秒思考。其余镜头从[逐镜录音和词级时标](episodes/04-embedding-models/assets/full-voice/)读取声音、字幕及动画提示。用下列命令另导一份审片，导出脚本也会按同一时间线生成独立字幕。
+全片制作时直接读取第 07–08 镜 v2。重导须先按[清理后的重导](#清理后的重导)恢复依赖。01:38.167 至 01:42.167 在题目右侧叠加无声倒计时，4、3、2、1 各占 24 帧。第 15 镜问完后留 3 秒思考。其余镜头从[逐镜录音和词级时标](episodes/04-embedding-models/assets/full-voice/)读取声音、字幕及动画提示。用下列命令另导一份审片，导出脚本也会按同一时间线生成独立字幕。
 
 ```sh
 node video/episodes/04-embedding-models/render-full.mjs dist/Knowly-第04课-Embedding模型-完整重渲染.mp4
@@ -99,7 +112,7 @@ node video/episodes/04-embedding-models/render-full.mjs dist/Knowly-第04课-Emb
 
 ### 第 07–08 镜样片
 
-第 07–08 镜带声审阅样片为 1080 × 1920、24 fps，共 24.04 秒。第 07 镜的「候选资料」用短标签指代三段原文。读完提问后，从 00:11.875 到 00:15.875 留出连续 96 帧给观众判断。第 08 镜依次揭晓 Mac 榜首 A、Mac 第二名 B 和 BGE 榜首 B，最后用金线连起两处 B。[带声样片 v2](../dist/Knowly-第04课-Embedding模型-第07至08镜带声样片-v2.mp4) · [独立字幕](episodes/04-embedding-models/assets/sample.srt) · [分镜表](../lessons/04-embedding-models/分镜/分镜表.md)
+第 07–08 镜带声审阅样片为 1080 × 1920、24 fps，共 24.04 秒。第 07 镜的「候选资料」用短标签指代三段原文。读完提问后，从 00:11.875 到 00:15.875 留出连续 96 帧给观众判断。第 08 镜依次揭晓 Mac 榜首 A、Mac 第二名 B 和 BGE 榜首 B，最后用金线连起两处 B。[独立字幕](episodes/04-embedding-models/assets/sample.srt) · [分镜表](../lessons/04-embedding-models/分镜/分镜表.md)
 
 Studio 合成为 `EmbeddingModelRankingSample`。旁白用方舟 `doubao-seed-tts-2.0` 的刘飞 2.0（`zh_male_liufei_uranus_bigtts`），按镜合成并根据词级时标及波形校对。画面和内嵌字幕共用[样片时间线](episodes/04-embedding-models/assets/sample-timing.json)。v2 重导画面后沿用了首版的 AAC，两个文件的 1,129 个音频包及其时间戳逐一相同。
 
@@ -117,14 +130,14 @@ npm --prefix video run render:composition -- EmbeddingModelRankingSample ../dist
 
 样片为 1080 × 1920、24 fps，使用方舟刘飞 2.0（`doubao-seed-tts-2.0`，`zh_male_liufei_uranus_bigtts`）。两道题均在最后一句念完后倒计时，4、3、2、1 各占 24 帧。倒计时期间，候选和问号持续可见。
 
-| 镜头 | 审阅视频 | 4 秒作答区间 | 字幕与名次的揭晓时刻 |
+| 镜头 | 样片时长 | 4 秒作答区间 | 字幕与名次的揭晓时刻 |
 | --- | --- | --- | --- |
-| 07–08 · 没网怎么办 | [32.667 秒样片](../dist/Knowly-第05课-语义检索与关键词检索-第07至08镜带声样片.mp4) | 00:06.458–00:10.458 | A 第一 00:11.208，C 第二 00:18.458，B 第五 00:21.167 |
-| 10–11 · 报错码 4120 | [48.083 秒样片](../dist/Knowly-第05课-语义检索与关键词检索-第10至11镜带声样片.mp4) | 00:26.875–00:30.875 | 关键词 E 00:32.208，向量 D 第一 00:37.625，向量 E 第二 00:38.708 |
+| 07–08 · 没网怎么办 | 32.667 秒 | 00:06.458–00:10.458 | A 第一 00:11.208，C 第二 00:18.458，B 第五 00:21.167 |
+| 10–11 · 报错码 4120 | 48.083 秒 | 00:26.875–00:30.875 | 关键词 E 00:32.208，向量 D 第一 00:37.625，向量 E 第二 00:38.708 |
 
-第一题五段候选从首帧到切镜共 10.458 秒，包含最后 4 秒。让观众边听提问边看候选，最后 4 秒用来选择。从倒计时才开始读，五段共 84 个字和数字，时间偏紧。第二题的两段原文已读过一遍，从查询码 `4120` 出现在两段原文上方到切镜共 14.833 秒，末尾 4 秒用于核对编号。这是按候选同屏时间做的读屏估计，实际观感请看样片。
+第一题五段候选从首帧到切镜共 10.458 秒，包含最后 4 秒。让观众边听提问边看候选，最后 4 秒用来选择。从倒计时才开始读，五段共 84 个字和数字，时间偏紧。第二题的两段原文已读过一遍，从查询码 `4120` 出现在两段原文上方到切镜共 14.833 秒，末尾 4 秒用于核对编号。这是按候选同屏时间做的读屏估计，实际观感可看定稿中对应区间。
 
-答案落点用原音轨频谱校正方舟的词级时标，再取起音之后的首个视频帧。画面和字幕共享该帧，提前一帧仍保留问号或未揭晓的行。数字读法以本地离线语音识别辅助核对。两段均可在 Studio 预览。[分镜表](../lessons/05-semantic-vs-keyword-search/分镜/分镜表.md) · [第一段时间线](episodes/05-semantic-vs-keyword-search/assets/07-08.json) · [第二段时间线](episodes/05-semantic-vs-keyword-search/assets/10-11.json)
+答案落点用原音轨频谱校正方舟的词级时标，再取起音之后的首个视频帧。画面和字幕共享该帧，提前一帧仍保留问号或未揭晓的行。数字读法以本地离线语音识别辅助核对。恢复清理前的依赖后，两段均可在 Studio 预览。[分镜表](../lessons/05-semantic-vs-keyword-search/分镜/分镜表.md) · [第一段时间线](episodes/05-semantic-vs-keyword-search/assets/07-08.json) · [第二段时间线](episodes/05-semantic-vs-keyword-search/assets/10-11.json)
 
 从仓库根目录复建分段音轨、时轴和独立 SRT，再导出两个合成。原始录音和方舟逐字时标保存在本课工程中，校正值按原始音频的 SHA-256 绑定。
 
@@ -171,7 +184,7 @@ python3 -B lessons/05-semantic-vs-keyword-search/package-release.py
 
 ## 第六课《Token 与上下文窗口》第 09–10 镜带声样片
 
-[播放带声样片 v2](../dist/Knowly-第06课-Token与上下文窗口-第09至10镜带声样片-v2.mp4) · [独立中文字幕](episodes/06-tokens-and-context-window/assets/sample.srt) · [两镜分镜表](../lessons/06-tokens-and-context-window/分镜/分镜表.md)
+[独立中文字幕](episodes/06-tokens-and-context-window/assets/sample.srt) · [两镜分镜表](../lessons/06-tokens-and-context-window/分镜/分镜表.md)
 
 v2 的纸色课件外侧沿用第 4、5 课的黑色透视网格。网格在两镜之间连续运动，旁白直接复制自首版样片的 AAC 音轨。
 
@@ -219,11 +232,11 @@ python3 -B lessons/06-tokens-and-context-window/package-release.py
 - 在定稿提交 `599bab7` 的隔离副本移走绿色背景的第 09–10 镜首版样片，禁用 Remotion 打包缓存，从正式入口重建 8,147 帧全片。18 章、192 条独立字幕、15,914 个 AAC 包及其时标均与定稿一致。黑色网格 v2 在两份全片里都有相同的 1,147 个视频包和 2,243 个音频包。
 - 重编码画面与定稿的全片 SSIM 为 0.999505，最低值 0.995977 位于第 100 帧（从 0 起算）。逐图对照，该帧的标题、字幕和插画位置一致。在同一路径分别移走、恢复绿色样片，禁用缓存重导第 88–119 帧，两份视频逐字节一致。两种状态生成的 297 个 Remotion 打包文件也逐一相同。
 - 用同一份已审插画重建的 22 张分镜与总览、8 张封面和 3 张审阅参考图均与原件逐字节一致。在隔离副本使用定稿原片和提交 `2235c7e` 的发布素材重建 ZIP，28 项及整个 ZIP 均与交付包逐字节一致。
-- 清理绿色首版样片 `dist/Knowly-第06课-Token与上下文窗口-第09至10镜带声样片.mp4`，可从提交 `8c9242a` 恢复。黑色网格 v2 用于全片直接拼接，首镜插画用于封面与全片，两者均保留。
+- 清理绿色首版样片 `dist/Knowly-第06课-Token与上下文窗口-第09至10镜带声样片.mp4`，可从提交 `8c9242a` 恢复。当时保留了用于全片直接拼接的黑色网格 v2 和用于封面与全片的首镜插画。此后按每课仅留成片的要求移除独立样片，重导时从 `fee5256` 恢复。
 
 ## 第七课《RAG 工作原理》第 11–14 镜带声样片
 
-[播放带声样片](../dist/Knowly-第07课-RAG工作原理-第11至14镜带声样片.mp4) · [独立中文字幕](episodes/07-rag-basics/assets/sample.srt) · [已确认分镜](../lessons/07-rag-basics/分镜/分镜表.md)
+[独立中文字幕](episodes/07-rag-basics/assets/sample.srt) · [已确认分镜](../lessons/07-rag-basics/分镜/分镜表.md)
 
 四镜共 1 分 03.542 秒，1080 × 1920、24 fps。两次都问新版笔记应用断网能否打开正文。模型、问题和答题要求相同，可以沿着 A、B 两段资料的位置找出差别。
 
