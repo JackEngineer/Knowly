@@ -1,0 +1,283 @@
+{
+  "fps": 24,
+  "durationInFrames": 1525,
+  "shots": [
+    {
+      "shot": 11,
+      "from": 0,
+      "durationInFrames": 350,
+      "sourceSha256": "ea87bc4d52aa569fabc352e3d070a633c5e208759155cb91d91bc62a3429d289",
+      "pauseAtSourceSeconds": 8.355125,
+      "pauseAddedFrames": 15
+    },
+    {
+      "shot": 12,
+      "from": 350,
+      "durationInFrames": 464,
+      "sourceSha256": "3e03b433c058c70cd9bc41b5fb8fd3f8106e51ec2220ad5a01886a29a0d5b08d"
+    },
+    {
+      "shot": 13,
+      "from": 814,
+      "durationInFrames": 225,
+      "sourceSha256": "31f2608f93d1b2f05d11850e2de47d89d9394d69e3d58b2095eccbaef92f33da"
+    },
+    {
+      "shot": 14,
+      "from": 1039,
+      "durationInFrames": 486,
+      "sourceSha256": "05b2de593246422d6fbd971ec16887f27e06a39ac6fec8c41e4d08e5261e9d22"
+    }
+  ],
+  "captions": [
+    {
+      "startFrame": 0,
+      "text": "接下来做两次对照。",
+      "endFrame": 51
+    },
+    {
+      "startFrame": 51,
+      "text": "模型、问题和答题要求都一样。",
+      "endFrame": 106
+    },
+    {
+      "startFrame": 106,
+      "text": "我们先改搜索，",
+      "endFrame": 136
+    },
+    {
+      "startFrame": 136,
+      "text": "只取第一段。",
+      "endFrame": 164
+    },
+    {
+      "startFrame": 164,
+      "text": "你还记得谁排第一吗？",
+      "endFrame": 221
+    },
+    {
+      "startFrame": 221,
+      "text": "是",
+      "endFrame": 226
+    },
+    {
+      "startFrame": 226,
+      "text": "是旧版说明",
+      "endFrame": 246
+    },
+    {
+      "startFrame": 246,
+      "text": "是旧版说明 A。",
+      "endFrame": 262
+    },
+    {
+      "startFrame": 262,
+      "text": "按刚才的规则，",
+      "endFrame": 285
+    },
+    {
+      "startFrame": 285,
+      "text": "程序筛掉了这段旧版说明。",
+      "endFrame": 350
+    },
+    {
+      "startFrame": 354,
+      "text": "模型仍然收到了上一轮的",
+      "endFrame": 398
+    },
+    {
+      "startFrame": 398,
+      "text": "“我用的是新版笔记应用”，",
+      "endFrame": 440
+    },
+    {
+      "startFrame": 440,
+      "text": "也收到了这次的问题",
+      "endFrame": 469
+    },
+    {
+      "startFrame": 469,
+      "text": "“没网时能打开笔记正文吗？”",
+      "endFrame": 527
+    },
+    {
+      "startFrame": 527,
+      "text": "这回没有附上任何一段说明书原文。",
+      "endFrame": 591
+    },
+    {
+      "startFrame": 591,
+      "text": "模型回了一句",
+      "endFrame": 617
+    },
+    {
+      "startFrame": 617,
+      "text": "“根据本轮资料，",
+      "endFrame": 645
+    },
+    {
+      "startFrame": 645,
+      "text": "“根据本轮资料，无法确认。”",
+      "endFrame": 665
+    },
+    {
+      "startFrame": 665,
+      "text": "那新版说明是在哪一步漏掉的？",
+      "endFrame": 718
+    },
+    {
+      "startFrame": 718,
+      "text": "搜索只取了第一段，",
+      "endFrame": 756
+    },
+    {
+      "startFrame": 756,
+      "text": "排第二的",
+      "endFrame": 773
+    },
+    {
+      "startFrame": 773,
+      "text": "排第二的 B 就没进候选。",
+      "endFrame": 814
+    },
+    {
+      "startFrame": 814,
+      "text": "再试一次。",
+      "endFrame": 843
+    },
+    {
+      "startFrame": 843,
+      "text": "搜索恢复取前两段，",
+      "endFrame": 886
+    },
+    {
+      "startFrame": 886,
+      "text": "A 和 B 都找到了。",
+      "endFrame": 924
+    },
+    {
+      "startFrame": 924,
+      "text": "可这回，",
+      "endFrame": 945
+    },
+    {
+      "startFrame": 945,
+      "text": "应用准备材料时",
+      "endFrame": 974
+    },
+    {
+      "startFrame": 974,
+      "text": "错把第一段",
+      "endFrame": 997
+    },
+    {
+      "startFrame": 997,
+      "text": "错把第一段 A",
+      "endFrame": 1010
+    },
+    {
+      "startFrame": 1010,
+      "text": "错把第一段 A 发给了模型。",
+      "endFrame": 1039
+    },
+    {
+      "startFrame": 1041,
+      "text": "模型怎么回的？",
+      "endFrame": 1072
+    },
+    {
+      "startFrame": 1072,
+      "text": "“没网时可以查看已下载的笔记。”",
+      "endFrame": 1140
+    },
+    {
+      "startFrame": 1140,
+      "text": "句末还标了",
+      "endFrame": 1162
+    },
+    {
+      "startFrame": 1162,
+      "text": "句末还标了 A。",
+      "endFrame": 1179
+    },
+    {
+      "startFrame": 1179,
+      "text": "回看原文，",
+      "endFrame": 1204
+    },
+    {
+      "startFrame": 1204,
+      "text": "A 讲的确实是离线查看已下载的笔记，",
+      "endFrame": 1276
+    },
+    {
+      "startFrame": 1276,
+      "text": "可那是",
+      "endFrame": 1289
+    },
+    {
+      "startFrame": 1289,
+      "text": "可那是旧版说明。",
+      "endFrame": 1316
+    },
+    {
+      "startFrame": 1316,
+      "text": "用户问的是",
+      "endFrame": 1332
+    },
+    {
+      "startFrame": 1332,
+      "text": "用户问的是新版能不能打开正文。",
+      "endFrame": 1381
+    },
+    {
+      "startFrame": 1381,
+      "text": "按这次的答题要求，",
+      "endFrame": 1416
+    },
+    {
+      "startFrame": 1416,
+      "text": "模型应该说",
+      "endFrame": 1439
+    },
+    {
+      "startFrame": 1439,
+      "text": "模型应该说无法确认，",
+      "endFrame": 1464
+    },
+    {
+      "startFrame": 1464,
+      "text": "可它还是拿旧版资料答了。",
+      "endFrame": 1525
+    }
+  ],
+  "cues": {
+    "compare": 0,
+    "topOne": 136,
+    "askFirst": 164,
+    "firstA": 226,
+    "letterA11": 246,
+    "filterA": 296,
+    "history": 398,
+    "question": 469,
+    "noDocs": 537,
+    "replyLead": 617,
+    "cannot": 645,
+    "findMiss": 665,
+    "cutoff": 718,
+    "missB": 773,
+    "restoreTwo": 849,
+    "foundAB": 886,
+    "sendWrongA": 974,
+    "sentA": 997,
+    "deliver": 1010,
+    "askReply": 1041,
+    "replyA": 1072,
+    "citeA": 1162,
+    "sourceA": 1179,
+    "oldVersion": 1289,
+    "newVersion": 1332,
+    "expectedCannot": 1439,
+    "actualOld": 1464
+  }
+}

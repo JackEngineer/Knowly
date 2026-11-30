@@ -8,7 +8,8 @@ const sans = '"Hiragino Sans GB", "PingFang SC", sans-serif';
 const serif = '"Songti SC", "Songti TC", "STSong", serif';
 const at = (left, top, width, height) => ({position: 'absolute', left, top, width, height});
 
-export default function LessonPaper({frame, fps, shot, section, heading, showLesson=true, caption, children}) {
+export default function LessonPaper({frame, fps, shot, section, heading, showLesson=true,
+  lessonNumber='06', totalShots=18, caption, children}) {
   return <AbsoluteFill style={{fontFamily: sans, color: ink, fontVariantNumeric:'tabular-nums',
     background: '#141a19'}}>
     <DepthGrid frame={frame} fps={fps} opacity={0.48}/>
@@ -17,7 +18,7 @@ export default function LessonPaper({frame, fps, shot, section, heading, showLes
     <div style={{...at(90, 80), fontFamily:'Georgia, serif', fontWeight: 700, fontSize: 55}}>Knowly</div>
     <div style={{...at(322, 116, 251), borderTop:'2px solid ' + rule}}/>
     <div style={{...at(580, 94, 399), textAlign:'right', fontSize: 30, color: muted,
-      fontWeight: 650}}>知识库实战学习{showLesson ? '  /  第 06 课' : ''}</div>
+      fontWeight: 650}}>知识库实战学习{showLesson ? '  /  第 ' + lessonNumber + ' 课' : ''}</div>
     <div style={{...at(92, 181), fontSize: 34, fontWeight: 650, color: shot === 10 ? rust : teal}}>
       {section}
     </div>
@@ -33,7 +34,7 @@ export default function LessonPaper({frame, fps, shot, section, heading, showLes
     </div>
     <div style={{...at(90, 1844, 899), borderTop:'2px solid #536457'}}/>
     <div style={{...at(790, 1861, 193), textAlign:'right', color:'#d1dccb', fontSize: 27}}>
-      {String(shot).padStart(2,'0')} / 18
+      {String(shot).padStart(2,'0')} / {totalShots}
     </div>
   </AbsoluteFill>;
 }

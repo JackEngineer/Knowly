@@ -1,0 +1,38 @@
+{
+  "method": "cueStarts 以各镜原始 MP3 的秒数记录波形与频谱复核后的起音。其他位置用方舟词级时标。镜 11 问句尾音约 8.155 秒，下句起音约 8.540 秒，中间补 15 帧后相隔约 1.01 秒。",
+  "11": {
+    "sha256": "ea87bc4d52aa569fabc352e3d070a633c5e208759155cb91d91bc62a3429d289",
+    "cueStarts": {
+      "firstA": 8.773,
+      "letterA11": 9.624
+    }
+  },
+  "12": {
+    "sha256": "3e03b433c058c70cd9bc41b5fb8fd3f8106e51ec2220ad5a01886a29a0d5b08d",
+    "cueStarts": {
+      "replyLead": 11.115,
+      "cannot": 12.275,
+      "missB": 17.6
+    }
+  },
+  "13": {
+    "sha256": "31f2608f93d1b2f05d11850e2de47d89d9394d69e3d58b2095eccbaef92f33da",
+    "cueStarts": {
+      "sendWrongA": 6.663,
+      "sentA": 7.594,
+      "deliver": 8.159
+    }
+  },
+  "14": {
+    "sha256": "05b2de593246422d6fbd971ec16887f27e06a39ac6fec8c41e4d08e5261e9d22",
+    "cueStarts": {
+      "replyA": 1.375,
+      "citeA": 5.117,
+      "sourceA": 5.825,
+      "oldVersion": 10.401,
+      "newVersion": 12.183,
+      "expectedCannot": 16.655,
+      "actualOld": 17.703
+    }
+  }
+}

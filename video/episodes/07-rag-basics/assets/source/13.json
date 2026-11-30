@@ -1,0 +1,257 @@
+[
+  {
+    "text": "再试一次。",
+    "words": [
+      {
+        "word": "再",
+        "startTime": 0,
+        "endTime": 0.125,
+        "confidence": 0.8651953
+      },
+      {
+        "word": "试",
+        "startTime": 0.125,
+        "endTime": 0.315,
+        "confidence": 0.9065231
+      },
+      {
+        "word": "一",
+        "startTime": 0.315,
+        "endTime": 0.385,
+        "confidence": 0.9216867
+      },
+      {
+        "word": "次。",
+        "startTime": 0.385,
+        "endTime": 0.605,
+        "confidence": 0.97858125
+      }
+    ]
+  },
+  {
+    "text": "搜索恢复取前两段，A 和 B 都找到了。",
+    "words": [
+      {
+        "word": "搜",
+        "startTime": 1.2000417,
+        "endTime": 1.2850417,
+        "confidence": 0.5315288
+      },
+      {
+        "word": "索",
+        "startTime": 1.2850417,
+        "endTime": 1.4550416,
+        "confidence": 0.8128674
+      },
+      {
+        "word": "恢",
+        "startTime": 1.4550416,
+        "endTime": 1.6450417,
+        "confidence": 0.7994441
+      },
+      {
+        "word": "复",
+        "startTime": 1.6450417,
+        "endTime": 1.8650417,
+        "confidence": 0.9586411
+      },
+      {
+        "word": "取",
+        "startTime": 1.9250417,
+        "endTime": 2.1550417,
+        "confidence": 0.90652907
+      },
+      {
+        "word": "前",
+        "startTime": 2.1550417,
+        "endTime": 2.3450418,
+        "confidence": 0.94044805
+      },
+      {
+        "word": "两",
+        "startTime": 2.3450418,
+        "endTime": 2.5050416,
+        "confidence": 0.8922279
+      },
+      {
+        "word": "段，",
+        "startTime": 2.5050416,
+        "endTime": 2.7450416,
+        "confidence": 0.9633347
+      },
+      {
+        "word": "A",
+        "startTime": 2.9750416,
+        "endTime": 3.1050415,
+        "confidence": 0.89120907
+      },
+      {
+        "word": "和",
+        "startTime": 3.1050415,
+        "endTime": 3.3150415,
+        "confidence": 0.94247794
+      },
+      {
+        "word": "B",
+        "startTime": 3.3150415,
+        "endTime": 3.5450416,
+        "confidence": 0.81550425
+      },
+      {
+        "word": "都",
+        "startTime": 3.6950417,
+        "endTime": 3.8350415,
+        "confidence": 0.93257105
+      },
+      {
+        "word": "找",
+        "startTime": 3.8350415,
+        "endTime": 3.9950418,
+        "confidence": 0.9605899
+      },
+      {
+        "word": "到",
+        "startTime": 3.9950418,
+        "endTime": 4.1550417,
+        "confidence": 0.971401
+      },
+      {
+        "word": "了。",
+        "startTime": 4.1550417,
+        "endTime": 4.3150415,
+        "confidence": 0.96512216
+      }
+    ]
+  },
+  {
+    "text": "可这回，应用准备材料时错把第一段 A，发给了模型。",
+    "words": [
+      {
+        "word": "可",
+        "startTime": 4.5800834,
+        "endTime": 4.7050834,
+        "confidence": 0.64285445
+      },
+      {
+        "word": "这",
+        "startTime": 4.7050834,
+        "endTime": 4.8950834,
+        "confidence": 0.7233544
+      },
+      {
+        "word": "回，",
+        "startTime": 4.8950834,
+        "endTime": 5.115083,
+        "confidence": 0.8721009
+      },
+      {
+        "word": "应",
+        "startTime": 5.4450836,
+        "endTime": 5.6050835,
+        "confidence": 0.8918951
+      },
+      {
+        "word": "用",
+        "startTime": 5.6050835,
+        "endTime": 5.7450833,
+        "confidence": 0.9666201
+      },
+      {
+        "word": "准",
+        "startTime": 5.7450833,
+        "endTime": 5.8950834,
+        "confidence": 0.96659976
+      },
+      {
+        "word": "备",
+        "startTime": 5.8950834,
+        "endTime": 6.005083,
+        "confidence": 0.77961123
+      },
+      {
+        "word": "材",
+        "startTime": 6.005083,
+        "endTime": 6.2050834,
+        "confidence": 0.8068467
+      },
+      {
+        "word": "料",
+        "startTime": 6.2050834,
+        "endTime": 6.3350835,
+        "confidence": 0.90164316
+      },
+      {
+        "word": "时",
+        "startTime": 6.3350835,
+        "endTime": 6.5550833,
+        "confidence": 0.91169196
+      },
+      {
+        "word": "错",
+        "startTime": 6.6050835,
+        "endTime": 6.8150835,
+        "confidence": 0.9395579
+      },
+      {
+        "word": "把",
+        "startTime": 6.8150835,
+        "endTime": 7.005083,
+        "confidence": 0.68402964
+      },
+      {
+        "word": "第",
+        "startTime": 7.0750833,
+        "endTime": 7.2350836,
+        "confidence": 0.92063046
+      },
+      {
+        "word": "一",
+        "startTime": 7.2350836,
+        "endTime": 7.2750835,
+        "confidence": 0.8589426
+      },
+      {
+        "word": "段",
+        "startTime": 7.2750835,
+        "endTime": 7.4950833,
+        "confidence": 0.95375925
+      },
+      {
+        "word": "A，",
+        "startTime": 7.5650835,
+        "endTime": 7.7850833,
+        "confidence": 0.87079257
+      },
+      {
+        "word": "发",
+        "startTime": 8.045083,
+        "endTime": 8.255083,
+        "confidence": 0.811058
+      },
+      {
+        "word": "给",
+        "startTime": 8.255083,
+        "endTime": 8.365084,
+        "confidence": 0.8447869
+      },
+      {
+        "word": "了",
+        "startTime": 8.365084,
+        "endTime": 8.445084,
+        "confidence": 0.91506153
+      },
+      {
+        "word": "模",
+        "startTime": 8.445084,
+        "endTime": 8.535084,
+        "confidence": 0.68238276
+      },
+      {
+        "word": "型。",
+        "startTime": 8.535084,
+        "endTime": 8.595083,
+        "confidence": 0.27760097
+      }
+    ]
+  }
+]
