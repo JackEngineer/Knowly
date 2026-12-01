@@ -22,8 +22,9 @@ from style import GEORGIA, arrow, box, font, serif_font
 INK, MUTED, PAPER = "#203C34", "#52695F", "#F7F3E7"
 GREEN, RUST, LINE = "#17685C", "#A54024", "#C9D3C4"
 SOFT, SHEET, WARM = "#E7EFE4", "#FFFDFA", "#F3E4D6"
-SECTIONS = ("开场", "文档解析", "资料来由", "PDF 取字", "PDF 实测", "PDF 分格",
-            "Word 猜题", "Word 实测", "Word 表格", "保留出处", "核对版式", "动手练习")
+SECTIONS = ("文档解析 · PDF / Word", "文档解析", "资料来由", "PDF 取字", "PDF 实测", "PDF 分格",
+            "Word 猜题", "Word 实测", "Word 读取范围", "按行列读回", "保留出处", "核对版式",
+            "新材料 · 动手练习", "练习答案")
 
 
 def read_scenes():
@@ -36,7 +37,7 @@ def read_scenes():
         scene.update(number=number, title=title)
         assert scene["关键帧字幕"] in scene["口播"], number
         scenes.append(scene)
-    assert [s["number"] for s in scenes] == [f"{n:02d}" for n in range(1, 13)]
+    assert [s["number"] for s in scenes] == [f"{n:02d}" for n in range(1, len(SECTIONS) + 1)]
     narration = (HERE.parent / "口播稿.txt").read_text().strip().split("\n\n")
     assert [s["口播"] for s in scenes] == narration, "分镜口播与确认稿不一致"
     return scenes
@@ -74,7 +75,7 @@ class Frame:
             y = 1720 + (index - (len(caption.splitlines()) - 1) / 2) * 65
             self.text(540, y, line, 43, "#FFF9EB", anchor="mm")
         self.line((90, 1844), (989, 1844), "#536457", 2)
-        self.text(981, 1864, f"{self.number} / 12", 27, "#D1DCCB", anchor="rt")
+        self.text(981, 1864, f"{self.number} / {len(SECTIONS)}", 27, "#D1DCCB", anchor="rt")
 
     def text(self, x, y, value, size=42, color=INK, bold=False, anchor="lt", max_width=900, face=None):
         face = face or font(size, bold)
@@ -111,7 +112,7 @@ class Frame:
 
     def table(self, y, rows, accent=None, links=False):
         cols = (109, 282, 620, 971)
-        heights = (y, y + 110, y + 235)
+        heights = [y] + [y + 110 + index * 125 for index in range(len(rows))]
         for row_id, row in enumerate(rows):
             for col_id, value in enumerate(row):
                 cell = (cols[col_id], heights[row_id], cols[col_id + 1], heights[row_id + 1])
@@ -143,7 +144,7 @@ class Frame:
                       line, 36 if len(line) > 14 else 43, RUST if active else INK, active, max_width=790)
 
 
-def draw_scene(background, scene, source, quote, pdf, docx):
+def draw_scene(background, scene, source, quote, pdf, docx, practice_rows):
     p = Frame(background, scene)
     number = int(scene["number"])
     pdf_lines = pdf["page_text"].splitlines()
@@ -153,11 +154,13 @@ def draw_scene(background, scene, source, quote, pdf, docx):
     cell = (679, 450, 1090, 555)
 
     if number == 1:
-        p.text(111, 464, "离线功能表", 43, GREEN, True)
-        p.table(559, table, {(1, 1), (1, 2)})
-        p.card(944, 292, "让程序读这张表", fill=SOFT)
-        p.text(144, 1047, "能把两格都读出来吗？", 56, INK, True)
-        p.text(144, 1137, "读出来后，怎么对回两列？", 46)
+        p.card(440, 245, "用户 · 新版笔记应用", fill=SOFT)
+        p.text(145, 552, "没网时，能打开正文吗？", 60, INK, True)
+        p.card(753, 233, "客服手里的说明书", "PDF / Word")
+        p.text(145, 857, "《新版说明》", 64, INK, True)
+        p.arrow((145, 1013), (145, 1093), RUST)
+        p.card(1117, 226, "导入知识库", fill=WARM)
+        p.text(145, 1221, "答案会一起读进去吗？", 59, RUST, True)
     elif number == 2:
         p.document(source, 421, 518, "文档里的内容", "新版说明")
         p.arrow((540, 963), (540, 1034))
@@ -181,8 +184,9 @@ def draw_scene(background, scene, source, quote, pdf, docx):
         p.document(source, 711, 510, "导出后的新版说明.pdf", "第 1 页", (685, 471, 753, 511))
         p.text(142, 1302, "从 PDF 第 1 页直接取字", 48, GREEN, True)
     elif number == 5:
-        p.document(source, 401, 507, "新版说明.pdf", "第 1 页 · 原页")
-        p.output(949, 487, "PDF 整页取字 · 实测", pdf_lines, highlight_last=True)
+        p.document(source.crop((0, 298, 1130, 586)), 424, 328, "PDF 原页里的表", "第 1 页")
+        p.arrow((145, 779), (145, 846))
+        p.output(877, 487, "取出的整页文字 · 实测", pdf_lines, highlight_last=True)
     elif number == 6:
         p.document(source, 401, 505, "新版说明.pdf", "第 1 页 · 原页选区", cell)
         p.arrow((792, 919), (792, 997))
@@ -191,38 +195,39 @@ def draw_scene(background, scene, source, quote, pdf, docx):
         p.text(111, 1375, "出处  新版说明.pdf · 第 1 页", 39, MUTED)
     elif number in (7, 8):
         p.output(397, 164, "刚才的 PDF 结果 · 最后一行", pdf_lines[-1:], highlight_last=True)
-        p.document(source.crop((0, 298, 1130, 586)), 590, 494, "原文件  新版说明.docx",
-                   "Word 原表", (679, 152, 1090, 257))
-        p.text(141, 943, "原表里的同一格", 40, GREEN, True)
-        p.im.paste(source.crop((684, 470, 754, 518)).resize((158, 108), Image.Resampling.LANCZOS),
-                   (759, 909))
-        p.output(1113, 326, "Word 读取结果",
+        p.text(112, 622, "新版说明.docx", 42, INK, True)
+        p.text(966, 632, "Word 原表 · 放大排版", 30, MUTED, anchor="rt")
+        p.table(703, word_rows, {(1, 2)})
+        p.output(1001, 350, "Word 读取结果",
                  [] if number == 7 else docx["paragraphs_only"], question=number == 7)
     elif number == 9:
-        p.card(401, 402, "正文里的两种内容")
-        p.text(143, 495, "段落", 39, GREEN, True)
+        p.card(408, 461, "本次程序读过的段落", fill=SOFT)
+        p.line((161, 564), (161, 774), GREEN, 5)
         for index, line in enumerate(docx["paragraphs_only"]):
-            p.text(144, 568 + index * 58, line, 31)
-        p.line((605, 497), (605, 752), LINE, 2)
-        p.text(648, 495, "表格", 39, RUST, True)
-        p.text(648, 570, "按行找到格子", 33)
-        for x in (648, 737, 826, 915):
-            p.line((x, 640), (x, 737), LINE, 2)
-        for y in (640, 688, 737):
-            p.line((648, y), (915, y), LINE, 2)
-        p.text(110, 890, "按 Word 的行和格子读 · 实测", 37, GREEN, True)
-        p.table(981, table, {(1, 2)}, links=True)
-        p.text(110, 1291, "从“不能”往左看版本，往上看功能。", 40)
+            y = 564 + index * 105
+            p.d.ellipse((149, y - 12, 173, y + 12), fill=GREEN)
+            p.text(214, y, line, 43, anchor="lm")
+        p.text(112, 945, "原文件里的表格", 38, INK, True)
+        p.text(964, 950, "这次跳过", 34, RUST, True, "rt")
+        p.table(1017, word_rows)
     elif number == 10:
-        p.card(404, 208, "整理后的答案", fill=SOFT)
-        p.text(145, 516, "新版笔记应用不能离线打开正文。", 46, INK, True)
-        p.card(664, 367, "出处")
-        p.text(144, 764, "新版说明.docx  /  离线功能表", 40)
-        p.text(144, 856, "行  新版", 36, GREEN, True)
-        p.text(144, 934, "列  能否离线打开正文", 36, GREEN, True)
-        p.arrow((793, 1046), (793, 1106))
-        p.table(1122, table, {(1, 2)})
+        p.text(111, 461, "读回 Word 表格 · 实测", 39, GREEN, True)
+        p.table(549, word_rows, {(1, 2)}, links=True)
+        p.card(912, 294, "按表头整理出的答案", fill=SOFT)
+        p.text(145, 1019, "新版笔记应用", 46, INK, True)
+        p.text(145, 1100, "不能离线打开正文。", 52, RUST, True)
     elif number == 11:
+        p.card(398, 177, "用户 · 新版笔记应用")
+        p.text(144, 495, "没网时，能打开正文吗？", 46, INK, True)
+        p.card(625, 307, "客服回复", fill=SOFT)
+        p.text(145, 737, "新版没网时能看笔记标题。", 46, INK, True)
+        p.text(145, 827, "打开正文需要联网。", 54, GREEN, True)
+        p.arrow((145, 949), (145, 1014))
+        p.card(1038, 342, "可以回到原表核对")
+        p.text(144, 1122, "新版说明.docx  /  离线功能表", 40)
+        p.text(144, 1212, "行  新版", 36, GREEN, True)
+        p.text(144, 1297, "列  能否离线打开正文", 36, GREEN, True)
+    elif number == 12:
         p.card(420, 412, "表格位置变了", "版式示意")
         for x in (267, 487, 641, 796):
             p.line((x, 552), (x, 753), LINE, 4)
@@ -236,18 +241,22 @@ def draw_scene(background, scene, source, quote, pdf, docx):
             for shift, length in ((10, 229), (44, 177)):
                 p.line((x + 67, y + shift), (x + 67 + length, y + shift), LINE, 4)
         p.text(142, 1327, "对照原页，核对句子的先后顺序。", 39)
-    else:
-        for index, (title, reference) in enumerate([
-            ("在原文里找到答案", "原表中，新版一行写着“不能”"),
-            ("在读取结果里核对", "能否离线打开正文    不能"),
-            ("凭出处翻回原文", "离线功能表    新版这一行"),
-        ]):
-            y = 411 + index * 259
-            p.card(y, 212, title, fill=SOFT if index == 1 else SHEET)
-            p.text(142, y + 115, reference, 43, INK, True)
-        p.line((111, 1199), (971, 1199), LINE, 2)
-        p.text(111, 1250, "下一课", 33, RUST, True)
-        p.text(111, 1321, "从网页里提取正文", 59, INK, True)
+    elif number in (13, 14):
+        reveal = number == 14
+        p.card(402, 178, "用户问")
+        p.text(143, 503, "基础版能导出全部笔记吗？", 49, INK, True)
+        p.text(111, 628, "导出功能表", 40, GREEN, True)
+        p.text(964, 635, "新 Word 练习", 31, MUTED, anchor="rt")
+        p.table(698, practice_rows, {(1, 2)} if reveal else None, links=reveal)
+        if reveal:
+            p.card(1103, 181, "核对结果", fill=SOFT)
+            p.text(142, 1200, "基础版不支持导出全部笔记。", 45, INK, True)
+            p.text(113, 1344, "课程笔记 · 原 Word 文件与读取命令", 36, GREEN, True)
+            p.text(113, 1431, "下一课 · 从网页里提取正文", 36, MUTED)
+        else:
+            p.card(1103, 181, "假设记录只写了", fill=WARM)
+            p.text(142, 1188, "支持", 55, RUST, True)
+            p.text(113, 1354, "你会查哪一行、哪一列？", 46, INK, True)
     return p.im
 
 
@@ -276,8 +285,10 @@ if __name__ == "__main__":
         grid = backdrop.convert("RGB")
         assert grid.size == (1080, 1920)
         pdf, docx = load_experiment("PDF"), load_experiment("DOCX")
-        for scene in read_scenes()[:1 if args.first else 12]:
-            frame = draw_scene(grid, scene, source, quote, pdf, docx)
+        exercise = load_experiment("练习")
+        practice_rows, = (block["rows"] for block in exercise["body_blocks"] if block["kind"] == "table")
+        for scene in read_scenes()[:1 if args.first else None]:
+            frame = draw_scene(grid, scene, source, quote, pdf, docx, practice_rows)
             frame.save(HERE / f"{scene['number']}.png", optimize=True)
             if args.first:
                 first_comparison(frame)

@@ -1,3 +1,4 @@
+import argparse
 import hashlib
 import json
 import xml.etree.ElementTree as ET
@@ -8,7 +9,10 @@ from zipfile import ZipFile
 
 WORD_NS = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
 WORD_TAG = "{" + WORD_NS["w"] + "}"
-file = Path(__file__).resolve().parent / "输入" / "新版说明.docx"
+parser = argparse.ArgumentParser(description="读取实验输入目录中的 Word 段落和表格")
+parser.add_argument("filename", nargs="?", default="新版说明.docx",
+                    choices=("新版说明.docx", "导出功能说明.docx"), help="要读取的课程样本")
+file = Path(__file__).resolve().parent / "输入" / parser.parse_args().filename
 source = file.read_bytes()
 
 

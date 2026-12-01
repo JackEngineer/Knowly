@@ -25,7 +25,8 @@ def write_overview(scenes):
     sheet = Image.new("RGB", (width, height), PAPER)
     draw = ImageDraw.Draw(sheet)
     draw.text((margin, 29), "PDF / Word 解析", fill=INK, font=serif_font(52), anchor="lt")
-    draw.text((width - margin, 42), "第 09 课  /  12 镜", fill=RUST, font=font(26, True), anchor="rt")
+    draw.text((width - margin, 42), f"第 09 课  /  {len(scenes)} 镜", fill=RUST,
+              font=font(26, True), anchor="rt")
     draw.line((margin, 104, width - margin, 104), fill=LINE, width=2)
     for index, scene in enumerate(scenes):
         row, col = divmod(index, columns)
