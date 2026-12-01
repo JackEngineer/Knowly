@@ -375,38 +375,55 @@ python3 -B video/episodes/08-knowledge-data-sources/prepare-sample.py
 
 ## 第九课《PDF / Word 解析》带声样片
 
-两段样片沿用第九课的 14 镜分镜，供确认读屏、停顿与揭晓节奏。[Word 漏读与读回 MP4](<../dist/样片/第09课/Knowly-第09课-Word漏读与读回-带声样片.mp4>) · [导出功能表练习 MP4](<../dist/样片/第09课/Knowly-第09课-导出功能表练习-带声样片.mp4>)
+两段样片的画面与内嵌字幕已接入定稿，Word 段从 01:25.433 开始，练习段从 02:51.200 开始。下表时码以各样片开头为起点。[观看定稿](<../dist/Knowly-第09课-PDF与Word解析-完整审片-v1.mp4>)
 
 | 样片 | 画面与口播 | 追加作答时间 | 揭晓时码 |
 | --- | --- | --- | --- |
 | Word 漏读与读回 | 第 07–10 镜，共 56.63 秒，按三条原话揭晓，再沿读取路径找到漏掉的表 | 3 秒 | 00:48.333，“不能”进入目标格 |
 | 导出功能表练习 | 第 13–14 镜，共 38.30 秒，完整呈现三行三列的新表，先选行列再显示答案 | 4 秒 | 00:24.300，标出基础版不支持导出全部笔记 |
 
-样片使用 Agent Plan 刘飞 2.0 原声、词级时标和共享 `DepthGrid`。两处停顿从各自完整解码的问句音段之后追加。每处揭晓的字幕与目标格共用同一帧事件。两份交付为 1080×1920、30 fps 的 H.264 与 48 kHz AAC 单声道。已从实际 MP4 抽检揭晓前后、停顿和读回动作。发音和自然听感待人工试听。[Word 字幕](episodes/09-pdf-word-parsing/sample/word.srt) · [练习字幕](episodes/09-pdf-word-parsing/sample/practice.srt) · [逐镜时标](episodes/09-pdf-word-parsing/sample/timing.json)
+样片使用 Agent Plan 刘飞 2.0 原声、词级时标和共享 `DepthGrid`。两处停顿从各自完整解码的问句音段之后追加。每处揭晓的字幕与目标格共用同一帧事件。已从实际 MP4 抽检揭晓前后、停顿和读回动作。[Word 字幕](episodes/09-pdf-word-parsing/sample/word.srt) · [练习字幕](episodes/09-pdf-word-parsing/sample/practice.srt) · [逐镜时标](episodes/09-pdf-word-parsing/sample/timing.json)
 
-用留存原声即可重导。以下命令从仓库根目录运行，使用共享 Remotion 依赖、系统 Chrome、FFmpeg 和 Node.js 24。
+已审样片在 `0c8e5ac` 的 `dist/样片/第09课/`。要从动画和原声重新生成可供审阅的样片，用下列命令导出到临时目录。
 
 ```sh
 sample=video/episodes/09-pdf-word-parsing/sample
 python3 -B "$sample/prepare.py"
-node "$sample/render.mjs"
+node "$sample/render.mjs" /private/tmp/第09课-样片重导
 ```
 
 也可以用 Remotion Studio 打开 `sample/entry.jsx`。Word 和练习的合成名分别是 `Knowly09WordSample` 和 `Knowly09PracticeSample`。
 
-## 第九课《PDF / Word 解析》完整审片
+## 第九课《PDF / Word 解析》定稿
 
-完整审片 v1 覆盖 14 镜，时长 3 分 29.5 秒。[观看完整审片 MP4](<../dist/Knowly-第09课-PDF与Word解析-完整审片-v1.mp4>) · [独立中文字幕](<../lessons/09-pdf-word-parsing/中文字幕-完整审片.srt>) · [逐镜时间线](episodes/09-pdf-word-parsing/full/timing.json)
+2026-12-02，主公确认完整审片 v1 为定稿。全片共 14 镜和 104 条中文字幕，时长 3 分 29.5 秒。[观看定稿 MP4](<../dist/Knowly-第09课-PDF与Word解析-完整审片-v1.mp4>) · [定稿旁白](episodes/09-pdf-word-parsing/full/lesson-liufei.m4a) · [独立中文字幕](<../lessons/09-pdf-word-parsing/中文字幕-完整审片.srt>) · [逐镜时间线](episodes/09-pdf-word-parsing/full/timing.json)
 
 第 01–06、11–12 镜用刘飞 2.0 新录旁白，按分镜补齐开场、PDF 取字和分格、客服回扣与版式核对。第 07–10、13–14 镜直接复用已审样片的视频包和内嵌字幕。整条音轨在采样点拼接原声再统一编码为 AAC，两次作答分别保留 3 秒和 4 秒。[两段样片包校验与成片规格](episodes/09-pdf-word-parsing/full/render-verification.json)
 
-Word 反转从 01:25.433 开始，客服回扣从 02:22.067 开始，导出功能表练习从 02:51.200 开始。抽查全片的三处样片接缝和两处揭晓，核对字幕、停顿及读回位置。真实发音和听感待人工试听。
+Word 反转从 01:25.433 开始，客服回答开场问题从 02:22.067 开始，导出功能表练习从 02:51.200 开始。定稿旁白从获审原片复制 AAC 音轨，解码后的音频哈希与片中音轨一致。M4A 的 SHA-256 为 `a031a437226e92e61d70b460cc14cfcd854624429731eeb92c67d2431701fa93`。
 
-全片合成名为 `Knowly09FullLesson`。第 3 课旧审片依赖缺失时，可从独立入口直接打开本课。下列命令从仓库根目录运行，使用 Node.js 24、已安装的 Chrome 和 FFmpeg。重导读取归档原声和已审样片。
+全片合成名为 `Knowly09FullLesson`。下列命令从仓库根目录运行，需要 Node.js 24、系统 Chrome、FFmpeg 和包含 `0c8e5ac` 的 Git 历史。重导从该提交取出两段已审样片并核对校验值，从留存原声重建全片旁白。导出时另选文件名，保留已审原片。
 
 ```sh
 npm --prefix video run prepare:assets -- 09-pdf-word-parsing
-node video/episodes/09-pdf-word-parsing/full/render.mjs
+node video/episodes/09-pdf-word-parsing/full/render.mjs /private/tmp/第09课-重导.mp4
 ```
 
-准备完成后，用 `video/node_modules/.bin/remotion studio video/episodes/09-pdf-word-parsing/full/entry.jsx` 打开本课的可编辑合成。
+准备完成后，用 `video/node_modules/.bin/remotion studio video/episodes/09-pdf-word-parsing/full/entry.jsx` 打开本课的独立可编辑合成。此入口也适用于没有 Git 历史的源码归档。
+
+### 第九课定稿隔离复验
+
+在没有 `dist/` 的隔离副本里，从留存原声重建完整 WAV、字幕和时间线，文件逐字节一致。全片重导共 6,285 帧，显示时刻、两段样片视频包和 9,822 个 AAC 包与定稿一致。重新渲染的画面存在轻微像素差异，全片 SSIM 为 0.999611。抽看差异最大的两帧，画面文字、字幕和构图一致。
+
+在同一副本恢复两份旧样片，再生成 00:31.200 和 02:28.267 的无损静帧，与移走时逐像素一致。两份旧 MP4 已从 `dist/` 清理，可从 `0c8e5ac` 恢复。发布包始终使用获审原片。定稿 SHA-256 为 `36e816933ee27fd76f5ab0a66d476f012da0a8fdc99423464b7207077c6ce1a3`。
+
+### 第九课七平台发布包
+
+包内成片与定稿逐字节一致。八张封面取材于实测文档，问句保留 Word 读取结果的悬念。TikTok 选帧为 01:40.000。视频号主页与分享卡片为本地模拟。在没有旧样片的隔离副本重建 ZIP，28 项内容和整个 ZIP 均逐字节一致。ZIP 的 SHA-256 为 `61271420a4418cf81eb93102683f2bed45ee2a3aa4106117e12f7d30dd223aa4`。[七平台发布包](<../dist/知识库实战学习-第09课-七平台发布包.zip>) · [平台文案和封面](<../lessons/09-pdf-word-parsing/发布素材/发布清单.md>)
+
+从仓库根目录运行下列命令重建八张封面、三张审阅图和发布包。封面排版需要系统中文字体与 Pillow。
+
+```sh
+python3 -B lessons/09-pdf-word-parsing/封面设计/render.py
+python3 -B lessons/09-pdf-word-parsing/package-release.py
+```

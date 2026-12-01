@@ -8,7 +8,7 @@ import {renderMedia, selectComposition} from '@remotion/renderer';
 
 const source = path.dirname(fileURLToPath(import.meta.url));
 const project = path.resolve(source, '../../..');
-const outputDir = path.resolve(project, '../dist/样片/第09课');
+const outputDir = path.resolve(process.argv[2] ?? path.join(source, '.build'));
 const timing = JSON.parse(await readFile(path.join(source, 'timing.json'), 'utf8'));
 const outputs = {
   word: ['Knowly09WordSample', 'Knowly-第09课-Word漏读与读回-带声样片.mp4'],

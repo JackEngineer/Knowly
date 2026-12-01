@@ -1,6 +1,6 @@
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {mkdir, mkdtemp, readFile, rename, rm, writeFile} from 'node:fs/promises';
+import {copyFile, mkdir, mkdtemp, readFile, realpath, rename, rm, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {bundle} from '@remotion/bundler';
@@ -8,12 +8,22 @@ import {renderMedia, selectComposition} from '@remotion/renderer';
 
 const source = path.dirname(fileURLToPath(import.meta.url));
 const project = path.resolve(source, '../../..');
-const dist = path.resolve(project, '../dist');
+const repo = path.dirname(project);
 const build = path.join(source, '.build');
 const timeline = JSON.parse(await readFile(path.join(source, 'timing.json'), 'utf8'));
 const finalName = 'Knowly-第09课-PDF与Word解析-完整审片-v1.mp4';
-const sampleDir = path.join(dist, '样片/第09课');
+const requested = path.resolve(process.argv[2] ?? path.join(build, '第09课-重导.mp4'));
+const sampleRevision = '0c8e5acbd2314b071cc5b5e6e246cf467569bdbe';
 const {approved} = timeline;
+const approvedDir = path.join(repo, 'dist');
+await mkdir(path.dirname(requested), {recursive: true});
+const outputDir = await realpath(path.dirname(requested));
+const canonicalApprovedDir = await realpath(approvedDir).catch(error => {
+  if (error.code !== 'ENOENT') throw error;
+  return approvedDir;
+});
+const target = path.join(outputDir, path.basename(requested));
+if (target === path.join(canonicalApprovedDir, finalName)) throw new Error('重导路径须与已审定稿不同');
 const browser = {
   browserExecutable: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   chromeMode: 'chrome-for-testing',
@@ -37,8 +47,11 @@ try {
   await mkdir(publicDir);
 
   for (const [part, [name, hash]] of Object.entries(approved)) {
-    const clip = path.join(sampleDir, name);
-    if (await sha256(clip) !== hash) throw new Error(`${part} 样片与获审文件不同`);
+    const data = execFileSync('git', ['-C', repo, 'show', `${sampleRevision}:dist/样片/第09课/${name}`],
+      {maxBuffer: 8 * 1024 * 1024});
+    if (createHash('sha256').update(data).digest('hex') !== hash) throw new Error(`${part} 样片与获审文件不同`);
+    const clip = path.join(work, `${part}-source.mp4`);
+    await writeFile(clip, data);
     run('ffmpeg', ['-nostdin', '-v', 'error', '-i', clip, '-map', '0:v:0',
       '-c:v', 'copy', '-video_track_timescale', '90000', path.join(work, part + '.mp4')]);
   }
@@ -108,13 +121,19 @@ try {
     evidence[key] = {frames: original.length, frameOffset: part.from, timestampOffset: shift,
       sourceSha256: approved[key][1]};
   }
-  const target = path.join(dist, finalName);
-  await writeFile(path.join(source, 'render-verification.json'), JSON.stringify({
-    file: finalName, sha256: await sha256(local), frames: timeline.durationInFrames, duration: length,
+  const output = await mkdtemp(path.join(outputDir, '.knowly09-render-'));
+  try {
+    const draft = path.join(output, 'lesson.mp4');
+    await copyFile(local, draft);
+    await rename(draft, target);
+  } finally {
+    await rm(output, {recursive: true, force: true});
+  }
+  await writeFile(path.join(build, 'render-verification.json'), JSON.stringify({
+    file: path.basename(target), sha256: await sha256(target), frames: timeline.durationInFrames, duration: length,
     resolution: [video.width, video.height], fps: timeline.fps, audioSampleRate: Number(audio.sample_rate),
     copiedVideo: evidence,
   }, null, 2) + '\n');
-  await rename(local, target);
   console.log(target);
 } finally {
   await rm(work, {recursive: true, force: true});

@@ -1,4 +1,3 @@
-import hashlib
 import json
 import sys
 import wave
@@ -84,15 +83,11 @@ def from_voice(scene, text):
 def main():
     script = (LESSON / "口播稿.txt").read_text().strip().split("\n\n")
     sample_times = json.loads((HERE.parent / "sample/timing.json").read_text())
-    sample_dir = LESSON.parents[1] / "dist/样片/第09课"
     build = HERE / ".build"
     build.mkdir(exist_ok=True)
     captions, chapters, parts = [], [], {}
     pcm = bytearray()
     for kind, ids in SHOTS.items():
-        if kind in SAMPLES:
-            filename, digest = SAMPLES[kind]
-            assert hashlib.sha256((sample_dir / filename).read_bytes()).hexdigest() == digest
         start = len(pcm) // FRAME_BYTES
         shots = []
         for number in ids:
