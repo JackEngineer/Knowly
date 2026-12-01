@@ -326,6 +326,17 @@ python3 -B video/episodes/08-knowledge-data-sources/full/render.py --output /pri
 
 旧完整审片 v1 和 5 份局部审片均可从 `ba53a8a` 恢复。此前未入库的 23 项首版质检输出在本机移到该课 `.render-tmp/首版质检输出/`，逐件核对了移动前后的 SHA-256。
 
+### 第八课七平台发布包
+
+七个平台共用确认过的 v2 原片。八张封面取材于真实 PDF 实验，文案和缩略图把第二份文件读不出字的原因留给视频揭晓。B 站和 YouTube 的章节点从定稿取时。视频号主页与分享卡片为本地模拟。TikTok 可从定稿选用 00:14.200，此时第二份文件的结果仍是问号。[七平台发布包](../dist/知识库实战学习-第08课-七平台发布包.zip) · [平台文案、封面与选帧说明](../lessons/08-knowledge-data-sources/发布素材/发布清单.md)
+
+在安装 Pillow 和系统中文字体的 Mac 上，从仓库根目录运行以下命令。已在隔离目录重建八张封面、三张审阅图和发布包，ZIP 内 28 个文件及整个 ZIP 均与交付版逐字节一致。ZIP 的 SHA-256 为 `ee9b27a7b4513cfc1bc520117fed3c2031c089058ff6c9d94080b27e67df2abc`。
+
+```sh
+python3 -B lessons/08-knowledge-data-sources/封面设计/render.py
+python3 -B lessons/08-knowledge-data-sources/package-release.py
+```
+
 ## 第八课《知识数据来源》新版开场样片
 
 样片对应新版第 01–03 镜。第一份先成功取字。随后，观众看着同一页变成一张图片、放进第二份 PDF，带着这条线索猜同一程序能读出多少个字。实测第一份读到 21 个字符，第二份读到 0 个，计数含标点、忽略空白。[新版分镜审阅 PDF](../lessons/08-knowledge-data-sources/分镜/重审版/分镜审阅.pdf) · [对应口播](../lessons/08-knowledge-data-sources/口播稿-重审版.txt)
