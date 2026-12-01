@@ -8,6 +8,7 @@ import {SemanticKeywordCompositions} from '../episodes/05-semantic-vs-keyword-se
 import {TokenWindowCompositions} from '../episodes/06-tokens-and-context-window/compositions';
 import {RagCompositions} from '../episodes/07-rag-basics/compositions';
 import {KnowledgeDataSourcesSampleComposition} from '../episodes/08-knowledge-data-sources/Sample';
+import {RevisedOpeningComposition} from '../episodes/08-knowledge-data-sources/revised-opening/Composition';
 
 function VideoSeries() {
   return <>
@@ -19,6 +20,7 @@ function VideoSeries() {
     <TokenWindowCompositions/>
     <RagCompositions/>
     <KnowledgeDataSourcesSampleComposition/>
+    <RevisedOpeningComposition/>
   </>;
 }
 
