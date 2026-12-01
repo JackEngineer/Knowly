@@ -9,6 +9,7 @@ import {TokenWindowCompositions} from '../episodes/06-tokens-and-context-window/
 import {RagCompositions} from '../episodes/07-rag-basics/compositions';
 import {KnowledgeDataSourcesSampleComposition} from '../episodes/08-knowledge-data-sources/Sample';
 import {RevisedOpeningComposition} from '../episodes/08-knowledge-data-sources/revised-opening/Composition';
+import {SourcesLessonComposition} from '../episodes/08-knowledge-data-sources/full/Lesson';
 
 function VideoSeries() {
   return <>
@@ -21,6 +22,7 @@ function VideoSeries() {
     <RagCompositions/>
     <KnowledgeDataSourcesSampleComposition/>
     <RevisedOpeningComposition/>
+    <SourcesLessonComposition/>
   </>;
 }
 

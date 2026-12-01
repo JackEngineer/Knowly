@@ -296,6 +296,21 @@ python3 -B lessons/07-rag-basics/封面设计/render.py
 python3 -B lessons/07-rag-basics/package-release.py
 ```
 
+## 第八课《知识数据来源》完整审片
+
+完整审片长 2 分 42.17 秒，含 12 镜、93 条中文字幕。前 33.23 秒沿用已通过的 v3 样片。第 04 镜接入的“大家好，我是吗喽小李”使用系列已审问候语，后续内容按重审版口播录制。[完整审片](../dist/Knowly-第08课-知识数据来源-完整审片-v1.mp4) · [独立中文字幕](../lessons/08-knowledge-data-sources/中文字幕-完整审片.srt) · [逐镜分镜](../lessons/08-knowledge-data-sources/分镜/重审版/分镜表.md)
+
+第 08 镜用假设的功能表只露出“不能”，问完后保留两秒静音。第 09 镜从同一格向上找列名，再往左找版本。在两个表头处依次划线，念到完整含义时才亮出整句。第 10 镜翻回说明书，第 11 镜演示网址与视频时间怎样指回原处。[逐词时标与答题停顿](episodes/08-knowledge-data-sources/full/timing.json) · [表头下划线动效 #086](https://showheyohtaki.github.io/motion-prompt/#086)
+
+在安装项目 Node 依赖、系统 Chrome、FFmpeg 和 Python PyAV 的 Mac 上，从仓库根目录运行下面的命令重导。第一条使用已保存的刘飞 2.0 原声重建续片 WAV、时标和完整 SRT。第二条只渲染后九镜，随后封装整片，核对开场的画面包、AAC 包、时标、解码波形及整片帧数。Studio 合成名为 `KnowledgeDataSourcesLesson`。
+
+```sh
+python3 -B video/episodes/08-knowledge-data-sources/full/prepare-voice.py
+python3 -B video/episodes/08-knowledge-data-sources/full/render.py
+```
+
+本次完整审片共 4,865 帧。开场 997 帧与通过版的画面包一致，开头 1,559 个 AAC 包及对应的 1,595,200 个解码采样也一致。完整审片 v1 的 SHA-256 为 `e8ba008c0e5fe3e82956dac26589a575a5d73987a6760adb7593096ae3535359`。
+
 ## 第八课《知识数据来源》新版开场样片
 
 样片对应新版第 01–03 镜。第一份先成功取字。随后，观众看着同一页变成一张图片、放进第二份 PDF，带着这条线索猜同一程序能读出多少个字。实测第一份读到 21 个字符，第二份读到 0 个，计数含标点、忽略空白。[新版分镜审阅 PDF](../lessons/08-knowledge-data-sources/分镜/重审版/分镜审阅.pdf) · [对应口播](../lessons/08-knowledge-data-sources/口播稿-重审版.txt)
