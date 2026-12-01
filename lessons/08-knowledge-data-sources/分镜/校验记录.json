@@ -1,0 +1,338 @@
+{
+  "status": "静态分镜待主公确认；无配音和视频",
+  "narration_sha256": "ee7531fb97ae5bed108719ccf734bec8d1aeeca6f9d0a99030a84ef8b12a87fe",
+  "source_data_sha256": "907b2b0af378bdb1cafff621af2267b21ccdcfd60ffe1cb5146ff826df5d9e5e",
+  "narration_coverage": "26段去空白后与确认口播逐字一致",
+  "caption_validation": "26条字幕均逐字出自对应口播，最多2行，每行不超过21字符",
+  "prediction_pause": {
+    "scene": 9,
+    "planned_seconds": 4,
+    "starts_after": "问句实际收音之后；尚未配音或听审"
+  },
+  "pdf_method": "PDFKit.PDFPage.string；不调用OCR",
+  "pdf_inputs_match_recorded_sha256": true,
+  "pdf_text_count": 21,
+  "pdf_image_count": 0,
+  "count_unit": "去空白字符数（含标点）；不是Token数",
+  "image_pdf_raw_text_is_null": true,
+  "ocr_run": false,
+  "reference_frame": "参照/第07课定稿-00m12s.png",
+  "reference_video_sha256": "7140f91a3afbdd59a2b35ac812dc034f0d224df06200d60b36fe9b0729d59e6b",
+  "grid_source": "编译第07课原版DepthGrid固定相位SVG；Pillow/NumPy以2倍采样直接光栅化，不启动浏览器；不声称与Chrome逐像素相同",
+  "frames": [
+    {
+      "scene": 1,
+      "file": "01.jpg",
+      "sha256": "1c2da1be7598704f98aec6256b06ef3c3c4b8b743a73d3cafa09790b50a864f5",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 13,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 2,
+      "file": "02.jpg",
+      "sha256": "8789f182e132e746e25ffe85a8072825d6113667118687e765c4a60fde476104",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 16,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 3,
+      "file": "03.jpg",
+      "sha256": "a9d17b7a704007ee48fa9a7c273b5b71d3f6fb85ec432368a5d07db5ffbded61",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 12,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 4,
+      "file": "04.jpg",
+      "sha256": "0ca18c4f02d5324be60b69c6ffcaf8b78082efbb7f96ce8fa0db0ab54030c1e2",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 12,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 5,
+      "file": "05.jpg",
+      "sha256": "e59c1df34831754042028adc758ad738a45009235457b63f36d826fda44c0d81",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 16,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 6,
+      "file": "06.jpg",
+      "sha256": "d13a96727de83b31d78231dea043ad91cbff8e3099cfc657d7a6f117c911b1f7",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 12,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 7,
+      "file": "07.jpg",
+      "sha256": "6bd46b44af629b7af7a25ae59a3b6ff06e8fcde2d75e8e9e193a150071cbe604",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 19,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 8,
+      "file": "08.jpg",
+      "sha256": "e65921f98ac76c191c892cde1bacf45eb776d3e17055dc6b56ba491ac6f2c3cf",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 12,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 9,
+      "file": "09.jpg",
+      "sha256": "83a69f6cf5c5a0ec4552c567f7121fd2ebaeb422138265c8ef0b67f9540bc7df",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 12,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 10,
+      "file": "10.jpg",
+      "sha256": "90298172ba232bfacc7da061839424a35a8eb4e6218d8e0844ce51d0257dba72",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 14,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 11,
+      "file": "11.jpg",
+      "sha256": "0bad92a1dbdeeb921573f0dcab8f4b6b538716d1a685cc7197fc50e5d953289b",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 15,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 12,
+      "file": "12.jpg",
+      "sha256": "9eadebfabf519ec6b3ff20cb27f73ca730a4d115d1a0e40763df998125385ebc",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 11,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 13,
+      "file": "13.jpg",
+      "sha256": "75ce55ee94751d1a6d2d1b5bec09abdfdd7bbe1cb0bf368754c7529119b9195d",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 18,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 14,
+      "file": "14.jpg",
+      "sha256": "2fb844b0c89d2fb6e7f36b6759ad931bebd988a4f5ee88a960fe47b0c8cde3d4",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 15,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 15,
+      "file": "15.jpg",
+      "sha256": "b28c73ad250133da7e9e5d028f3d5c267b0f8748c5bb9f6c1191791fdfac95de",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 14,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 16,
+      "file": "16.jpg",
+      "sha256": "1e527fbd5cda87061fd55609e27092dd74862dba3751f6f59ef03f8b4c863b43",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 15,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 17,
+      "file": "17.jpg",
+      "sha256": "d0ad27ad515da57883a8a6371e5873a50f7f672d93df0a81ab25d26d349ca891",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 18,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 18,
+      "file": "18.jpg",
+      "sha256": "7615df9753b2cca9b7097595b70112bc98d57a4473b75fb77c0273b3f07b450d",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 18,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 19,
+      "file": "19.jpg",
+      "sha256": "6416cf2b822b7da7f426acde3346c3a10e3b01cd7cbc28ffafa75bba3d5cbdfe",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 19,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 20,
+      "file": "20.jpg",
+      "sha256": "f1f348561f7d2e1edc6a8fae2cdfe4c82841dda0da5e8c6f19b144b29c2f2803",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 14,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 21,
+      "file": "21.jpg",
+      "sha256": "cb937ac79b2a5a35f56f13b95c435255bf5752c9bca450e4794b7947b3f5d18a",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 20,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 22,
+      "file": "22.jpg",
+      "sha256": "a5049cb0fa7de0677a5940c6ceb5b82b696b1f88d5da1628d780c26fd64a1077",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 19,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 23,
+      "file": "23.jpg",
+      "sha256": "73224f2776c7ab49a3b77fd2acdd87d4092db9e980980848189b4b5f6f4439d9",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 15,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 24,
+      "file": "24.jpg",
+      "sha256": "5e814d8cf4c0a3dea54c7182ad012180647711d93c7d96f30c05bc30af8e038d",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 17,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 25,
+      "file": "25.jpg",
+      "sha256": "79d00550843b9ebe0dc0c5c68b5b4e112c190c4ff906f0834c56e2d8c3c2947c",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 17,
+      "text_boundary_issues": []
+    },
+    {
+      "scene": 26,
+      "file": "26.jpg",
+      "sha256": "be807decf523bbb00c79ebc5e5f464d59e42ad2a066525c4d3307e0c7d25dcfd",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "text_runs": 19,
+      "text_boundary_issues": []
+    }
+  ],
+  "contact_sheets": [
+    {
+      "file": "总览-01-06.jpg",
+      "sha256": "a3ab2ba7f2debf20080841bf088deeca599e69f40d414c106af575c251e889f2",
+      "group": "来源与文本路线"
+    },
+    {
+      "file": "总览-07-12.jpg",
+      "sha256": "784c5cfca817585da2f70254383411fac5e5977029f5a144a5e044463c711994",
+      "group": "PDF对照与适用条件"
+    },
+    {
+      "file": "总览-13-18.jpg",
+      "sha256": "c1d74d87db0740acbd40d86e1309d4925ff0e4e6863400e5ed2bcc92609fb6fc",
+      "group": "同源、结构与回查"
+    },
+    {
+      "file": "总览-19-24.jpg",
+      "sha256": "7e28ff6208b57c633703bf901641617a414d08c20169454c109d365b47e91ce6",
+      "group": "来源记录与使用权限"
+    },
+    {
+      "file": "总览-25-26.jpg",
+      "sha256": "3dfc46dd99372540784eeabb7ea3596c3673bfbd631d5fceda764ee126dc9202",
+      "group": "练习与下一课"
+    }
+  ],
+  "pdf_review_pages": 26
+}

@@ -1,0 +1,37 @@
+{
+  "checks_passed" : true,
+  "expected_text" : "离线时只能看到笔记标题，打开正文需要联网。",
+  "experiment" : "同一句教学原文，两种PDF内部内容形态",
+  "method" : "PDFKit.PDFPage.string；不调用OCR",
+  "operating_system" : "Version 27.0 (Build 26A428)",
+  "recorded_at" : "2026-11-30T05:48:07Z",
+  "records" : [
+    {
+      "file" : "输入/新版说明-文字层.pdf",
+      "matches_expected_text" : true,
+      "non_whitespace_character_count" : 21,
+      "page" : 1,
+      "page_count" : 1,
+      "raw_text" : "离线时只能看到笔记标题，\n打开正文需要联网。",
+      "raw_text_was_nil" : false,
+      "sha256" : "f38c98cc096664524ae8f2830438bb567dbe570b0904616368cadd1daa148196",
+      "source_id" : "B",
+      "text_without_whitespace" : "离线时只能看到笔记标题，打开正文需要联网。",
+      "title" : "新版说明"
+    },
+    {
+      "file" : "输入/新版说明-纯图像.pdf",
+      "matches_expected_text" : false,
+      "non_whitespace_character_count" : 0,
+      "page" : 1,
+      "page_count" : 1,
+      "raw_text" : null,
+      "raw_text_was_nil" : true,
+      "sha256" : "f15045e818acafadae7895407cb9f078a28093fcc309948d61ddbff8b6c810d0",
+      "source_id" : "B",
+      "text_without_whitespace" : "",
+      "title" : "新版说明"
+    }
+  ],
+  "source_record" : "来源记录.json"
+}

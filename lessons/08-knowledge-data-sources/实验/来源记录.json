@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source_id": "B",
+  "title": "新版说明",
+  "creator": "Knowly 课程自编教学资料",
+  "app_version": "新版（沿用前课教学标签，并非真实产品版本号）",
+  "intended_question": "我用的是新版笔记应用，没网时能打开笔记正文吗？",
+  "original_text_file": "教学原文.txt",
+  "representations": [
+    {
+      "file": "输入/新版说明-文字层.pdf",
+      "locator": "第1页",
+      "form": "含文字层的教学PDF"
+    },
+    {
+      "file": "输入/新版说明-纯图像.pdf",
+      "locator": "第1页",
+      "form": "将前一份PDF整页栅格化，模拟没有文字层的扫描页；非真实扫描件"
+    }
+  ],
+  "relationship": "同一句教学原文的两份PDF，不是两个独立来源",
+  "rights_and_scope": "课程自编；仅解释来源接入方式，不代表任何真实产品功能；本实验未运行OCR、向量检索或大模型。"
+}
