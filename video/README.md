@@ -427,3 +427,24 @@ node video/episodes/09-pdf-word-parsing/full/render.mjs /private/tmp/第09课-�
 python3 -B lessons/09-pdf-word-parsing/封面设计/render.py
 python3 -B lessons/09-pdf-word-parsing/package-release.py
 ```
+
+## 第十课《HTML 网页解析》带声样片
+
+样片覆盖第 03–05 镜的反转段，共 1,806 帧，60.2 秒。观众先看到浏览器选中新版、点一下换成旧版，再猜程序去掉标签后能否读到旧版那句，最后按实测 13 行揭晓。[观看样片](<../dist/样片/第10课/Knowly-第10课-网页去标签反转-带声样片.mp4>) · [字幕](episodes/10-html-parsing/sample/reversal.srt) · [逐镜时标](episodes/10-html-parsing/sample/timing.json)
+
+| 镜头 | 样片时码 | 验收点 |
+| --- | --- | --- |
+| 第 03 镜 | 00:00.000–00:26.067 | 念到“点一下旧版”时，下方出现选中旧版的同一页 |
+| 第 04 镜 | 00:26.067–00:42.700 | 问句末字“吗”在 00:39.520 收音，00:39.700 起追加 3 秒静音，浏览器、读法和问号一直保留 |
+| 第 05 镜 | 00:42.700–01:00.200 | 第 1,691 帧字幕切到“旧版那句也在。”，第 10 行与底色同帧出现，前一帧仍未显示 |
+
+旁白为 Agent Plan 刘飞 2.0 原声，逐镜保存服务端字级时标。`prepare.py` 先核对时标拼出的文字与确认口播一致，再用实测 JSON 的 SHA-256 核对网页样本，把页面文字写入时间线。`voice.py` 只合成缺少或与口播不符的镜头。
+
+```sh
+sample=video/episodes/10-html-parsing/sample
+python3 -B "$sample/voice.py"
+python3 -B "$sample/prepare.py"
+node "$sample/render.mjs" /private/tmp/第10课-样片重导
+```
+
+也可以用 Remotion Studio 打开 `sample/entry.jsx`，合成名为 `Knowly10ReversalSample`。
