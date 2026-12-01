@@ -10,6 +10,7 @@ import {RagCompositions} from '../episodes/07-rag-basics/compositions';
 import {KnowledgeDataSourcesSampleComposition} from '../episodes/08-knowledge-data-sources/Sample';
 import {RevisedOpeningComposition} from '../episodes/08-knowledge-data-sources/revised-opening/Composition';
 import {SourcesLessonComposition} from '../episodes/08-knowledge-data-sources/full/Lesson';
+import {Lesson09FullComposition} from '../episodes/09-pdf-word-parsing/full/Composition';
 
 function VideoSeries() {
   return <>
@@ -23,6 +24,7 @@ function VideoSeries() {
     <KnowledgeDataSourcesSampleComposition/>
     <RevisedOpeningComposition/>
     <SourcesLessonComposition/>
+    <Lesson09FullComposition/>
   </>;
 }
 

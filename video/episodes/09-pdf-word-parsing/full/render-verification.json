@@ -1,0 +1,26 @@
+{
+  "file": "Knowly-第09课-PDF与Word解析-完整审片-v1.mp4",
+  "sha256": "36e816933ee27fd76f5ab0a66d476f012da0a8fdc99423464b7207077c6ce1a3",
+  "frames": 6285,
+  "duration": 209.5,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "audioSampleRate": 48000,
+  "copiedVideo": {
+    "word": {
+      "frames": 1699,
+      "frameOffset": 2563,
+      "timestampOffset": 7689000,
+      "sourceSha256": "20bdba6b969cd383b2ac2aa95473cee5570b3bbaf7dba64fe98c188ae1bb06fd"
+    },
+    "practice": {
+      "frames": 1149,
+      "frameOffset": 5136,
+      "timestampOffset": 15408000,
+      "sourceSha256": "ce796aadb05d825328bd2724b508cc424141837e05014822556099cb07611bdc"
+    }
+  }
+}

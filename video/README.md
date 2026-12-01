@@ -393,3 +393,20 @@ node "$sample/render.mjs"
 ```
 
 也可以用 Remotion Studio 打开 `sample/entry.jsx`。Word 和练习的合成名分别是 `Knowly09WordSample` 和 `Knowly09PracticeSample`。
+
+## 第九课《PDF / Word 解析》完整审片
+
+完整审片 v1 覆盖 14 镜，时长 3 分 29.5 秒。[观看完整审片 MP4](<../dist/Knowly-第09课-PDF与Word解析-完整审片-v1.mp4>) · [独立中文字幕](<../lessons/09-pdf-word-parsing/中文字幕-完整审片.srt>) · [逐镜时间线](episodes/09-pdf-word-parsing/full/timing.json)
+
+第 01–06、11–12 镜用刘飞 2.0 新录旁白，按分镜补齐开场、PDF 取字和分格、客服回扣与版式核对。第 07–10、13–14 镜直接复用已审样片的视频包和内嵌字幕。整条音轨在采样点拼接原声再统一编码为 AAC，两次作答分别保留 3 秒和 4 秒。[两段样片包校验与成片规格](episodes/09-pdf-word-parsing/full/render-verification.json)
+
+Word 反转从 01:25.433 开始，客服回扣从 02:22.067 开始，导出功能表练习从 02:51.200 开始。抽查全片的三处样片接缝和两处揭晓，核对字幕、停顿及读回位置。真实发音和听感待人工试听。
+
+全片合成名为 `Knowly09FullLesson`。第 3 课旧审片依赖缺失时，可从独立入口直接打开本课。下列命令从仓库根目录运行，使用 Node.js 24、已安装的 Chrome 和 FFmpeg。重导读取归档原声和已审样片。
+
+```sh
+npm --prefix video run prepare:assets -- 09-pdf-word-parsing
+node video/episodes/09-pdf-word-parsing/full/render.mjs
+```
+
+准备完成后，用 `video/node_modules/.bin/remotion studio video/episodes/09-pdf-word-parsing/full/entry.jsx` 打开本课的可编辑合成。

@@ -72,8 +72,12 @@ def timecode(frame):
 
 def load_shot(scene, narration):
     source = HERE / "voice" / f"{scene:02d}.mp3"
+    return prepare_shot(scene, narration, LINES[scene], EVENTS[scene], source, PAUSES.get(scene, 0))
+
+
+def prepare_shot(scene, narration, lines, anchors, source, pause_seconds=0):
     meta = json.loads(source.with_suffix(".json").read_text())
-    assert meta["scene"] == scene and meta["narration"] == narration == "".join(LINES[scene])
+    assert meta["scene"] == scene and meta["narration"] == narration == "".join(lines)
     assert meta["sha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
     assert meta["model"] == "doubao-seed-tts-2.0" and meta["speaker"] == "zh_male_liufei_uranus_bigtts"
 
@@ -91,12 +95,12 @@ def load_shot(scene, narration):
             by_char.extend([(start, True)] + [(end, False)] * (len(word) - 1))
     assert heard == letters(narration), f"第 {scene} 镜服务端词时标与确认口播不一致"
     body_frames = max(math.ceil(len(raw) / FRAME_BYTES), frame_at(max(w["endTime"] for w in meta["words"])))
-    pause_frames = PAUSES.get(scene, 0) * FPS
+    pause_frames = pause_seconds * FPS
     length = body_frames + pause_frames
 
     character = 0
     cues = []
-    for line in LINES[scene]:
+    for line in lines:
         timestamp, at_word_start = by_char[character]
         if scene in (10, 14) and line in ("“不能”回来了。", "“不支持”。"):
             assert at_word_start, f"第 {scene} 镜答案需用词起音"
@@ -105,7 +109,7 @@ def load_shot(scene, narration):
     for index, cue in enumerate(cues):
         cue["to"] = cues[index + 1]["from"] if index + 1 < len(cues) else length
         assert cue["from"] < cue["to"], (scene, cue)
-    events = {event: cues[index]["from"] for event, index in EVENTS[scene].items()}
+    events = {event: cues[index]["from"] for event, index in anchors.items()}
     return {"id": scene, "length": length, "speechEnd": body_frames, "pauseFrames": pause_frames,
             "cues": cues, "events": events}, raw.ljust(length * FRAME_BYTES, b"\0")
 

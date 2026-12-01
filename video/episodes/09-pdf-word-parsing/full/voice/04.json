@@ -1,0 +1,265 @@
+{
+  "scene": 4,
+  "narration": "我把这张表放进 Word，再从 Word 导出一份 PDF。先打开 PDF。这里的字可以选中，我们就让程序从第一页直接取字。",
+  "model": "doubao-seed-tts-2.0",
+  "speaker": "zh_male_liufei_uranus_bigtts",
+  "sha256": "cab6993876fa0b4ec2caf6a44d613108e8210bd2054f9ab2f68e19bd2eb3946d",
+  "log_id": "20261201235802F82F9506EC97044311D7",
+  "words": [
+    {
+      "word": "我",
+      "startTime": 0.045,
+      "endTime": 0.185,
+      "confidence": 0.8889239
+    },
+    {
+      "word": "把",
+      "startTime": 0.185,
+      "endTime": 0.335,
+      "confidence": 0.95797986
+    },
+    {
+      "word": "这",
+      "startTime": 0.335,
+      "endTime": 0.495,
+      "confidence": 0.97281545
+    },
+    {
+      "word": "张",
+      "startTime": 0.495,
+      "endTime": 0.665,
+      "confidence": 0.95142764
+    },
+    {
+      "word": "表",
+      "startTime": 0.665,
+      "endTime": 0.885,
+      "confidence": 0.9506171
+    },
+    {
+      "word": "放",
+      "startTime": 0.885,
+      "endTime": 1.105,
+      "confidence": 0.9503764
+    },
+    {
+      "word": "进",
+      "startTime": 1.105,
+      "endTime": 1.305,
+      "confidence": 0.89175814
+    },
+    {
+      "word": "Word，",
+      "startTime": 1.305,
+      "endTime": 1.625,
+      "confidence": 0.78068244
+    },
+    {
+      "word": "再",
+      "startTime": 1.855,
+      "endTime": 1.985,
+      "confidence": 0.94882464
+    },
+    {
+      "word": "从",
+      "startTime": 1.985,
+      "endTime": 2.175,
+      "confidence": 0.89420635
+    },
+    {
+      "word": "Word",
+      "startTime": 2.175,
+      "endTime": 2.435,
+      "confidence": 0.6080812
+    },
+    {
+      "word": "导",
+      "startTime": 2.435,
+      "endTime": 2.625,
+      "confidence": 0.77798086
+    },
+    {
+      "word": "出",
+      "startTime": 2.625,
+      "endTime": 2.765,
+      "confidence": 0.94606453
+    },
+    {
+      "word": "一",
+      "startTime": 2.765,
+      "endTime": 2.835,
+      "confidence": 0.90821755
+    },
+    {
+      "word": "份",
+      "startTime": 2.835,
+      "endTime": 3.015,
+      "confidence": 0.918531
+    },
+    {
+      "word": "PDF。",
+      "startTime": 3.015,
+      "endTime": 3.575,
+      "confidence": 0.8128738
+    },
+    {
+      "word": "先",
+      "startTime": 3.9400418,
+      "endTime": 4.055042,
+      "confidence": 0.8376351
+    },
+    {
+      "word": "打",
+      "startTime": 4.055042,
+      "endTime": 4.1950417,
+      "confidence": 0.9420512
+    },
+    {
+      "word": "开",
+      "startTime": 4.1950417,
+      "endTime": 4.355042,
+      "confidence": 0.9666079
+    },
+    {
+      "word": "PDF。",
+      "startTime": 4.355042,
+      "endTime": 4.9250417,
+      "confidence": 0.79147655
+    },
+    {
+      "word": "这",
+      "startTime": 5.2000837,
+      "endTime": 5.3250837,
+      "confidence": 0.84152156
+    },
+    {
+      "word": "里",
+      "startTime": 5.3250837,
+      "endTime": 5.415084,
+      "confidence": 0.7915243
+    },
+    {
+      "word": "的",
+      "startTime": 5.415084,
+      "endTime": 5.535084,
+      "confidence": 0.86531395
+    },
+    {
+      "word": "字",
+      "startTime": 5.535084,
+      "endTime": 5.7350836,
+      "confidence": 0.94594556
+    },
+    {
+      "word": "可",
+      "startTime": 5.7350836,
+      "endTime": 5.875084,
+      "confidence": 0.8259236
+    },
+    {
+      "word": "以",
+      "startTime": 5.875084,
+      "endTime": 5.9450836,
+      "confidence": 0.75345474
+    },
+    {
+      "word": "选",
+      "startTime": 5.9450836,
+      "endTime": 6.165084,
+      "confidence": 0.96348035
+    },
+    {
+      "word": "中，",
+      "startTime": 6.165084,
+      "endTime": 6.3850837,
+      "confidence": 0.9642928
+    },
+    {
+      "word": "我",
+      "startTime": 6.6550837,
+      "endTime": 6.7350836,
+      "confidence": 0.92183053
+    },
+    {
+      "word": "们",
+      "startTime": 6.7350836,
+      "endTime": 6.835084,
+      "confidence": 0.9729274
+    },
+    {
+      "word": "就",
+      "startTime": 6.835084,
+      "endTime": 6.9250836,
+      "confidence": 0.95923054
+    },
+    {
+      "word": "让",
+      "startTime": 6.9250836,
+      "endTime": 7.045084,
+      "confidence": 0.86697227
+    },
+    {
+      "word": "程",
+      "startTime": 7.045084,
+      "endTime": 7.2350836,
+      "confidence": 0.9541654
+    },
+    {
+      "word": "序",
+      "startTime": 7.2350836,
+      "endTime": 7.4450836,
+      "confidence": 0.9450057
+    },
+    {
+      "word": "从",
+      "startTime": 7.4450836,
+      "endTime": 7.6850834,
+      "confidence": 0.85533345
+    },
+    {
+      "word": "第",
+      "startTime": 7.6850834,
+      "endTime": 7.8150835,
+      "confidence": 0.88913447
+    },
+    {
+      "word": "一",
+      "startTime": 7.8150835,
+      "endTime": 8.005084,
+      "confidence": 0.90551656
+    },
+    {
+      "word": "页",
+      "startTime": 8.005084,
+      "endTime": 8.135084,
+      "confidence": 0.87457603
+    },
+    {
+      "word": "直",
+      "startTime": 8.175083,
+      "endTime": 8.305084,
+      "confidence": 0.9271469
+    },
+    {
+      "word": "接",
+      "startTime": 8.305084,
+      "endTime": 8.435083,
+      "confidence": 0.9775778
+    },
+    {
+      "word": "取",
+      "startTime": 8.435083,
+      "endTime": 8.665084,
+      "confidence": 0.86506957
+    },
+    {
+      "word": "字。",
+      "startTime": 8.665084,
+      "endTime": 8.865084,
+      "confidence": 0.89564455
+    }
+  ],
+  "usage": {
+    "text_words": 62
+  }
+}
