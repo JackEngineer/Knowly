@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>导出功能说明 - 示例笔记帮助中心</title>
+  <link rel="canonical" href="https://help.example.com/notes/export">
+  <style>
+    body { max-width: 720px; margin: 0 auto; color: #000; font-family: "Songti SC", sans-serif; }
+    nav, footer, aside { color: #555; font-size: 14px; }
+    nav a { margin-right: 16px; }
+    [role="tablist"] button { padding: 8px 20px; border: 1px solid #555; background: #fff; font-size: 16px; }
+    [role="tablist"] button[aria-selected="true"] { background: #000; color: #fff; }
+    [role="tabpanel"] { padding: 16px; border: 1px solid #555; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">首页</a>
+    <a href="/notes">帮助中心</a>
+    <a href="/download">下载</a>
+    <a href="/login">登录</a>
+  </nav>
+  <main>
+    <h1>导出功能说明</h1>
+    <p>以下功能为课程练习设定。</p>
+    <div role="tablist">
+      <button id="tab-basic" role="tab" aria-selected="true" aria-controls="panel-basic">基础版</button>
+      <button id="tab-pro" role="tab" aria-selected="false" aria-controls="panel-pro">专业版</button>
+    </div>
+    <section id="panel-basic" role="tabpanel" aria-labelledby="tab-basic">
+      <p>可以导出单篇笔记，不能一次导出全部笔记。</p>
+    </section>
+    <section id="panel-pro" role="tabpanel" aria-labelledby="tab-pro" hidden>
+      <p>可以一次导出全部笔记。</p>
+    </section>
+  </main>
+  <aside>
+    <h2>相关文章</h2>
+    <a href="/notes/offline">离线功能说明</a>
+  </aside>
+  <footer>© 2026 示例笔记 · 隐私政策</footer>
+  <script>
+    for (const tab of document.querySelectorAll('[role="tab"]')) {
+      tab.addEventListener("click", () => {
+        for (const other of document.querySelectorAll('[role="tab"]')) {
+          const selected = other === tab;
+          other.setAttribute("aria-selected", String(selected));
+          document.getElementById(other.getAttribute("aria-controls")).hidden = !selected;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

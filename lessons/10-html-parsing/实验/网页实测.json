@@ -1,0 +1,52 @@
+{
+  "file": "输入/离线功能说明.html",
+  "sha256": "dd28becfb7ba12c206dae8ef316c6e1279be2e4d6152bcfee2067c6044c33fc2",
+  "url": "https://help.example.com/notes/offline",
+  "all_text": [
+    "首页",
+    "帮助中心",
+    "下载",
+    "登录",
+    "离线功能说明",
+    "请先选择你使用的版本。",
+    "新版",
+    "旧版",
+    "离线时只能看到笔记标题，打开正文需要联网。",
+    "离线时可以查看已下载的笔记。",
+    "相关文章",
+    "如何导出笔记",
+    "© 2026 示例笔记 · 隐私政策"
+  ],
+  "main_blocks": [
+    {
+      "kind": "heading",
+      "text": "离线功能说明"
+    },
+    {
+      "kind": "paragraph",
+      "text": "请先选择你使用的版本。"
+    },
+    {
+      "kind": "paragraph",
+      "text": "离线时只能看到笔记标题，打开正文需要联网。",
+      "tab": "新版",
+      "source": "https://help.example.com/notes/offline#panel-new"
+    },
+    {
+      "kind": "paragraph",
+      "text": "离线时可以查看已下载的笔记。",
+      "tab": "旧版",
+      "source": "https://help.example.com/notes/offline#panel-old"
+    }
+  ],
+  "records": [
+    {
+      "text": "离线功能说明 · 新版：离线时只能看到笔记标题，打开正文需要联网。",
+      "source": "https://help.example.com/notes/offline#panel-new"
+    },
+    {
+      "text": "离线功能说明 · 旧版：离线时可以查看已下载的笔记。",
+      "source": "https://help.example.com/notes/offline#panel-old"
+    }
+  ]
+}

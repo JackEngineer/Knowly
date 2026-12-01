@@ -1,0 +1,52 @@
+{
+  "file": "输入/导出功能说明.html",
+  "sha256": "4a5916d6a7cb61b2115f41a55db4da6de81c92da684c58bd71193f7fcd54850b",
+  "url": "https://help.example.com/notes/export",
+  "all_text": [
+    "首页",
+    "帮助中心",
+    "下载",
+    "登录",
+    "导出功能说明",
+    "以下功能为课程练习设定。",
+    "基础版",
+    "专业版",
+    "可以导出单篇笔记，不能一次导出全部笔记。",
+    "可以一次导出全部笔记。",
+    "相关文章",
+    "离线功能说明",
+    "© 2026 示例笔记 · 隐私政策"
+  ],
+  "main_blocks": [
+    {
+      "kind": "heading",
+      "text": "导出功能说明"
+    },
+    {
+      "kind": "paragraph",
+      "text": "以下功能为课程练习设定。"
+    },
+    {
+      "kind": "paragraph",
+      "text": "可以导出单篇笔记，不能一次导出全部笔记。",
+      "tab": "基础版",
+      "source": "https://help.example.com/notes/export#panel-basic"
+    },
+    {
+      "kind": "paragraph",
+      "text": "可以一次导出全部笔记。",
+      "tab": "专业版",
+      "source": "https://help.example.com/notes/export#panel-pro"
+    }
+  ],
+  "records": [
+    {
+      "text": "导出功能说明 · 基础版：可以导出单篇笔记，不能一次导出全部笔记。",
+      "source": "https://help.example.com/notes/export#panel-basic"
+    },
+    {
+      "text": "导出功能说明 · 专业版：可以一次导出全部笔记。",
+      "source": "https://help.example.com/notes/export#panel-pro"
+    }
+  ]
+}
