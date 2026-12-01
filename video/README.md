@@ -296,9 +296,9 @@ python3 -B lessons/07-rag-basics/封面设计/render.py
 python3 -B lessons/07-rag-basics/package-release.py
 ```
 
-## 第八课《知识数据来源》完整审片
+## 第八课《知识数据来源》定稿
 
-完整审片第二版长 3 分 01 秒，含 12 镜、105 条中文字幕。前 33.23 秒沿用已通过的 v3 样片。第 04 镜的“大家好，我是吗喽小李”使用系列已审问候语。本次补录第 08、09 镜，其余镜头沿用第一版的录音。[完整审片 v2](../dist/Knowly-第08课-知识数据来源-完整审片-v2.mp4) · [独立中文字幕](../lessons/08-knowledge-data-sources/中文字幕-完整审片.srt) · [逐镜分镜](../lessons/08-knowledge-data-sources/分镜/重审版/分镜表.md)
+2026-12-01，主公确认完整审片 v2 为定稿，片长 3 分 01.367 秒，含 12 镜、105 条中文字幕。前 33.23 秒沿用已通过的 v3 开场。第 04 镜的“大家好，我是吗喽小李”使用系列已审问候语。第 08、09 镜使用修订后的配音。[观看定稿](../dist/Knowly-第08课-知识数据来源-完整审片-v2.mp4) · [定稿口播](../lessons/08-knowledge-data-sources/口播稿-重审版.txt) · [独立中文字幕](../lessons/08-knowledge-data-sources/中文字幕-完整审片.srt) · [定稿旁白](episodes/08-knowledge-data-sources/full/lesson-liufei.m4a) · [逐镜分镜](../lessons/08-knowledge-data-sources/分镜/重审版/分镜表.md)
 
 第 08 镜在 1:32.90 请观众当一回客服。同一个问题又来了，客服翻到《新版说明》第 1 页，把那句话整理成表，方便下次查。先读同一行的两个答案，标题能看，正文打不开。接着画面把右侧的“不能”单独复制到知识库，留两秒让观众想想这条记录缺了什么。第 09 镜在 1:58.37 回到原格，依次划出列名和版本，补成完整回答，再按表名、行、列回查。第 10 镜回到说明书，比较新版和旧版各自的原话。[逐词时标与答题停顿](episodes/08-knowledge-data-sources/full/timing.json) · [表头下划线动效 #086](https://showheyohtaki.github.io/motion-prompt/#086)
 
@@ -311,7 +311,7 @@ python3 -B video/episodes/08-knowledge-data-sources/full/prepare-voice.py
 python3 -B video/episodes/08-knowledge-data-sources/full/render.py
 ```
 
-完整审片第二版共 5,441 帧，SHA-256 为 `881230c2f55dad43cf52ad3f7e5f1f0b8ba61acd24c549e5b85e3df47343ed1e`。导出时逐项比对已通过的 997 帧开场、对应的 1,559 个 AAC 包和 1,595,200 个解码采样。
+定稿共 5,441 帧，SHA-256 为 `881230c2f55dad43cf52ad3f7e5f1f0b8ba61acd24c549e5b85e3df47343ed1e`。已核对开场的 997 帧、1,559 个 AAC 包和 1,595,200 个解码采样。独立旁白从定稿无损抽取，8,503 个 AAC 包及其时标与片中原声一致，M4A 的 SHA-256 为 `c3c1ce1ba357f29c4159efbeee6971697421d183e632c190b8f142b2c63369bd`。
 
 ## 第八课《知识数据来源》新版开场样片
 
