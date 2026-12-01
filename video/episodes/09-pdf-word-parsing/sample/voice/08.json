@@ -1,0 +1,361 @@
+{
+  "scene": 8,
+  "narration": "结果出来了。先读到“新版说明”，接着是“下表适用于新版笔记应用。”最后是表名，“离线功能表”。到这里就结束了。表名读出来了，表里的“不能”却没读到。",
+  "model": "doubao-seed-tts-2.0",
+  "speaker": "zh_male_liufei_uranus_bigtts",
+  "sha256": "68c6bbe69b2ad2ca973602bdd50e5fc73fc8f4c9b644ccba16748661dd4b123c",
+  "log_id": "2026120123454648928639FA41D7D7346B",
+  "words": [
+    {
+      "word": "结",
+      "startTime": 0.135,
+      "endTime": 0.265,
+      "confidence": 0.92541564
+    },
+    {
+      "word": "果",
+      "startTime": 0.265,
+      "endTime": 0.395,
+      "confidence": 0.9067634
+    },
+    {
+      "word": "出",
+      "startTime": 0.395,
+      "endTime": 0.535,
+      "confidence": 0.95522976
+    },
+    {
+      "word": "来",
+      "startTime": 0.535,
+      "endTime": 0.675,
+      "confidence": 0.9635739
+    },
+    {
+      "word": "了。",
+      "startTime": 0.675,
+      "endTime": 0.805,
+      "confidence": 0.95903546
+    },
+    {
+      "word": "先",
+      "startTime": 1.3600416,
+      "endTime": 1.4350417,
+      "confidence": 0.42248255
+    },
+    {
+      "word": "读",
+      "startTime": 1.4350417,
+      "endTime": 1.4950416,
+      "confidence": 0.42660403
+    },
+    {
+      "word": "到“",
+      "startTime": 1.6550416,
+      "endTime": 1.6950417,
+      "confidence": 0.42496672
+    },
+    {
+      "word": "新",
+      "startTime": 1.6950417,
+      "endTime": 1.9250417,
+      "confidence": 0.8794684
+    },
+    {
+      "word": "版",
+      "startTime": 1.9250417,
+      "endTime": 2.0650415,
+      "confidence": 0.92369854
+    },
+    {
+      "word": "说",
+      "startTime": 2.0650415,
+      "endTime": 2.2850416,
+      "confidence": 0.81467366
+    },
+    {
+      "word": "明”，",
+      "startTime": 2.2850416,
+      "endTime": 2.3150415,
+      "confidence": 0.14081237
+    },
+    {
+      "word": "接",
+      "startTime": 2.8550415,
+      "endTime": 3.0350416,
+      "confidence": 0.94582504
+    },
+    {
+      "word": "着",
+      "startTime": 3.0350416,
+      "endTime": 3.1750417,
+      "confidence": 0.92020124
+    },
+    {
+      "word": "是“",
+      "startTime": 3.3050418,
+      "endTime": 3.3350415,
+      "confidence": 0.20557407
+    },
+    {
+      "word": "下",
+      "startTime": 3.3350415,
+      "endTime": 3.6650417,
+      "confidence": 0.73332864
+    },
+    {
+      "word": "表",
+      "startTime": 3.6650417,
+      "endTime": 3.8650417,
+      "confidence": 0.86791736
+    },
+    {
+      "word": "适",
+      "startTime": 3.8650417,
+      "endTime": 4.0850415,
+      "confidence": 0.94732535
+    },
+    {
+      "word": "用",
+      "startTime": 4.0850415,
+      "endTime": 4.2350416,
+      "confidence": 0.9583974
+    },
+    {
+      "word": "于",
+      "startTime": 4.2350416,
+      "endTime": 4.415042,
+      "confidence": 0.9649984
+    },
+    {
+      "word": "新",
+      "startTime": 4.415042,
+      "endTime": 4.7250414,
+      "confidence": 0.94631094
+    },
+    {
+      "word": "版",
+      "startTime": 4.7250414,
+      "endTime": 4.9350414,
+      "confidence": 0.9532626
+    },
+    {
+      "word": "笔",
+      "startTime": 4.9350414,
+      "endTime": 5.1150417,
+      "confidence": 0.9535352
+    },
+    {
+      "word": "记",
+      "startTime": 5.1150417,
+      "endTime": 5.2750416,
+      "confidence": 0.8361171
+    },
+    {
+      "word": "应",
+      "startTime": 5.2750416,
+      "endTime": 5.4650416,
+      "confidence": 0.78650856
+    },
+    {
+      "word": "用。”",
+      "startTime": 5.4650416,
+      "endTime": 5.5250416,
+      "confidence": 0.28579256
+    },
+    {
+      "word": "最",
+      "startTime": 5.880083,
+      "endTime": 5.975083,
+      "confidence": 0.89082617
+    },
+    {
+      "word": "后",
+      "startTime": 5.975083,
+      "endTime": 6.125083,
+      "confidence": 0.9539462
+    },
+    {
+      "word": "是",
+      "startTime": 6.125083,
+      "endTime": 6.2650833,
+      "confidence": 0.9399148
+    },
+    {
+      "word": "表",
+      "startTime": 6.2650833,
+      "endTime": 6.505083,
+      "confidence": 0.9069413
+    },
+    {
+      "word": "名，“",
+      "startTime": 6.505083,
+      "endTime": 6.535083,
+      "confidence": 0.11528028
+    },
+    {
+      "word": "离",
+      "startTime": 6.9750834,
+      "endTime": 7.185083,
+      "confidence": 0.8268118
+    },
+    {
+      "word": "线",
+      "startTime": 7.185083,
+      "endTime": 7.445083,
+      "confidence": 0.9385176
+    },
+    {
+      "word": "功",
+      "startTime": 7.445083,
+      "endTime": 7.635083,
+      "confidence": 0.9492782
+    },
+    {
+      "word": "能",
+      "startTime": 7.635083,
+      "endTime": 7.795083,
+      "confidence": 0.81247824
+    },
+    {
+      "word": "表”。",
+      "startTime": 7.795083,
+      "endTime": 7.8250833,
+      "confidence": 0.15445615
+    },
+    {
+      "word": "到",
+      "startTime": 8.300125,
+      "endTime": 8.415125,
+      "confidence": 0.7744512
+    },
+    {
+      "word": "这",
+      "startTime": 8.415125,
+      "endTime": 8.535125,
+      "confidence": 0.87606573
+    },
+    {
+      "word": "里",
+      "startTime": 8.535125,
+      "endTime": 8.645125,
+      "confidence": 0.9383224
+    },
+    {
+      "word": "就",
+      "startTime": 8.645125,
+      "endTime": 8.745125,
+      "confidence": 0.9615465
+    },
+    {
+      "word": "结",
+      "startTime": 8.745125,
+      "endTime": 8.885125,
+      "confidence": 0.94841725
+    },
+    {
+      "word": "束",
+      "startTime": 8.885125,
+      "endTime": 9.075125,
+      "confidence": 0.97450936
+    },
+    {
+      "word": "了。",
+      "startTime": 9.075125,
+      "endTime": 9.225125,
+      "confidence": 0.9426962
+    },
+    {
+      "word": "表",
+      "startTime": 9.580167,
+      "endTime": 9.7751665,
+      "confidence": 0.8654298
+    },
+    {
+      "word": "名",
+      "startTime": 9.7751665,
+      "endTime": 9.995167,
+      "confidence": 0.9612687
+    },
+    {
+      "word": "读",
+      "startTime": 9.995167,
+      "endTime": 10.155167,
+      "confidence": 0.94966304
+    },
+    {
+      "word": "出",
+      "startTime": 10.155167,
+      "endTime": 10.305167,
+      "confidence": 0.97441685
+    },
+    {
+      "word": "来",
+      "startTime": 10.305167,
+      "endTime": 10.435167,
+      "confidence": 0.9610898
+    },
+    {
+      "word": "了，",
+      "startTime": 10.435167,
+      "endTime": 10.585167,
+      "confidence": 0.9625674
+    },
+    {
+      "word": "表",
+      "startTime": 10.795167,
+      "endTime": 11.015167,
+      "confidence": 0.9068017
+    },
+    {
+      "word": "里",
+      "startTime": 11.015167,
+      "endTime": 11.145166,
+      "confidence": 0.8191625
+    },
+    {
+      "word": "的“",
+      "startTime": 11.215167,
+      "endTime": 11.245167,
+      "confidence": 0.24555096
+    },
+    {
+      "word": "不",
+      "startTime": 11.245167,
+      "endTime": 11.475166,
+      "confidence": 0.69020766
+    },
+    {
+      "word": "能”",
+      "startTime": 11.475166,
+      "endTime": 11.505167,
+      "confidence": 0.11086426
+    },
+    {
+      "word": "却",
+      "startTime": 11.505167,
+      "endTime": 11.565166,
+      "confidence": 0.107692495
+    },
+    {
+      "word": "没",
+      "startTime": 11.565166,
+      "endTime": 11.625167,
+      "confidence": 0.12727241
+    },
+    {
+      "word": "读",
+      "startTime": 11.625167,
+      "endTime": 11.685167,
+      "confidence": 0.16284372
+    },
+    {
+      "word": "到。",
+      "startTime": 12.055166,
+      "endTime": 12.115167,
+      "confidence": 0.22129929
+    }
+  ],
+  "usage": {
+    "text_words": 74
+  }
+}

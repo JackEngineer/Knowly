@@ -1,0 +1,415 @@
+{
+  "scene": 13,
+  "narration": "换一张表，你来试试。用户问，基础版能导出全部笔记吗？假设知识库里找到的记录只有“支持”两个字。看看这张表，这条记录能回答用户的问题吗？你会查哪一行、哪一列？",
+  "model": "doubao-seed-tts-2.0",
+  "speaker": "zh_male_liufei_uranus_bigtts",
+  "sha256": "39758f0fbc0a1a351c8ce7429faea8b26f15dbb23bf9321296729eabb14459cd",
+  "log_id": "2026120123460157BF9F0660D1B9457069",
+  "words": [
+    {
+      "word": "换",
+      "startTime": 0,
+      "endTime": 0.125,
+      "confidence": 0.63804215
+    },
+    {
+      "word": "一",
+      "startTime": 0.125,
+      "endTime": 0.165,
+      "confidence": 0.34817886
+    },
+    {
+      "word": "张",
+      "startTime": 0.165,
+      "endTime": 0.285,
+      "confidence": 0.4735404
+    },
+    {
+      "word": "表，",
+      "startTime": 0.285,
+      "endTime": 0.495,
+      "confidence": 0.8110746
+    },
+    {
+      "word": "你",
+      "startTime": 0.735,
+      "endTime": 0.835,
+      "confidence": 0.89572775
+    },
+    {
+      "word": "来",
+      "startTime": 0.835,
+      "endTime": 0.925,
+      "confidence": 0.9179861
+    },
+    {
+      "word": "试",
+      "startTime": 0.925,
+      "endTime": 1.085,
+      "confidence": 0.91869813
+    },
+    {
+      "word": "试。",
+      "startTime": 1.085,
+      "endTime": 1.305,
+      "confidence": 0.9249118
+    },
+    {
+      "word": "用",
+      "startTime": 1.9550416,
+      "endTime": 2.1150417,
+      "confidence": 0.91557175
+    },
+    {
+      "word": "户",
+      "startTime": 2.1150417,
+      "endTime": 2.2850416,
+      "confidence": 0.87095445
+    },
+    {
+      "word": "问，",
+      "startTime": 2.2850416,
+      "endTime": 2.4950416,
+      "confidence": 0.8937992
+    },
+    {
+      "word": "基",
+      "startTime": 2.7350416,
+      "endTime": 2.9250417,
+      "confidence": 0.9466801
+    },
+    {
+      "word": "础",
+      "startTime": 2.9250417,
+      "endTime": 3.1150417,
+      "confidence": 0.8703065
+    },
+    {
+      "word": "版",
+      "startTime": 3.1150417,
+      "endTime": 3.3550415,
+      "confidence": 0.93645567
+    },
+    {
+      "word": "能",
+      "startTime": 3.4250417,
+      "endTime": 3.6050415,
+      "confidence": 0.924414
+    },
+    {
+      "word": "导",
+      "startTime": 3.6050415,
+      "endTime": 3.7750416,
+      "confidence": 0.9377984
+    },
+    {
+      "word": "出",
+      "startTime": 3.7750416,
+      "endTime": 3.9750416,
+      "confidence": 0.96849287
+    },
+    {
+      "word": "全",
+      "startTime": 3.9750416,
+      "endTime": 4.2250414,
+      "confidence": 0.94600874
+    },
+    {
+      "word": "部",
+      "startTime": 4.2250414,
+      "endTime": 4.4350414,
+      "confidence": 0.94414085
+    },
+    {
+      "word": "笔",
+      "startTime": 4.4350414,
+      "endTime": 4.6050415,
+      "confidence": 0.9584356
+    },
+    {
+      "word": "记",
+      "startTime": 4.6050415,
+      "endTime": 4.7950416,
+      "confidence": 0.8447482
+    },
+    {
+      "word": "吗？",
+      "startTime": 4.7950416,
+      "endTime": 5.0250416,
+      "confidence": 0.9698596
+    },
+    {
+      "word": "假",
+      "startTime": 5.4800835,
+      "endTime": 5.5850835,
+      "confidence": 0.7375692
+    },
+    {
+      "word": "设",
+      "startTime": 5.5850835,
+      "endTime": 5.8650837,
+      "confidence": 0.89096403
+    },
+    {
+      "word": "知",
+      "startTime": 5.9550834,
+      "endTime": 6.0650835,
+      "confidence": 0.88680565
+    },
+    {
+      "word": "识",
+      "startTime": 6.0650835,
+      "endTime": 6.1850834,
+      "confidence": 0.76766765
+    },
+    {
+      "word": "库",
+      "startTime": 6.1850834,
+      "endTime": 6.3950834,
+      "confidence": 0.9173177
+    },
+    {
+      "word": "里",
+      "startTime": 6.3950834,
+      "endTime": 6.5550833,
+      "confidence": 0.8303587
+    },
+    {
+      "word": "找",
+      "startTime": 6.5550833,
+      "endTime": 6.7650833,
+      "confidence": 0.9217756
+    },
+    {
+      "word": "到",
+      "startTime": 6.7650833,
+      "endTime": 6.8750834,
+      "confidence": 0.97514075
+    },
+    {
+      "word": "的",
+      "startTime": 6.8750834,
+      "endTime": 6.9750834,
+      "confidence": 0.98486
+    },
+    {
+      "word": "记",
+      "startTime": 6.9750834,
+      "endTime": 7.1650834,
+      "confidence": 0.9250209
+    },
+    {
+      "word": "录",
+      "startTime": 7.1650834,
+      "endTime": 7.3650837,
+      "confidence": 0.97275865
+    },
+    {
+      "word": "只",
+      "startTime": 7.4050837,
+      "endTime": 7.635083,
+      "confidence": 0.6159133
+    },
+    {
+      "word": "有“",
+      "startTime": 7.635083,
+      "endTime": 7.6650834,
+      "confidence": 0.14146008
+    },
+    {
+      "word": "支",
+      "startTime": 7.6650834,
+      "endTime": 8.215083,
+      "confidence": 0.5209742
+    },
+    {
+      "word": "持”",
+      "startTime": 8.215083,
+      "endTime": 8.245084,
+      "confidence": 0.23980929
+    },
+    {
+      "word": "两",
+      "startTime": 8.245084,
+      "endTime": 8.405084,
+      "confidence": 0.9365992
+    },
+    {
+      "word": "个",
+      "startTime": 8.405084,
+      "endTime": 8.525084,
+      "confidence": 0.9752638
+    },
+    {
+      "word": "字。",
+      "startTime": 8.525084,
+      "endTime": 8.735084,
+      "confidence": 0.9639674
+    },
+    {
+      "word": "看",
+      "startTime": 9.045125,
+      "endTime": 9.185125,
+      "confidence": 0.9519664
+    },
+    {
+      "word": "看",
+      "startTime": 9.185125,
+      "endTime": 9.3151245,
+      "confidence": 0.9758666
+    },
+    {
+      "word": "这",
+      "startTime": 9.3151245,
+      "endTime": 9.415125,
+      "confidence": 0.952849
+    },
+    {
+      "word": "张",
+      "startTime": 9.415125,
+      "endTime": 9.545125,
+      "confidence": 0.87787163
+    },
+    {
+      "word": "表，",
+      "startTime": 9.545125,
+      "endTime": 9.805125,
+      "confidence": 0.95731664
+    },
+    {
+      "word": "这",
+      "startTime": 10.125125,
+      "endTime": 10.275125,
+      "confidence": 0.9643895
+    },
+    {
+      "word": "条",
+      "startTime": 10.275125,
+      "endTime": 10.435125,
+      "confidence": 0.98240983
+    },
+    {
+      "word": "记",
+      "startTime": 10.435125,
+      "endTime": 10.595125,
+      "confidence": 0.88264453
+    },
+    {
+      "word": "录",
+      "startTime": 10.595125,
+      "endTime": 10.775125,
+      "confidence": 0.9572289
+    },
+    {
+      "word": "能",
+      "startTime": 10.835125,
+      "endTime": 11.015125,
+      "confidence": 0.92894745
+    },
+    {
+      "word": "回",
+      "startTime": 11.015125,
+      "endTime": 11.205125,
+      "confidence": 0.9495249
+    },
+    {
+      "word": "答",
+      "startTime": 11.205125,
+      "endTime": 11.395124,
+      "confidence": 0.9623927
+    },
+    {
+      "word": "用",
+      "startTime": 11.395124,
+      "endTime": 11.485125,
+      "confidence": 0.9684969
+    },
+    {
+      "word": "户",
+      "startTime": 11.485125,
+      "endTime": 11.545125,
+      "confidence": 0.2870939
+    },
+    {
+      "word": "的",
+      "startTime": 11.545125,
+      "endTime": 11.605125,
+      "confidence": 0.23511371
+    },
+    {
+      "word": "问",
+      "startTime": 11.605125,
+      "endTime": 11.635125,
+      "confidence": 0.24718
+    },
+    {
+      "word": "题",
+      "startTime": 11.635125,
+      "endTime": 11.695125,
+      "confidence": 0.24007668
+    },
+    {
+      "word": "吗？",
+      "startTime": 11.695125,
+      "endTime": 11.755125,
+      "confidence": 0.32614118
+    },
+    {
+      "word": "你",
+      "startTime": 12.535166,
+      "endTime": 12.665166,
+      "confidence": 0.9795529
+    },
+    {
+      "word": "会",
+      "startTime": 12.665166,
+      "endTime": 12.795166,
+      "confidence": 0.9788832
+    },
+    {
+      "word": "查",
+      "startTime": 12.795166,
+      "endTime": 13.045166,
+      "confidence": 0.9617436
+    },
+    {
+      "word": "哪",
+      "startTime": 13.045166,
+      "endTime": 13.225166,
+      "confidence": 0.8933624
+    },
+    {
+      "word": "一",
+      "startTime": 13.225166,
+      "endTime": 13.355166,
+      "confidence": 0.7319716
+    },
+    {
+      "word": "行、",
+      "startTime": 13.355166,
+      "endTime": 13.385166,
+      "confidence": 0.38922644
+    },
+    {
+      "word": "哪",
+      "startTime": 13.855166,
+      "endTime": 14.015166,
+      "confidence": 0.84952736
+    },
+    {
+      "word": "一",
+      "startTime": 14.015166,
+      "endTime": 14.145166,
+      "confidence": 0.8214297
+    },
+    {
+      "word": "列？",
+      "startTime": 14.145166,
+      "endTime": 14.355166,
+      "confidence": 0.9121097
+    }
+  ],
+  "usage": {
+    "text_words": 78
+  }
+}

@@ -372,3 +372,24 @@ python3 -B video/episodes/08-knowledge-data-sources/prepare-sample.py
 ```
 
 首版 MP4 的 SHA-256 为 `354eb57fa550ab4eaba569b3538e59207b0be28784e96406449254626b52eaee`。导出保留 Remotion 的全范围 4:2:0，FFprobe 识别为 `yuvj420p`。核对了 1,368 帧、22 条字幕、120 帧静音与两处揭晓帧。
+
+## 第九课《PDF / Word 解析》带声样片
+
+两段样片沿用第九课的 14 镜分镜，供确认读屏、停顿与揭晓节奏。[Word 漏读与读回 MP4](<../dist/样片/第09课/Knowly-第09课-Word漏读与读回-带声样片.mp4>) · [导出功能表练习 MP4](<../dist/样片/第09课/Knowly-第09课-导出功能表练习-带声样片.mp4>)
+
+| 样片 | 画面与口播 | 追加作答时间 | 揭晓时码 |
+| --- | --- | --- | --- |
+| Word 漏读与读回 | 第 07–10 镜，共 56.63 秒，按三条原话揭晓，再沿读取路径找到漏掉的表 | 3 秒 | 00:48.333，“不能”进入目标格 |
+| 导出功能表练习 | 第 13–14 镜，共 38.30 秒，完整呈现三行三列的新表，先选行列再显示答案 | 4 秒 | 00:24.300，标出基础版不支持导出全部笔记 |
+
+样片使用 Agent Plan 刘飞 2.0 原声、词级时标和共享 `DepthGrid`。两处停顿从各自完整解码的问句音段之后追加。每处揭晓的字幕与目标格共用同一帧事件。两份交付为 1080×1920、30 fps 的 H.264 与 48 kHz AAC 单声道。已从实际 MP4 抽检揭晓前后、停顿和读回动作。发音和自然听感待人工试听。[Word 字幕](episodes/09-pdf-word-parsing/sample/word.srt) · [练习字幕](episodes/09-pdf-word-parsing/sample/practice.srt) · [逐镜时标](episodes/09-pdf-word-parsing/sample/timing.json)
+
+用留存原声即可重导。以下命令从仓库根目录运行，使用共享 Remotion 依赖、系统 Chrome、FFmpeg 和 Node.js 24。
+
+```sh
+sample=video/episodes/09-pdf-word-parsing/sample
+python3 -B "$sample/prepare.py"
+node "$sample/render.mjs"
+```
+
+也可以用 Remotion Studio 打开 `sample/entry.jsx`。Word 和练习的合成名分别是 `Knowly09WordSample` 和 `Knowly09PracticeSample`。
