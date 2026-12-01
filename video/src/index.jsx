@@ -7,6 +7,7 @@ import {EmbeddingModelCompositions} from '../episodes/04-embedding-models/compos
 import {SemanticKeywordCompositions} from '../episodes/05-semantic-vs-keyword-search/compositions';
 import {TokenWindowCompositions} from '../episodes/06-tokens-and-context-window/compositions';
 import {RagCompositions} from '../episodes/07-rag-basics/compositions';
+import {KnowledgeDataSourcesSampleComposition} from '../episodes/08-knowledge-data-sources/Sample';
 
 function VideoSeries() {
   return <>
@@ -17,6 +18,7 @@ function VideoSeries() {
     <SemanticKeywordCompositions/>
     <TokenWindowCompositions/>
     <RagCompositions/>
+    <KnowledgeDataSourcesSampleComposition/>
   </>;
 }
 

@@ -1,0 +1,287 @@
+[
+  {
+    "text": "我用程序按同一种方法读取两份 PDF：只取文件里已有的文字，",
+    "words": [
+      {
+        "word": "我",
+        "startTime": 0.105,
+        "endTime": 0.185,
+        "confidence": 0.62155104
+      },
+      {
+        "word": "用",
+        "startTime": 0.185,
+        "endTime": 0.295,
+        "confidence": 0.7126583
+      },
+      {
+        "word": "程",
+        "startTime": 0.295,
+        "endTime": 0.555,
+        "confidence": 0.8675541
+      },
+      {
+        "word": "序",
+        "startTime": 0.555,
+        "endTime": 0.845,
+        "confidence": 0.94448
+      },
+      {
+        "word": "按",
+        "startTime": 0.955,
+        "endTime": 1.115,
+        "confidence": 0.93385655
+      },
+      {
+        "word": "同",
+        "startTime": 1.115,
+        "endTime": 1.375,
+        "confidence": 0.8967178
+      },
+      {
+        "word": "一",
+        "startTime": 1.375,
+        "endTime": 1.475,
+        "confidence": 0.9272093
+      },
+      {
+        "word": "种",
+        "startTime": 1.475,
+        "endTime": 1.605,
+        "confidence": 0.93215126
+      },
+      {
+        "word": "方",
+        "startTime": 1.605,
+        "endTime": 1.805,
+        "confidence": 0.959667
+      },
+      {
+        "word": "法",
+        "startTime": 1.805,
+        "endTime": 2.005,
+        "confidence": 0.93689126
+      },
+      {
+        "word": "读",
+        "startTime": 2.005,
+        "endTime": 2.165,
+        "confidence": 0.9144287
+      },
+      {
+        "word": "取",
+        "startTime": 2.165,
+        "endTime": 2.345,
+        "confidence": 0.6969065
+      },
+      {
+        "word": "两",
+        "startTime": 2.345,
+        "endTime": 2.515,
+        "confidence": 0.82284176
+      },
+      {
+        "word": "份",
+        "startTime": 2.615,
+        "endTime": 2.785,
+        "confidence": 0.8719175
+      },
+      {
+        "word": "PDF：",
+        "startTime": 3.295,
+        "endTime": 3.325,
+        "confidence": 0.34155726
+      },
+      {
+        "word": "只",
+        "startTime": 3.685,
+        "endTime": 3.855,
+        "confidence": 0.91386724
+      },
+      {
+        "word": "取",
+        "startTime": 3.855,
+        "endTime": 4.075,
+        "confidence": 0.90808254
+      },
+      {
+        "word": "文",
+        "startTime": 4.075,
+        "endTime": 4.275,
+        "confidence": 0.8819953
+      },
+      {
+        "word": "件",
+        "startTime": 4.275,
+        "endTime": 4.435,
+        "confidence": 0.9677316
+      },
+      {
+        "word": "里",
+        "startTime": 4.435,
+        "endTime": 4.655,
+        "confidence": 0.8504539
+      },
+      {
+        "word": "已",
+        "startTime": 4.655,
+        "endTime": 4.745,
+        "confidence": 0.7086092
+      },
+      {
+        "word": "有",
+        "startTime": 4.745,
+        "endTime": 4.865,
+        "confidence": 0.74204826
+      },
+      {
+        "word": "的",
+        "startTime": 4.865,
+        "endTime": 4.965,
+        "confidence": 0.88254654
+      },
+      {
+        "word": "文",
+        "startTime": 4.965,
+        "endTime": 5.145,
+        "confidence": 0.92786026
+      },
+      {
+        "word": "字，",
+        "startTime": 5.145,
+        "endTime": 5.345,
+        "confidence": 0.8998578
+      }
+    ]
+  },
+  {
+    "text": "不识别图片里的字。",
+    "words": [
+      {
+        "word": "不",
+        "startTime": 5.680042,
+        "endTime": 5.7550416,
+        "confidence": 0.5862063
+      },
+      {
+        "word": "识",
+        "startTime": 5.7550416,
+        "endTime": 5.895042,
+        "confidence": 0.76104933
+      },
+      {
+        "word": "别",
+        "startTime": 5.895042,
+        "endTime": 6.0650415,
+        "confidence": 0.88437706
+      },
+      {
+        "word": "图",
+        "startTime": 6.0650415,
+        "endTime": 6.265042,
+        "confidence": 0.9458781
+      },
+      {
+        "word": "片",
+        "startTime": 6.265042,
+        "endTime": 6.495042,
+        "confidence": 0.98086643
+      },
+      {
+        "word": "里",
+        "startTime": 6.495042,
+        "endTime": 6.5950418,
+        "confidence": 0.9315141
+      },
+      {
+        "word": "的",
+        "startTime": 6.5950418,
+        "endTime": 6.7150416,
+        "confidence": 0.96451837
+      },
+      {
+        "word": "字。",
+        "startTime": 6.7150416,
+        "endTime": 6.9050417,
+        "confidence": 0.9417397
+      }
+    ]
+  },
+  {
+    "text": "你觉得两份都能取出原句吗？",
+    "words": [
+      {
+        "word": "你",
+        "startTime": 7.2000837,
+        "endTime": 7.3250837,
+        "confidence": 0.88207847
+      },
+      {
+        "word": "觉",
+        "startTime": 7.3250837,
+        "endTime": 7.4650836,
+        "confidence": 0.95002913
+      },
+      {
+        "word": "得",
+        "startTime": 7.4650836,
+        "endTime": 7.5750837,
+        "confidence": 0.9505755
+      },
+      {
+        "word": "两",
+        "startTime": 7.5750837,
+        "endTime": 7.7150836,
+        "confidence": 0.9766998
+      },
+      {
+        "word": "份",
+        "startTime": 7.7150836,
+        "endTime": 7.9050837,
+        "confidence": 0.9190579
+      },
+      {
+        "word": "都",
+        "startTime": 7.9050837,
+        "endTime": 8.045084,
+        "confidence": 0.90457904
+      },
+      {
+        "word": "能",
+        "startTime": 8.045084,
+        "endTime": 8.175084,
+        "confidence": 0.96974564
+      },
+      {
+        "word": "取",
+        "startTime": 8.175084,
+        "endTime": 8.355083,
+        "confidence": 0.88713616
+      },
+      {
+        "word": "出",
+        "startTime": 8.355083,
+        "endTime": 8.485084,
+        "confidence": 0.9356319
+      },
+      {
+        "word": "原",
+        "startTime": 8.485084,
+        "endTime": 8.635084,
+        "confidence": 0.976317
+      },
+      {
+        "word": "句",
+        "startTime": 8.635084,
+        "endTime": 8.795084,
+        "confidence": 0.92210466
+      },
+      {
+        "word": "吗？",
+        "startTime": 8.795084,
+        "endTime": 8.985084,
+        "confidence": 0.97576976
+      }
+    ]
+  }
+]

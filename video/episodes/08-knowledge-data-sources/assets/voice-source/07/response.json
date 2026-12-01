@@ -1,0 +1,337 @@
+{
+  "subtitles": [
+    {
+      "text": "继续用上节课的虚构笔记应用。",
+      "words": [
+        {
+          "word": "继",
+          "startTime": 0,
+          "endTime": 0.115,
+          "confidence": 0.9453788
+        },
+        {
+          "word": "续",
+          "startTime": 0.115,
+          "endTime": 0.255,
+          "confidence": 0.95470095
+        },
+        {
+          "word": "用",
+          "startTime": 0.255,
+          "endTime": 0.375,
+          "confidence": 0.95128614
+        },
+        {
+          "word": "上",
+          "startTime": 0.375,
+          "endTime": 0.545,
+          "confidence": 0.9602549
+        },
+        {
+          "word": "节",
+          "startTime": 0.545,
+          "endTime": 0.645,
+          "confidence": 0.91047513
+        },
+        {
+          "word": "课",
+          "startTime": 0.645,
+          "endTime": 0.795,
+          "confidence": 0.9471847
+        },
+        {
+          "word": "的",
+          "startTime": 0.795,
+          "endTime": 0.895,
+          "confidence": 0.9510943
+        },
+        {
+          "word": "虚",
+          "startTime": 0.895,
+          "endTime": 1.105,
+          "confidence": 0.916045
+        },
+        {
+          "word": "构",
+          "startTime": 1.105,
+          "endTime": 1.275,
+          "confidence": 0.8332356
+        },
+        {
+          "word": "笔",
+          "startTime": 1.275,
+          "endTime": 1.435,
+          "confidence": 0.9511548
+        },
+        {
+          "word": "记",
+          "startTime": 1.435,
+          "endTime": 1.605,
+          "confidence": 0.8730239
+        },
+        {
+          "word": "应",
+          "startTime": 1.605,
+          "endTime": 1.755,
+          "confidence": 0.8863531
+        },
+        {
+          "word": "用。",
+          "startTime": 1.755,
+          "endTime": 1.945,
+          "confidence": 0.9766727
+        }
+      ]
+    },
+    {
+      "text": "新版说明 B 写着：“离线时只能看到笔记标题，打开正文需要联网。”",
+      "words": [
+        {
+          "word": "新",
+          "startTime": 2.3600416,
+          "endTime": 2.4350417,
+          "confidence": 0.40969035
+        },
+        {
+          "word": "版",
+          "startTime": 2.4350417,
+          "endTime": 2.5150416,
+          "confidence": 0.6492217
+        },
+        {
+          "word": "说",
+          "startTime": 2.5150416,
+          "endTime": 2.6850417,
+          "confidence": 0.92940605
+        },
+        {
+          "word": "明",
+          "startTime": 2.6850417,
+          "endTime": 2.9650416,
+          "confidence": 0.9803572
+        },
+        {
+          "word": "B",
+          "startTime": 3.1250415,
+          "endTime": 3.3450418,
+          "confidence": 0.89705914
+        },
+        {
+          "word": "写",
+          "startTime": 3.4450417,
+          "endTime": 3.7150416,
+          "confidence": 0.82530934
+        },
+        {
+          "word": "着：“",
+          "startTime": 3.7150416,
+          "endTime": 3.8950415,
+          "confidence": 0.52976567
+        },
+        {
+          "word": "离",
+          "startTime": 4.2550416,
+          "endTime": 4.4250417,
+          "confidence": 0.8327761
+        },
+        {
+          "word": "线",
+          "startTime": 4.4250417,
+          "endTime": 4.6450415,
+          "confidence": 0.93262
+        },
+        {
+          "word": "时",
+          "startTime": 4.6450415,
+          "endTime": 4.9250417,
+          "confidence": 0.92964077
+        },
+        {
+          "word": "只",
+          "startTime": 4.9650416,
+          "endTime": 5.1150417,
+          "confidence": 0.95628643
+        },
+        {
+          "word": "能",
+          "startTime": 5.1150417,
+          "endTime": 5.285042,
+          "confidence": 0.9768619
+        },
+        {
+          "word": "看",
+          "startTime": 5.285042,
+          "endTime": 5.4350414,
+          "confidence": 0.9756457
+        },
+        {
+          "word": "到",
+          "startTime": 5.4350414,
+          "endTime": 5.5950413,
+          "confidence": 0.9539857
+        },
+        {
+          "word": "笔",
+          "startTime": 5.5950413,
+          "endTime": 5.745042,
+          "confidence": 0.95383185
+        },
+        {
+          "word": "记",
+          "startTime": 5.745042,
+          "endTime": 5.8550415,
+          "confidence": 0.8273736
+        },
+        {
+          "word": "标",
+          "startTime": 5.8550415,
+          "endTime": 6.0450416,
+          "confidence": 0.90554327
+        },
+        {
+          "word": "题，",
+          "startTime": 6.0450416,
+          "endTime": 6.3550415,
+          "confidence": 0.9746365
+        },
+        {
+          "word": "打",
+          "startTime": 6.4850416,
+          "endTime": 6.6450415,
+          "confidence": 0.97933644
+        },
+        {
+          "word": "开",
+          "startTime": 6.6450415,
+          "endTime": 6.825042,
+          "confidence": 0.98588264
+        },
+        {
+          "word": "正",
+          "startTime": 6.825042,
+          "endTime": 7.0250416,
+          "confidence": 0.9481656
+        },
+        {
+          "word": "文",
+          "startTime": 7.0250416,
+          "endTime": 7.2050414,
+          "confidence": 0.94088113
+        },
+        {
+          "word": "需",
+          "startTime": 7.2050414,
+          "endTime": 7.3750415,
+          "confidence": 0.92000264
+        },
+        {
+          "word": "要",
+          "startTime": 7.3750415,
+          "endTime": 7.495042,
+          "confidence": 0.96659744
+        },
+        {
+          "word": "联",
+          "startTime": 7.495042,
+          "endTime": 7.6850414,
+          "confidence": 0.74118435
+        },
+        {
+          "word": "网。”",
+          "startTime": 7.6850414,
+          "endTime": 7.825042,
+          "confidence": 0.4807289
+        }
+      ]
+    },
+    {
+      "text": "我把同一句原文做成两份 PDF。",
+      "words": [
+        {
+          "word": "我",
+          "startTime": 8.120083,
+          "endTime": 8.175083,
+          "confidence": 0.9604678
+        },
+        {
+          "word": "把",
+          "startTime": 8.175083,
+          "endTime": 8.335083,
+          "confidence": 0.94733906
+        },
+        {
+          "word": "同",
+          "startTime": 8.335083,
+          "endTime": 8.555083,
+          "confidence": 0.9349764
+        },
+        {
+          "word": "一",
+          "startTime": 8.555083,
+          "endTime": 8.655083,
+          "confidence": 0.88065547
+        },
+        {
+          "word": "句",
+          "startTime": 8.655083,
+          "endTime": 8.875083,
+          "confidence": 0.8983589
+        },
+        {
+          "word": "原",
+          "startTime": 8.875083,
+          "endTime": 8.995083,
+          "confidence": 0.85827523
+        },
+        {
+          "word": "文",
+          "startTime": 8.995083,
+          "endTime": 9.225082,
+          "confidence": 0.950798
+        },
+        {
+          "word": "做",
+          "startTime": 9.225082,
+          "endTime": 9.385083,
+          "confidence": 0.95765626
+        },
+        {
+          "word": "成",
+          "startTime": 9.385083,
+          "endTime": 9.545083,
+          "confidence": 0.9753653
+        },
+        {
+          "word": "两",
+          "startTime": 9.545083,
+          "endTime": 9.705083,
+          "confidence": 0.90024394
+        },
+        {
+          "word": "份",
+          "startTime": 9.705083,
+          "endTime": 9.925083,
+          "confidence": 0.9551209
+        },
+        {
+          "word": "PDF。",
+          "startTime": 9.925083,
+          "endTime": 10.365083,
+          "confidence": 0.6987134
+        }
+      ]
+    }
+  ],
+  "subtitle_path": "/Users/liwangyang/work/Knowly/video/episodes/08-knowledge-data-sources/assets/voice-source/07/voice-228824215.json",
+  "kind": "audio",
+  "model": "doubao-seed-tts-2.0",
+  "speaker": "zh_male_liufei_uranus_bigtts",
+  "format": "mp3",
+  "sample_rate": 24000,
+  "audio_bytes": 85293,
+  "local_path": "/Users/liwangyang/work/Knowly/video/episodes/08-knowledge-data-sources/assets/voice-source/07/voice-228824215.mp3",
+  "log_id": "202612011625481E4BBF849E6E1A987E2B",
+  "usage": {
+    "text_words": 63
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "B",
+  "title": "新版说明",
+  "quote": "离线时只能看到笔记标题，打开正文需要联网。",
+  "creator": "Knowly 课程自编教学资料",
+  "version": "新版（沿用前课教学标签，并非真实产品版本号）",
+  "position": "第1页",
+  "counts": {
+    "text": 21,
+    "image": 0
+  },
+  "countUnit": "去空白字符数（含标点），不是Token数",
+  "experiment": {
+    "method": "PDFKit.PDFPage.string；不调用OCR",
+    "records": [
+      {
+        "file": "输入/新版说明-文字层.pdf",
+        "matches_expected_text": true,
+        "non_whitespace_character_count": 21,
+        "page": 1,
+        "page_count": 1,
+        "raw_text": "离线时只能看到笔记标题，\n打开正文需要联网。",
+        "raw_text_was_nil": false,
+        "sha256": "f38c98cc096664524ae8f2830438bb567dbe570b0904616368cadd1daa148196",
+        "source_id": "B",
+        "text_without_whitespace": "离线时只能看到笔记标题，打开正文需要联网。",
+        "title": "新版说明"
+      },
+      {
+        "file": "输入/新版说明-纯图像.pdf",
+        "matches_expected_text": false,
+        "non_whitespace_character_count": 0,
+        "page": 1,
+        "page_count": 1,
+        "raw_text": null,
+        "raw_text_was_nil": true,
+        "sha256": "f15045e818acafadae7895407cb9f078a28093fcc309948d61ddbff8b6c810d0",
+        "source_id": "B",
+        "text_without_whitespace": "",
+        "title": "新版说明"
+      }
+    ],
+    "ocrRun": false,
+    "relationship": "同一句教学原文的两份PDF，不是两个独立来源"
+  }
+}

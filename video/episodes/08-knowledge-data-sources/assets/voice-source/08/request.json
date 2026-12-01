@@ -1,0 +1,13 @@
+{
+  "scene_id": 8,
+  "narration": "一份保留可提取的文字，也就是文字层；另一份把整页变成图片，模拟没有文字层的扫描页。打开看，两份都能读到这句话。",
+  "narration_sha256": "da0a2a98b41e5f0979cb4a2f6b993c4c18294991f37aba47788731273cf93824",
+  "model": "doubao-seed-tts-2.0",
+  "speaker": "zh_male_liufei_uranus_bigtts",
+  "sample_rate": 24000,
+  "output_format": "mp3",
+  "profile": "agent-plan_cn-beijing_personal",
+  "prepared_at": "2026-12-01T02:20:01.625Z",
+  "status_at_recording": "prepared_not_submitted",
+  "authorization": "仅已确认的07—10镜刘飞2.0样片；不修改默认profile，不开通或购买资源"
+}

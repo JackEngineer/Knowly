@@ -1,0 +1,325 @@
+{
+  "subtitles": [
+    {
+      "text": "一份保留可提取的文字，也就是文字层；",
+      "words": [
+        {
+          "word": "一",
+          "startTime": 0.045,
+          "endTime": 0.175,
+          "confidence": 0.8830071
+        },
+        {
+          "word": "份",
+          "startTime": 0.175,
+          "endTime": 0.365,
+          "confidence": 0.94809633
+        },
+        {
+          "word": "保",
+          "startTime": 0.365,
+          "endTime": 0.565,
+          "confidence": 0.9145277
+        },
+        {
+          "word": "留",
+          "startTime": 0.565,
+          "endTime": 0.735,
+          "confidence": 0.92854375
+        },
+        {
+          "word": "可",
+          "startTime": 0.735,
+          "endTime": 0.885,
+          "confidence": 0.88524306
+        },
+        {
+          "word": "提",
+          "startTime": 0.885,
+          "endTime": 1.085,
+          "confidence": 0.9027311
+        },
+        {
+          "word": "取",
+          "startTime": 1.085,
+          "endTime": 1.285,
+          "confidence": 0.96295524
+        },
+        {
+          "word": "的",
+          "startTime": 1.285,
+          "endTime": 1.405,
+          "confidence": 0.87953794
+        },
+        {
+          "word": "文",
+          "startTime": 1.405,
+          "endTime": 1.565,
+          "confidence": 0.79444534
+        },
+        {
+          "word": "字，",
+          "startTime": 1.565,
+          "endTime": 1.745,
+          "confidence": 0.87356174
+        },
+        {
+          "word": "也",
+          "startTime": 1.905,
+          "endTime": 2.005,
+          "confidence": 0.8952574
+        },
+        {
+          "word": "就",
+          "startTime": 2.005,
+          "endTime": 2.085,
+          "confidence": 0.9045554
+        },
+        {
+          "word": "是",
+          "startTime": 2.085,
+          "endTime": 2.175,
+          "confidence": 0.7457396
+        },
+        {
+          "word": "文",
+          "startTime": 2.175,
+          "endTime": 2.335,
+          "confidence": 0.83014965
+        },
+        {
+          "word": "字",
+          "startTime": 2.335,
+          "endTime": 2.485,
+          "confidence": 0.91537863
+        },
+        {
+          "word": "层；",
+          "startTime": 2.485,
+          "endTime": 2.745,
+          "confidence": 0.768528
+        }
+      ]
+    },
+    {
+      "text": "另一份把整页变成图片，模拟没有文字层的扫描页。",
+      "words": [
+        {
+          "word": "另",
+          "startTime": 3.0800416,
+          "endTime": 3.1550417,
+          "confidence": 0.47704306
+        },
+        {
+          "word": "一",
+          "startTime": 3.1550417,
+          "endTime": 3.1850417,
+          "confidence": 0.54662305
+        },
+        {
+          "word": "份",
+          "startTime": 3.1850417,
+          "endTime": 3.4250417,
+          "confidence": 0.87853616
+        },
+        {
+          "word": "把",
+          "startTime": 3.4650416,
+          "endTime": 3.5950418,
+          "confidence": 0.88927394
+        },
+        {
+          "word": "整",
+          "startTime": 3.5950418,
+          "endTime": 3.8450418,
+          "confidence": 0.8545606
+        },
+        {
+          "word": "页",
+          "startTime": 3.8450418,
+          "endTime": 4.035042,
+          "confidence": 0.92614424
+        },
+        {
+          "word": "变",
+          "startTime": 4.035042,
+          "endTime": 4.1950417,
+          "confidence": 0.97484237
+        },
+        {
+          "word": "成",
+          "startTime": 4.1950417,
+          "endTime": 4.325042,
+          "confidence": 0.96759295
+        },
+        {
+          "word": "图",
+          "startTime": 4.325042,
+          "endTime": 4.495042,
+          "confidence": 0.97136265
+        },
+        {
+          "word": "片，",
+          "startTime": 4.495042,
+          "endTime": 4.7750416,
+          "confidence": 0.98458594
+        },
+        {
+          "word": "模",
+          "startTime": 4.9850416,
+          "endTime": 5.2350416,
+          "confidence": 0.93175775
+        },
+        {
+          "word": "拟",
+          "startTime": 5.2350416,
+          "endTime": 5.4650416,
+          "confidence": 0.85835123
+        },
+        {
+          "word": "没",
+          "startTime": 5.4650416,
+          "endTime": 5.6850414,
+          "confidence": 0.9449064
+        },
+        {
+          "word": "有",
+          "startTime": 5.6850414,
+          "endTime": 5.7350416,
+          "confidence": 0.87206745
+        },
+        {
+          "word": "文",
+          "startTime": 5.7350416,
+          "endTime": 5.915042,
+          "confidence": 0.933321
+        },
+        {
+          "word": "字",
+          "startTime": 5.915042,
+          "endTime": 6.0450416,
+          "confidence": 0.9189228
+        },
+        {
+          "word": "层",
+          "startTime": 6.0450416,
+          "endTime": 6.2150416,
+          "confidence": 0.8660666
+        },
+        {
+          "word": "的",
+          "startTime": 6.2150416,
+          "endTime": 6.3050413,
+          "confidence": 0.92055446
+        },
+        {
+          "word": "扫",
+          "startTime": 6.3050413,
+          "endTime": 6.4750414,
+          "confidence": 0.7724061
+        },
+        {
+          "word": "描",
+          "startTime": 6.4750414,
+          "endTime": 6.6950417,
+          "confidence": 0.90618813
+        },
+        {
+          "word": "页。",
+          "startTime": 6.6950417,
+          "endTime": 6.8950415,
+          "confidence": 0.9516744
+        }
+      ]
+    },
+    {
+      "text": "打开看，两份都能读到这句话。",
+      "words": [
+        {
+          "word": "打",
+          "startTime": 7.2400837,
+          "endTime": 7.4050837,
+          "confidence": 0.91899824
+        },
+        {
+          "word": "开",
+          "startTime": 7.4050837,
+          "endTime": 7.5550838,
+          "confidence": 0.9758212
+        },
+        {
+          "word": "看，",
+          "startTime": 7.5550838,
+          "endTime": 7.7950835,
+          "confidence": 0.9812167
+        },
+        {
+          "word": "两",
+          "startTime": 7.9450836,
+          "endTime": 8.155084,
+          "confidence": 0.9492417
+        },
+        {
+          "word": "份",
+          "startTime": 8.155084,
+          "endTime": 8.405084,
+          "confidence": 0.9410542
+        },
+        {
+          "word": "都",
+          "startTime": 8.435083,
+          "endTime": 8.585084,
+          "confidence": 0.878748
+        },
+        {
+          "word": "能",
+          "startTime": 8.585084,
+          "endTime": 8.695084,
+          "confidence": 0.9477685
+        },
+        {
+          "word": "读",
+          "startTime": 8.695084,
+          "endTime": 8.755084,
+          "confidence": 0.18914439
+        },
+        {
+          "word": "到",
+          "startTime": 8.755084,
+          "endTime": 8.8150835,
+          "confidence": 0.1656154
+        },
+        {
+          "word": "这",
+          "startTime": 8.8150835,
+          "endTime": 8.875084,
+          "confidence": 0.17087932
+        },
+        {
+          "word": "句",
+          "startTime": 8.875084,
+          "endTime": 8.935083,
+          "confidence": 0.20385474
+        },
+        {
+          "word": "话。",
+          "startTime": 8.935083,
+          "endTime": 8.995084,
+          "confidence": 0.28659153
+        }
+      ]
+    }
+  ],
+  "subtitle_path": "/Users/liwangyang/work/Knowly/video/episodes/08-knowledge-data-sources/assets/voice-source/08/voice-1347939452.json",
+  "kind": "audio",
+  "model": "doubao-seed-tts-2.0",
+  "speaker": "zh_male_liufei_uranus_bigtts",
+  "format": "mp3",
+  "sample_rate": 24000,
+  "audio_bytes": 77037,
+  "local_path": "/Users/liwangyang/work/Knowly/video/episodes/08-knowledge-data-sources/assets/voice-source/08/voice-1347939452.mp3",
+  "log_id": "2026120116255299B94963B00FEC4753D8",
+  "usage": {
+    "text_words": 55
+  }
+}

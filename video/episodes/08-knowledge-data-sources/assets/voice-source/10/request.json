@@ -1,0 +1,13 @@
+{
+  "scene_id": 10,
+  "narration": "实际运行后，保留文字的那份取出了完整原句。只存图片的那份，没有取到文字。这不代表页面没有内容，只是当前这一步没有识别图片里的字。",
+  "narration_sha256": "ee5f7e87686b99891346e7ac8f414c3d0cb1cf1d2f81fd15a66b3ebc9d9099f2",
+  "model": "doubao-seed-tts-2.0",
+  "speaker": "zh_male_liufei_uranus_bigtts",
+  "sample_rate": 24000,
+  "output_format": "mp3",
+  "profile": "agent-plan_cn-beijing_personal",
+  "prepared_at": "2026-12-01T02:20:01.633Z",
+  "status_at_recording": "prepared_not_submitted",
+  "authorization": "仅已确认的07—10镜刘飞2.0样片；不修改默认profile，不开通或购买资源"
+}

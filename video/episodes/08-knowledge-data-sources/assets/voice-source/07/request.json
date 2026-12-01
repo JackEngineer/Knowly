@@ -1,0 +1,13 @@
+{
+  "scene_id": 7,
+  "narration": "继续用上节课的虚构笔记应用。新版说明 B 写着：“离线时只能看到笔记标题，打开正文需要联网。”我把同一句原文做成两份 PDF。",
+  "narration_sha256": "e92dfc4cd8e21f254013f13238c64957131e0af053506f6d6f7d4885a68aef99",
+  "model": "doubao-seed-tts-2.0",
+  "speaker": "zh_male_liufei_uranus_bigtts",
+  "sample_rate": 24000,
+  "output_format": "mp3",
+  "profile": "agent-plan_cn-beijing_personal",
+  "prepared_at": "2026-12-01T02:20:01.611Z",
+  "status_at_recording": "prepared_not_submitted",
+  "authorization": "仅已确认的07—10镜刘飞2.0样片；不修改默认profile，不开通或购买资源"
+}

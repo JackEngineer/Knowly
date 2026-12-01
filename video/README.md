@@ -295,3 +295,20 @@ python3 video/episodes/07-rag-basics/render-full.py dist/Knowly-第07课-RAG工�
 python3 -B lessons/07-rag-basics/封面设计/render.py
 python3 -B lessons/07-rag-basics/package-release.py
 ```
+
+## 第八课《知识数据来源》四镜带声样片
+
+第 07–10 镜带声样片已导出，长 45.6 秒，待主公审阅。完整口播和 26 镜静态分镜已确认。[带声样片](../dist/样片/第08课/Knowly-第08课-第07至10镜-带声样片.mp4) · [样片审阅记录](../lessons/08-knowledge-data-sources/分镜/审阅记录.md#带声样片送审)
+
+样片合成 `KnowlyKnowledgeDataSourcesSample` 为 1080×1920、30 fps。连续网格沿用第 07 课的 `DepthGrid`。完整保留问句源音频后向上取整到帧，再留 120 帧静音。两个结果分别按对应词时标揭晓。[动画组件](episodes/08-knowledge-data-sources/scenes/PdfSourceSample.jsx) · [合成入口](episodes/08-knowledge-data-sources/Sample.jsx)
+
+2026-12-01 使用同一 Agent Plan 账号恢复浏览器登录后，已合成四段刘飞 2.0 旁白。PDF 实验复跑结果与留存记录一致。音轨准备的 14 项测试和导出检查的 27 项测试均通过。[独立字幕](episodes/08-knowledge-data-sources/assets/sample-07-10/subtitles.srt) · [音轨与时标核对记录](episodes/08-knowledge-data-sources/assets/sample-07-10/prep-verification.json)
+
+真实的四份原声响应与媒体齐备后，从仓库根目录重建。准备脚本拒绝空响应、缺词时标或口播摘要不符，不会补造音频或时标；导出入口使用隔离合成，避免打包历史已清理媒体，静音画面编码后直接复制已锁定AAC音轨。
+
+```sh
+python3 -B video/episodes/08-knowledge-data-sources/prepare-sample.py
+/opt/homebrew/opt/node@24/bin/node video/episodes/08-knowledge-data-sources/render-sample.mjs
+```
+
+最终 MP4 的 SHA-256 为 `354eb57fa550ab4eaba569b3538e59207b0be28784e96406449254626b52eaee`。导出保留 Remotion 的全范围 4:2:0，FFprobe 识别为 `yuvj420p`。核对了 1,368 帧、22 条字幕、120 帧静音与两处揭晓帧。主公审阅时可重点试听 00:27–00:40 的问句、停顿和两次揭晓。

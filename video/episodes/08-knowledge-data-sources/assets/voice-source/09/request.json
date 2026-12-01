@@ -1,0 +1,13 @@
+{
+  "scene_id": 9,
+  "narration": "我用程序按同一种方法读取两份 PDF：只取文件里已有的文字，不识别图片里的字。你觉得两份都能取出原句吗？",
+  "narration_sha256": "00e519730288a269e66903517b449de65410788f9526d37e7361fa808f7bcf45",
+  "model": "doubao-seed-tts-2.0",
+  "speaker": "zh_male_liufei_uranus_bigtts",
+  "sample_rate": 24000,
+  "output_format": "mp3",
+  "profile": "agent-plan_cn-beijing_personal",
+  "prepared_at": "2026-12-01T02:20:01.629Z",
+  "status_at_recording": "prepared_not_submitted",
+  "authorization": "仅已确认的07—10镜刘飞2.0样片；不修改默认profile，不开通或购买资源"
+}

@@ -1,0 +1,365 @@
+[
+  {
+    "text": "实际运行后，保留文字的那份取出了完整原句。",
+    "words": [
+      {
+        "word": "实",
+        "startTime": 0.095,
+        "endTime": 0.375,
+        "confidence": 0.92162055
+      },
+      {
+        "word": "际",
+        "startTime": 0.375,
+        "endTime": 0.535,
+        "confidence": 0.86545706
+      },
+      {
+        "word": "运",
+        "startTime": 0.535,
+        "endTime": 0.695,
+        "confidence": 0.9278665
+      },
+      {
+        "word": "行",
+        "startTime": 0.695,
+        "endTime": 0.845,
+        "confidence": 0.93734086
+      },
+      {
+        "word": "后，",
+        "startTime": 0.845,
+        "endTime": 1.105,
+        "confidence": 0.9127683
+      },
+      {
+        "word": "保",
+        "startTime": 1.285,
+        "endTime": 1.495,
+        "confidence": 0.934018
+      },
+      {
+        "word": "留",
+        "startTime": 1.495,
+        "endTime": 1.705,
+        "confidence": 0.9212832
+      },
+      {
+        "word": "文",
+        "startTime": 1.705,
+        "endTime": 1.915,
+        "confidence": 0.9178211
+      },
+      {
+        "word": "字",
+        "startTime": 1.915,
+        "endTime": 2.075,
+        "confidence": 0.94808066
+      },
+      {
+        "word": "的",
+        "startTime": 2.075,
+        "endTime": 2.185,
+        "confidence": 0.9006726
+      },
+      {
+        "word": "那",
+        "startTime": 2.185,
+        "endTime": 2.335,
+        "confidence": 0.92950034
+      },
+      {
+        "word": "份",
+        "startTime": 2.335,
+        "endTime": 2.565,
+        "confidence": 0.9137869
+      },
+      {
+        "word": "取",
+        "startTime": 2.665,
+        "endTime": 2.885,
+        "confidence": 0.8748227
+      },
+      {
+        "word": "出",
+        "startTime": 2.885,
+        "endTime": 3.075,
+        "confidence": 0.9833811
+      },
+      {
+        "word": "了",
+        "startTime": 3.075,
+        "endTime": 3.235,
+        "confidence": 0.9322128
+      },
+      {
+        "word": "完",
+        "startTime": 3.235,
+        "endTime": 3.405,
+        "confidence": 0.92823684
+      },
+      {
+        "word": "整",
+        "startTime": 3.405,
+        "endTime": 3.585,
+        "confidence": 0.89217937
+      },
+      {
+        "word": "原",
+        "startTime": 3.585,
+        "endTime": 3.825,
+        "confidence": 0.94933194
+      },
+      {
+        "word": "句。",
+        "startTime": 3.825,
+        "endTime": 4.055,
+        "confidence": 0.9386497
+      }
+    ]
+  },
+  {
+    "text": "只存图片的那份，没有取到文字。",
+    "words": [
+      {
+        "word": "只",
+        "startTime": 4.4800415,
+        "endTime": 4.5550413,
+        "confidence": 0.5136324
+      },
+      {
+        "word": "存",
+        "startTime": 4.5550413,
+        "endTime": 4.7350416,
+        "confidence": 0.88458204
+      },
+      {
+        "word": "图",
+        "startTime": 4.7350416,
+        "endTime": 4.9350414,
+        "confidence": 0.96904856
+      },
+      {
+        "word": "片",
+        "startTime": 4.9350414,
+        "endTime": 5.135041,
+        "confidence": 0.98517627
+      },
+      {
+        "word": "的",
+        "startTime": 5.135041,
+        "endTime": 5.2350416,
+        "confidence": 0.98190194
+      },
+      {
+        "word": "那",
+        "startTime": 5.2350416,
+        "endTime": 5.385041,
+        "confidence": 0.9382861
+      },
+      {
+        "word": "份，",
+        "startTime": 5.385041,
+        "endTime": 5.5950413,
+        "confidence": 0.9170243
+      },
+      {
+        "word": "没",
+        "startTime": 5.8150415,
+        "endTime": 6.0050416,
+        "confidence": 0.97942215
+      },
+      {
+        "word": "有",
+        "startTime": 6.0050416,
+        "endTime": 6.0450416,
+        "confidence": 0.9566041
+      },
+      {
+        "word": "取",
+        "startTime": 6.0450416,
+        "endTime": 6.2350416,
+        "confidence": 0.88816476
+      },
+      {
+        "word": "到",
+        "startTime": 6.2350416,
+        "endTime": 6.4150414,
+        "confidence": 0.91436046
+      },
+      {
+        "word": "文",
+        "startTime": 6.4150414,
+        "endTime": 6.5650415,
+        "confidence": 0.94120884
+      },
+      {
+        "word": "字。",
+        "startTime": 6.5650415,
+        "endTime": 6.7750416,
+        "confidence": 0.9100547
+      }
+    ]
+  },
+  {
+    "text": "这不代表页面没有内容，只是当前这一步没有识别图片里的字。",
+    "words": [
+      {
+        "word": "这",
+        "startTime": 7.135083,
+        "endTime": 7.2650833,
+        "confidence": 0.9563583
+      },
+      {
+        "word": "不",
+        "startTime": 7.2650833,
+        "endTime": 7.3550835,
+        "confidence": 0.96266544
+      },
+      {
+        "word": "代",
+        "startTime": 7.3550835,
+        "endTime": 7.4850836,
+        "confidence": 0.9535855
+      },
+      {
+        "word": "表",
+        "startTime": 7.4850836,
+        "endTime": 7.7350836,
+        "confidence": 0.9727189
+      },
+      {
+        "word": "页",
+        "startTime": 7.7350836,
+        "endTime": 7.885083,
+        "confidence": 0.8887799
+      },
+      {
+        "word": "面",
+        "startTime": 7.885083,
+        "endTime": 8.095083,
+        "confidence": 0.95751035
+      },
+      {
+        "word": "没",
+        "startTime": 8.095083,
+        "endTime": 8.265083,
+        "confidence": 0.97995996
+      },
+      {
+        "word": "有",
+        "startTime": 8.265083,
+        "endTime": 8.345083,
+        "confidence": 0.9647204
+      },
+      {
+        "word": "内",
+        "startTime": 8.345083,
+        "endTime": 8.495083,
+        "confidence": 0.94319
+      },
+      {
+        "word": "容，",
+        "startTime": 8.495083,
+        "endTime": 8.735084,
+        "confidence": 0.9748442
+      },
+      {
+        "word": "只",
+        "startTime": 8.955084,
+        "endTime": 9.0650835,
+        "confidence": 0.8877714
+      },
+      {
+        "word": "是",
+        "startTime": 9.0650835,
+        "endTime": 9.205084,
+        "confidence": 0.89197433
+      },
+      {
+        "word": "当",
+        "startTime": 9.205084,
+        "endTime": 9.395083,
+        "confidence": 0.9738286
+      },
+      {
+        "word": "前",
+        "startTime": 9.395083,
+        "endTime": 9.665083,
+        "confidence": 0.93115073
+      },
+      {
+        "word": "这",
+        "startTime": 9.665083,
+        "endTime": 9.8150835,
+        "confidence": 0.9302446
+      },
+      {
+        "word": "一",
+        "startTime": 9.8150835,
+        "endTime": 9.895083,
+        "confidence": 0.8609811
+      },
+      {
+        "word": "步",
+        "startTime": 9.895083,
+        "endTime": 10.145083,
+        "confidence": 0.9602422
+      },
+      {
+        "word": "没",
+        "startTime": 10.215083,
+        "endTime": 10.455084,
+        "confidence": 0.9786401
+      },
+      {
+        "word": "有",
+        "startTime": 10.455084,
+        "endTime": 10.495083,
+        "confidence": 0.94999444
+      },
+      {
+        "word": "识",
+        "startTime": 10.495083,
+        "endTime": 10.725083,
+        "confidence": 0.9679449
+      },
+      {
+        "word": "别",
+        "startTime": 10.725083,
+        "endTime": 10.905084,
+        "confidence": 0.933096
+      },
+      {
+        "word": "图",
+        "startTime": 10.905084,
+        "endTime": 11.105083,
+        "confidence": 0.93404186
+      },
+      {
+        "word": "片",
+        "startTime": 11.105083,
+        "endTime": 11.295084,
+        "confidence": 0.96099204
+      },
+      {
+        "word": "里",
+        "startTime": 11.295084,
+        "endTime": 11.355083,
+        "confidence": 0.26577044
+      },
+      {
+        "word": "的",
+        "startTime": 11.355083,
+        "endTime": 11.415083,
+        "confidence": 0.46312746
+      },
+      {
+        "word": "字。",
+        "startTime": 11.415083,
+        "endTime": 11.475083,
+        "confidence": 0.2314991
+      }
+    ]
+  }
+]
