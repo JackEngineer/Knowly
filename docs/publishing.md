@@ -22,3 +22,17 @@
 1. 发布素材改动后，同步更新本课的 `发布素材/发布清单.md` 和 `dist/` 中已有的对应发布包。需要重绘第一课封面时，使用[封面生成脚本](../lessons/01-embedding/封面设计/render.py)，依赖 macOS 字体和 Pillow。各课的导出与打包入口见[视频工程说明](../video/README.md)及本课发布清单。
 2. 打包时排除 `.DS_Store` 和缓存文件。运行 `python3 -m zipfile -t <发布包路径>` 检查 ZIP 完整性，再逐项比对包内成片、封面和文案与定稿源文件。
 3. 在清单里标明哪些预览经过平台实测，哪些来自本地模拟。实际对外发布前需获得主公授权。
+
+## 七平台文案核验
+
+修改共用文案前，在本课发布清单记录适用平台、确认的正文首行、话题顺序，以及明确要求删除的文案。统一格式时同时走查七个平台。小红书如有指定的话题链接，逐条对照确认稿。B 站使用独立的 `投稿标签.txt`，其余平台按正文末行的 `#话题` 整理。正文措辞和平台投稿表单的内容标识各按对应要求处理。
+
+七平台素材沿用第九课目录结构，且本课已确认统一首行和话题时，用[文案校验脚本](../.agents/skills/knowly-video-production/scripts/check-release-copy.py)从新 ZIP 读取各平台正文和标签。按本课填写参数。`--omit-text` 用于核对已要求删除的原句，可重复传入。第九课的复验命令如下。
+
+```sh
+python3 -B .agents/skills/knowly-video-production/scripts/check-release-copy.py \
+  'dist/知识库实战学习-第09课-七平台发布包.zip' \
+  --first-line '知识库实战学习 · 第 09 课《PDF 和 Word 解析》' \
+  --topics 知识库 文档解析 PDF Word 学习笔记 AI新手村 vibecoding AI编程 RED精选作者评选 \
+  --omit-text '本视频旁白由 AI 合成，使用刘飞 2.0 音色。'
+```
