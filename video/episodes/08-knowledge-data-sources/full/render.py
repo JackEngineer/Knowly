@@ -16,7 +16,7 @@ DIST = ROOT / 'dist'
 LESSON = ROOT / 'lessons/08-knowledge-data-sources'
 OPENING = DIST / '样片/第08课/Knowly-第08课-开场01至03镜-拆开图片PDF-v3.mp4'
 OPENING_SHA = '05581061202c44f94f100bfdda415f8ee8b5dfda84a36a5f16f8f5d05d121cd5'
-OUTPUT = DIST / 'Knowly-第08课-知识数据来源-完整审片-v1.mp4'
+OUTPUT = DIST / 'Knowly-第08课-知识数据来源-完整审片-v2.mp4'
 FPS, RATE = 30, 48000
 FFMPEG = ['ffmpeg', '-nostdin', '-v', 'error']
 

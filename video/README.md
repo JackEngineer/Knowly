@@ -298,9 +298,11 @@ python3 -B lessons/07-rag-basics/package-release.py
 
 ## 第八课《知识数据来源》完整审片
 
-完整审片长 2 分 42.17 秒，含 12 镜、93 条中文字幕。前 33.23 秒沿用已通过的 v3 样片。第 04 镜接入的“大家好，我是吗喽小李”使用系列已审问候语，后续内容按重审版口播录制。[完整审片](../dist/Knowly-第08课-知识数据来源-完整审片-v1.mp4) · [独立中文字幕](../lessons/08-knowledge-data-sources/中文字幕-完整审片.srt) · [逐镜分镜](../lessons/08-knowledge-data-sources/分镜/重审版/分镜表.md)
+完整审片第二版长 3 分 01 秒，含 12 镜、105 条中文字幕。前 33.23 秒沿用已通过的 v3 样片。第 04 镜的“大家好，我是吗喽小李”使用系列已审问候语。本次补录第 08、09 镜，其余镜头沿用第一版的录音。[完整审片 v2](../dist/Knowly-第08课-知识数据来源-完整审片-v2.mp4) · [独立中文字幕](../lessons/08-knowledge-data-sources/中文字幕-完整审片.srt) · [逐镜分镜](../lessons/08-knowledge-data-sources/分镜/重审版/分镜表.md)
 
-第 08 镜用假设的功能表只露出“不能”，问完后保留两秒静音。第 09 镜从同一格向上找列名，再往左找版本。在两个表头处依次划线，念到完整含义时才亮出整句。第 10 镜翻回说明书，第 11 镜演示网址与视频时间怎样指回原处。[逐词时标与答题停顿](episodes/08-knowledge-data-sources/full/timing.json) · [表头下划线动效 #086](https://showheyohtaki.github.io/motion-prompt/#086)
+第 08 镜在 1:32.90 请观众当一回客服。同一个问题又来了，客服翻到《新版说明》第 1 页，把那句话整理成表，方便下次查。先读同一行的两个答案，标题能看，正文打不开。接着画面把右侧的“不能”单独复制到知识库，留两秒让观众想想这条记录缺了什么。第 09 镜在 1:58.37 回到原格，依次划出列名和版本，补成完整回答，再按表名、行、列回查。第 10 镜回到说明书，比较新版和旧版各自的原话。[逐词时标与答题停顿](episodes/08-knowledge-data-sources/full/timing.json) · [表头下划线动效 #086](https://showheyohtaki.github.io/motion-prompt/#086)
+
+单独审阅这次修改时，可以从第 07 镜的开发者答疑录音看起，一直看到第 10 镜指出说明书页码。片段截自完整审片的 1:20.87 至 2:20.60，约一分钟。[观看表格段及前后衔接](../dist/样片/第08课/Knowly-第08课-离线功能表-衔接审阅-v2.mp4)
 
 在安装项目 Node 依赖、系统 Chrome、FFmpeg 和 Python PyAV 的 Mac 上，从仓库根目录运行下面的命令重导。第一条使用已保存的刘飞 2.0 原声重建续片 WAV、时标和完整 SRT。第二条只渲染后九镜，随后封装整片，核对开场的画面包、AAC 包、时标、解码波形及整片帧数。Studio 合成名为 `KnowledgeDataSourcesLesson`。
 
@@ -309,7 +311,7 @@ python3 -B video/episodes/08-knowledge-data-sources/full/prepare-voice.py
 python3 -B video/episodes/08-knowledge-data-sources/full/render.py
 ```
 
-本次完整审片共 4,865 帧。开场 997 帧与通过版的画面包一致，开头 1,559 个 AAC 包及对应的 1,595,200 个解码采样也一致。完整审片 v1 的 SHA-256 为 `e8ba008c0e5fe3e82956dac26589a575a5d73987a6760adb7593096ae3535359`。
+完整审片第二版共 5,441 帧，SHA-256 为 `881230c2f55dad43cf52ad3f7e5f1f0b8ba61acd24c549e5b85e3df47343ed1e`。导出时逐项比对已通过的 997 帧开场、对应的 1,559 个 AAC 包和 1,595,200 个解码采样。
 
 ## 第八课《知识数据来源》新版开场样片
 

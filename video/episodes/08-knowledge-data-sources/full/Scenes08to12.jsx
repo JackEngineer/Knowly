@@ -34,50 +34,98 @@ function MarkedLine({x, y, width, text, size, frame, start}) {
 }
 
 function Table({shot, frame}) {
-  const explaining = shot.id === 9;
-  const value = explaining || frame >= cueFrame(shot, '不能');
-  const column = explaining ? cueFrame(shot, '能否离线') : Infinity;
-  const row = explaining ? cueFrame(shot, '新版') : Infinity;
-  const headingUp = explaining ? cueFrame(shot, '往上看') : Infinity;
-  const headingLeft = explaining ? cueFrame(shot, '往左看') : Infinity;
-  const interpretation = explaining ? cueFrame(shot, '连起来') : Infinity;
-  const question = !explaining && frame >= cueFrame(shot, '你知道');
-  const up = cueProgress(frame, headingUp, 13), left = cueProgress(frame, headingLeft, 13);
-  const label = {textAnchor: 'middle', dominantBaseline: 'central', fill: ink, fontWeight: 700};
+  const returning = shot.id === 9;
+  const hasQuestion = returning || frame >= cueFrame(shot, '又有人来问');
+  const tableFrame = returning ? -Infinity : cueFrame(shot, '整理成一张离线功能表');
+  const hasTable = frame >= tableFrame;
+  const turn = returning ? 1 : cueProgress(frame, tableFrame, 12);
+  const showOriginal = !returning && frame >= cueFrame(shot, '为了下次好查') && turn < 0.5;
+  const titles = !returning && frame >= cueFrame(shot, '标题能看');
+  const body = returning || frame >= cueFrame(shot, '正文不能打开');
+  const extract = returning ? 1 : cueProgress(frame, cueFrame(shot, '只把'), 36);
+  const moving = extract * extract * (3 - 2 * extract);
+  const retrieved = returning || frame >= cueFrame(shot, '别人搜到');
+  const prompt = !returning && frame >= cueFrame(shot, '要让没看过');
+  const column = returning ? cueFrame(shot, '列名是') : Infinity;
+  const row = returning ? cueFrame(shot, '这一行写的') : Infinity;
+  const answer = returning ? cueFrame(shot, '新版不能离线打开正文') : Infinity;
+  const locator = returning && frame >= cueFrame(shot, '再记下');
+  const up = returning ? cueProgress(frame, cueFrame(shot, '先往上看'), 14) : 0;
+  const left = returning ? cueProgress(frame, cueFrame(shot, '再往左看'), 14) : 0;
+  const center = {textAnchor:'middle', dominantBaseline:'central', fill:ink, fontWeight:650};
+  // 原表坐标固定。飞出的字只带走值，原位仍能核对它属于哪一行、哪一列。
+  const bodyX = 678, bodyY = 528, resultY = 776;
   return <>
-    <Text x={122} y={515} w={720} size={37} color={green} weight={650}>假设的功能表</Text>
-    <svg style={at(110, 673, 856, 444)} viewBox="0 0 856 444" role="img" aria-label="同一个单元格，沿列向上、沿行向左核对">
-      <rect x="6" y="6" width="844" height="429" rx="13" fill={paper} stroke={line} strokeWidth="3"/>
-      {frame >= column && <rect x="270" y="10" width="576" height="179" fill={soft} rx="8"/>}
-      {frame >= row && <rect x="10" y="195" width="255" height="236" fill={soft} rx="8"/>}
-      {value && <rect x="272" y="196" width="573" height="235" fill={frame >= interpretation ? soft : warm} rx="8"/>}
-      <path d="M6 192 H850 M268 6 V435" stroke={line} strokeWidth="3"/>
-      {frame >= column ? <text {...label} x="558" y="98" fill={green} fontSize="49">能否离线打开正文</text>
-        : (question || explaining) ? <text {...label} x="558" y="98" fill={muted} fontSize="39">哪一列？</text>
-          : <rect x="420" y="96" width="276" height="7" fill="#e5e6dd" rx="4"/>}
-      {frame >= row ? <>
-        <text {...label} x="136" y="98" fill={muted} fontSize="38">版本</text>
-        <text {...label} x="136" y="315" fill={green} fontSize="58">新版</text>
-      </> : (question || explaining) ? <text {...label} x="136" y="315" fill={muted} fontSize="39">哪一行？</text>
-        : <rect x="90" y="312" width="92" height="7" fill="#e5e6dd" rx="4"/>}
-      {value && <text {...label} data-table-value="" x="558" y="315" fill={frame >= interpretation ? green : rust}
-        fontSize="81">不能</text>}
-      {up > 0 && <g transform={`translate(746, ${251 - 72 * up})`} opacity={up} fill="none" stroke={green} strokeWidth="4">
-        <path d="M0 24V-20 M-11-9 0-21 11-9"/>
-      </g>}
-      {left > 0 && <g transform={`translate(${360 - 78 * left}, 320)`} opacity={left} fill="none" stroke={green} strokeWidth="4">
-        <path d="M24 0H-20 M-9-11 -21 0 -9 11"/>
-      </g>}
-      {Number.isFinite(column) && <Underline x={370} y={142} width={376} frame={frame} start={column} end={headingLeft}/>}
-      {Number.isFinite(row) && <Underline x={79} y={365} width={114} frame={frame} start={row} end={interpretation}/>}
-    </svg>
-    {question && <Text x={113} y={1223} w={850} size={62} weight={700}
-      style={{textAlign:'center'}}>不能做什么？</Text>}
-    {frame >= interpretation && <div style={{opacity:cueProgress(frame, interpretation, 8)}}>
-      <Panel x={114} y={1204} w={846} h={169} fill={soft}/>
-      <Text x={146} y={1251} w={782} size={55} weight={700} color={green}
-        style={{textAlign:'center'}}>新版不能离线打开正文。</Text>
+    <Panel x={108} y={407} w={864} h={173} fill={hasQuestion ? soft : paper}/>
+    <Text x={146} y={425} w={790} size={34} color={hasQuestion ? green : rust} weight={650}>
+      {hasQuestion ? '客服收到的提问' : '现在换你当客服'}
+    </Text>
+    <Text x={146} y={490} w={792} size={48} weight={700}>
+      {hasQuestion ? '新版没网时，能打开正文吗？' : '有一条新的用户咨询'}
+    </Text>
+    {showOriginal && <div style={{opacity: 1 - turn * 2}}>
+      <Text x={116} y={614} w={710} size={45} color={ink} weight={700}>《新版说明》</Text>
+      <Text x={790} y={620} w={165} size={37} color={muted} style={{textAlign:'right'}}>第 1 页</Text>
+      <Panel x={111} y={714} w={857} h={281} fill={paper}/>
+      <Text x={150} y={747} w={777} size={33} color={muted}>说明书原文</Text>
+      <Text x={150} y={817} w={779} size={48}>{firstLine}</Text>
+      <MarkedLine x={150} y={901} width={778} size={52} text={secondLine}
+        frame={frame} start={cueFrame(shot, '说明书上那句话')}/>
     </div>}
+    {hasTable && <svg data-source-table="" viewBox="0 0 864 1100" style={at(108, 405, 864, 1100)}
+      role="img" aria-label="客服的离线功能表示例。新版可离线看标题，不能离线打开正文。">
+      <g opacity={Math.max(0, turn * 2 - 1)}>
+      <text x="8" y="261" fontSize="46" fill={ink} fontWeight="700">离线功能表</text>
+      <text x="856" y="257" textAnchor="end" fontSize="34" fill={muted}>客服整理 · 教学示例</text>
+      <g transform="translate(0 309)">
+        <rect x="3" y="3" width="858" height="280" rx="13" fill={paper} stroke={line} strokeWidth="3"/>
+        <rect x="7" y="7" width="850" height="140" rx="9" fill="#edf0e8"/>
+        {titles && !body && <rect x="172" y="153" width="302" height="126" fill={soft}/>}
+        {body && <rect x="480" y="153" width="376" height="126" fill={warm}/>}
+        {frame >= column && <rect x="480" y="7" width="376" height="139" fill={soft}/>}
+        {frame >= row && <rect x="7" y="153" width="159" height="126" fill={soft}/>}
+        <path d="M3 150H861 M169 3V283 M477 3V283" fill="none" stroke={line} strokeWidth="3"/>
+        <g {...center} fontSize="46">
+          <text x="85" y="77">版本</text>
+          <text x="323" y="50">能否离线</text>
+          <text x="323" y="105">看标题</text>
+          <text x={bodyX} y="50">能否离线</text>
+          <text x={bodyX} y="105">打开正文</text>
+          <text x="85" y="216" fill={frame >= row ? green : ink}>新版</text>
+          <text x="323" y="216" fill={titles && !body ? green : ink}>能</text>
+          <text data-table-value="" x={bodyX} y={bodyY - 309} fontSize="60" fill={body ? rust : ink}>不能</text>
+        </g>
+        {up > 0 && <path d="M815 203V126m-10 12 10-13 10 13" fill="none" stroke={green}
+          strokeWidth="4" pathLength="1" strokeDasharray="1" strokeDashoffset={1-up}/>}
+        {left > 0 && <path d="M648 261H86m12-9-13 9 13 9" fill="none" stroke={green}
+          strokeWidth="4" pathLength="1" strokeDasharray="1" strokeDashoffset={1-left}/>}
+        {returning && <Underline x={586} y={134} width={184} frame={frame} start={column} end={row}/>}
+        {returning && <Underline x={39} y={245} width={92} frame={frame} start={row}/>}
+      </g>
+      <text x="10" y="635" fontSize="31" fill={muted}>据《新版说明》第 1 页整理</text>
+      </g>
+      {extract > 0 && <g>
+        <rect x="3" y="686" width="858" height="171" rx="14" fill={frame >= answer ? soft : paper}
+          stroke={frame >= answer ? green : line} strokeWidth="2"/>
+        {frame < answer ? <text x="39" y="792" fontSize="43" fill={muted} fontWeight="650">
+          {retrieved ? '别人搜到的内容' : '单独存进知识库'}
+        </text> : <>
+          <text x="39" y="740" fontSize="34" fill={green} fontWeight="650">补全后的记录</text>
+          <text x="39" y="815" fontSize="54" fill={ink} fontWeight="700">新版不能离线打开正文。</text>
+        </>}
+      </g>}
+      {extract > 0 && frame < answer && <g data-copied-value="" transform={`translate(${bodyX} ${bodyY + (resultY-bodyY)*moving})`}>
+        <rect x="-94" y="-48" width="188" height="96" rx="9" fill={warm} stroke={rust} strokeWidth="3"/>
+        <text {...center} x="0" y="0" fontSize="60" fill={rust}>不能</text>
+      </g>}
+      {prompt && <text x="432" y="968" textAnchor="middle" fontSize="51" fill={green} fontWeight="700">
+        还得带上哪两样信息？
+      </text>}
+      {locator && <g>
+        <text x="20" y="943" fontSize="36" fill={muted}>回到原表核对</text>
+        <text x="20" y="1008" fontSize="40" fill={green} fontWeight="650">离线功能表　·　新版行　·　打开正文列</text>
+      </g>}
+    </svg>}
   </>;
 }
 

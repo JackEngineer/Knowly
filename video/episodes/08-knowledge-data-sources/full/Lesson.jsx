@@ -8,8 +8,8 @@ import narration from './tail.wav';
 import Scenes04to07 from './Scenes04to07';
 import Scenes08to12 from './Scenes08to12';
 
-const sections = ['知识数据来源', '同一个出处', '图片里的文字', '录音与转写', '假设的功能表',
-  '假设的功能表', '核对版本', '留下出处', '动手试一遍'];
+const sections = ['知识数据来源', '同一个出处', '图片里的文字', '录音与转写', '查表回答',
+  '保留行列信息', '核对版本', '留下出处', '动手试一遍'];
 
 function Lesson() {
   const frame = useCurrentFrame();

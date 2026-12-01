@@ -8,9 +8,11 @@ from io import BytesIO
 from pathlib import Path
 
 from PIL import Image, ImageChops
+from 审片取帧 import review_frame
 
 HERE = Path(__file__).resolve().parent
 OPENING_SAMPLE = HERE.parents[3] / "dist/样片/第08课/Knowly-第08课-开场01至03镜-拆开图片PDF-v3.mp4"
+FULL_REVIEW = HERE.parents[3] / "dist/Knowly-第08课-知识数据来源-完整审片-v2.mp4"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(HERE.parent / "绘图"))
 from render import assets, background
@@ -29,18 +31,18 @@ def label(p, x, y, text, color=GREEN):
     p.t(x, y, text, 32, color, True)
 
 
-def sample_still(frame_number):
+def video_still(source, frame_number):
     """按从零开始的帧号截取审片，保留实际字幕、叠层和动画位置。"""
-    if not OPENING_SAMPLE.is_file():
-        raise FileNotFoundError(f"重导前三镜前，请先导出开场样片：{OPENING_SAMPLE}")
+    if not source.is_file():
+        raise FileNotFoundError(f"请先导出分镜的取帧来源：{source}")
     selection = f"select='eq(n,{frame_number})'"
     png = subprocess.check_output([
-        "ffmpeg", "-nostdin", "-v", "error", "-i", str(OPENING_SAMPLE),
+        "ffmpeg", "-nostdin", "-v", "error", "-i", str(source),
         "-vf", selection, "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "pipe:1",
     ])
     with Image.open(BytesIO(png)) as frame:
         if frame.size != (1080, 1920):
-            raise ValueError(f"样片画幅有误：{frame.size}")
+            raise ValueError(f"取帧来源画幅有误：{source.name} {frame.size}")
         return frame.convert("RGB")
 
 
@@ -95,27 +97,6 @@ def audio_source(p):
     p.box((108, 1249, 972, 1440), WARM, radius=16)
     label(p, 146, 1282, "对应片段的转写示例", RUST)
     p.t(146, 1360, "没网的时候，只能看见笔记标题。", 42, INK)
-
-
-def table_case(p, reveal):
-    """同一个格子跨镜锁位；孤格状态不泄露问题和版本。"""
-    x1, xm, x2 = 116, 378, 960
-    y1, ym, y2 = 679, 865, 1108
-    label(p, 122, 518, "假设的功能表")
-    p.box((x1, y1, x2, y2), SHEET, LINE, radius=13)
-    p.box((xm + 5, ym + 5, x2 - 5, y2 - 5), SOFT if reveal else WARM, radius=8)
-    p.rule(x1, ym, x2, ym, LINE, 3)
-    p.rule(xm, y1, xm, y2, LINE, 3)
-    p.t((xm + x2) // 2, (ym + y2) // 2, "不能", 79, INK if reveal else RUST, True, anchor="mm")
-    if reveal:
-        p.t(245, 773, "版本", 40, MUTED, True, anchor="mm")
-        p.t(668, 773, "能否离线打开正文", 49, GREEN, True, anchor="mm")
-        p.t(245, 988, "新版", 56, GREEN, True, anchor="mm")
-        p.rule(606, 822, 730, 822, GREEN, 4)
-        p.rule(206, 1047, 279, 1047, GREEN, 4)
-        p.center(1242, "新版不能离线打开正文。", 55, INK, True)
-    else:
-        p.center(1242, "不能做什么？", 61, INK, True)
 
 
 def back_to_page(p, data):
@@ -173,11 +154,13 @@ def finding(p, data):
 
 def draw(scene, grid, data):
     if "sample_frame" in scene:
-        return sample_still(scene["sample_frame"])
+        return video_still(OPENING_SAMPLE, scene["sample_frame"])
+    if scene.get("use_review_cue"):
+        return video_still(FULL_REVIEW, review_frame(scene["id"], scene["caption"]))
     scene_id = int(scene["id"])
     if scene_id <= 6:
         section = "PDF 读取实验" if scene_id != 4 else "第八课"
-    elif scene_id in (7, 8, 9):
+    elif scene_id == 7:
         section = "录音与表格"
     else:
         section = "回查出处"
@@ -190,8 +173,6 @@ def draw(scene, grid, data):
         ocr(p, data)
     elif scene_id == 7:
         audio_source(p)
-    elif scene_id in (8, 9):
-        table_case(p, reveal=scene_id == 9)
     elif scene_id == 10:
         back_to_page(p, data)
     elif scene_id == 11:

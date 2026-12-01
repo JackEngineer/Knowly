@@ -34,3 +34,12 @@ class FullTimelineTest(unittest.TestCase):
             silent = voice.readframes((end - start) * samples)
         self.assertEqual(len(silent), (end - start) * samples * 2)
         self.assertFalse(any(silent))
+
+    def test_storyboard_and_recorded_captions_tell_the_same_story(self):
+        boards = json.loads((LESSON / '分镜/重审版/镜头数据.json').read_text())
+        timing = json.loads((EPISODE / 'full/timing.json').read_text())
+        for shot in timing['shots']:
+            with self.subTest(shot=shot['id']):
+                board = boards[shot['id'] - 1]
+                self.assertEqual(int(board['id']), shot['id'])
+                self.assertEqual(''.join(cue['text'] for cue in shot['cues']), board['narration'])

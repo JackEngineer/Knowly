@@ -15,6 +15,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
+from 审片取帧 import review_frame
 
 
 BOARD = Path(__file__).resolve().parent
@@ -34,6 +35,7 @@ def write_markdown(scenes):
         '[逐页审阅 PDF](<分镜审阅.pdf>) · [全课总览](<总览.png>) · [完整口播](<../../口播稿-重审版.txt>) · '
         '[开场带声样片](<../../../../dist/样片/第08课/Knowly-第08课-开场01至03镜-拆开图片PDF-v3.mp4>)',
         '第 01–03 镜的定格取自开场样片。第 02 镜在提问前交代第二份 PDF 怎样制成，第 03 镜展示从文件取出的图片和移除该图后剩下的页面。[查看实验记录](<../../实验/图片核验/证据.json>)',
+        '第 08 镜里，用户来问离线功能。客服把《新版说明》里的答案整理成表，接着试给你看，只存一个“不能”会丢掉什么。第 09 镜补全版本和功能，再回原表核对。两张分镜都取自整片。[观看完整审片](<../../../../dist/Knowly-第08课-知识数据来源-完整审片-v2.mp4>)',
     ]
     for scene in scenes:
         number = scene['id']
@@ -46,7 +48,7 @@ def write_markdown(scenes):
         ])
     paragraphs.extend([
         '## 重导分镜',
-        '请先备好上方链接的开场样片。重导使用 macOS 系统中文字体、FFmpeg 和装有 Pillow、NumPy、ReportLab 的 Python。在本目录依次运行以下命令。',
+        '请先备好上方链接的开场样片、完整审片及其对应的[字幕时标](<../../../../video/episodes/08-knowledge-data-sources/full/timing.json>)。第 08、09 镜取关键帧字幕区间的中间一帧。重导使用 macOS 系统中文字体、FFmpeg 和装有 Pillow、NumPy、ReportLab 的 Python。在本目录依次运行以下命令。',
         '```sh\npython3 -B 绘制分镜.py\npython3 -B export-review.py\n```',
         '运行 `python3 -B 绘制分镜.py --verify` 可只读比对交付的逐镜 PNG 与重绘结果。',
     ])
@@ -56,6 +58,9 @@ def write_markdown(scenes):
 def sample_time(scene):
     if 'sample_frame' in scene:
         return f"　·　样片 {scene['sample_frame'] / 30:.2f} 秒"
+    if scene.get('use_review_cue'):
+        frame = review_frame(scene['id'], scene['caption'])
+        return f"　·　完整审片 {frame / 30:.2f} 秒"
     return ''
 
 
