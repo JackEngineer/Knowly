@@ -8,7 +8,7 @@ import timing from './timing.json';
 
 const pages = {text, image};
 
-function OpeningWithVoice() {
+export function OpeningWithVoice() {
   return <>
     <Opening timing={timing} pages={pages}/>
     <Audio src={narration}/>

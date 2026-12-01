@@ -11,7 +11,6 @@ from PIL import Image, ImageChops
 from 审片取帧 import review_frame
 
 HERE = Path(__file__).resolve().parent
-OPENING_SAMPLE = HERE.parents[3] / "dist/样片/第08课/Knowly-第08课-开场01至03镜-拆开图片PDF-v3.mp4"
 FULL_REVIEW = HERE.parents[3] / "dist/Knowly-第08课-知识数据来源-完整审片-v2.mp4"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(HERE.parent / "绘图"))
@@ -154,7 +153,7 @@ def finding(p, data):
 
 def draw(scene, grid, data):
     if "sample_frame" in scene:
-        return video_still(OPENING_SAMPLE, scene["sample_frame"])
+        return video_still(FULL_REVIEW, scene["sample_frame"])
     if scene.get("use_review_cue"):
         return video_still(FULL_REVIEW, review_frame(scene["id"], scene["caption"]))
     scene_id = int(scene["id"])

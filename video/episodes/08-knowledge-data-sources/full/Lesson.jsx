@@ -1,8 +1,8 @@
 import React from 'react';
-import {Composition, Html5Audio, OffthreadVideo, Sequence, useCurrentFrame} from 'remotion';
+import {Composition, Html5Audio, Sequence, useCurrentFrame} from 'remotion';
 import LessonPaper from '../../06-tokens-and-context-window/scenes/LessonPaper';
 import boards from '../../../../lessons/08-knowledge-data-sources/分镜/重审版/镜头数据.json';
-import opening from '../../../../dist/样片/第08课/Knowly-第08课-开场01至03镜-拆开图片PDF-v3.mp4';
+import {OpeningWithVoice} from '../revised-opening/Composition';
 import timing from './timing.json';
 import narration from './tail.wav';
 import Scenes04to07 from './Scenes04to07';
@@ -14,7 +14,7 @@ const sections = ['知识数据来源', '同一个出处', '图片里的文字',
 function Lesson() {
   const frame = useCurrentFrame();
   const first = timing.shots[0].from;
-  if (frame < first) return <OffthreadVideo src={opening} style={{width: '100%', height: '100%'}}/>;
+  if (frame < first) return <Sequence durationInFrames={first}><OpeningWithVoice/></Sequence>;
   const shot = timing.shots.find(s => frame >= s.from && frame < s.to);
   if (!shot) throw new Error('第八课时间线未覆盖第 ' + frame + ' 帧');
   const cue = shot.cues.find(c => frame >= c.from && frame < c.to);

@@ -19,6 +19,8 @@ npm --prefix video run render:composition -- RankingChange ../dist/第一课-排
 
 ## 清理后的重导
 
+第八课有[独立的重导入口](#第八课知识数据来源定稿)。在当前 Git 工作区可以直接预览这课或导出到新文件。
+
 每课在 `dist/` 只保留通过的最终成片，独立样片和第三课 v4 画面母版已从当前工作区移除。第三至第七课的共享 Studio 入口及部分正式导出脚本仍引用这些文件，直接在当前工作区预览或重导会缺文件。需要重导时，从清理前的提交 `fee5256` 建隔离副本；该提交包含所需样片、第三课 v4 母版和当时的工程文件。先在当前仓库根目录运行：
 
 ```sh
@@ -302,16 +304,27 @@ python3 -B lessons/07-rag-basics/package-release.py
 
 第 08 镜在 1:32.90 请观众当一回客服。同一个问题又来了，客服翻到《新版说明》第 1 页，把那句话整理成表，方便下次查。先读同一行的两个答案，标题能看，正文打不开。接着画面把右侧的“不能”单独复制到知识库，留两秒让观众想想这条记录缺了什么。第 09 镜在 1:58.37 回到原格，依次划出列名和版本，补成完整回答，再按表名、行、列回查。第 10 镜回到说明书，比较新版和旧版各自的原话。[逐词时标与答题停顿](episodes/08-knowledge-data-sources/full/timing.json) · [表头下划线动效 #086](https://showheyohtaki.github.io/motion-prompt/#086)
 
-单独审阅这次修改时，可以从第 07 镜的开发者答疑录音看起，一直看到第 10 镜指出说明书页码。片段截自完整审片的 1:20.87 至 2:20.60，约一分钟。[观看表格段及前后衔接](../dist/样片/第08课/Knowly-第08课-离线功能表-衔接审阅-v2.mp4)
+从定稿的 1:20.87 播放至 2:20.60，可以连看第 07 镜开发者答疑录音、客服整理功能表和第 10 镜指出说明书页码。[观看定稿](../dist/Knowly-第08课-知识数据来源-完整审片-v2.mp4)
 
-在安装项目 Node 依赖、系统 Chrome、FFmpeg 和 Python PyAV 的 Mac 上，从仓库根目录运行下面的命令重导。第一条使用已保存的刘飞 2.0 原声重建续片 WAV、时标和完整 SRT。第二条只渲染后九镜，随后封装整片，核对开场的画面包、AAC 包、时标、解码波形及整片帧数。Studio 合成名为 `KnowledgeDataSourcesLesson`。
+在安装项目 Node 依赖、系统 Chrome、FFmpeg 和 Python PyAV 的 Mac 上，从仓库根目录运行。第一条用归档录音重建续片 WAV、时标和完整 SRT。第二条导出到新路径，使用提交 `ba53a8a` 留存的已审开场，重渲染后九镜。只有源码压缩包时，先从该提交将开场 v3 放回 `dist/样片/第08课/`。第三条打开本课的独立 Studio 入口，合成名为 `KnowledgeDataSourcesLesson`。
 
 ```sh
 python3 -B video/episodes/08-knowledge-data-sources/full/prepare-voice.py
-python3 -B video/episodes/08-knowledge-data-sources/full/render.py
+python3 -B video/episodes/08-knowledge-data-sources/full/render.py --output /private/tmp/第08课-重导.mp4
+(cd video && ./node_modules/.bin/remotion studio episodes/08-knowledge-data-sources/full/entry.jsx)
 ```
 
 定稿共 5,441 帧，SHA-256 为 `881230c2f55dad43cf52ad3f7e5f1f0b8ba61acd24c549e5b85e3df47343ed1e`。已核对开场的 997 帧、1,559 个 AAC 包和 1,595,200 个解码采样。独立旁白从定稿无损抽取，8,503 个 AAC 包及其时标与片中原声一致，M4A 的 SHA-256 为 `c3c1ce1ba357f29c4159efbeee6971697421d183e632c190b8f142b2c63369bd`。
+
+### 第八课定稿隔离复验
+
+在提交 `ba53a8a` 的隔离副本中，将旧审片、局部试剪与渲染探针分组移走，并做一次全部移走的对照。四次关闭缓存的打包各生成 240 个文件，对应文件均逐字节一致。从归档原声重新生成的开场与续片 WAV、两份字幕和两份时标也与原件逐字节一致。
+
+第 01–03 镜的正式导出按 SHA-256 锁定原有开场。Studio 独立入口直接预览带声的可编辑镜头。分镜绘图从定稿取开场和表格段的静帧，12 张分镜与原图逐像素一致。[制作复盘](../docs/production.md#第八课定稿复盘)
+
+清空隔离副本的 `dist/` 后，从正式入口重导，5,441 帧的显示时刻、12 章和整轨 AAC 包与定稿一致。重新编码后的画面 SSIM 为 0.999473。差异最大的一帧在 00:59.400，重导版短暂少了两份 PDF 的标签和指向线。移走和恢复候选文件后，从源码单独导出的这一帧均显示标签，两张无损图逐像素一致。定稿保留主公看过的原片。
+
+旧完整审片 v1 和 5 份局部审片均可从 `ba53a8a` 恢复。此前未入库的 23 项首版质检输出在本机移到该课 `.render-tmp/首版质检输出/`，逐件核对了移动前后的 SHA-256。
 
 ## 第八课《知识数据来源》新版开场样片
 
@@ -325,7 +338,7 @@ python3 -B video/episodes/08-knowledge-data-sources/full/render.py
 
 第 02 镜根据教学文件的实际生成步骤制作动画。第 03 镜展示同一文件的拆解结果。两行文字在取出的 PNG 里清晰可见，旁边的残页由实验重新渲染。可直接打开输出文件核对。[取出的 PNG](../lessons/08-knowledge-data-sources/实验/图片核验/图像对象.png) · [移除图片后的页面](../lessons/08-knowledge-data-sources/实验/图片核验/剩余页面.png) · [核验记录](../lessons/08-knowledge-data-sources/实验/图片核验/证据.json) · [动画组件](episodes/08-knowledge-data-sources/revised-opening/Opening.jsx) · [Motion Prompt 许可](episodes/08-knowledge-data-sources/revised-opening/LICENSE.motion-prompt)
 
-刘飞 2.0 的四段原声按词级时标拼接，共 997 帧、33.23 秒。第 12.90–14.90 秒留给观众作答，第 15.70 秒揭晓取字结果。在装有系统 Chrome 与 FFmpeg 的 Mac 上，从仓库根目录运行以下命令，可用留存原声重新导出。[观看拆开图片 PDF 的带声样片](../dist/样片/第08课/Knowly-第08课-开场01至03镜-拆开图片PDF-v3.mp4) · [21 条独立字幕](episodes/08-knowledge-data-sources/revised-opening/subtitles.srt) · [配音与揭晓时标](episodes/08-knowledge-data-sources/revised-opening/timing.json)
+刘飞 2.0 的四段原声按词级时标拼接，共 997 帧、33.23 秒。第 12.90–14.90 秒留给观众作答，第 15.70 秒揭晓取字结果。在装有系统 Chrome 与 FFmpeg 的 Mac 上，从仓库根目录运行以下命令，可用留存原声重新导出。[观看定稿开场](../dist/Knowly-第08课-知识数据来源-完整审片-v2.mp4) · [21 条独立字幕](episodes/08-knowledge-data-sources/revised-opening/subtitles.srt) · [配音与揭晓时标](episodes/08-knowledge-data-sources/revised-opening/timing.json)
 
 ```sh
 python3 -B video/episodes/08-knowledge-data-sources/revised-opening/prepare-voice.py
@@ -334,7 +347,7 @@ node video/episodes/08-knowledge-data-sources/revised-opening/render.mjs
 
 ## 第八课《知识数据来源》首版四镜带声样片
 
-首版导出了第 07–10 镜，长 45.6 秒。[首版带声样片](../dist/样片/第08课/Knowly-第08课-第07至10镜-带声样片.mp4) · [首版审阅记录](../lessons/08-knowledge-data-sources/分镜/审阅记录.md#带声样片送审)
+首版导出了第 07–10 镜，长 45.6 秒。历史视频留存在提交 `ba53a8a` 的 `dist/样片/第08课/`。[首版审阅记录](../lessons/08-knowledge-data-sources/分镜/审阅记录.md#带声样片送审)
 
 样片合成 `KnowlyKnowledgeDataSourcesSample` 为 1080×1920、30 fps。连续网格沿用第 07 课的 `DepthGrid`。完整保留问句源音频后向上取整到帧，再留 120 帧静音。两个结果分别按对应词时标揭晓。[动画组件](episodes/08-knowledge-data-sources/scenes/PdfSourceSample.jsx) · [合成入口](episodes/08-knowledge-data-sources/Sample.jsx)
 
