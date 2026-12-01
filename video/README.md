@@ -298,17 +298,17 @@ python3 -B lessons/07-rag-basics/package-release.py
 
 ## 第八课《知识数据来源》新版开场样片
 
-样片对应新版第 01–03 镜。两份 PDF 的原页出自同一份《新版说明》。观众先读到成功提取的原句，再猜同一个程序能否从第二份取出文字。[新版分镜审阅 PDF](../lessons/08-knowledge-data-sources/分镜/重审版/分镜审阅.pdf) · [对应口播](../lessons/08-knowledge-data-sources/口播稿-重审版.txt)
+样片对应新版第 01–03 镜。两份 PDF 都出自《新版说明》，同一处正文按相同比例放大。方形 1 和圆形 2 标出当前打开的文件。第二份揭晓后，两个计数并列显示，第一份读到 21 个字符，第二份读到 0 个，均含标点、不计空白。[新版分镜审阅 PDF](../lessons/08-knowledge-data-sources/分镜/重审版/分镜审阅.pdf) · [对应口播](../lessons/08-knowledge-data-sources/口播稿-重审版.txt)
 
 | 镜头 | Motion Prompt 动效 | 画面与口播 |
 | --- | --- | --- |
 | 01 | [#080 荧光笔标记动画](https://showheyohtaki.github.io/motion-prompt/#080) | 读到“打开正文需要联网”时，一笔从左扫过后半句。笔画用 0.8 秒展开，完整原句始终可读。 |
 | 02 | [#140 翻页转场](https://showheyohtaki.github.io/motion-prompt/#140) | “换第二份”时从右下角翻起原页，下一份在相同位置露出。卷页用 1.4 秒，猜题时保持原页和问号。 |
-| 03 | [#028 变焦推近](https://showheyohtaki.github.io/motion-prompt/#028) | 讲到第二份整页存成图时，观察框对着原图里的笔画，以 2.9 秒推近至约 3.64 倍。旁边留着整页，便于对照。 |
+| 03 | [#028 变焦推近](https://showheyohtaki.github.io/motion-prompt/#028) | 上排把“打开正文”逐字选中，四个字的副本移入结果栏。下排对准同一处，将画框展开到整张图，观察窗以 2.9 秒推近至约 3.64 倍，取出的文字仍为 0 个。 |
 
 三段各播放一次，荧光笔由旁白起音触发，翻页仅作用于原页，变焦仅作用于取样框。动效用 Remotion 帧号驱动，源码保留作者与素材包署名。[动画组件](episodes/08-knowledge-data-sources/revised-opening/Opening.jsx) · [动效参数](episodes/08-knowledge-data-sources/revised-opening/motion-effects.mjs) · [Motion Prompt 许可](episodes/08-knowledge-data-sources/revised-opening/LICENSE.motion-prompt)
 
-刘飞 2.0 的四段原声按词级时标拼接，共 997 帧、33.23 秒。第 12.90–14.90 秒留给观众作答。第 15.70 秒，“一个字都没取出来”的字幕与“未取到文字”的结果同时出现。在系统 Chrome 与 FFmpeg 可用的 Mac 上，从仓库根目录运行以下命令，可用留存原声重新导出。[观看新版开场](../dist/样片/第08课/Knowly-第08课-新版开场01至03镜-带声样片.mp4) · [21 条独立字幕](episodes/08-knowledge-data-sources/revised-opening/subtitles.srt) · [配音与揭晓时标](episodes/08-knowledge-data-sources/revised-opening/timing.json)
+刘飞 2.0 的四段原声按词级时标拼接，共 997 帧、33.23 秒。第 12.90–14.90 秒留给观众作答。第 15.70 秒揭晓两份文件的提取结果，第 28.50 秒可暂停对照四字选区与整图边界。在系统 Chrome 与 FFmpeg 可用的 Mac 上，从仓库根目录运行以下命令，可用留存原声重新导出。[观看 PDF 对照修订版](../dist/样片/第08课/Knowly-第08课-开场01至03镜-PDF对照-v2.mp4) · [21 条独立字幕](episodes/08-knowledge-data-sources/revised-opening/subtitles.srt) · [配音与揭晓时标](episodes/08-knowledge-data-sources/revised-opening/timing.json)
 
 ```sh
 python3 -B video/episodes/08-knowledge-data-sources/revised-opening/prepare-voice.py

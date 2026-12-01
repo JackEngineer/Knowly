@@ -2,16 +2,19 @@
 
 import argparse
 import json
+import subprocess
 import sys
+from io import BytesIO
 from pathlib import Path
 
 from PIL import Image, ImageChops
 
 HERE = Path(__file__).resolve().parent
+OPENING_SAMPLE = HERE.parents[3] / "dist/样片/第08课/Knowly-第08课-开场01至03镜-PDF对照-v2.mp4"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(HERE.parent / "绘图"))
 from render import assets, background
-from visual import GREEN, INK, LINE, MUTED, RUST, SHEET, SOFT, WARM, Plate, font
+from visual import GREEN, INK, LINE, MUTED, RUST, SHEET, SOFT, WARM, Plate
 
 
 def page_panel(p, picture, top, label, right="原页"):
@@ -26,23 +29,19 @@ def label(p, x, y, text, color=GREEN):
     p.t(x, y, text, 32, color, True)
 
 
-def opening(p, scene_id, data):
-    first = scene_id == 1
-    record = data["record"]["records"][0 if first else 1]
-    page_panel(p, data["pdf_text" if first else "pdf_image"], 458,
-               "第一份 PDF" if first else "第二份 PDF")
-    p.arrow((540, 908), (540, 1000), MUTED)
-    p.box((108, 1032, 972, 1422), SOFT if first else WARM, radius=16)
-    label(p, 147, 1076, "程序取出的文字", GREEN if first else RUST)
-    p.rule(146, 1141, 935, 1141, LINE)
-    if first:
-        head, tail = record["raw_text"].splitlines()
-        p.t(145, 1207, head, 48)
-        p.t(145, 1303, tail, 62, GREEN, True)
-    else:
-        assert record["raw_text_was_nil"] and record["raw_text"] is None
-        p.t(145, 1217, "未取到文字", 73, RUST, True)
-        p.t(147, 1345, "原页上仍能看到这句话。", 37, MUTED)
+def sample_still(frame_number):
+    """按从零开始的帧号截取审片，保留实际字幕、叠层和动画位置。"""
+    if not OPENING_SAMPLE.is_file():
+        raise FileNotFoundError(f"重导前三镜前，请先导出开场样片：{OPENING_SAMPLE}")
+    selection = f"select='eq(n,{frame_number})'"
+    png = subprocess.check_output([
+        "ffmpeg", "-nostdin", "-v", "error", "-i", str(OPENING_SAMPLE),
+        "-vf", selection, "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "pipe:1",
+    ])
+    with Image.open(BytesIO(png)) as frame:
+        if frame.size != (1080, 1920):
+            raise ValueError(f"样片画幅有误：{frame.size}")
+        return frame.convert("RGB")
 
 
 def lesson_question(p):
@@ -69,32 +68,6 @@ def same_source(p, data):
         p.page(center - 42, 1130, 84, 93, blank=True)
         p.t(center, 1262, name, 41, INK, True, anchor="mt")
     p.center(1421, "两份文件，出处都是这本说明书。", 39, GREEN)
-
-
-def storage_types(p, data):
-    """上下对照两种内部形态；截图局部放大直接从第二份原页采样。"""
-    p.box((108, 449, 972, 881), SOFT, radius=18)
-    label(p, 145, 488, "第一份 PDF")
-    p.t(145, 571, "按文字保存", 63, INK, True)
-    p.box((148, 709, 909, 808), SHEET, LINE, radius=8)
-    phrase = data["record"]["expected_text"].partition("，")[2]
-    p.t(176, 737, phrase, 47, GREEN)
-    caret = round(176 + font(47).getlength(phrase) + 5)
-    p.rule(caret, 728, caret, 787, GREEN, 3)
-    p.box((108, 938, 972, 1415), SHEET, LINE, radius=18)
-    label(p, 145, 975, "第二份 PDF", RUST)
-    p.t(145, 1057, "整页存成图片", 63, INK, True)
-    p.box((138, 1149, 694, 1372), SHEET, LINE, radius=4)
-    p.image(data["pdf_image"], (140, 1151, 692, 1370))
-    # 原页的文字像素只作取样，沿笔画放大以示解释，并非 OCR 输出。
-    bitmap = data["pdf_image"]
-    gray = bitmap.convert("L")
-    ink_box = gray.point(lambda value: 255 if value < 128 else 0).getbbox()
-    x, y = ink_box[:2]
-    source = bitmap.crop((x, y, x + 36, y + 36)).resize((155, 155), Image.Resampling.NEAREST)
-    p.t(757, 1162, "局部放大", 29, MUTED)
-    p.box((737, 1202, 912, 1378), SOFT, LINE, radius=5)
-    p.im.paste(source, (747, 1212))
 
 
 def ocr(p, data):
@@ -199,6 +172,8 @@ def finding(p, data):
 
 
 def draw(scene, grid, data):
+    if "sample_frame" in scene:
+        return sample_still(scene["sample_frame"])
     scene_id = int(scene["id"])
     if scene_id <= 6:
         section = "PDF 读取实验" if scene_id != 4 else "第八课"
@@ -207,11 +182,7 @@ def draw(scene, grid, data):
     else:
         section = "回查出处"
     p = Plate(grid, {**scene, "id": scene_id, "section": section}, 12)
-    if scene_id <= 2:
-        opening(p, scene_id, data)
-    elif scene_id == 3:
-        storage_types(p, data)
-    elif scene_id == 4:
+    if scene_id == 4:
         lesson_question(p)
     elif scene_id == 5:
         same_source(p, data)

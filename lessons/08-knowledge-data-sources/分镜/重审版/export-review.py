@@ -31,8 +31,9 @@ PAGE_W, PAGE_H = landscape(A4)
 def write_markdown(scenes):
     paragraphs = [
         '# 第八课《知识数据来源》分镜表',
-        '[逐页审阅 PDF](<分镜审阅.pdf>) · [全课总览](<总览.png>) · [完整口播](<../../口播稿-重审版.txt>)',
-        '每镜图示为一个静态关键帧。画面变化按节拍顺序阅读，停顿为设计值，待配音后按实际收音校准。',
+        '[逐页审阅 PDF](<分镜审阅.pdf>) · [全课总览](<总览.png>) · [完整口播](<../../口播稿-重审版.txt>) · '
+        '[开场带声样片](<../../../../dist/样片/第08课/Knowly-第08课-开场01至03镜-PDF对照-v2.mp4>)',
+        '第 01–03 镜的定格取自开场样片。第 02 镜在问句后留出两秒，让观众先猜。第 04–12 镜用静态关键帧呈现。',
     ]
     for scene in scenes:
         number = scene['id']
@@ -41,15 +42,21 @@ def write_markdown(scenes):
             '**口播**\n\n' + scene['narration'],
             '**视线落点**\n\n' + scene['focus'],
             '**画面节拍**\n\n' + '\n'.join(f'{i}. {beat}' for i, beat in enumerate(scene['beats'], 1)),
-            '**关键帧字幕**\n\n' + scene['caption'].replace('\n', '<br>'),
+            '**关键帧字幕' + sample_time(scene) + '**\n\n' + scene['caption'].replace('\n', '<br>'),
         ])
     paragraphs.extend([
         '## 重导分镜',
-        '在 macOS 上使用系统中文字体及装有 Pillow、NumPy、ReportLab 的 Python。在本目录依次运行：',
+        '请先备好上方链接的开场样片。重导使用 macOS 系统中文字体、FFmpeg 和装有 Pillow、NumPy、ReportLab 的 Python。在本目录依次运行以下命令。',
         '```sh\npython3 -B 绘制分镜.py\npython3 -B export-review.py\n```',
         '运行 `python3 -B 绘制分镜.py --verify` 可只读比对交付的逐镜 PNG 与重绘结果。',
     ])
     (BOARD / '分镜表.md').write_text('\n\n'.join(paragraphs) + '\n', encoding='utf-8')
+
+
+def sample_time(scene):
+    if 'sample_frame' in scene:
+        return f"　·　样片 {scene['sample_frame'] / 30:.2f} 秒"
+    return ''
 
 
 def write_pdf(scenes):
@@ -84,7 +91,7 @@ def write_pdf(scenes):
         pdf.setFillColor(HexColor(PAPER))
         pdf.rect(0, 0, PAGE_W, PAGE_H, fill=1, stroke=0)
         pdf.drawImage(str(BOARD / f'{number}.png'), 32, 32, frame_width, frame_height)
-        line('第八课　知识数据来源', 43, 'Bold', 11, ACCENT)
+        line('第八课　知识数据来源' + sample_time(scene), 43, 'Bold', 11, ACCENT)
         page_number = f'{number} / {len(scenes):02d}'
         line(page_number, 43, 'Body', 11, SECONDARY,
              PAGE_W - 34 - pdfmetrics.stringWidth(page_number, 'Body', 11))

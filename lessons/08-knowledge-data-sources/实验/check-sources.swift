@@ -101,10 +101,15 @@ for (index, url) in [textPDF, imagePDF].enumerated() {
     try require(document.pageCount == 1, "实验输入必须只有一页")
     let raw = page.string
     let clean = normalized(raw ?? "")
+    // 分镜用同一处四个字演示文字选区。留存的两份教学原页此处为“打开正文”。
+    let excerpt = String(parts[1].prefix(4))
+    let selections = document.findString(excerpt, withOptions: [])
     if index == 0 {
         try require(clean == normalized(expected), "文字层PDF未提取到完整教学原文")
+        try require(selections.contains { $0.string == excerpt }, "文字版找不到分镜中的文字选区")
     } else {
         try require(clean.isEmpty, "纯图像PDF意外提取到文字；须重新核对输入与方法")
+        try require(selections.isEmpty, "纯图像版意外命中了文字选区")
     }
     records.append([
         "source_id": "B", "title": "新版说明", "page": 1,
