@@ -10,10 +10,10 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-LESSON = HERE.parents[3] / "lessons/10-html-parsing"
+LESSON = HERE.parents[2] / "lessons/10-html-parsing"
 MODEL, SPEAKER = "doubao-seed-tts-2.0", "zh_male_liufei_uranus_bigtts"
 PROFILE = "agent-plan_cn-beijing_personal"
-SCENES = (3, 4, 5)
+SCENES = range(1, 14)
 
 
 def synthesize(scene, narration, workdir):

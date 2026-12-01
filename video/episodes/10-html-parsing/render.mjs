@@ -7,12 +7,15 @@ import {bundle} from '@remotion/bundler';
 import {renderMedia, selectComposition} from '@remotion/renderer';
 
 const source = path.dirname(fileURLToPath(import.meta.url));
-const project = path.resolve(source, '../../..');
+const project = path.resolve(source, '../..');
 const outputDir = path.resolve(process.argv[2] ?? path.join(source, '.build'));
 const timing = JSON.parse(await readFile(path.join(source, 'timing.json'), 'utf8'));
 const outputs = {
   reversal: ['Knowly10ReversalSample', 'Knowly-第10课-网页去标签反转-带声样片.mp4'],
+  full: ['Knowly10Full', 'Knowly-第10课-HTML网页解析-完整审片-v1.mp4'],
 };
+const kinds = process.argv.slice(3);
+if (kinds.some(kind => !outputs[kind])) throw new Error('可导出 ' + Object.keys(outputs).join('、'));
 const browser = {
   browserExecutable: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   chromeMode: 'chrome-for-testing',
@@ -27,7 +30,8 @@ try {
     entryPoint: path.join(source, 'entry.jsx'), rootDir: project,
     outDir: path.join(work, 'bundle'), publicDir, enableCaching: false,
   });
-  for (const [kind, [id, filename]] of Object.entries(outputs)) {
+  for (const kind of kinds.length ? kinds : Object.keys(outputs)) {
+    const [id, filename] = outputs[kind];
     const timeline = timing[kind];
     const composition = await selectComposition({serveUrl, id, ...browser});
     const picture = path.join(work, kind + '-picture.mp4');

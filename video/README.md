@@ -430,7 +430,7 @@ python3 -B lessons/09-pdf-word-parsing/package-release.py
 
 ## 第十课《HTML 网页解析》带声样片
 
-样片覆盖第 03–05 镜的反转段，共 1,806 帧，60.2 秒。观众先看到浏览器选中新版、点一下换成旧版，再猜程序去掉标签后能否读到旧版那句，最后按实测 13 行揭晓。[观看样片](<../dist/样片/第10课/Knowly-第10课-网页去标签反转-带声样片.mp4>) · [字幕](episodes/10-html-parsing/sample/reversal.srt) · [逐镜时标](episodes/10-html-parsing/sample/timing.json)
+样片覆盖第 03–05 镜的反转段，共 1,806 帧，60.2 秒。观众先看到浏览器选中新版、点一下换成旧版，再猜程序去掉标签后能否读到旧版那句，最后按实测 13 行揭晓。[观看样片](<../dist/样片/第10课/Knowly-第10课-网页去标签反转-带声样片.mp4>) · [字幕](episodes/10-html-parsing/reversal.srt) · [逐镜时标](episodes/10-html-parsing/timing.json)
 
 | 镜头 | 样片时码 | 验收点 |
 | --- | --- | --- |
@@ -441,10 +441,28 @@ python3 -B lessons/09-pdf-word-parsing/package-release.py
 旁白为 Agent Plan 刘飞 2.0 原声，逐镜保存服务端字级时标。`prepare.py` 先核对时标拼出的文字与确认口播一致，再用实测 JSON 的 SHA-256 核对网页样本，把页面文字写入时间线。`voice.py` 只合成缺少或与口播不符的镜头。
 
 ```sh
-sample=video/episodes/10-html-parsing/sample
-python3 -B "$sample/voice.py"
-python3 -B "$sample/prepare.py"
-node "$sample/render.mjs" /private/tmp/第10课-样片重导
+lesson=video/episodes/10-html-parsing
+python3 -B "$lesson/voice.py"
+python3 -B "$lesson/prepare.py"
+node "$lesson/render.mjs" /private/tmp/第10课-样片重导 reversal
 ```
 
-也可以用 Remotion Studio 打开 `sample/entry.jsx`，合成名为 `Knowly10ReversalSample`。
+也可以用 Remotion Studio 打开 `entry.jsx`，合成名为 `Knowly10ReversalSample`。
+
+## 第十课《HTML 网页解析》完整审片
+
+完整审片 v1 共 13 镜、147 条中文字幕，8,250 帧，4 分 35 秒，1080 × 1920、30 fps。第 03–05 镜沿用已审样片的画面和原声，其余 10 镜按分镜补齐。[观看完整审片](<../dist/Knowly-第10课-HTML网页解析-完整审片-v1.mp4>) · [独立中文字幕](<../lessons/10-html-parsing/中文字幕-完整审片.srt>) · [逐镜时间线](episodes/10-html-parsing/timing.json) · [分镜表](<../lessons/10-html-parsing/分镜/分镜表.md>)
+
+| 审阅点 | 全片时码 | 验收点 |
+| --- | --- | --- |
+| 第 04 镜作答 | 01:12.700–01:15.700 | 问句收音后追加 3 秒静音 |
+| 第 05 镜揭晓 | 01:29.367 | 第 2,681 帧字幕切到“旧版那句也在。”，第 10 行同帧亮起 |
+| 第 12 镜作答 | 04:10.533–04:14.533 | 问句收音后追加 4 秒静音 |
+| 第 13 镜揭晓 | 04:15.667 | 第 7,670 帧字幕切到“这句话在专业版那一框。”，专业版标注同帧出现 |
+
+样片和全片共用 `Visuals.jsx`、`timing.json` 和 `entry.jsx`，全片合成名为 `Knowly10Full`。从仓库根目录运行下列命令，用留存原声重建旁白和字幕，再另选目录导出，保留已审原片。
+
+```sh
+python3 -B video/episodes/10-html-parsing/prepare.py
+node video/episodes/10-html-parsing/render.mjs /private/tmp/第10课-全片重导 full
+```
