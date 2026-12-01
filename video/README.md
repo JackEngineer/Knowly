@@ -298,7 +298,7 @@ python3 -B lessons/07-rag-basics/package-release.py
 
 ## 第八课《知识数据来源》首版四镜带声样片
 
-主公已退回首版样片，当前阶段为文字稿重审。[重审版完整口播](../lessons/08-knowledge-data-sources/口播稿-重审版.txt)
+当前审阅重做后的 12 镜。[新版分镜审阅 PDF](../lessons/08-knowledge-data-sources/分镜/重审版/分镜审阅.pdf) · [新版逐镜台词与画面](../lessons/08-knowledge-data-sources/分镜/重审版/分镜表.md) · [对应口播](../lessons/08-knowledge-data-sources/口播稿-重审版.txt)
 
 首版导出了第 07–10 镜，长 45.6 秒。[首版带声样片](../dist/样片/第08课/Knowly-第08课-第07至10镜-带声样片.mp4) · [首版审阅记录](../lessons/08-knowledge-data-sources/分镜/审阅记录.md#带声样片送审)
 
