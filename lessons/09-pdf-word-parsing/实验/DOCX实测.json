@@ -1,0 +1,38 @@
+{
+  "file": "输入/新版说明.docx",
+  "sha256": "7929cbed7bf30db8081ed426fc4ac7144b84c29609573d4d6c44d5684d236c09",
+  "paragraphs_only": [
+    "新版说明",
+    "下表适用于新版笔记应用。",
+    "离线功能表"
+  ],
+  "body_blocks": [
+    {
+      "kind": "paragraph",
+      "text": "新版说明"
+    },
+    {
+      "kind": "paragraph",
+      "text": "下表适用于新版笔记应用。"
+    },
+    {
+      "kind": "paragraph",
+      "text": "离线功能表"
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "版本",
+          "能否离线查看标题",
+          "能否离线打开正文"
+        ],
+        [
+          "新版",
+          "能",
+          "不能"
+        ]
+      ]
+    }
+  ]
+}
