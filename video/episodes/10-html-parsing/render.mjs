@@ -1,5 +1,5 @@
 import {execFileSync} from 'node:child_process';
-import {mkdir, mkdtemp, readFile, rename, rm} from 'node:fs/promises';
+import {mkdir, mkdtemp, readFile, rename, rm, writeFile} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -12,7 +12,7 @@ const outputDir = path.resolve(process.argv[2] ?? path.join(source, '.build'));
 const timing = JSON.parse(await readFile(path.join(source, 'timing.json'), 'utf8'));
 const outputs = {
   reversal: ['Knowly10ReversalSample', 'Knowly-第10课-网页去标签反转-带声样片.mp4'],
-  full: ['Knowly10Full', 'Knowly-第10课-HTML网页解析-完整审片-v1.mp4'],
+  full: ['Knowly10Full', 'Knowly-第10课-HTML网页解析-完整审片-v2.mp4'],
 };
 const kinds = process.argv.slice(3);
 if (kinds.some(kind => !outputs[kind])) throw new Error('可导出 ' + Object.keys(outputs).join('、'));
@@ -21,6 +21,23 @@ const browser = {
   chromeMode: 'chrome-for-testing',
   onBrowserDownload: () => { throw new Error('请使用已安装的系统 Chrome'); },
 };
+
+function singleFrameGlitches(video) {
+  const [width, height] = [108, 192];
+  const size = width * height;
+  const gray = execFileSync('ffmpeg', ['-nostdin', '-v', 'error', '-i', video,
+    '-vf', `scale=${width}:${height},format=gray`, '-f', 'rawvideo', '-'], {maxBuffer: 1 << 30});
+  const difference = (a, b) => {
+    let sum = 0;
+    for (let i = 0; i < size; i++) sum += Math.abs(gray[a * size + i] - gray[b * size + i]);
+    return sum / size;
+  };
+  const glitches = [];
+  for (let n = 1; n < gray.length / size - 1; n++) {
+    if (Math.min(difference(n - 1, n), difference(n, n + 1)) - difference(n - 1, n + 1) > 5) glitches.push(n);
+  }
+  return glitches;
+}
 await mkdir(outputDir, {recursive: true});
 const work = await mkdtemp(path.join(os.tmpdir(), 'knowly-10-sample-'));
 try {
@@ -35,18 +52,28 @@ try {
     const timeline = timing[kind];
     const composition = await selectComposition({serveUrl, id, ...browser});
     const picture = path.join(work, kind + '-picture.mp4');
-    let last = -1;
-    await renderMedia({
-      serveUrl, composition, ...browser, outputLocation: picture,
-      codec: 'h264', crf: 17, concurrency: 4, pixelFormat: 'yuv420p', muted: true,
-      onProgress: ({progress}) => {
-        const quarter = Math.floor(progress * 4);
-        if (quarter > last) {
-          last = quarter;
-          console.log(kind + ' ' + quarter * 25 + '%');
-        }
-      },
-    });
+    const shotFile = shot => path.join(work, `${kind}-${shot.id}.mp4`);
+    let port = 3100;
+    const renderShot = async shot => {
+      await renderMedia({
+        serveUrl, composition, ...browser, outputLocation: shotFile(shot), port: port++,
+        codec: 'h264', crf: 17, concurrency: 4, pixelFormat: 'yuv420p', muted: true,
+        frameRange: [shot.from, shot.to - 1],
+      });
+      console.log(`${kind} 第 ${shot.id} 镜`);
+    };
+    const list = path.join(work, kind + '-shots.txt');
+    await writeFile(list, timeline.shots.map(shot => `file '${shotFile(shot)}'\n`).join(''));
+    let pending = timeline.shots;
+    for (let round = 1; pending.length; round++) {
+      for (const shot of pending) await renderShot(shot);
+      execFileSync('ffmpeg', ['-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0',
+        '-i', list, '-c', 'copy', picture]);
+      const glitches = singleFrameGlitches(picture);
+      if (glitches.length && round === 3) throw new Error(kind + ' 重导 3 轮仍有单帧闪烁，帧号 ' + glitches.join('、'));
+      pending = timeline.shots.filter(shot => glitches.some(n => shot.from - 1 <= n && n <= shot.to));
+      if (pending.length) console.log(`${kind} 帧 ${glitches.join('、')} 闪烁，重导第 ${pending.map(s => s.id).join('、')} 镜`);
+    }
     const result = path.join(outputDir, '.' + filename);
     execFileSync('ffmpeg', ['-nostdin', '-v', 'error', '-y', '-i', picture,
       '-i', path.join(source, '.build', kind + '.wav'), '-map', '0:v:0', '-map', '1:a:0',
