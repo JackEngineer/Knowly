@@ -1,6 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {magnification, markerProgress, pageFold} from '../revised-opening/motion-effects.mjs';
+import {imageInsertion, magnification, markerProgress, pageFold} from '../revised-opening/motion-effects.mjs';
+import timing from '../revised-opening/timing.json' with {type: 'json'};
+
+test('整张图片移进第二份 PDF 后，观众才听到猜题', () => {
+  const shot = timing.shots.find(s => s.id === 2);
+  const atFrame = frame => imageInsertion((frame - shot.from) / timing.fps);
+  assert.equal(atFrame(shot.from), 0);
+  assert.equal(imageInsertion(1.75), 0);
+  assert.ok(imageInsertion(2.6) > 0 && imageInsertion(2.6) < 1);
+  const prompt = timing.cues.find(c => c.text === '同一个程序，');
+  assert.equal(atFrame(prompt.from - 1), 1);
+  assert.equal(atFrame(timing.events.pauseEnd), 1);
+});
 
 test('荧光笔在原句起音之前不出现，0.8 秒内画满后停留', () => {
   assert.deepEqual([-1, 0, 0.4, 0.8, 2].map(markerProgress), [0, 0, 0.875, 1, 1]);

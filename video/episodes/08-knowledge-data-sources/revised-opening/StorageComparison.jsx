@@ -1,10 +1,14 @@
 import React from 'react';
 import {Img} from 'remotion';
 import experiment from '../../../../lessons/08-knowledge-data-sources/实验/实验输出.json';
+import evidence from '../../../../lessons/08-knowledge-data-sources/实验/图片核验/证据.json';
+import extractedImage from '../../../../lessons/08-knowledge-data-sources/实验/图片核验/图像对象.png';
+import remainingPage from '../../../../lessons/08-knowledge-data-sources/实验/图片核验/剩余页面.png';
 import {magnification} from './motion-effects.mjs';
 
 const ink = '#203c34', teal = '#17685c', rust = '#a54024', muted = '#52695f';
-const [textRecord, imageRecord] = experiment.records;
+const [textRecord] = experiment.records;
+const imageRecord = evidence.records[1];
 const line = textRecord.raw_text.split('\n')[1];
 const excerpt = line.slice(0, 4);
 const at = (left, top, width, height) => ({position: 'absolute', left, top, width, height});
@@ -58,61 +62,94 @@ function OriginalPage({src}) {
   return <Img src={src} alt="说明书原页" style={{...at(31, 122, 514, 206), objectFit: 'contain'}}/>;
 }
 
-function ImageExample({page, seconds}) {
-  const width = 514, height = width * 480 / 1200, left = 31, top = 138;
-  // 对准实际 1200×480 原图第二行“打开正文”的几何中心，两行正文和完整页边始终保留。
-  const centerX = 171, centerY = 267, sampleScale = width / 1200;
-  const zoom = magnification(seconds), lensWidth = 259, lensHeight = 116;
-  // 镜框内留白，终点的可见原图 x=79..263；“文”最后一笔到 260，“需”从 264 起。
-  const lensInset = 14, viewWidth = lensWidth - 2 * lensInset;
-  const lensScale = viewWidth / 184 * zoom / (8 / 2.2);
-  const centerOnPageX = centerX * sampleScale, centerOnPageY = centerY * sampleScale;
-  const spread = progress(seconds, 0, 0.55);
-  const frameLeft = (centerOnPageX - 31) * (1 - spread);
-  const frameTop = (centerOnPageY - 10) * (1 - spread);
-  const frameWidth = 62 + (width - 62) * spread, frameHeight = 20 + (height - 20) * spread;
-  return <div data-storage="image">
-    <div style={{...at(left, top, width, height), background: '#fff'}}>
-      <Img src={page} alt="含有完整两行原文的整张图片" style={at(0, 0, width, height)}/>
-      <div data-image-outline style={{...at(frameLeft, frameTop, frameWidth, frameHeight),
-        boxSizing: 'border-box', border: '4px solid ' + rust}}>
-        {spread === 1 && [[false, false], [true, false], [true, true], [false, true]].map(([right, bottom]) =>
-          <i key={String(right) + bottom} style={{position: 'absolute', [right ? 'right' : 'left']: -8,
-            [bottom ? 'bottom' : 'top']: -8, width: 12, height: 12, background: rust}}/>)}
-      </div>
-    </div>
-    {spread === 1 && <svg aria-hidden="true" viewBox="0 0 868 360" style={at(0, 0, 868, 360)}>
-      <path d={`M${left + centerOnPageX} 266 v12 H551 l19 -12`}
-        fill="none" stroke={rust} strokeWidth="2.5" strokeDasharray="5 5"/>
-    </svg>}
-    <div style={{...at(568, 136, 263), color: muted, fontSize: 29}}>同一处放大</div>
-    <div data-pixel-detail style={{...at(570, 197, lensWidth, lensHeight), overflow: 'hidden',
-      outline: '2px solid #cba68f', background: 'white'}}>
-      <div style={{...at(lensInset, 0, viewWidth, lensHeight), overflow: 'hidden'}}>
-        <Img src={page} alt="原图中“打开正文”四个字的笔画"
-          style={{...at(viewWidth / 2 - centerX * lensScale, lensHeight / 2 - centerY * lensScale,
-            1200 * lensScale, 480 * lensScale), maxWidth: 'none', imageRendering: 'pixelated'}}/>
-      </div>
-    </div>
-    <div style={{...at(32, 382, 804, 95), borderRadius: 12, background: '#f4e4d9',
-      display: 'flex', alignItems: 'center', justifyContent: 'space-between', boxSizing: 'border-box',
-      padding: '0 34px 0 23px', color: rust, fontWeight: 700}}>
-      <span style={{fontSize: 37}}>取出的文字</span>
-      <span style={{fontSize: 59}}>{imageRecord.non_whitespace_character_count} 个</span>
+const smooth = value => value * value * (3 - 2 * value);
+const paperWidth = 804;
+const pageRatio = evidence.image.height / evidence.image.width;
+const paperHeight = paperWidth * pageRatio;
+
+function PaperView({src, alt, left, top, width, style}) {
+  return <Img src={src} alt={alt} style={{...at(left, top, width, width * pageRatio),
+    boxSizing: 'border-box', outline: '2px solid #b9b8a9', background: 'white', ...style}}/>;
+}
+
+function ImageDetail({seconds}) {
+  // 从取出的 PNG 取景，终点保留第二行从“打”到句号的全部原像素。
+  const width = 583, height = 101;
+  const scale = width / 411 * magnification(seconds) / (8 / 2.2);
+  return <div style={{...at(136, 1374, 810, 118), display: 'flex', alignItems: 'center',
+    justifyContent: 'space-between', borderTop: '2px solid #d3d4c8', fontSize: 38, color: muted}}>
+    <span>图片局部</span>
+    <div style={{width, height, position: 'relative', overflow: 'hidden', background: 'white'}}>
+      <Img src={extractedImage} alt="内嵌图片上写着“打开正文需要联网。”"
+        style={{...at(width / 2 - 274 * scale, height / 2 - 267 * scale, 1200 * scale, 480 * scale),
+          maxWidth: 'none', imageRendering: 'pixelated'}}/>
     </div>
   </div>;
 }
 
+function ImageExtraction({original, seconds}) {
+  const travel = smooth(progress(seconds, 0.62, 2.32));
+  const split = smooth(progress(seconds, 2.57, 3.22));
+  const lift = Math.sin(travel * Math.PI);
+  const x = 138, y = 563, destinationY = 978, thumbWidth = 380;
+  const small = paperWidth - (paperWidth - thumbWidth) * split;
+  const beforeOpacity = progress(split, 0.86, 1);
+  const info = {fontSize: 38, color: muted, fontWeight: 650};
+  return <section data-storage="image">
+    <div style={{...at(108, 410, 864, 74), display: 'flex', alignItems: 'center',
+      gap: 20, fontSize: 47, fontWeight: 700, color: rust}}>
+      <b style={{display:'grid', placeItems:'center', width: 61, height: 61,
+        background: rust, borderRadius: '50%', color: 'white', fontSize: 41}}>2</b>
+      第二份 PDF
+      <span style={{marginLeft: 'auto', fontSize: 39}}>取出内嵌图片</span>
+    </div>
+    <div style={{...at(136, 499, 400), ...info}}>
+      {split > 0 ? '移除前' : 'PDF 第 1 页'}
+    </div>
+    <div style={{...at(561, 499, 380), ...info, opacity: beforeOpacity}}>移除图片后</div>
+    {split > 0 && <div style={{opacity: beforeOpacity}}>
+      <PaperView src={original} alt="第二份 PDF 移除图片前的第一页" left={x} top={y} width={thumbWidth}/>
+    </div>}
+    <PaperView src={remainingPage} alt="从副本移除内嵌图片后实际剩余的空白页"
+      left={x + (paperWidth - small)} top={y} width={small}/>
+    {split > 0 && <div style={{...at(136, 739, 805, 75), opacity: beforeOpacity,
+      fontSize: 40, fontWeight: 650, color: rust}}>图片移走，两行字也一起消失了。</div>}
+
+    <div style={{...at(136, destinationY - 72, 810), display: 'flex', alignItems: 'baseline',
+      justifyContent: 'space-between', fontSize: 43, color: rust, fontWeight: 700,
+      opacity: progress(seconds, 2.05, 2.38)}}>
+      <span>从 PDF 取出的图片</span><span style={{fontSize: 36}}>PNG</span>
+    </div>
+    <div data-extracted-image style={{...at(x + 23 * lift, y + (destinationY - y) * travel, paperWidth, paperHeight),
+      transform: 'rotate(' + (-2.8 * lift) + 'deg)', boxShadow: '0 ' + 14 * lift + 'px ' +
+        27 * lift + 'px rgba(69,50,38,' + 0.42 * lift + ')'}}>
+      <PaperView src={seconds < 0.62 ? original : extractedImage}
+        alt="从第二份 PDF 单独取出的整张图，两行原文一起移动" left={0} top={0} width={paperWidth}
+        style={{outlineColor: travel > 0 ? rust : '#b9b8a9'}}/>
+    </div>
+
+    {travel === 1 && <div style={{opacity: progress(seconds, 2.32, 2.62)}}>
+      <div style={{...at(137, 1314, 807), color: rust, fontSize: 38, fontWeight: 650}}>
+        取出 {imageRecord.image_count} 张图片　·　取出 {imageRecord.text_count} 个字符
+      </div>
+      <ImageDetail seconds={seconds - 2.32}/>
+    </div>}
+  </section>;
+}
+
 export default function StorageComparison({frame, timing, pages}) {
   const textSeconds = (frame - timing.events.textStored) / timing.fps;
-  const imageSeconds = (frame - timing.events.imageStored) / timing.fps;
+  const secondCue = timing.cues.find(cue => cue.text === '第二份把');
+  const secondStart = secondCue?.from ?? timing.events.imageStored;
+  if (frame >= secondStart) {
+    return <ImageExtraction original={pages.image} seconds={(frame - secondStart) / timing.fps}/>;
+  }
   return <>
-    <div style={{...at(108, 389), fontSize: 28, color: muted}}>文件内容示意</div>
     <Panel number={1} top={446} height={424} detail="存的是文字" revealed={textSeconds >= 0}>
       {textSeconds >= 0 ? <TextExample seconds={textSeconds}/> : <OriginalPage src={pages.text}/>}
     </Panel>
-    <Panel number={2} top={911} height={510} detail="整页是一张图" revealed={imageSeconds >= 0}>
-      {imageSeconds >= 0 ? <ImageExample page={pages.image} seconds={imageSeconds}/> : <OriginalPage src={pages.image}/>}
+    <Panel number={2} top={911} height={400} revealed={false}>
+      <OriginalPage src={pages.image}/>
     </Panel>
   </>;
 }

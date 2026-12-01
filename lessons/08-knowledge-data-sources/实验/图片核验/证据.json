@@ -1,0 +1,30 @@
+{
+  "method": "pypdf 读取内嵌图片，在内存副本中移除图像对象；PDFium 直接取字并按图像分辨率渲染页面，未启用 OCR。",
+  "records": [
+    {
+      "file": "输入/新版说明-文字层.pdf",
+      "sha256": "f38c98cc096664524ae8f2830438bb567dbe570b0904616368cadd1daa148196",
+      "image_count": 0,
+      "text_count": 21
+    },
+    {
+      "file": "输入/新版说明-纯图像.pdf",
+      "sha256": "f15045e818acafadae7895407cb9f078a28093fcc309948d61ddbff8b6c810d0",
+      "image_count": 1,
+      "text_count": 0
+    }
+  ],
+  "image": {
+    "file": "图像对象.png",
+    "object": "Im1",
+    "width": 1200,
+    "height": 480,
+    "sha256": "0af4111b98034d710baebe0f43d9eeb5f580d63a18bf8d82a8b411967c68261e"
+  },
+  "matches_rendered_page": true,
+  "remaining_page": {
+    "file": "剩余页面.png",
+    "all_white": true,
+    "sha256": "b34365241fd06e53e54071ab5dcc7fe9c6a13348ef5411a31ecee21497ed5ced"
+  }
+}

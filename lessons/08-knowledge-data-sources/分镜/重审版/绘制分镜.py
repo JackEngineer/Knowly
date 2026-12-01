@@ -10,7 +10,7 @@ from pathlib import Path
 from PIL import Image, ImageChops
 
 HERE = Path(__file__).resolve().parent
-OPENING_SAMPLE = HERE.parents[3] / "dist/样片/第08课/Knowly-第08课-开场01至03镜-PDF对照-v2.mp4"
+OPENING_SAMPLE = HERE.parents[3] / "dist/样片/第08课/Knowly-第08课-开场01至03镜-拆开图片PDF-v3.mp4"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(HERE.parent / "绘图"))
 from render import assets, background

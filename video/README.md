@@ -298,17 +298,17 @@ python3 -B lessons/07-rag-basics/package-release.py
 
 ## 第八课《知识数据来源》新版开场样片
 
-样片对应新版第 01–03 镜。两份 PDF 都出自《新版说明》，同一处正文按相同比例放大。方形 1 和圆形 2 标出当前打开的文件。第二份揭晓后，两个计数并列显示，第一份读到 21 个字符，第二份读到 0 个，均含标点、不计空白。[新版分镜审阅 PDF](../lessons/08-knowledge-data-sources/分镜/重审版/分镜审阅.pdf) · [对应口播](../lessons/08-knowledge-data-sources/口播稿-重审版.txt)
+样片对应新版第 01–03 镜。第一份先成功取字。随后，观众看着同一页变成一张图片、放进第二份 PDF，带着这条线索猜同一程序能读出多少个字。实测第一份读到 21 个字符，第二份读到 0 个，计数含标点、忽略空白。[新版分镜审阅 PDF](../lessons/08-knowledge-data-sources/分镜/重审版/分镜审阅.pdf) · [对应口播](../lessons/08-knowledge-data-sources/口播稿-重审版.txt)
 
-| 镜头 | Motion Prompt 动效 | 画面与口播 |
+| 镜头 | 画面动作 | 与口播的配合 |
 | --- | --- | --- |
-| 01 | [#080 荧光笔标记动画](https://showheyohtaki.github.io/motion-prompt/#080) | 读到“打开正文需要联网”时，一笔从左扫过后半句。笔画用 0.8 秒展开，完整原句始终可读。 |
-| 02 | [#140 翻页转场](https://showheyohtaki.github.io/motion-prompt/#140) | “换第二份”时从右下角翻起原页，下一份在相同位置露出。卷页用 1.4 秒，猜题时保持原页和问号。 |
-| 03 | [#028 变焦推近](https://showheyohtaki.github.io/motion-prompt/#028) | 上排把“打开正文”逐字选中，四个字的副本移入结果栏。下排对准同一处，将画框展开到整张图，观察窗以 2.9 秒推近至约 3.64 倍，取出的文字仍为 0 个。 |
+| 01 | 划亮实际取出的原句。[#080 荧光笔标记动画](https://showheyohtaki.github.io/motion-prompt/#080) | 结果栏提前交代这个程序只取 PDF 自带的文字。读到“打开正文需要联网”时，用 0.8 秒划过后半句。 |
+| 02 | 在来源小窗翻开原页，将它整页存成图，再放进第二份 PDF。[#140 翻页转场](https://showheyohtaki.github.io/motion-prompt/#140) | 提问前，画面已交代这次用同一程序取字，未做图片识字。问句后留两秒，再随旁白揭晓第二份的结果。 |
+| 03 | 从第二份 PDF 取出内嵌图，推近取出的图片局部。[#028 变焦推近](https://showheyohtaki.github.io/motion-prompt/#028) | 先用第一份的四字选区演示单独取字。讲到第二份时，整张图带着两行原文一起移出，原位露出移除该图后得到的空白页。 |
 
-三段各播放一次，荧光笔由旁白起音触发，翻页仅作用于原页，变焦仅作用于取样框。动效用 Remotion 帧号驱动，源码保留作者与素材包署名。[动画组件](episodes/08-knowledge-data-sources/revised-opening/Opening.jsx) · [动效参数](episodes/08-knowledge-data-sources/revised-opening/motion-effects.mjs) · [Motion Prompt 许可](episodes/08-knowledge-data-sources/revised-opening/LICENSE.motion-prompt)
+第 02 镜根据教学文件的实际生成步骤制作动画。第 03 镜展示同一文件的拆解结果。两行文字在取出的 PNG 里清晰可见，旁边的残页由实验重新渲染。可直接打开输出文件核对。[取出的 PNG](../lessons/08-knowledge-data-sources/实验/图片核验/图像对象.png) · [移除图片后的页面](../lessons/08-knowledge-data-sources/实验/图片核验/剩余页面.png) · [核验记录](../lessons/08-knowledge-data-sources/实验/图片核验/证据.json) · [动画组件](episodes/08-knowledge-data-sources/revised-opening/Opening.jsx) · [Motion Prompt 许可](episodes/08-knowledge-data-sources/revised-opening/LICENSE.motion-prompt)
 
-刘飞 2.0 的四段原声按词级时标拼接，共 997 帧、33.23 秒。第 12.90–14.90 秒留给观众作答。第 15.70 秒揭晓两份文件的提取结果，第 28.50 秒可暂停对照四字选区与整图边界。在系统 Chrome 与 FFmpeg 可用的 Mac 上，从仓库根目录运行以下命令，可用留存原声重新导出。[观看 PDF 对照修订版](../dist/样片/第08课/Knowly-第08课-开场01至03镜-PDF对照-v2.mp4) · [21 条独立字幕](episodes/08-knowledge-data-sources/revised-opening/subtitles.srt) · [配音与揭晓时标](episodes/08-knowledge-data-sources/revised-opening/timing.json)
+刘飞 2.0 的四段原声按词级时标拼接，共 997 帧、33.23 秒。第 12.90–14.90 秒留给观众作答，第 15.70 秒揭晓取字结果。在装有系统 Chrome 与 FFmpeg 的 Mac 上，从仓库根目录运行以下命令，可用留存原声重新导出。[观看拆开图片 PDF 的带声样片](../dist/样片/第08课/Knowly-第08课-开场01至03镜-拆开图片PDF-v3.mp4) · [21 条独立字幕](episodes/08-knowledge-data-sources/revised-opening/subtitles.srt) · [配音与揭晓时标](episodes/08-knowledge-data-sources/revised-opening/timing.json)
 
 ```sh
 python3 -B video/episodes/08-knowledge-data-sources/revised-opening/prepare-voice.py

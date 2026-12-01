@@ -8,7 +8,7 @@ import {renderMedia, selectComposition} from '@remotion/renderer';
 const source = path.dirname(fileURLToPath(import.meta.url));
 const project = path.resolve(source, '../../..');
 const outputDir = path.resolve(project, '../dist/样片/第08课');
-const target = path.join(outputDir, 'Knowly-第08课-开场01至03镜-PDF对照-v2.mp4');
+const target = path.join(outputDir, 'Knowly-第08课-开场01至03镜-拆开图片PDF-v3.mp4');
 const timing = JSON.parse(await readFile(path.join(source, 'timing.json'), 'utf8'));
 const browser = {
   browserExecutable: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',

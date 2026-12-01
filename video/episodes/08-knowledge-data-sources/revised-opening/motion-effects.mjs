@@ -11,6 +11,9 @@ const easeInOutQuad = p => p < 0.5 ? 2 * p ** 2 : 1 - (-2 * p + 2) ** 2 / 2;
 // 原例由滚入视口触发。在口播中由原句起音触发，笔画持续 0.8 秒，保持至换页。
 export const markerProgress = seconds => easeOut(progress(seconds, 0, 0.8));
 
+// 提问前让同一张完整图片从左侧移入右侧 PDF，来源图一直留在左边供对照。
+export const imageInsertion = seconds => easeInOut(progress(seconds, 1.75, 3.45));
+
 // Motion Prompt #028 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#028
 // 固定取样中心，只改焦距。0.5–3.4 秒按原指数变焦，在终点停留供观察。
 export const magnification = seconds => Math.pow(8 / 2.2, easeInOut(progress(seconds, 0.5, 3.4)));
