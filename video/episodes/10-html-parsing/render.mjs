@@ -5,6 +5,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {bundle} from '@remotion/bundler';
 import {renderMedia, selectComposition} from '@remotion/renderer';
+import {singleFrameGlitches} from '../../../.agents/skills/knowly-video-production/scripts/check-single-frame-glitches.mjs';
 
 const source = path.dirname(fileURLToPath(import.meta.url));
 const project = path.resolve(source, '../..');
@@ -21,23 +22,6 @@ const browser = {
   chromeMode: 'chrome-for-testing',
   onBrowserDownload: () => { throw new Error('请使用已安装的系统 Chrome'); },
 };
-
-function singleFrameGlitches(video) {
-  const [width, height] = [108, 192];
-  const size = width * height;
-  const gray = execFileSync('ffmpeg', ['-nostdin', '-v', 'error', '-i', video,
-    '-vf', `scale=${width}:${height},format=gray`, '-f', 'rawvideo', '-'], {maxBuffer: 1 << 30});
-  const difference = (a, b) => {
-    let sum = 0;
-    for (let i = 0; i < size; i++) sum += Math.abs(gray[a * size + i] - gray[b * size + i]);
-    return sum / size;
-  };
-  const glitches = [];
-  for (let n = 1; n < gray.length / size - 1; n++) {
-    if (Math.min(difference(n - 1, n), difference(n, n + 1)) - difference(n - 1, n + 1) > 5) glitches.push(n);
-  }
-  return glitches;
-}
 await mkdir(outputDir, {recursive: true});
 const work = await mkdtemp(path.join(os.tmpdir(), 'knowly-10-sample-'));
 try {
