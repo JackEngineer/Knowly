@@ -160,7 +160,7 @@ def exercise(p, reveal):
         p.text(540, 1400, "？", 64, INK, True, "mm")
 
 
-def draw_scene(background, scene, results):
+def draw_scene(background, scene, results, *, before_switch=False):
     p = Frame(background, scene)
     number = int(scene["number"])
     if number == 1:
@@ -200,8 +200,9 @@ def draw_scene(background, scene, results):
         p.source(CLEAR, 108, 460, 864)
         p.arrow((540, 965), (540, 1040), RUST)
         p.card(1070, 370, "PDFKit 直接取字", "实测", fill=WARM)
-        p.text(540, 1255, "（无文字）", 72, RUST, True, "mm")
-        p.text(142, 1365, "页面看得见字，取出的文字为空", 37, MUTED)
+        p.text(142, 1165, "只读取 PDF 里已经存好的文字", 38, MUTED)
+        p.text(142, 1233, "这一页的字是图片的一部分", 38, MUTED)
+        p.text(540, 1350, "（无文字）", 72, RUST, True, "mm")
     elif number == 5:
         p.text(112, 405, "从 PDF 取出的图片 · 与清晰原图一致", 32, GREEN, True)
         p.source(CLEAR, 108, 460, 864)
@@ -211,13 +212,13 @@ def draw_scene(background, scene, results):
             p.text(142, 1160 + index * 72, row, 42,
                    GREEN if index >= 2 else INK, index >= 2)
     elif number == 6:
-        p.text(112, 402, "同一页 · 清晰原图", 32, GREEN, True)
-        p.source(CLEAR, 300, 455, 480)
-        p.text(540, 755, "缩小  →  放回原尺寸", 37, MUTED, anchor="mm")
-        p.text(112, 795, "同一页 · 模糊副本", 32, GREEN, True)
-        p.source(BLUR, 108, 848, 864)
-        p.card(1350, 170, "同一程序 · 同一设置")
-        p.text(540, 1458, "？", 66, INK, True, "mm")
+        variant = "清晰原图" if before_switch else "模糊副本"
+        p.text(112, 402, f"同一页 · {variant}", 32, GREEN, True)
+        p.source(CLEAR if before_switch else BLUR, 108, 460, 864)
+        if not before_switch:
+            p.text(540, 1008, "缩小后放回原尺寸", 38, MUTED, anchor="mm")
+            p.card(1090, 380, "同一程序 · 同一设置")
+            p.text(540, 1280, "？", 78, INK, True, "mm")
     elif number == 7:
         p.text(112, 402, "模糊输入 · 正文局部", 32, GREEN, True)
         scale = p.source(BLUR, 108, 455, 864, BODY)
@@ -300,8 +301,9 @@ if __name__ == "__main__":
         grid = backdrop.convert("RGB")
     assert grid.size == (1080, 1920)
     results = read_inputs()
+    scenes = read_scenes()
     geometry = {}
-    for scene in read_scenes()[:1 if args.first else None]:
+    for scene in scenes[:1 if args.first else None]:
         frame = draw_scene(grid, scene, results)
         texts = [item for item in frame.items if item["kind"] == "text"]
         cards = [item["bounds"] for item in frame.items if item["kind"] == "card"]
@@ -319,4 +321,10 @@ if __name__ == "__main__":
         if args.first:
             first_comparison(frame.im)
     if not args.first:
+        before_scene = {**scenes[5], "关键帧字幕": "接下来，我们把同一页说明的图片缩小，"}
+        before = draw_scene(grid, before_scene, results, before_switch=True)
+        before_box = next(item["bounds"] for item in before.items if item["kind"] == "source")
+        after_box = next(item["bounds"] for item in geometry["06"] if item["kind"] == "source")
+        assert before_box == after_box
+        before.im.save(HERE / "06-切换前.png", optimize=True)
         (HERE / "画面边界核验.json").write_text(json.dumps(geometry, ensure_ascii=False, indent=2) + "\n")
