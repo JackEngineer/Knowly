@@ -466,3 +466,24 @@ node "$lesson/render.mjs" /private/tmp/第10课-样片重导 reversal
 python3 -B video/episodes/10-html-parsing/prepare.py
 node video/episodes/10-html-parsing/render.mjs /private/tmp/第10课-全片重导 full
 ```
+
+## 第十课《HTML 网页解析》定稿
+
+2026-12-02，主公确认完整审片 v2 为定稿。全片共 13 镜和 147 条中文字幕，时长 4 分 35 秒。定稿 SHA-256 为 `39bf5e01e3bc20ce1d73b1bf1bee9ad2f01d99d3ae6e6661214e4e6eee543d3a`。[观看定稿 MP4](<../dist/Knowly-第10课-HTML网页解析-完整审片-v2.mp4>) · [定稿旁白](episodes/10-html-parsing/lesson-liufei.m4a) · [独立中文字幕](<../lessons/10-html-parsing/中文字幕-完整审片.srt>) · [逐镜时间线](episodes/10-html-parsing/timing.json)
+
+定稿旁白从定稿 MP4 无损复制 AAC 音轨，解码后的 PCM 与片中音轨一致。M4A 的 SHA-256 为 `9180767ea12e54e7eda5a7b1319efa18a6c4db7e6e21de6deef9f6b46e35bd7e`。
+
+### 第十课七平台发布包
+
+包内成片与定稿逐字节一致。八张封面取材于本课浏览器实测截图，问句保留去掉标签后能否读对的悬念。TikTok 选帧为 01:14.000。视频号主页与分享卡片为本地模拟。ZIP 共 28 项，重建后整个 ZIP 逐字节一致，SHA-256 为 `0f31f6ee300f544619aa0fd7b7cfb5d74e298b7eb16f96ec18e19594d7b7347a`。[七平台发布包](<../dist/知识库实战学习-第10课-七平台发布包.zip>) · [平台文案和封面](<../lessons/10-html-parsing/发布素材/发布清单.md>)
+
+从仓库根目录运行下列命令重建八张封面、三张审阅图和发布包，再核对七平台正文首行和话题。封面排版需要系统中文字体与 Pillow。
+
+```sh
+uv run --with pillow python -B lessons/10-html-parsing/封面设计/render.py
+python3 -B lessons/10-html-parsing/package-release.py
+python3 -B .agents/skills/knowly-video-production/scripts/check-release-copy.py \
+  'dist/知识库实战学习-第10课-七平台发布包.zip' \
+  --first-line '知识库实战学习 · 第 10 课《HTML 网页解析》' \
+  --topics 知识库 网页解析 HTML 学习笔记 AI新手村 vibecoding AI编程 RED精选作者评选
+```

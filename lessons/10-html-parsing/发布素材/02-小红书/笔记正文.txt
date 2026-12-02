@@ -1,0 +1,14 @@
+知识库实战学习 · 第 10 课《HTML 网页解析》
+
+整理知识库资料时，我想查清一件事：网页上看得见的答案，程序读进去以后还对吗？
+
+这次用虚构笔记应用的帮助中心做实验。《离线功能说明》这一页有“新版”“旧版”两个按钮，新版框里写着“离线时只能看到笔记标题，打开正文需要联网。”点一下旧版，框里换成另一句。现在不点按钮，让程序把这一页的标签全部去掉，只留文字。你猜，读出来的字里有旧版那句吗？
+
+看完可以拿自己要入库的网页做三步检查：
+1. 对照浏览器，查程序读到了哪些字。
+2. 对照按钮，查每句话属于哪个版本。
+3. 留下网址和锚点，查能不能翻回原框核对。
+
+片尾还有一个新的网页练习。知识库只找回一句没带版本的话，你会怎么判断它能不能回答用户？先停下来想想。
+
+[#知识库](https://www.xiaohongshu.com/search_result?keyword=%25E7%259F%25A5%25E8%25AF%2586%25E5%25BA%2593&type=54&source=web_note_detail_r10) [#网页解析](https://www.xiaohongshu.com/search_result?keyword=%25E7%25BD%2591%25E9%25A1%25B5%25E8%25A7%25A3%25E6%259E%2590&type=54&source=web_note_detail_r10) [#HTML](https://www.xiaohongshu.com/search_result?keyword=HTML&type=54&source=web_note_detail_r10) [#学习笔记](https://www.xiaohongshu.com/search_result?keyword=%25E5%25AD%25A6%25E4%25B9%25A0%25E7%25AC%2594%25E8%25AE%25B0&type=54&source=web_note_detail_r10) [#AI新手村](https://www.xiaohongshu.com/search_result?keyword=AI%25E6%2596%25B0%25E6%2589%258B%25E6%259D%2591&type=54&source=web_note_detail_r10) [#vibecoding](https://www.xiaohongshu.com/search_result?keyword=vibecoding&type=54&source=web_note_detail_r10) [#AI编程](https://www.xiaohongshu.com/search_result?keyword=AI%25E7%25BC%2596%25E7%25A8%258B&type=54&source=web_note_detail_r10) [#RED精选作者评选](https://www.xiaohongshu.com/search_result?keyword=RED%25E7%25B2%25BE%25E9%2580%2589%25E4%25BD%259C%25E8%2580%2585%25E8%25AF%2584%25E9%2580%2589&type=54&source=web_note_detail_r10)
