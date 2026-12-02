@@ -11,6 +11,7 @@ import {KnowledgeDataSourcesSampleComposition} from '../episodes/08-knowledge-da
 import {RevisedOpeningComposition} from '../episodes/08-knowledge-data-sources/revised-opening/Composition';
 import {SourcesLessonComposition} from '../episodes/08-knowledge-data-sources/full/Lesson';
 import {Lesson09FullComposition} from '../episodes/09-pdf-word-parsing/full/Composition';
+import {Lesson11SampleCompositions} from '../episodes/11-ocr-text-recognition/Composition';
 
 function VideoSeries() {
   return <>
@@ -25,6 +26,7 @@ function VideoSeries() {
     <RevisedOpeningComposition/>
     <SourcesLessonComposition/>
     <Lesson09FullComposition/>
+    <Lesson11SampleCompositions/>
   </>;
 }
 

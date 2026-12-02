@@ -1,0 +1,385 @@
+{
+  "scene": 7,
+  "narration": "结果出来了。标题认对了，最后一句“链接过期后，可重新生成”也认对了。再看有效期。原图上的数字是 48。前面的 4 认对了，后面的 8 却被认成了大写字母 B。",
+  "model": "doubao-seed-tts-2.0",
+  "speaker": "zh_male_liufei_uranus_bigtts",
+  "sha256": "dc19960fe7452f6327bdf477f838267db1292c008451c7a30f8fe3f52bbc0424",
+  "log_id": "20261202234122CF765948C7605715457A",
+  "words": [
+    {
+      "word": "结",
+      "startTime": 0.075,
+      "endTime": 0.195,
+      "confidence": 0.89355075
+    },
+    {
+      "word": "果",
+      "startTime": 0.195,
+      "endTime": 0.315,
+      "confidence": 0.89289606
+    },
+    {
+      "word": "出",
+      "startTime": 0.315,
+      "endTime": 0.465,
+      "confidence": 0.9412868
+    },
+    {
+      "word": "来",
+      "startTime": 0.465,
+      "endTime": 0.595,
+      "confidence": 0.95334053
+    },
+    {
+      "word": "了。",
+      "startTime": 0.595,
+      "endTime": 0.755,
+      "confidence": 0.96187854
+    },
+    {
+      "word": "标",
+      "startTime": 1.2600417,
+      "endTime": 1.3350418,
+      "confidence": 0.3277822
+    },
+    {
+      "word": "题",
+      "startTime": 1.3350418,
+      "endTime": 1.5650418,
+      "confidence": 0.7606405
+    },
+    {
+      "word": "认",
+      "startTime": 1.6050417,
+      "endTime": 1.8650417,
+      "confidence": 0.9441538
+    },
+    {
+      "word": "对",
+      "startTime": 1.8650417,
+      "endTime": 2.0450418,
+      "confidence": 0.92361075
+    },
+    {
+      "word": "了，",
+      "startTime": 2.0450418,
+      "endTime": 2.2350416,
+      "confidence": 0.95680696
+    },
+    {
+      "word": "最",
+      "startTime": 2.4250417,
+      "endTime": 2.5950418,
+      "confidence": 0.93774366
+    },
+    {
+      "word": "后",
+      "startTime": 2.5950418,
+      "endTime": 2.7950416,
+      "confidence": 0.96367097
+    },
+    {
+      "word": "一",
+      "startTime": 2.7950416,
+      "endTime": 2.9850416,
+      "confidence": 0.42756638
+    },
+    {
+      "word": "句“",
+      "startTime": 2.9850416,
+      "endTime": 3.0150418,
+      "confidence": 0.16961993
+    },
+    {
+      "word": "链",
+      "startTime": 3.1750417,
+      "endTime": 3.4650416,
+      "confidence": 0.9454438
+    },
+    {
+      "word": "接",
+      "startTime": 3.4650416,
+      "endTime": 3.6650417,
+      "confidence": 0.9620353
+    },
+    {
+      "word": "过",
+      "startTime": 3.6650417,
+      "endTime": 3.8550417,
+      "confidence": 0.9387785
+    },
+    {
+      "word": "期",
+      "startTime": 3.8550417,
+      "endTime": 4.045042,
+      "confidence": 0.9329426
+    },
+    {
+      "word": "后，",
+      "startTime": 4.045042,
+      "endTime": 4.305042,
+      "confidence": 0.9702342
+    },
+    {
+      "word": "可",
+      "startTime": 4.455042,
+      "endTime": 4.665042,
+      "confidence": 0.9381909
+    },
+    {
+      "word": "重",
+      "startTime": 4.665042,
+      "endTime": 4.9250417,
+      "confidence": 0.88968986
+    },
+    {
+      "word": "新",
+      "startTime": 4.9250417,
+      "endTime": 5.125042,
+      "confidence": 0.911651
+    },
+    {
+      "word": "生",
+      "startTime": 5.125042,
+      "endTime": 5.3550415,
+      "confidence": 0.87366235
+    },
+    {
+      "word": "成”",
+      "startTime": 5.6550417,
+      "endTime": 5.685042,
+      "confidence": 0.28679714
+    },
+    {
+      "word": "也",
+      "startTime": 5.8650417,
+      "endTime": 6.035042,
+      "confidence": 0.9262157
+    },
+    {
+      "word": "认",
+      "startTime": 6.035042,
+      "endTime": 6.2350416,
+      "confidence": 0.86943203
+    },
+    {
+      "word": "对",
+      "startTime": 6.2350416,
+      "endTime": 6.4050417,
+      "confidence": 0.8623221
+    },
+    {
+      "word": "了。",
+      "startTime": 6.4050417,
+      "endTime": 6.575042,
+      "confidence": 0.9675958
+    },
+    {
+      "word": "再",
+      "startTime": 6.9050837,
+      "endTime": 7.0250835,
+      "confidence": 0.9555615
+    },
+    {
+      "word": "看",
+      "startTime": 7.0250835,
+      "endTime": 7.1650834,
+      "confidence": 0.9402008
+    },
+    {
+      "word": "有",
+      "startTime": 7.1650834,
+      "endTime": 7.2550836,
+      "confidence": 0.93056023
+    },
+    {
+      "word": "效",
+      "startTime": 7.2550836,
+      "endTime": 7.4250836,
+      "confidence": 0.9215862
+    },
+    {
+      "word": "期。",
+      "startTime": 7.4250836,
+      "endTime": 7.7150836,
+      "confidence": 0.9584471
+    },
+    {
+      "word": "原",
+      "startTime": 8.080125,
+      "endTime": 8.225125,
+      "confidence": 0.8988473
+    },
+    {
+      "word": "图",
+      "startTime": 8.225125,
+      "endTime": 8.425125,
+      "confidence": 0.9609033
+    },
+    {
+      "word": "上",
+      "startTime": 8.425125,
+      "endTime": 8.545125,
+      "confidence": 0.9589503
+    },
+    {
+      "word": "的",
+      "startTime": 8.545125,
+      "endTime": 8.635125,
+      "confidence": 0.982532
+    },
+    {
+      "word": "数",
+      "startTime": 8.635125,
+      "endTime": 8.825125,
+      "confidence": 0.9608753
+    },
+    {
+      "word": "字",
+      "startTime": 8.825125,
+      "endTime": 8.955125,
+      "confidence": 0.95849395
+    },
+    {
+      "word": "是",
+      "startTime": 8.955125,
+      "endTime": 9.165125,
+      "confidence": 0.8649073
+    },
+    {
+      "word": "48。",
+      "startTime": 9.285125,
+      "endTime": 9.3151245,
+      "confidence": 0.36106914
+    },
+    {
+      "word": "前",
+      "startTime": 10.135166,
+      "endTime": 10.335167,
+      "confidence": 0.94084215
+    },
+    {
+      "word": "面",
+      "startTime": 10.335167,
+      "endTime": 10.465166,
+      "confidence": 0.9709164
+    },
+    {
+      "word": "的",
+      "startTime": 10.465166,
+      "endTime": 10.585167,
+      "confidence": 0.75082886
+    },
+    {
+      "word": "4",
+      "startTime": 10.825167,
+      "endTime": 10.855166,
+      "confidence": 0.23439915
+    },
+    {
+      "word": "认",
+      "startTime": 11.065166,
+      "endTime": 11.2751665,
+      "confidence": 0.862338
+    },
+    {
+      "word": "对",
+      "startTime": 11.2751665,
+      "endTime": 11.435166,
+      "confidence": 0.8882187
+    },
+    {
+      "word": "了，",
+      "startTime": 11.435166,
+      "endTime": 11.605166,
+      "confidence": 0.97151095
+    },
+    {
+      "word": "后",
+      "startTime": 11.785167,
+      "endTime": 11.965166,
+      "confidence": 0.96169233
+    },
+    {
+      "word": "面",
+      "startTime": 11.965166,
+      "endTime": 12.075167,
+      "confidence": 0.9869485
+    },
+    {
+      "word": "的",
+      "startTime": 12.075167,
+      "endTime": 12.205167,
+      "confidence": 0.8381255
+    },
+    {
+      "word": "8",
+      "startTime": 12.345167,
+      "endTime": 12.385166,
+      "confidence": 0.31588003
+    },
+    {
+      "word": "却",
+      "startTime": 12.605166,
+      "endTime": 12.745167,
+      "confidence": 0.8664326
+    },
+    {
+      "word": "被",
+      "startTime": 12.745167,
+      "endTime": 12.835167,
+      "confidence": 0.8855679
+    },
+    {
+      "word": "认",
+      "startTime": 12.835167,
+      "endTime": 13.035167,
+      "confidence": 0.9372951
+    },
+    {
+      "word": "成",
+      "startTime": 13.035167,
+      "endTime": 13.165167,
+      "confidence": 0.9332895
+    },
+    {
+      "word": "了",
+      "startTime": 13.165167,
+      "endTime": 13.2751665,
+      "confidence": 0.9148811
+    },
+    {
+      "word": "大",
+      "startTime": 13.2751665,
+      "endTime": 13.455167,
+      "confidence": 0.9627951
+    },
+    {
+      "word": "写",
+      "startTime": 13.455167,
+      "endTime": 13.625166,
+      "confidence": 0.9397601
+    },
+    {
+      "word": "字",
+      "startTime": 13.625166,
+      "endTime": 13.785167,
+      "confidence": 0.90535176
+    },
+    {
+      "word": "母",
+      "startTime": 13.785167,
+      "endTime": 13.965166,
+      "confidence": 0.94993573
+    },
+    {
+      "word": "B。",
+      "startTime": 14.015167,
+      "endTime": 14.225166,
+      "confidence": 0.9312508
+    }
+  ],
+  "usage": {
+    "text_words": 79
+  }
+}

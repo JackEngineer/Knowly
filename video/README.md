@@ -487,3 +487,27 @@ python3 -B .agents/skills/knowly-video-production/scripts/check-release-copy.py 
   --first-line '知识库实战学习 · 第 10 课《HTML 网页解析》' \
   --topics 知识库 网页解析 HTML 学习笔记 AI新手村 vibecoding AI编程 RED精选作者评选
 ```
+
+## 第十一课《OCR 文本识别》带声样片
+
+主样片覆盖第 04–07 镜，时长 67.7 秒。续费练习覆盖第 11–12 镜，时长约 42.53 秒。两段都使用 1080 × 1920、30 fps 和方舟刘飞 2.0 原声。[OCR 识别对照](<../dist/样片/第11课/Knowly-第11课-OCR识别对照-带声样片.mp4>) · [续费核对练习](<../dist/样片/第11课/Knowly-第11课-续费核对练习-带声样片.mp4>) · [主样片字幕](episodes/11-ocr-text-recognition/reversal.srt) · [练习字幕](episodes/11-ocr-text-recognition/practice.srt)
+
+| 片段 | 片内时间 | 审阅点 |
+| --- | --- | --- |
+| 第 04 镜 | 00:16.033 | 念到“空”时显示 PDF 直接取字的结果 |
+| 第 06 镜 | 00:40.467 | 清晰图切到模糊副本，图框位置、宽高完全一致 |
+| 第 06 镜 | 00:48.000–00:52.000 | 问句收音后保留模糊图和问号，连续 120 帧 |
+| 第 07 镜 | 01:06.100 | 配音读到字母 B，实测字母、圈选与答案字幕同帧出现，结果保留至片尾 |
+| 第 11 镜 | 00:19.467–00:23.467 | 问句收音后同时保留原图、假设结果和用户问题，连续 120 帧 |
+| 第 12 镜 | 00:24.367 | 读到单独的“不”字时，原图圈选与对应字幕同帧出现 |
+
+[样片时间线](episodes/11-ocr-text-recognition/timing.json)根据原声和服务端字级时标生成。关键时点用离线语音识别和波形核对，校订值绑定原声 SHA-256。两处作答在完整解码的问句音段后各追加 4 秒静音。主样片在第 07 镜原声结束后留 1.3 秒看清实测结果。两段 MP4 的声画等长，逐帧扫描未发现单帧闪烁，揭晓前后的标注与字幕已逐帧核对。
+
+Remotion Studio 合成为 `Knowly11OcrReversalSample` 和 `Knowly11OcrPracticeSample`。在安装了系统 Chrome 和 FFmpeg 的 Mac 上，从仓库根目录用留存原声重建。导出到新目录可保留审阅版。
+
+```sh
+python3 -B video/episodes/11-ocr-text-recognition/prepare.py
+node video/episodes/11-ocr-text-recognition/render.mjs /private/tmp/第11课-样片重导
+```
+
+本次使用第十一课独立入口预览。当前系列入口还引用第 03 课已归档的审片母版。工作区缺少该文件时，在 `video/` 下打开 `./node_modules/.bin/remotion studio episodes/11-ocr-text-recognition/entry.jsx --no-open`。
