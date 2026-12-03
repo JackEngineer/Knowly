@@ -13,6 +13,7 @@ import {SourcesLessonComposition} from '../episodes/08-knowledge-data-sources/fu
 import {Lesson09FullComposition} from '../episodes/09-pdf-word-parsing/full/Composition';
 import {Lesson11SampleCompositions} from '../episodes/11-ocr-text-recognition/Composition';
 import {Lesson11FullComposition} from '../episodes/11-ocr-text-recognition/FullComposition';
+import {CleaningSamples} from '../episodes/12-data-cleaning-and-deduplication/Samples';
 
 function VideoSeries() {
   return <>
@@ -29,6 +30,7 @@ function VideoSeries() {
     <Lesson09FullComposition/>
     <Lesson11SampleCompositions/>
     <Lesson11FullComposition/>
+    <CleaningSamples/>
   </>;
 }
 

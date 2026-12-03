@@ -1,6 +1,7 @@
 import React from 'react';
 import experiment from '../../../lessons/12-data-cleaning-and-deduplication/实验/实测输出.json';
 import {C, Panel, Tag, Text} from './PaperKit';
+import {MarkScore, RevealVersion} from './MotionMerge';
 
 const sources = experiment['清洗条目'].map((row, index) => ({
   mark: 'ABC'[index],
@@ -124,8 +125,9 @@ function Cleaning({step}) {
   </>;
 }
 
-function Masked({step}) {
-  if (step === 2) return <>
+function Masked({step, motion}) {
+  const restoring = motion && step === 2 && motion.frame < motion.events.sources;
+  if (step === 2 && !restoring) return <>
     <Text x={0} y={9} w={892} size={38} color={C.teal} weight={650}>恢复栏目，再看每个时限</Text>
     {sources.map((row, i) => <SourceLine key={row.mark} y={108 + i * 252} source={row}/>)}
     <Text x={26} y={923} w={840} size={37} color={C.mute}>每条记录带着页名和版本，能找回原栏。</Text>
@@ -134,8 +136,9 @@ function Masked({step}) {
     <Text x={0} y={8} w={892} size={37} color={C.mute}>同一页里的两个时限</Text>
     {sources.slice(0, 2).map((row, i) => <Panel key={row.mark} x={i * 459} y={125} w={437}
       h={465} fill={C.white} stroke={C.rule}>
-      <div style={{position:'absolute', left:32, top:47, width:164, height:46,
-        background:'repeating-linear-gradient(135deg,#b8bdb3 0px,#b8bdb3 8px,#cdd0c6 8px,#cdd0c6 16px)', borderRadius:3}}/>
+      {restoring ? <RevealVersion source={row} seconds={(motion.frame - motion.events.third) / 30}/>
+        : <div style={{position:'absolute', left:32, top:47, width:164, height:46,
+          background:'repeating-linear-gradient(135deg,#b8bdb3 0px,#b8bdb3 8px,#cdd0c6 8px,#cdd0c6 16px)', borderRadius:3}}/>}
       <Text x={32} y={135} w={363} size={34} color={C.mute}>导出链接有效期</Text>
       <Text x={30} y={210} w={356} size={105} weight={700} style={numeral}>{row.hours}</Text>
       <Text x={34} y={366} w={342} size={39}>小时</Text>
@@ -147,7 +150,8 @@ function Masked({step}) {
   </>;
 }
 
-function Threshold({step}) {
+function Threshold({step, motion}) {
+  const showThreshold = !motion || motion.frame >= motion.events.threshold;
   return <>
     <Text x={0} y={5} w={888} size={34} color={C.mute}>程序逐条读取</Text>
     {sources.map((s, i) => <Panel key={s.mark} x={0} y={76 + i * 132} w={896} h={113} fill={C.white} stroke={C.rule}>
@@ -157,18 +161,20 @@ function Threshold({step}) {
     </Panel>)}
     {step >= 1 && <Panel x={0} y={515} w={896} h={314} fill={C.green} stroke={C.rule}>
       <Text x={30} y={28} w={820} size={40} weight={700}>正文字面相似度</Text>
-      <Text x={30} y={100} w={820} size={36}>满分 100 分，达到 {threshold} 分就合并。</Text>
+      <Text x={30} y={100} w={820} size={36}>满分 100 分{showThreshold ? <>，达到 {threshold} 分就合并。</> : '。'}</Text>
       <div style={{position:'absolute',left:37,top:203,width:807,height:10,background:C.rule,borderRadius:4}}/>
-      <div style={{position:'absolute',left:37 + 807 * threshold / 100,top:200,width:807 * (100 - threshold) / 100,height:16,background:C.rust}}/>
+      {showThreshold && <div style={{position:'absolute',left:37 + 807 * threshold / 100,top:200,width:807 * (100 - threshold) / 100,height:16,background:C.rust}}/>}
       <Text x={36} y={230} w={100} size={31} color={C.mute}>0</Text>
-      <Text x={692} y={230} w={86} size={31} color={C.rust} weight={700}>{threshold}</Text>
+      {showThreshold && <Text x={692} y={230} w={86} size={31} color={C.rust} weight={700}>
+        {motion ? <MarkScore seconds={(motion.frame - motion.events.threshold) / 30}>{threshold}</MarkScore> : threshold}
+      </Text>}
       <Text x={784} y={230} w={98} size={31} color={C.mute}>100</Text>
     </Panel>}
     {step >= 2 && <Text x={22} y={906} w={849} size={40} color={C.teal} weight={650}>同一组里，先读到的那条留作代表。</Text>}
   </>;
 }
 
-function Merge({step}) {
+function Merge({step, motion}) {
   if (step === 2) return <>
     <Panel x={0} y={41} w={896} h={455} fill={C.white} stroke={C.rule}>
       <Tag x={33} y={34}>合并后的检索记录</Tag>
@@ -188,22 +194,27 @@ function Merge({step}) {
   return <>
     <Text x={0} y={10} w={892} size={35} color={C.mute}>先读到的代表正文</Text>
     <SourceLine y={84} source={sources[0]}/>
-    {step === 1 && <>
+    {(motion ? motion.frame >= motion.events.compare : step === 1) && <>
       <Text x={0} y={304} w={894} size={35} color={C.mute}>接着读到的旧版原文</Text>
       <SourceLine y={369} source={sources[1]}/>
+    </>}
+    {step === 1 &&
       <Panel x={0} y={617} w={896} h={344} fill={C.rose} stroke={C.rule}>
         <Text x={29} y={26} w={825} size={34} color={C.rust}>A 与 B 的字面相似度</Text>
-        <Text x={28} y={98} w={843} size={74} color={C.rust} weight={700} style={numeral}>{oldScore} ≥ {threshold}</Text>
-        <Rule x={30} y={222} w={829}/>
-        <Text x={30} y={254} w={829} size={39} weight={650}>B 并入 A 组，代表仍是新版的 48 小时。</Text>
-      </Panel>
-    </>}
+        <Text x={28} y={98} w={843} size={74} color={C.rust} weight={700} style={numeral}>
+          {motion ? <MarkScore seconds={(motion.frame - motion.events.second) / 30}>{oldScore}</MarkScore> : oldScore} ≥ {threshold}
+        </Text>
+        {(!motion || motion.frame >= motion.events.merge) && <>
+          <Rule x={30} y={222} w={829}/>
+          <Text x={30} y={254} w={829} size={39} weight={650}>B 并入 A 组，代表仍是新版的 48 小时。</Text>
+        </>}
+      </Panel>}
   </>;
 }
 
 const scenes = [Customer, Concepts, Pages, Cleaning, Masked, Threshold, Merge];
 
-export default function Opening({id, step}) {
+export default function Opening({id, step, motion}) {
   const Scene = scenes[id - 1];
-  return <Scene step={step}/>;
+  return <Scene step={step} motion={motion}/>;
 }

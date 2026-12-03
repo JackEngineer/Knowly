@@ -1,0 +1,248 @@
+{
+  "scene": 5,
+  "narration": "所以整理正文时，要把栏目里的版本一起带上。两张原页留着，每一条都记下来自哪一页、哪一栏。",
+  "model": "doubao-seed-tts-2.0",
+  "speaker": "zh_male_liufei_uranus_bigtts",
+  "sha256": "b212ca3a18898c9c36ce6f40470b11154decce2adab1e4337cb2195eff4602c5",
+  "log_id": "2026120321385925DD366790F7DA69B714",
+  "words": [
+    {
+      "word": "所",
+      "startTime": 0,
+      "endTime": 0.115,
+      "confidence": 0.9119654
+    },
+    {
+      "word": "以",
+      "startTime": 0.115,
+      "endTime": 0.165,
+      "confidence": 0.8387659
+    },
+    {
+      "word": "整",
+      "startTime": 0.165,
+      "endTime": 0.295,
+      "confidence": 0.8091767
+    },
+    {
+      "word": "理",
+      "startTime": 0.295,
+      "endTime": 0.405,
+      "confidence": 0.885318
+    },
+    {
+      "word": "正",
+      "startTime": 0.405,
+      "endTime": 0.545,
+      "confidence": 0.8835861
+    },
+    {
+      "word": "文",
+      "startTime": 0.545,
+      "endTime": 0.685,
+      "confidence": 0.76813483
+    },
+    {
+      "word": "时，",
+      "startTime": 0.685,
+      "endTime": 0.945,
+      "confidence": 0.8831758
+    },
+    {
+      "word": "要",
+      "startTime": 1.155,
+      "endTime": 1.255,
+      "confidence": 0.9760233
+    },
+    {
+      "word": "把",
+      "startTime": 1.255,
+      "endTime": 1.395,
+      "confidence": 0.9059493
+    },
+    {
+      "word": "栏",
+      "startTime": 1.395,
+      "endTime": 1.545,
+      "confidence": 0.8858467
+    },
+    {
+      "word": "目",
+      "startTime": 1.545,
+      "endTime": 1.715,
+      "confidence": 0.94713074
+    },
+    {
+      "word": "里",
+      "startTime": 1.715,
+      "endTime": 1.855,
+      "confidence": 0.9670919
+    },
+    {
+      "word": "的",
+      "startTime": 1.855,
+      "endTime": 2.085,
+      "confidence": 0.93583786
+    },
+    {
+      "word": "版",
+      "startTime": 2.115,
+      "endTime": 2.265,
+      "confidence": 0.9287673
+    },
+    {
+      "word": "本",
+      "startTime": 2.265,
+      "endTime": 2.425,
+      "confidence": 0.9677098
+    },
+    {
+      "word": "一",
+      "startTime": 2.425,
+      "endTime": 2.515,
+      "confidence": 0.92725044
+    },
+    {
+      "word": "起",
+      "startTime": 2.515,
+      "endTime": 2.655,
+      "confidence": 0.96758366
+    },
+    {
+      "word": "带",
+      "startTime": 2.655,
+      "endTime": 2.815,
+      "confidence": 0.8935678
+    },
+    {
+      "word": "上。",
+      "startTime": 2.815,
+      "endTime": 3.035,
+      "confidence": 0.9395674
+    },
+    {
+      "word": "两",
+      "startTime": 3.4000416,
+      "endTime": 3.4950416,
+      "confidence": 0.7375956
+    },
+    {
+      "word": "张",
+      "startTime": 3.4950416,
+      "endTime": 3.6850417,
+      "confidence": 0.91830325
+    },
+    {
+      "word": "原",
+      "startTime": 3.6850417,
+      "endTime": 3.8550415,
+      "confidence": 0.9115242
+    },
+    {
+      "word": "页",
+      "startTime": 3.8550415,
+      "endTime": 4.0150414,
+      "confidence": 0.91761464
+    },
+    {
+      "word": "留",
+      "startTime": 4.0150414,
+      "endTime": 4.245042,
+      "confidence": 0.9667806
+    },
+    {
+      "word": "着，",
+      "startTime": 4.245042,
+      "endTime": 4.4050417,
+      "confidence": 0.93598783
+    },
+    {
+      "word": "每",
+      "startTime": 4.5650415,
+      "endTime": 4.7250414,
+      "confidence": 0.9570357
+    },
+    {
+      "word": "一",
+      "startTime": 4.7250414,
+      "endTime": 4.8450418,
+      "confidence": 0.91781116
+    },
+    {
+      "word": "条",
+      "startTime": 4.8450418,
+      "endTime": 5.1350417,
+      "confidence": 0.8931096
+    },
+    {
+      "word": "都",
+      "startTime": 5.1350417,
+      "endTime": 5.2250414,
+      "confidence": 0.6532543
+    },
+    {
+      "word": "记",
+      "startTime": 5.2250414,
+      "endTime": 5.3950415,
+      "confidence": 0.8614726
+    },
+    {
+      "word": "下",
+      "startTime": 5.3950415,
+      "endTime": 5.535042,
+      "confidence": 0.9517139
+    },
+    {
+      "word": "来",
+      "startTime": 5.535042,
+      "endTime": 5.6850414,
+      "confidence": 0.9484265
+    },
+    {
+      "word": "自",
+      "startTime": 5.6850414,
+      "endTime": 5.8450413,
+      "confidence": 0.92319363
+    },
+    {
+      "word": "哪",
+      "startTime": 5.8450413,
+      "endTime": 5.995042,
+      "confidence": 0.8354068
+    },
+    {
+      "word": "一",
+      "startTime": 5.995042,
+      "endTime": 6.2150416,
+      "confidence": 0.73323226
+    },
+    {
+      "word": "页、",
+      "startTime": 6.2150416,
+      "endTime": 6.245042,
+      "confidence": 0.29902834
+    },
+    {
+      "word": "哪",
+      "startTime": 6.4350414,
+      "endTime": 6.575042,
+      "confidence": 0.84228164
+    },
+    {
+      "word": "一",
+      "startTime": 6.575042,
+      "endTime": 6.7350416,
+      "confidence": 0.8444598
+    },
+    {
+      "word": "栏。",
+      "startTime": 6.7350416,
+      "endTime": 7.0550413,
+      "confidence": 0.9231075
+    }
+  ],
+  "usage": {
+    "text_words": 44
+  },
+  "part": "05-answer"
+}

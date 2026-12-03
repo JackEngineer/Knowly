@@ -1,0 +1,242 @@
+{
+  "scene": 5,
+  "narration": "那“新版”“旧版”这四个字呢？你试着遮住栏目名，只看那两个时限。用户说自己用旧版，你该选哪个？",
+  "model": "doubao-seed-tts-2.0",
+  "speaker": "zh_male_liufei_uranus_bigtts",
+  "sha256": "f19894719c2e14cd8d46ca5cf8ef72827193f236f876eb4907cb7d52cf91281f",
+  "log_id": "2026120321385542A68A058808F63D40D8",
+  "words": [
+    {
+      "word": "那“",
+      "startTime": 0.455,
+      "endTime": 0.485,
+      "confidence": 0.41264725
+    },
+    {
+      "word": "新",
+      "startTime": 0.485,
+      "endTime": 0.705,
+      "confidence": 0.87383157
+    },
+    {
+      "word": "版”“",
+      "startTime": 0.905,
+      "endTime": 0.935,
+      "confidence": 0.22620459
+    },
+    {
+      "word": "旧",
+      "startTime": 0.935,
+      "endTime": 1.225,
+      "confidence": 0.677061
+    },
+    {
+      "word": "版”",
+      "startTime": 1.225,
+      "endTime": 1.295,
+      "confidence": 0.49996668
+    },
+    {
+      "word": "这",
+      "startTime": 1.295,
+      "endTime": 1.445,
+      "confidence": 0.92039603
+    },
+    {
+      "word": "四",
+      "startTime": 1.445,
+      "endTime": 1.605,
+      "confidence": 0.887422
+    },
+    {
+      "word": "个",
+      "startTime": 1.605,
+      "endTime": 1.695,
+      "confidence": 0.9361439
+    },
+    {
+      "word": "字",
+      "startTime": 1.695,
+      "endTime": 1.835,
+      "confidence": 0.928118
+    },
+    {
+      "word": "呢？",
+      "startTime": 1.835,
+      "endTime": 2.035,
+      "confidence": 0.94367266
+    },
+    {
+      "word": "你",
+      "startTime": 2.3900416,
+      "endTime": 2.4650416,
+      "confidence": 0.43315792
+    },
+    {
+      "word": "试",
+      "startTime": 2.4650416,
+      "endTime": 2.6150415,
+      "confidence": 0.69995004
+    },
+    {
+      "word": "着",
+      "startTime": 2.6150415,
+      "endTime": 2.7650416,
+      "confidence": 0.9603771
+    },
+    {
+      "word": "遮",
+      "startTime": 2.7650416,
+      "endTime": 2.9550416,
+      "confidence": 0.86664444
+    },
+    {
+      "word": "住",
+      "startTime": 2.9550416,
+      "endTime": 3.1150417,
+      "confidence": 0.92561436
+    },
+    {
+      "word": "栏",
+      "startTime": 3.1150417,
+      "endTime": 3.2350416,
+      "confidence": 0.8585334
+    },
+    {
+      "word": "目",
+      "startTime": 3.2350416,
+      "endTime": 3.3750415,
+      "confidence": 0.8923604
+    },
+    {
+      "word": "名，",
+      "startTime": 3.3750415,
+      "endTime": 3.6850414,
+      "confidence": 0.9629848
+    },
+    {
+      "word": "只",
+      "startTime": 3.8550415,
+      "endTime": 4.035042,
+      "confidence": 0.9587284
+    },
+    {
+      "word": "看",
+      "startTime": 4.035042,
+      "endTime": 4.1950417,
+      "confidence": 0.962414
+    },
+    {
+      "word": "那",
+      "startTime": 4.1950417,
+      "endTime": 4.3050413,
+      "confidence": 0.86531365
+    },
+    {
+      "word": "两",
+      "startTime": 4.3050413,
+      "endTime": 4.4450417,
+      "confidence": 0.98107415
+    },
+    {
+      "word": "个",
+      "startTime": 4.4450417,
+      "endTime": 4.535042,
+      "confidence": 0.990197
+    },
+    {
+      "word": "时",
+      "startTime": 4.535042,
+      "endTime": 4.7150416,
+      "confidence": 0.9007936
+    },
+    {
+      "word": "限。",
+      "startTime": 4.7150416,
+      "endTime": 4.9350414,
+      "confidence": 0.9428773
+    },
+    {
+      "word": "用",
+      "startTime": 5.2300835,
+      "endTime": 5.2850833,
+      "confidence": 0.59355134
+    },
+    {
+      "word": "户",
+      "startTime": 5.2850833,
+      "endTime": 5.4650836,
+      "confidence": 0.8074263
+    },
+    {
+      "word": "说",
+      "startTime": 5.4650836,
+      "endTime": 5.6750836,
+      "confidence": 0.9477685
+    },
+    {
+      "word": "自",
+      "startTime": 5.6750836,
+      "endTime": 5.8150835,
+      "confidence": 0.9532378
+    },
+    {
+      "word": "己",
+      "startTime": 5.8150835,
+      "endTime": 5.9650836,
+      "confidence": 0.96640146
+    },
+    {
+      "word": "用",
+      "startTime": 5.9650836,
+      "endTime": 6.1050835,
+      "confidence": 0.98027927
+    },
+    {
+      "word": "旧",
+      "startTime": 6.1050835,
+      "endTime": 6.2850833,
+      "confidence": 0.91614664
+    },
+    {
+      "word": "版，",
+      "startTime": 6.2850833,
+      "endTime": 6.4950833,
+      "confidence": 0.9134369
+    },
+    {
+      "word": "你",
+      "startTime": 6.6950836,
+      "endTime": 6.8050833,
+      "confidence": 0.95527107
+    },
+    {
+      "word": "该",
+      "startTime": 6.8050833,
+      "endTime": 6.9050837,
+      "confidence": 0.9624506
+    },
+    {
+      "word": "选",
+      "startTime": 6.9050837,
+      "endTime": 6.9650836,
+      "confidence": 0.29731503
+    },
+    {
+      "word": "哪",
+      "startTime": 6.9650836,
+      "endTime": 7.0250835,
+      "confidence": 0.16178802
+    },
+    {
+      "word": "个？",
+      "startTime": 7.0250835,
+      "endTime": 7.0850835,
+      "confidence": 0.28990105
+    }
+  ],
+  "usage": {
+    "text_words": 47
+  },
+  "part": "05-question"
+}

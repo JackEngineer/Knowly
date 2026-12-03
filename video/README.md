@@ -566,3 +566,26 @@ python3 -B .agents/skills/knowly-video-production/scripts/check-release-copy.py 
 以 `1e6ddaf` 为基线，在隔离副本移走完整审片 v1。从留存原声重建字幕与时轴，再用独立入口禁缓存重导。全部 6,534 帧的显示时刻和 10,211 个 AAC 包与定稿逐项一致。字幕和时轴逐字节一致。重新编码的画面有微差，全片 SSIM 为 0.999666。在同一路径恢复 v1 后再移走，11 张无损关键帧逐像素一致。第 02 镜末帧的微差在两次都移走 v1 的截图中也出现。
 
 旧审片缺席时重建了八张封面、三张审阅图及七平台 ZIP，均与交付文件逐字节一致。清理范围是 `dist/Knowly-第11课-OCR文本识别-完整审片-v1.mp4`，可从 `8ab2954` 恢复。两段带声样片是全片重导输入，随可编辑工程留档。
+
+## 第十二课《数据清洗与去重》带声样片
+
+两段竖屏样片均为 1080 × 1920、30 fps，使用刘飞 2.0 配音。下列时码分别从各自样片的开头算起。
+
+| 样片 | 片内时间 | 看什么 |
+| --- | --- | --- |
+| [版本遮挡与误合并](../dist/样片/第12课/Knowly-第12课-版本遮挡与误合并-带声样片.mp4) | 00:07.633–00:10.633 | 48 小时和 24 小时并排显示。作答期间遮住两个版本，保留问句字幕。 |
+| 同上 | 00:11.800 起 | 揭开两栏，分别读到“新版”和“旧版”，随后补上出处。 |
+| 同上 | 00:28.767、00:38.267 | 先标示实验约定的 85 分门槛，再标示两条原句实际算出的 93.75 分。00:44.800 出现旧版查询结果“找到 0 条”。 |
+| [导出规定判断](../dist/样片/第12课/Knowly-第12课-导出规定判断-带声样片.mp4) | 00:21.667–00:26.667 | 两栏原句、页顶“登录”和问题同时留屏，观众有 5 秒判断哪些内容该留。 |
+| 同上 | 00:31.933、00:33.167 | 念到“不能”和“可以”时，分别在对应的原句下划线。00:37.633 出现引用基础版原句的客服答复。 |
+
+版本名沿中线揭开，用 [#005 遮罩显现](https://showheyohtaki.github.io/motion-prompt/#005)。分数和否定词分别使用 [#080 荧光笔标记动画](https://showheyohtaki.github.io/motion-prompt/#080) 与 [#086 下划线动画](https://showheyohtaki.github.io/motion-prompt/#086)。效果跟随原声词级时标，在一次揭晓后停住，便于观众对照原文。
+
+两段样片分别为 1,411 帧和 1,336 帧。成片画面取帧核对了遮挡、分数和划线的先后顺序，逐帧扫描通过单帧闪烁检查。两段成片的音轨解码后与各自 M4A 逐采样一致，3 秒和 5 秒作答区间均为静音。配音已用离线语音识别核对问尾、数字及否定词，听感待审阅。[误合并字幕](../dist/样片/第12课/Knowly-第12课-版本遮挡与误合并-带声样片.srt) · [导出练习字幕](../dist/样片/第12课/Knowly-第12课-导出规定判断-带声样片.srt) · [镜头、词组与字幕时标](episodes/12-data-cleaning-and-deduplication/sample-timing.json)
+
+从仓库根目录运行以下命令，可以用留存的六段原声重建时轴和音轨，并导出到另一个目录。两段合成的 Studio ID 为 `Knowly12-merge` 与 `Knowly12-practice`。在 `video/` 下运行 `./node_modules/.bin/remotion studio episodes/12-data-cleaning-and-deduplication/sample-entry.jsx` 可独立预览。
+
+```sh
+python3 -B video/episodes/12-data-cleaning-and-deduplication/prepare-samples.py
+node video/episodes/12-data-cleaning-and-deduplication/render-samples.mjs /private/tmp/第12课-样片重导
+```

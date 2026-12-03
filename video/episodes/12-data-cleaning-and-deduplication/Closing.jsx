@@ -136,30 +136,50 @@ function ExpiryTimeline({step}) {
   </>;
 }
 
-function ExportExcerpts({emphasize}) {
+// Motion Prompt #073-096 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#073
+// Motion Prompt #086 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#086
+function ExcerptWithTerm({text, term, emphasize, motion, event}) {
+  if (!emphasize || (motion && motion.frame < motion.events[event])) return text;
+  const [before, after] = text.split(term);
+  if (!motion) return <>{before}<Emphasis>{term}</Emphasis>{after}</>;
+
+  // 每帧显示该帧区间末的笔画进度，起音帧已有笔迹，九帧后保持。
+  const elapsed = (motion.frame - motion.events[event] + 1) / 30;
+  const progress = 1 - (1 - Math.min(1, elapsed / 0.3)) ** 3;
+  return <>{before}<strong style={{color: C.teal, whiteSpace: 'nowrap'}}>{term}<span
+    aria-hidden="true" style={{display: 'inline-block', position: 'relative', width: 0, height: 0,
+      verticalAlign: 'baseline'}}><span style={{position: 'absolute', right: 0, top: '0.4em',
+      width: `${term.length}em`, height: '0.15em', background: C.teal,
+      transformOrigin: 'left', transform: `scaleX(${progress})`}}/></span></strong>{after}</>;
+}
+
+function ExportExcerpts({emphasize, motion}) {
   return <Panel x={0} y={332} w={895} h={490}>
     <Text x={29} y={23} w={837} size={31} color={C.mute}>切换两个栏目，分别摘录</Text>
     <Rule x={30} y={90} w={831}/>
     <Text x={31} y={116} w={800} size={36} weight={700}>{basic.tab}</Text>
-    <Text x={31} y={177} w={819} size={39}>{emphasize ?
-      <>可以导出单篇笔记，<Emphasis>不能</Emphasis>一次导出全部笔记。</> : basic.text}</Text>
+    <Text x={31} y={177} w={819} size={39}>
+      <ExcerptWithTerm text={basic.text} term="不能" event="basic" emphasize={emphasize} motion={motion}/>
+    </Text>
     <Rule x={30} y={299} w={831}/>
     <Text x={31} y={322} w={800} size={36} weight={700}>{pro.tab}</Text>
-    <Text x={31} y={387} w={819} size={39}>{emphasize ?
-      <><Emphasis>可以</Emphasis>一次导出全部笔记。</> : pro.text}</Text>
+    <Text x={31} y={387} w={819} size={39}>
+      <ExcerptWithTerm text={pro.text} term="可以" event="pro" emphasize={emphasize} motion={motion}/>
+    </Text>
   </Panel>;
 }
 
-function ExportPractice({step, answer}) {
+function ExportPractice({step, answer, motion}) {
+  const skipLogin = answer && (!motion || motion.frame >= motion.events.first);
   return <>
     <Tag x={0} y={0} tone="gray">导出功能说明</Tag>
     <Text x={2} y={94} w={892} size={40} weight={650}>“我用基础版，能一次把全部笔记导出来吗？”</Text>
     <Panel x={0} y={207} w={895} h={94} fill={C.white}>
       <Text x={26} y={21} w={183} size={33} color={C.mute}>页顶导航</Text>
-      <Text x={226} y={20} w={650} size={34} style={answer ? {textDecoration: 'line-through', color: C.mute} : {}}>登录</Text>
-      {answer && <Text x={465} y={22} w={395} size={31} color={C.mute}>从本题资料中跳过</Text>}
+      <Text x={226} y={20} w={650} size={34} style={skipLogin ? {textDecoration: 'line-through', color: C.mute} : {}}>登录</Text>
+      {skipLogin && <Text x={465} y={22} w={395} size={31} color={C.mute}>从本题资料中跳过</Text>}
     </Panel>
-    {(answer || step >= 1) && <ExportExcerpts emphasize={answer && step >= 1}/>}
+    {(answer || step >= 1) && <ExportExcerpts emphasize={answer && step >= 1} motion={motion}/>}
     {!answer && step >= 2 && <Text x={4} y={898} w={886} size={42} weight={640}>
       哪几个字可以跳过？{'\n'}这两句能合成一条吗？
     </Text>}
@@ -192,11 +212,11 @@ function TraceBack({step}) {
   </>;
 }
 
-export default function Closing({id, step}) {
+export default function Closing({id, step, motion}) {
   const scenes = {
     8: HypotheticalReply, 9: OriginalPage, 10: SourceGroups, 11: ExpiryTimeline,
     12: ExportPractice, 13: ExportPractice, 14: TraceBack,
   };
   const Scene = scenes[id];
-  return <Scene step={step} answer={id === 13}/>;
+  return <Scene step={step} answer={id === 13} motion={motion}/>;
 }
