@@ -485,7 +485,8 @@ python3 -B lessons/10-html-parsing/package-release.py
 python3 -B .agents/skills/knowly-video-production/scripts/check-release-copy.py \
   'dist/知识库实战学习-第10课-七平台发布包.zip' \
   --first-line '知识库实战学习 · 第 10 课《HTML 网页解析》' \
-  --topics 知识库 网页解析 HTML 学习笔记 AI新手村 vibecoding AI编程 RED精选作者评选
+  --topics 知识库 网页解析 HTML 学习笔记 AI新手村 vibecoding AI编程 RED精选作者评选 \
+  --legacy-linked-xhs-topics
 ```
 
 ## 第十一课《OCR 文本识别》带声样片
@@ -546,7 +547,7 @@ node video/episodes/11-ocr-text-recognition/render-full.mjs /private/tmp/第11�
 
 ### 第十一课七平台发布包
 
-八张封面取自清晰原图和模糊副本。视频号主页和分享卡片经过本地缩略图检查，TikTok 选帧为 01:29.000。B 站列出 12 章，YouTube 合并一组短镜后列出 11 章。ZIP 共 28 项，包内成片与定稿逐字节一致。ZIP 的 SHA-256 为 `4d7deda3517f18bd8e3d33950f3177e9211429e12d76130750317910f604eb9a`。[七平台发布包](<../dist/知识库实战学习-第11课-七平台发布包.zip>) · [平台清单及文案](<../lessons/11-ocr-text-recognition/发布素材/发布清单.md>) · [封面总览](<../lessons/11-ocr-text-recognition/封面设计/七平台封面联系表-本地审阅.jpg>)
+八张封面取自清晰原图和模糊副本。视频号主页和分享卡片经过本地缩略图检查，TikTok 选帧为 01:29.000。B 站列出 12 章，YouTube 合并一组短镜后列出 11 章。小红书正文采用纯文本 `#话题`。ZIP 共 28 项，包内成片与定稿逐字节一致。ZIP 的 SHA-256 为 `e37668a17a5b16ed65f9615c8acfdcfae6556eb11d8a0fb9149bc7216fcc75de`。[七平台发布包](<../dist/知识库实战学习-第11课-七平台发布包.zip>) · [平台清单及文案](<../lessons/11-ocr-text-recognition/发布素材/发布清单.md>) · [封面总览](<../lessons/11-ocr-text-recognition/封面设计/七平台封面联系表-本地审阅.jpg>)
 
 从仓库根目录运行下列命令。封面排版需要 Pillow 和 macOS 中文字体。
 

@@ -22,6 +22,7 @@ def main():
     parser.add_argument("--first-line", required=True, help="本课确认的正文首行")
     parser.add_argument("--topics", nargs="+", required=True, help="按确认顺序传入不带 # 的话题名")
     parser.add_argument("--omit-text", action="append", default=[], help="正文中已要求删除的原句，可重复指定")
+    parser.add_argument("--legacy-linked-xhs-topics", action="store_true", help="复验使用链接话题的老版小红书正文")
     args = parser.parse_args()
     errors = []
 
@@ -41,15 +42,15 @@ def main():
                 if body_file.startswith("05-B站/"):
                     source = "05-B站/投稿标签.txt"
                     topics = package.read(f"发布素材/{source}").decode("utf-8").splitlines()
-                elif body_file.startswith("02-小红书/"):
+                elif body_file.startswith("02-小红书/") and args.legacy_linked_xhs_topics:
                     topics = LINKED_TOPIC.findall(last_line)
                     if LINKED_TOPIC.sub("", last_line).strip():
                         errors.append(f"{source}：话题行含未识别的内容")
                 else:
                     tokens = last_line.split()
                     topics = [tag[1:] for tag in tokens if tag.startswith("#")]
-                    if len(topics) != len(tokens):
-                        errors.append(f"{source}：话题行含未识别的内容")
+                    if len(topics) != len(tokens) or "://" in last_line:
+                        errors.append(f"{source}：末行须使用空格分隔的纯文本 #话题")
                 if topics != args.topics:
                     errors.append(f"{source}：话题名称或顺序不符，实际为 {topics}")
     except (OSError, KeyError, UnicodeDecodeError, BadZipFile) as error:

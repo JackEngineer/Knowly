@@ -25,14 +25,13 @@
 
 ## 七平台文案核验
 
-修改共用文案前，在本课发布清单记录适用平台、确认的正文首行、话题顺序，以及明确要求删除的文案。统一格式时同时走查七个平台。小红书如有指定的话题链接，逐条对照确认稿。B 站使用独立的 `投稿标签.txt`，其余平台按正文末行的 `#话题` 整理。正文措辞和平台投稿表单的内容标识各按对应要求处理。
+修改共用文案前，在本课发布清单记录适用平台、确认的正文首行、话题顺序，以及明确要求删除的文案。统一格式时同时走查七个平台。B 站使用独立的 `投稿标签.txt`。小红书和其余平台在正文末行用空格分隔纯文本 `#话题`。移除小红书话题里的网页地址和 Markdown 链接。正文措辞和平台投稿表单的内容标识各按对应要求处理。
 
-七平台素材沿用第九课目录结构，且本课已确认统一首行和话题时，用[文案校验脚本](../.agents/skills/knowly-video-production/scripts/check-release-copy.py)从新 ZIP 读取各平台正文和标签。按本课填写参数。`--omit-text` 用于核对已要求删除的原句，可重复传入。第九课的复验命令如下。
+七平台素材沿用第九课目录结构，且本课已确认统一首行和话题时，用[文案校验脚本](../.agents/skills/knowly-video-production/scripts/check-release-copy.py)从新 ZIP 读取各平台正文和标签。按本课填写参数。`--omit-text` 用于核对已要求删除的原句，可重复传入。复验第 09、10 课带链接的历史包时，加 `--legacy-linked-xhs-topics`。以下为第 11 课的校验命令。
 
 ```sh
 python3 -B .agents/skills/knowly-video-production/scripts/check-release-copy.py \
-  'dist/知识库实战学习-第09课-七平台发布包.zip' \
-  --first-line '知识库实战学习 · 第 09 课《PDF 和 Word 解析》' \
-  --topics 知识库 文档解析 PDF Word 学习笔记 AI新手村 vibecoding AI编程 RED精选作者评选 \
-  --omit-text '本视频旁白由 AI 合成，使用刘飞 2.0 音色。'
+  'dist/知识库实战学习-第11课-七平台发布包.zip' \
+  --first-line '知识库实战学习 · 第 11 课《OCR 文本识别》' \
+  --topics 知识库 文本识别 OCR 学习笔记 AI新手村 vibecoding AI编程 RED精选作者评选
 ```
