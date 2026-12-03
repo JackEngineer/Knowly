@@ -1,0 +1,207 @@
+{
+  "原始条目": [
+    {
+      "id": "详细说明.html#navigation",
+      "kind": "导航",
+      "version": null,
+      "heading": "",
+      "text": "首页 · 登录 · 详细说明 · 常见问题",
+      "raw_text": "首页 · 登录 · 详细说明 · 常见问题",
+      "source": "原件/详细说明.html#navigation"
+    },
+    {
+      "id": "详细说明.html#export-new",
+      "kind": "资料",
+      "version": "新版",
+      "heading": "新版 · 导出链接",
+      "text": "导出链接的有效期为 48 小时。",
+      "raw_text": "新版 · 导出链接 导出链接的有效期为 48 小时。",
+      "source": "原件/详细说明.html#export-new"
+    },
+    {
+      "id": "详细说明.html#export-old",
+      "kind": "资料",
+      "version": "旧版",
+      "heading": "旧版 · 导出链接",
+      "text": "导出链接的有效期为 24 小时。",
+      "raw_text": "旧版 · 导出链接 导出链接的有效期为 24 小时。",
+      "source": "原件/详细说明.html#export-old"
+    },
+    {
+      "id": "详细说明.html#footer",
+      "kind": "页脚",
+      "version": null,
+      "heading": "",
+      "text": "知笺帮助站 · 教学虚构站点 · 查看常见问题",
+      "raw_text": "知笺帮助站 · 教学虚构站点 · 查看常见问题",
+      "source": "原件/详细说明.html#footer"
+    },
+    {
+      "id": "常见问题.html#navigation",
+      "kind": "导航",
+      "version": null,
+      "heading": "",
+      "text": "首页 · 登录 · 详细说明 · 常见问题",
+      "raw_text": "首页 · 登录 · 详细说明 · 常见问题",
+      "source": "原件/常见问题.html#navigation"
+    },
+    {
+      "id": "常见问题.html#export-new",
+      "kind": "资料",
+      "version": "新版",
+      "heading": "新版 · 导出链接多久失效？",
+      "text": "导出链接的有效期为 48 小时。",
+      "raw_text": "新版 · 导出链接多久失效？ 导出链接的有效期为 48 小时。",
+      "source": "原件/常见问题.html#export-new"
+    },
+    {
+      "id": "常见问题.html#footer",
+      "kind": "页脚",
+      "version": null,
+      "heading": "",
+      "text": "知笺帮助站 · 教学虚构站点 · 查看详细说明",
+      "raw_text": "知笺帮助站 · 教学虚构站点 · 查看详细说明",
+      "source": "原件/常见问题.html#footer"
+    }
+  ],
+  "清洗条目": [
+    {
+      "id": "详细说明.html#export-new",
+      "kind": "资料",
+      "version": "新版",
+      "heading": "新版 · 导出链接",
+      "text": "导出链接的有效期为 48 小时。",
+      "source": "原件/详细说明.html#export-new"
+    },
+    {
+      "id": "详细说明.html#export-old",
+      "kind": "资料",
+      "version": "旧版",
+      "heading": "旧版 · 导出链接",
+      "text": "导出链接的有效期为 24 小时。",
+      "source": "原件/详细说明.html#export-old"
+    },
+    {
+      "id": "常见问题.html#export-new",
+      "kind": "资料",
+      "version": "新版",
+      "heading": "新版 · 导出链接多久失效？",
+      "text": "导出链接的有效期为 48 小时。",
+      "source": "原件/常见问题.html#export-new"
+    }
+  ],
+  "精确去重": [
+    {
+      "representative": "详细说明.html#export-new",
+      "version": "新版",
+      "text": "导出链接的有效期为 48 小时。",
+      "sources": [
+        "原件/详细说明.html#export-new",
+        "原件/常见问题.html#export-new"
+      ]
+    },
+    {
+      "representative": "详细说明.html#export-old",
+      "version": "旧版",
+      "text": "导出链接的有效期为 24 小时。",
+      "sources": [
+        "原件/详细说明.html#export-old"
+      ]
+    }
+  ],
+  "相似度去重": [
+    {
+      "representative": "详细说明.html#export-new",
+      "version": "新版",
+      "text": "导出链接的有效期为 48 小时。",
+      "sources": [
+        "原件/详细说明.html#export-new",
+        "原件/详细说明.html#export-old",
+        "原件/常见问题.html#export-new"
+      ]
+    }
+  ],
+  "对照结果": {
+    "说明": "两页均为本课自编教材，属于同一个帮助站。此实验比较供检索的记录。",
+    "处理顺序": [
+      "详细说明.html",
+      "常见问题.html"
+    ],
+    "输入SHA256": {
+      "原件/详细说明.html": "a978d8ddca55217ac4d162959c8725e14b700d7291e2c428901cabe285e91c3b",
+      "原件/常见问题.html": "905d81ed02309393f3a09541c72610bd2b5bbc8d35d4a77f8619ab7363de6be7"
+    },
+    "计数单位": "一个 section 是一条资料；每页 nav 和 footer 各合并为一条噪声；main 仅作容器。",
+    "条目数": {
+      "原始": 7,
+      "资料": 3,
+      "噪声": 4,
+      "清洗后": 3,
+      "精确去重后": 2,
+      "相似度去重后": 1
+    },
+    "清洗移除": [
+      {
+        "id": "详细说明.html#navigation",
+        "kind": "导航",
+        "text": "首页 · 登录 · 详细说明 · 常见问题",
+        "source": "原件/详细说明.html#navigation"
+      },
+      {
+        "id": "详细说明.html#footer",
+        "kind": "页脚",
+        "text": "知笺帮助站 · 教学虚构站点 · 查看常见问题",
+        "source": "原件/详细说明.html#footer"
+      },
+      {
+        "id": "常见问题.html#navigation",
+        "kind": "导航",
+        "text": "首页 · 登录 · 详细说明 · 常见问题",
+        "source": "原件/常见问题.html#navigation"
+      },
+      {
+        "id": "常见问题.html#footer",
+        "kind": "页脚",
+        "text": "知笺帮助站 · 教学虚构站点 · 查看详细说明",
+        "source": "原件/常见问题.html#footer"
+      }
+    ],
+    "共同做法": "按原顺序处理，以每组首条记录的版本和正文作为检索内容。sources 记录组内所有原始位置。",
+    "精确规则": "版本和规范化空白后的正文都相同才合并。",
+    "相似度规则": {
+      "方法": "difflib.SequenceMatcher(None, 代表正文, 当前正文, autojunk=False).ratio()",
+      "阈值": 0.85,
+      "条件": "只比较正文，达到阈值即并入该组。"
+    },
+    "相似度合并记录": [
+      {
+        "removed": "详细说明.html#export-old",
+        "removed_version": "旧版",
+        "representative": "详细说明.html#export-new",
+        "ratio": 0.9375,
+        "source": "原件/详细说明.html#export-old"
+      },
+      {
+        "removed": "常见问题.html#export-new",
+        "removed_version": "新版",
+        "representative": "详细说明.html#export-new",
+        "ratio": 1.0,
+        "source": "原件/常见问题.html#export-new"
+      }
+    ],
+    "旧版问题": "旧版导出链接多久失效？",
+    "索引中按旧版筛选": {
+      "精确去重": [
+        {
+          "representative": "详细说明.html#export-old",
+          "version": "旧版",
+          "text": "导出链接的有效期为 24 小时。",
+          "sources": [
+            "原件/详细说明.html#export-old"
+          ]
+        }
+      ],
+      "相似度去重": []
+    }
+  }
+}
