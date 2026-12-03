@@ -1,0 +1,14 @@
+{
+  "design": "ocr-story.json",
+  "shotIds": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "timing": {
+    "file": "../../episodes/11-ocr-text-recognition/timing.json",
+    "track": "reversal"
+  },
+  "audio": "../../episodes/11-ocr-text-recognition/reversal.m4a"
+}

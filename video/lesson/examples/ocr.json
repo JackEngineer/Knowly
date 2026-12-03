@@ -1,0 +1,7 @@
+{
+  "design": "ocr-story.json",
+  "timing": {
+    "file": "../../episodes/11-ocr-text-recognition/full-timing.json"
+  },
+  "audio": "../../episodes/11-ocr-text-recognition/lesson-liufei.m4a"
+}

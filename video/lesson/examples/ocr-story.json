@@ -1,0 +1,320 @@
+{
+  "lessonNumber": "11",
+  "fps": 30,
+  "gridOrigin": 4,
+  "script": "../../../lessons/11-ocr-text-recognition/口播稿.txt",
+  "shots": [
+    {
+      "id": 1,
+      "section": "用户问答",
+      "heading": "刚生成的链接能用多久？",
+      "cards": [
+        {
+          "at": "question",
+          "label": "用户提问",
+          "text": "刚生成的笔记导出链接，多久会过期？"
+        },
+        {
+          "at": "document",
+          "label": "客服手里的资料",
+          "text": "《导出链接使用说明》扫描件，第 1 页。"
+        },
+        {
+          "at": "task",
+          "label": "待查",
+          "text": "知识库怎么读出图片里的字？"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "section": "认识 OCR",
+      "heading": "让图片里的字可以搜索",
+      "cards": [
+        {
+          "at": "name",
+          "label": "OCR",
+          "text": "光学字符识别"
+        },
+        {
+          "at": "convert",
+          "label": "输入与结果",
+          "text": "纸上的字 → 照片 → 可以复制和搜索的文字"
+        },
+        {
+          "at": "search",
+          "label": "通知照片",
+          "text": "搜索「通知日期」，找到照片里写着日期的位置。"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "section": "核对原文",
+      "heading": "先读原件上的两行字",
+      "cards": [
+        {
+          "at": "original",
+          "label": "清晰原件",
+          "text": "《导出链接使用说明》，第 1 页。",
+          "image": "../../../lessons/11-ocr-text-recognition/实验/输入/导出链接-清晰.png"
+        },
+        {
+          "at": "duration",
+          "label": "原文第一行",
+          "text": "导出链接的有效期为 48 小时。"
+        },
+        {
+          "at": "renew",
+          "label": "原文第二行",
+          "text": "链接过期后，可重新生成。"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "section": "直接取字",
+      "heading": "为什么取出的文字是空的？",
+      "cards": [
+        {
+          "at": "image",
+          "label": "实验输入",
+          "text": "把这页说明做成图片，放进 PDF。",
+          "image": "../../../lessons/11-ocr-text-recognition/实验/输入/导出链接-清晰.png"
+        },
+        {
+          "at": "direct",
+          "label": "直接取字",
+          "text": "程序去读取 PDF 中存好的文字。"
+        },
+        {
+          "at": "result",
+          "label": "实测结果",
+          "text": "空。页面只有图片。"
+        }
+      ],
+      "anchors": {
+        "image": "我们把这页说明",
+        "direct": "直接取字",
+        "result": "空的。"
+      },
+      "calibration": {
+        "sha256": "ca5ab56e1c7ca89716d7536171db654fbd2e30438b04b09c4c523e5c8d2d75e4",
+        "starts": {
+          "空的。": 16.02
+        }
+      }
+    },
+    {
+      "id": 5,
+      "section": "识别清晰原件",
+      "heading": "OCR 能读出哪两行？",
+      "cards": [
+        {
+          "at": "extract",
+          "label": "输入",
+          "text": "从 PDF 中取出这一页的图片。",
+          "image": "../../../lessons/11-ocr-text-recognition/实验/输入/导出链接-清晰.png"
+        },
+        {
+          "at": "ocr",
+          "label": "识别",
+          "text": "找到图片上的字，把字识别为文本。"
+        },
+        {
+          "at": "output",
+          "label": "清晰图实测",
+          "text": "导出链接的有效期为 48小时。\n链接过期后，可重新生成。"
+        }
+      ],
+      "anchors": {
+        "extract": "我们先把",
+        "ocr": "再交给",
+        "output": "结果出来了"
+      }
+    },
+    {
+      "id": 6,
+      "section": "预测",
+      "heading": "模糊以后还能认出 48 吗？",
+      "cards": [
+        {
+          "at": "resize",
+          "label": "清晰原图",
+          "text": "先把原图缩小，再放回原来的大小。",
+          "image": "../../../lessons/11-ocr-text-recognition/实验/输入/导出链接-清晰.png"
+        },
+        {
+          "at": "swap",
+          "label": "模糊副本",
+          "text": "字的边缘变模糊了。",
+          "image": "../../../lessons/11-ocr-text-recognition/实验/输入/导出链接-模糊.png"
+        },
+        {
+          "at": "question",
+          "label": "你的预测",
+          "text": "同一个程序和设置，这次还能读出 48 吗？"
+        }
+      ],
+      "anchors": {
+        "resize": "缩小",
+        "swap": "边缘却变模糊了",
+        "question": "你猜"
+      },
+      "pauseFrames": 120,
+      "calibration": {
+        "sha256": "06831404029dda265e2efa5de9311aca0ee1cc40ca9edcc6954bea7005c178cc",
+        "starts": {
+          "边缘却变模糊了": 6.34
+        }
+      }
+    },
+    {
+      "id": 7,
+      "section": "对照结果",
+      "heading": "哪一个字符认错了？",
+      "cards": [
+        {
+          "at": "last",
+          "label": "模糊图实测",
+          "text": "链接过期后，可重新生成。"
+        },
+        {
+          "at": "original",
+          "label": "清晰原文",
+          "text": "有效期为 48 小时。"
+        },
+        {
+          "at": "reveal",
+          "label": "模糊图识别结果",
+          "text": "4B 小时。8 被认成了大写 B。"
+        }
+      ],
+      "anchors": {
+        "last": "最后一句",
+        "original": "原图上的数字",
+        "reveal": "B。"
+      },
+      "pauseFrames": 39,
+      "calibration": {
+        "sha256": "dc19960fe7452f6327bdf477f838267db1292c008451c7a30f8fe3f52bbc0424",
+        "starts": {
+          "B。": 14.08
+        }
+      }
+    },
+    {
+      "id": 8,
+      "section": "回到出处",
+      "heading": "这个有效期到底是多少？",
+      "cards": [
+        {
+          "at": "hypothetical",
+          "label": "待核对的识别结果",
+          "text": "4B 小时"
+        },
+        {
+          "at": "source",
+          "label": "出处",
+          "text": "《导出链接使用说明》，第 1 页。",
+          "image": "../../../lessons/11-ocr-text-recognition/实验/输入/导出链接-清晰.png"
+        },
+        {
+          "at": "verified",
+          "label": "核对结果",
+          "text": "原页写的是 48 小时。"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "section": "回答用户",
+      "heading": "导出链接能用多久？",
+      "cards": [
+        {
+          "at": "question",
+          "label": "用户提问",
+          "text": "刚生成的笔记导出链接，多久会过期？"
+        },
+        {
+          "at": "answer",
+          "label": "核对后的答复",
+          "text": "按这份说明，导出链接的有效期是 48 小时。"
+        },
+        {
+          "at": "source",
+          "label": "出处",
+          "text": "《导出链接使用说明》，第 1 页。"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "section": "导入资料",
+      "heading": "哪些内容需要回原图看？",
+      "cards": [
+        {
+          "at": "extract",
+          "label": "读取",
+          "text": "先试着直接取字。"
+        },
+        {
+          "at": "fallback",
+          "label": "图片里的内容",
+          "text": "关键内容只在图片里时，对那部分做 OCR。"
+        },
+        {
+          "at": "negation",
+          "label": "核对原图",
+          "text": "日期、金额，以及「能」还是「不能」。"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "section": "练习",
+      "heading": "哪个字决定了答案？",
+      "cards": [
+        {
+          "at": "original",
+          "label": "《会员续费说明》原文",
+          "text": "关闭自动续费后，到期时不会自动扣费。",
+          "image": "../../../lessons/11-ocr-text-recognition/实验/输入/会员续费说明.png"
+        },
+        {
+          "at": "hypothesis",
+          "label": "假设的 OCR 结果",
+          "text": "关闭自动续费后，到期时会自动扣费。"
+        },
+        {
+          "at": "user",
+          "label": "用户提问",
+          "text": "我已经关了自动续费，到期还会扣费吗？"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "section": "订正",
+      "heading": "到期时还会自动扣费吗？",
+      "cards": [
+        {
+          "at": "wrongAnswer",
+          "label": "只看 OCR 的错答",
+          "text": "到期还会自动扣费。"
+        },
+        {
+          "at": "original",
+          "label": "核对原件",
+          "text": "打开《会员续费说明》，对照扣费条件。",
+          "image": "../../../lessons/11-ocr-text-recognition/实验/输入/会员续费说明.png"
+        },
+        {
+          "at": "correctedAnswer",
+          "label": "核对后的答复",
+          "text": "关闭自动续费后，到期时不会自动扣费。"
+        }
+      ]
+    }
+  ]
+}

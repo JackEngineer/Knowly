@@ -34,6 +34,8 @@ cd "$workdir"
 
 ## 添加下一课
 
+新课使用资料卡、原文对照或按旁白揭晓时，可从确认口播直接[生成镜头设计、分镜、带声样片和全片](lesson/README.md)。此入口只读取本课素材，并复用已核验的镜头。需要自定义动画时，按下列步骤添加合成。
+
 1. 在 `episodes/<课程目录>/` 放镜头、素材和 `compositions.jsx`，沿用 `lessons/` 中的课号和目录名。参考[第一课的合成](episodes/01-embedding/compositions.jsx)，给新课建一个 Studio 文件夹，为每个合成取唯一的 ID。
 2. 在[系列入口](src/index.jsx)导入新课的合成组件，和已有课程并列放置。只在这个入口调用 `registerRoot`。旁白字幕可以复用[逐帧字幕组件](src/components/NarrationCaption.jsx)，传入包含 `start`、`end`（秒）和 `text` 的字幕列表。
 3. 镜头可以直接导入本课 `assets/` 中的图片和音频。需要裁图、截取配音或生成时间线时，在课目录中加 `prepare.py`。Studio 和导出命令会先运行各课的准备脚本。派生素材写入 `video/public/<课程目录>/`，在镜头里用 `staticFile` 引用。

@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "lesson": "node lesson/cli.mjs",
+    "test:lesson": "node --test lesson/*.test.mjs && python3 -B -m unittest discover -s lesson -p \"test_*.py\"",
     "prepare:assets": "node prepare-assets.mjs",
     "studio": "npm run prepare:assets && remotion studio src/index.jsx",
     "render:composition": "npm run prepare:assets && remotion render src/index.jsx",
