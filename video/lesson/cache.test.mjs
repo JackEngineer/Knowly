@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {cachedArtifact, digest} from './cache.mjs';
-import {parseOptions, selectShots, verifyStreams} from './render.mjs';
+import {parseOptions, renderWithRetry, selectShots, verifyStreams} from './render.mjs';
 
 const lesson = {shots: [{id: 1, frames: 60}, {id: 2, frames: 90}, {id: 3, frames: 30}]};
 
@@ -62,4 +62,21 @@ test('缓存校验内容、绕过缓存、失败隔离和并发发布', async t 
     destination: path.join(work, `result-${index}.png`)})));
   assert.deepEqual(await cachedArtifact({...options, key: concurrentKey}), {hit: true});
   assert.ok((await readdir(cacheDir)).every(name => !name.startsWith('.')));
+});
+
+
+test('浏览器临时无响应可重试，规格或持续失败会明确结束', async () => {
+  let attempts = 0;
+  const rendered = await renderWithRetry(4, async () => {
+    if (++attempts === 1) throw new Error('Visited "http://localhost" but got no response.');
+    return 'ready';
+  });
+  assert.equal(rendered, 'ready');
+  assert.equal(attempts, 2);
+  attempts = 0;
+  await assert.rejects(renderWithRetry(4, () => {attempts++; throw new Error('单帧闪烁');}), /闪烁/);
+  assert.equal(attempts, 3);
+  attempts = 0;
+  await assert.rejects(renderWithRetry(4, () => {attempts++; throw new Error('规格错误');}), /规格/);
+  assert.equal(attempts, 1);
 });

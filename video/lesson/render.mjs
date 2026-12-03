@@ -97,6 +97,16 @@ async function freePort(used) {
   }
 }
 
+export async function renderWithRetry(id, render) {
+  for (let attempt = 1; ; attempt++) {
+    try { return await render(); }
+    catch (error) {
+      if (attempt >= 3 || !/Visited .*but got no response|Target closed|单帧闪烁/u.test(error.message)) throw error;
+      console.warn(`第 ${id} 镜将重新导出（${attempt + 1}/3）：${error.message}`);
+    }
+  }
+}
+
 async function publish(file, destination) {
   const staging = await mkdtemp(path.join(path.dirname(destination), '.knowly-output-'));
   try {
@@ -160,7 +170,7 @@ export async function main(args = process.argv.slice(2), preparedLesson) {
       const extension = mode === 'boards' ? 'png' : 'mp4';
       const key = digest({common, inputProps, kind: extension, frame: mode === 'boards' ? shot.boardFrame : null});
       const destination = path.join(work, `shot-${index}.${extension}`);
-      const result = await cachedArtifact({cacheDir, key, extension, destination, fresh,
+      const result = await renderWithRetry(shot.id, () => cachedArtifact({cacheDir, key, extension, destination, fresh,
         produce: async output => {
           const composition = await selectComposition({serveUrl, id: 'KnowlyShot', inputProps, ...browser,
             port: await freePort(usedPorts)});
@@ -178,9 +188,9 @@ export async function main(args = process.argv.slice(2), preparedLesson) {
           } else {
             verifyStreams(probe(output), shot.frames, fps, false);
             const glitches = singleFrameGlitches(output);
-            if (glitches.length) throw new Error(`第 ${shot.id} 镜有单帧闪烁 ${glitches.join('、')}，未写入缓存；请 --fresh 重试`);
+            if (glitches.length) throw new Error(`第 ${shot.id} 镜有单帧闪烁 ${glitches.join('、')}，未写入缓存`);
           }
-        }});
+        }}));
       if (result.hit) hits++; else rendered++;
       console.log(`第 ${shot.id} 镜：${result.hit ? '缓存命中' : '已渲染'}（${mode === 'boards' ? '分镜帧 ' + shot.boardFrame : shot.frames + ' 帧'}）`);
       parts.push({...item, key, file: destination});

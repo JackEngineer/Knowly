@@ -45,14 +45,14 @@ node video/lesson/cli.mjs sample .cache/ocr-voice-v1/lesson.json .cache/ocr-voic
 
 ## 导出全片与局部改稿
 
-样片通过后，准备完整音轨和全课时间线。全片配置引用同一份设计，省略 `shotIds`。工具核对镜号、连续帧数、字幕原文及音轨时长。卡片的事件名转换为该镜的实际局部帧。[全片配置](examples/ocr.json) · [实际全片时标](../episodes/11-ocr-text-recognition/full-timing.json)
+样片通过后，准备完整音轨和全课时间线。全片配置引用同一份设计，省略 `shotIds`。工具核对镜号、连续帧数、字幕原文及音轨时长。卡片在事件起音帧以完整字色出现，背景沿用同一网格起点。[全片配置](examples/ocr.json) · [实际全片时标](../episodes/11-ocr-text-recognition/full-timing.json)
 
 ```sh
 node video/lesson/cli.mjs render video/lesson/examples/ocr.json .cache/ocr-film
 node video/lesson/cli.mjs boards video/lesson/examples/ocr.json .cache/ocr-check --shots 11
 ```
 
-修改一镜的卡片或图片后，重跑同一命令。相同输入会复用经过校验的逐镜视频。改变镜长会影响相邻镜头的网格相位，相应镜头会重新渲染。拼接和重新合成后会检查闪烁、声画时长、帧数和编码。镜头、音轨和导出环境相同时，工具校验缓存的完整 MP4 摘要后直接复用。完整的 48 kHz AAC 音轨符合时间线时直接复制音频流；按区间裁切的配音重新编码。
+修改一镜的卡片或图片后，重跑同一命令。相同输入会复用经过校验的逐镜视频。改变镜长会影响相邻镜头的网格相位，相应镜头会重新渲染。浏览器临时无响应或单镜出现闪烁时，该镜最多尝试三次。拼接后会检查闪烁、声画时长、帧数和编码。镜头、音轨和导出环境相同时，工具校验缓存的完整 MP4 摘要后直接复用。完整的 48 kHz AAC 音轨符合时间线时直接复制音频流；按区间裁切的配音重新编码。
 
 缓存默认在 `video/.cache/lesson-render/`，可用 `KNOWLY_RENDER_CACHE` 单独指定。隔离复验用 `--fresh` 强制重导。每次导出把画面和配套文稿一起放入按内容命名的版本目录。原样重导会返回同一版本，改稿会生成新版本。
 

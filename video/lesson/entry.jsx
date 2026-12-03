@@ -19,11 +19,11 @@ function Card({card, index, count, frame}) {
   const width = 824 - (card.image ? imageWidth + 28 : 0);
   const bodyHeight = height - 106;
   const fontSize = fittedSize(card.text, width, bodyHeight, count === 1 ? 46 : 40, 1.4);
-  const progress = interpolate(frame - card.at, [0, 10], [0.15, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const progress = interpolate(frame - card.at, [0, 10], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   if (frame < card.at) return null;
   return <div style={{position: 'absolute', left: 92, top: 414 + index * (height + 24), width: 896,
     height, boxSizing: 'border-box', padding: '24px 34px', border: `2px solid ${colors.rule}`,
-    borderRadius: 16, background: colors.paper, opacity: progress,
+    borderRadius: 16, background: colors.paper,
     transform: `translateY(${(1 - progress) * 12}px)`}}>
     <div style={{color: colors.teal, fontSize: 32, lineHeight: 1.3, fontWeight: 650,
       whiteSpace: 'nowrap', marginBottom: 18}}>{card.label}</div>
