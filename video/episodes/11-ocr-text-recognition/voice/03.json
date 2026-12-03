@@ -1,0 +1,253 @@
+{
+  "scene": 3,
+  "narration": "先打开这份《导出链接使用说明》。正文就两行：“导出链接的有效期为 48 小时。链接过期后，可重新生成。”",
+  "model": "doubao-seed-tts-2.0",
+  "speaker": "zh_male_liufei_uranus_bigtts",
+  "sha256": "1e5c271f4632661e5eab907841fbd4e78a3cd9322f53332d533ade2aa7123151",
+  "log_id": "20261203104626C59FD26A515B328B323A",
+  "words": [
+    {
+      "word": "先",
+      "startTime": 0.165,
+      "endTime": 0.345,
+      "confidence": 0.83783317
+    },
+    {
+      "word": "打",
+      "startTime": 0.345,
+      "endTime": 0.485,
+      "confidence": 0.97340465
+    },
+    {
+      "word": "开",
+      "startTime": 0.485,
+      "endTime": 0.635,
+      "confidence": 0.9759109
+    },
+    {
+      "word": "这",
+      "startTime": 0.635,
+      "endTime": 0.785,
+      "confidence": 0.79241604
+    },
+    {
+      "word": "份《",
+      "startTime": 1.025,
+      "endTime": 1.055,
+      "confidence": 0.19939297
+    },
+    {
+      "word": "导",
+      "startTime": 1.055,
+      "endTime": 1.235,
+      "confidence": 0.8507408
+    },
+    {
+      "word": "出",
+      "startTime": 1.235,
+      "endTime": 1.415,
+      "confidence": 0.94593126
+    },
+    {
+      "word": "链",
+      "startTime": 1.415,
+      "endTime": 1.595,
+      "confidence": 0.94272447
+    },
+    {
+      "word": "接",
+      "startTime": 1.595,
+      "endTime": 1.745,
+      "confidence": 0.9420516
+    },
+    {
+      "word": "使",
+      "startTime": 1.745,
+      "endTime": 1.915,
+      "confidence": 0.92393345
+    },
+    {
+      "word": "用",
+      "startTime": 1.915,
+      "endTime": 2.025,
+      "confidence": 0.96857846
+    },
+    {
+      "word": "说",
+      "startTime": 2.025,
+      "endTime": 2.185,
+      "confidence": 0.86539507
+    },
+    {
+      "word": "明》。",
+      "startTime": 2.185,
+      "endTime": 2.215,
+      "confidence": 0.1323395
+    },
+    {
+      "word": "正",
+      "startTime": 2.8000417,
+      "endTime": 2.8850417,
+      "confidence": 0.7056408
+    },
+    {
+      "word": "文",
+      "startTime": 2.8850417,
+      "endTime": 3.0450416,
+      "confidence": 0.78556913
+    },
+    {
+      "word": "就",
+      "startTime": 3.0450416,
+      "endTime": 3.1950417,
+      "confidence": 0.9176098
+    },
+    {
+      "word": "两",
+      "startTime": 3.1950417,
+      "endTime": 3.3750417,
+      "confidence": 0.9197738
+    },
+    {
+      "word": "行：“",
+      "startTime": 3.5150416,
+      "endTime": 3.5650415,
+      "confidence": 0.41030696
+    },
+    {
+      "word": "导",
+      "startTime": 3.9350417,
+      "endTime": 4.1150417,
+      "confidence": 0.85926175
+    },
+    {
+      "word": "出",
+      "startTime": 4.1150417,
+      "endTime": 4.305042,
+      "confidence": 0.9171868
+    },
+    {
+      "word": "链",
+      "startTime": 4.305042,
+      "endTime": 4.4850416,
+      "confidence": 0.918309
+    },
+    {
+      "word": "接",
+      "startTime": 4.4850416,
+      "endTime": 4.6150417,
+      "confidence": 0.92633283
+    },
+    {
+      "word": "的",
+      "startTime": 4.6150417,
+      "endTime": 4.7150416,
+      "confidence": 0.87500614
+    },
+    {
+      "word": "有",
+      "startTime": 4.7150416,
+      "endTime": 4.8150415,
+      "confidence": 0.93123174
+    },
+    {
+      "word": "效",
+      "startTime": 4.8150415,
+      "endTime": 4.9850416,
+      "confidence": 0.9337787
+    },
+    {
+      "word": "期",
+      "startTime": 4.9850416,
+      "endTime": 5.2250414,
+      "confidence": 0.8808577
+    },
+    {
+      "word": "为",
+      "startTime": 5.2250414,
+      "endTime": 5.455042,
+      "confidence": 0.8852736
+    },
+    {
+      "word": "48",
+      "startTime": 5.9250417,
+      "endTime": 5.9650416,
+      "confidence": 0.32922637
+    },
+    {
+      "word": "小",
+      "startTime": 5.9650416,
+      "endTime": 6.125042,
+      "confidence": 0.9487116
+    },
+    {
+      "word": "时。",
+      "startTime": 6.125042,
+      "endTime": 6.455042,
+      "confidence": 0.9727239
+    },
+    {
+      "word": "链",
+      "startTime": 6.6850834,
+      "endTime": 6.845083,
+      "confidence": 0.95411074
+    },
+    {
+      "word": "接",
+      "startTime": 6.845083,
+      "endTime": 7.0150833,
+      "confidence": 0.95267814
+    },
+    {
+      "word": "过",
+      "startTime": 7.0150833,
+      "endTime": 7.1850834,
+      "confidence": 0.93821937
+    },
+    {
+      "word": "期",
+      "startTime": 7.1850834,
+      "endTime": 7.365083,
+      "confidence": 0.9415487
+    },
+    {
+      "word": "后，",
+      "startTime": 7.365083,
+      "endTime": 7.6050835,
+      "confidence": 0.96327394
+    },
+    {
+      "word": "可",
+      "startTime": 7.755083,
+      "endTime": 7.9750834,
+      "confidence": 0.9464154
+    },
+    {
+      "word": "重",
+      "startTime": 8.015083,
+      "endTime": 8.205084,
+      "confidence": 0.9429432
+    },
+    {
+      "word": "新",
+      "startTime": 8.205084,
+      "endTime": 8.265083,
+      "confidence": 0.25481722
+    },
+    {
+      "word": "生",
+      "startTime": 8.265083,
+      "endTime": 8.325083,
+      "confidence": 0.19670227
+    },
+    {
+      "word": "成。”",
+      "startTime": 8.325083,
+      "endTime": 8.355083,
+      "confidence": 0.21051161
+    }
+  ],
+  "usage": {
+    "text_words": 52
+  }
+}

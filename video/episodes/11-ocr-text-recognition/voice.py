@@ -12,7 +12,8 @@ LESSON = HERE.parents[2] / "lessons/11-ocr-text-recognition"
 MODEL = "doubao-seed-tts-2.0"
 SPEAKER = "zh_male_liufei_uranus_bigtts"
 PROFILE = "agent-plan_cn-beijing_personal"
-SCENES = (4, 5, 6, 7, 11, 12)
+SAMPLE_SCENES = (4, 5, 6, 7, 11, 12)
+SCENES = range(1, 13)
 
 
 def synthesize(scene, narration, directory):
@@ -46,9 +47,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("scenes", type=int, nargs="*", metavar="SCENE")
     args = parser.parse_args()
-    scenes = args.scenes or SCENES
+    scenes = args.scenes or SAMPLE_SCENES
     if not set(scenes) <= set(SCENES):
-        parser.error("样片镜头为 04、05、06、07、11、12")
+        parser.error("镜号须为 01 至 12")
 
     script = (LESSON / "口播稿.txt").read_text().strip().split("\n\n")
     voice = HERE / "voice"

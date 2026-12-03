@@ -232,3 +232,6 @@ export function Lesson11Visuals({shot, frame, cues, ocr}) {
     default: throw new Error(`Unsupported OCR sample shot: ${shot}`);
   }
 }
+
+export {Arrow, Card, Label, Outline, Photo, Text, position, clearPage, GREEN, LINE, MUTED, RUST,
+  SHEET, SOFT, WARM};

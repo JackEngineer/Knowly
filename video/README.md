@@ -511,3 +511,25 @@ node video/episodes/11-ocr-text-recognition/render.mjs /private/tmp/第11课-样
 ```
 
 本次使用第十一课独立入口预览。当前系列入口还引用第 03 课已归档的审片母版。工作区缺少该文件时，在 `video/` 下打开 `./node_modules/.bin/remotion studio episodes/11-ocr-text-recognition/entry.jsx --no-open`。
+
+## 第十一课《OCR 文本识别》完整审片
+
+完整审片覆盖 12 镜，6,144 帧，时长 3 分 24.8 秒，画幅 1080 × 1920，30 fps。新增 01–03 和 08–10 镜使用刘飞 2.0 补录。第 04–07 与 11–12 镜直接拼入样片视频流，保留样片字幕、两次各 4 秒作答和揭晓画面。[完整审片 MP4](<../dist/Knowly-第11课-OCR文本识别-完整审片-v1.mp4>) · [112 条独立中文字幕](<../lessons/11-ocr-text-recognition/中文字幕-完整审片.srt>) · [全片时间线](episodes/11-ocr-text-recognition/full-timing.json)
+
+| 审阅点 | 全片时码 |
+| --- | --- |
+| 第 04 镜给出直接取字结果 | 00:55.833 |
+| 第 06 镜在同一位置等大切换清晰图和模糊图 | 01:20.267 |
+| 第 06 镜作答 | 01:27.800–01:31.800 |
+| 第 07 镜揭晓 B | 01:45.900 |
+| 第 11 镜作答 | 03:01.733–03:05.733 |
+| 第 12 镜揭晓“不” | 03:06.633 |
+
+两段样片共 3,307 个视频包，内容、PTS、DTS 和时长均与各自片首偏移对齐。全片的编码前 PCM 与样片源 WAV 在对应区间逐采样一致，整条旁白统一编码为 48 kHz AAC。新增镜头先检查末帧，再按镜导出。成片抽检了两处作答和关键切换，逐帧扫描未发现单帧闪烁。配音内容用离线语音识别和波形核对，实际听感待审阅。[导出核验记录](episodes/11-ocr-text-recognition/full-render-verification.json)
+
+从仓库根目录用归档配音重建。不需要重新调用方舟。独立 Studio 入口为 `full-entry.jsx`，合成为 `Knowly11OcrFull`。
+
+```sh
+python3 -B video/episodes/11-ocr-text-recognition/full_voice.py
+node video/episodes/11-ocr-text-recognition/render-full.mjs /private/tmp/第11课-完整审片重导.mp4
+```

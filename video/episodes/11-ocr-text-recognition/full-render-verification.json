@@ -1,0 +1,29 @@
+{
+  "file": "Knowly-第11课-OCR文本识别-完整审片-v1.mp4",
+  "sha256": "5d0baedcceb9c2f15f5ad05edd0855d93c8d14221497aafdd095c3a91e1c2abf",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 6144,
+  "duration": 204.8,
+  "audioSampleRate": 48000,
+  "copiedVideo": {
+    "reversal": {
+      "fps": 30,
+      "frames": 2031,
+      "frameOffset": 1194,
+      "timestampOffset": 3582000,
+      "sourceSha256": "24e834166ecaef39e3cfa4c98d6dafce896ef05d5045a8b4219eb3dfa3187a4f"
+    },
+    "practice": {
+      "fps": 30,
+      "frames": 1276,
+      "frameOffset": 4868,
+      "timestampOffset": 14604000,
+      "sourceSha256": "fa7986d84612e6b1b1d9871fabace855bc9cc3304def6c7e102c6146a199a937"
+    }
+  },
+  "singleFrameGlitches": []
+}

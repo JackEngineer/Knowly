@@ -1,0 +1,607 @@
+{
+  "scene": 2,
+  "narration": "大家好，我是吗喽小李。今天是《知识库实战学习》第十一课，《OCR 文本识别》。OCR 的中文名叫光学字符识别。它能认出图片里的字，把结果变成可以复制和搜索的文字。比如拍下一张纸质通知，想从照片里搜索通知日期，就可以先用 OCR 识别照片上的文字。",
+  "model": "doubao-seed-tts-2.0",
+  "speaker": "zh_male_liufei_uranus_bigtts",
+  "sha256": "b8673fa94c19014ea41c065838c4aa984cca8f3c0442d16e5f15457dbb177cd3",
+  "log_id": "2026120310462060EC9A524B81DB879B72",
+  "words": [
+    {
+      "word": "大",
+      "startTime": 0,
+      "endTime": 0.095,
+      "confidence": 0.85807127
+    },
+    {
+      "word": "家",
+      "startTime": 0.095,
+      "endTime": 0.195,
+      "confidence": 0.97931767
+    },
+    {
+      "word": "好，",
+      "startTime": 0.195,
+      "endTime": 0.415,
+      "confidence": 0.9786687
+    },
+    {
+      "word": "我",
+      "startTime": 0.515,
+      "endTime": 0.635,
+      "confidence": 0.94966996
+    },
+    {
+      "word": "是",
+      "startTime": 0.635,
+      "endTime": 0.825,
+      "confidence": 0.96622914
+    },
+    {
+      "word": "吗",
+      "startTime": 0.825,
+      "endTime": 0.965,
+      "confidence": 0.7915386
+    },
+    {
+      "word": "喽",
+      "startTime": 0.965,
+      "endTime": 1.075,
+      "confidence": 0.7541021
+    },
+    {
+      "word": "小",
+      "startTime": 1.075,
+      "endTime": 1.275,
+      "confidence": 0.94352704
+    },
+    {
+      "word": "李。",
+      "startTime": 1.275,
+      "endTime": 1.475,
+      "confidence": 0.95440495
+    },
+    {
+      "word": "今",
+      "startTime": 1.8400416,
+      "endTime": 1.9150417,
+      "confidence": 0.7227366
+    },
+    {
+      "word": "天",
+      "startTime": 1.9150417,
+      "endTime": 1.9950416,
+      "confidence": 0.730013
+    },
+    {
+      "word": "是《",
+      "startTime": 1.9950416,
+      "endTime": 2.0250416,
+      "confidence": 0.16945443
+    },
+    {
+      "word": "知",
+      "startTime": 2.3150415,
+      "endTime": 2.4150417,
+      "confidence": 0.8554824
+    },
+    {
+      "word": "识",
+      "startTime": 2.4150417,
+      "endTime": 2.5150416,
+      "confidence": 0.76285464
+    },
+    {
+      "word": "库",
+      "startTime": 2.5150416,
+      "endTime": 2.7250416,
+      "confidence": 0.90482175
+    },
+    {
+      "word": "实",
+      "startTime": 2.7550416,
+      "endTime": 2.9550416,
+      "confidence": 0.8921356
+    },
+    {
+      "word": "战",
+      "startTime": 2.9550416,
+      "endTime": 3.1150417,
+      "confidence": 0.94687384
+    },
+    {
+      "word": "学",
+      "startTime": 3.1150417,
+      "endTime": 3.2850418,
+      "confidence": 0.92287064
+    },
+    {
+      "word": "习》",
+      "startTime": 3.2850418,
+      "endTime": 3.3150415,
+      "confidence": 0.14221714
+    },
+    {
+      "word": "第",
+      "startTime": 3.5950418,
+      "endTime": 3.7150416,
+      "confidence": 0.9080183
+    },
+    {
+      "word": "十",
+      "startTime": 3.7150416,
+      "endTime": 3.9350417,
+      "confidence": 0.9556415
+    },
+    {
+      "word": "一",
+      "startTime": 3.9350417,
+      "endTime": 4.0250416,
+      "confidence": 0.6793845
+    },
+    {
+      "word": "课，《",
+      "startTime": 4.1350417,
+      "endTime": 4.165042,
+      "confidence": 0.23599748
+    },
+    {
+      "word": "OCR",
+      "startTime": 4.535042,
+      "endTime": 5.0250416,
+      "confidence": 0.7199858
+    },
+    {
+      "word": "文",
+      "startTime": 5.1750417,
+      "endTime": 5.325042,
+      "confidence": 0.8450025
+    },
+    {
+      "word": "本",
+      "startTime": 5.325042,
+      "endTime": 5.4850416,
+      "confidence": 0.9645498
+    },
+    {
+      "word": "识",
+      "startTime": 5.4850416,
+      "endTime": 5.6750417,
+      "confidence": 0.764658
+    },
+    {
+      "word": "别》。",
+      "startTime": 5.825042,
+      "endTime": 5.8550415,
+      "confidence": 0.21747234
+    },
+    {
+      "word": "OCR",
+      "startTime": 6.505083,
+      "endTime": 6.905083,
+      "confidence": 0.78607017
+    },
+    {
+      "word": "的",
+      "startTime": 6.905083,
+      "endTime": 6.995083,
+      "confidence": 0.6596172
+    },
+    {
+      "word": "中",
+      "startTime": 6.995083,
+      "endTime": 7.165083,
+      "confidence": 0.9546526
+    },
+    {
+      "word": "文",
+      "startTime": 7.165083,
+      "endTime": 7.275083,
+      "confidence": 0.9099563
+    },
+    {
+      "word": "名",
+      "startTime": 7.275083,
+      "endTime": 7.4750834,
+      "confidence": 0.95540506
+    },
+    {
+      "word": "叫",
+      "startTime": 7.4750834,
+      "endTime": 7.715083,
+      "confidence": 0.95838195
+    },
+    {
+      "word": "光",
+      "startTime": 7.755083,
+      "endTime": 7.9750834,
+      "confidence": 0.89112526
+    },
+    {
+      "word": "学",
+      "startTime": 7.9750834,
+      "endTime": 8.235083,
+      "confidence": 0.92454517
+    },
+    {
+      "word": "字",
+      "startTime": 8.235083,
+      "endTime": 8.435083,
+      "confidence": 0.92024255
+    },
+    {
+      "word": "符",
+      "startTime": 8.435083,
+      "endTime": 8.635083,
+      "confidence": 0.9231875
+    },
+    {
+      "word": "识",
+      "startTime": 8.635083,
+      "endTime": 8.805083,
+      "confidence": 0.83574516
+    },
+    {
+      "word": "别。",
+      "startTime": 8.805083,
+      "endTime": 9.045083,
+      "confidence": 0.89676726
+    },
+    {
+      "word": "它",
+      "startTime": 9.260124,
+      "endTime": 9.335124,
+      "confidence": 0.5983538
+    },
+    {
+      "word": "能",
+      "startTime": 9.335124,
+      "endTime": 9.395124,
+      "confidence": 0.57428795
+    },
+    {
+      "word": "认",
+      "startTime": 9.395124,
+      "endTime": 9.555124,
+      "confidence": 0.8218325
+    },
+    {
+      "word": "出",
+      "startTime": 9.555124,
+      "endTime": 9.705124,
+      "confidence": 0.9373682
+    },
+    {
+      "word": "图",
+      "startTime": 9.705124,
+      "endTime": 9.875124,
+      "confidence": 0.9608911
+    },
+    {
+      "word": "片",
+      "startTime": 9.875124,
+      "endTime": 10.045124,
+      "confidence": 0.978712
+    },
+    {
+      "word": "里",
+      "startTime": 10.045124,
+      "endTime": 10.155125,
+      "confidence": 0.938505
+    },
+    {
+      "word": "的",
+      "startTime": 10.155125,
+      "endTime": 10.255124,
+      "confidence": 0.95622855
+    },
+    {
+      "word": "字，",
+      "startTime": 10.255124,
+      "endTime": 10.495124,
+      "confidence": 0.96134204
+    },
+    {
+      "word": "把",
+      "startTime": 10.725124,
+      "endTime": 10.865124,
+      "confidence": 0.942185
+    },
+    {
+      "word": "结",
+      "startTime": 10.865124,
+      "endTime": 11.045124,
+      "confidence": 0.94932187
+    },
+    {
+      "word": "果",
+      "startTime": 11.045124,
+      "endTime": 11.215124,
+      "confidence": 0.9301768
+    },
+    {
+      "word": "变",
+      "startTime": 11.215124,
+      "endTime": 11.375124,
+      "confidence": 0.9500135
+    },
+    {
+      "word": "成",
+      "startTime": 11.375124,
+      "endTime": 11.545124,
+      "confidence": 0.9893957
+    },
+    {
+      "word": "可",
+      "startTime": 11.545124,
+      "endTime": 11.675124,
+      "confidence": 0.8299341
+    },
+    {
+      "word": "以",
+      "startTime": 11.675124,
+      "endTime": 11.755124,
+      "confidence": 0.72299415
+    },
+    {
+      "word": "复",
+      "startTime": 11.755124,
+      "endTime": 11.985125,
+      "confidence": 0.95001227
+    },
+    {
+      "word": "制",
+      "startTime": 11.985125,
+      "endTime": 12.185124,
+      "confidence": 0.97789556
+    },
+    {
+      "word": "和",
+      "startTime": 12.185124,
+      "endTime": 12.365124,
+      "confidence": 0.9018239
+    },
+    {
+      "word": "搜",
+      "startTime": 12.365124,
+      "endTime": 12.465124,
+      "confidence": 0.70655525
+    },
+    {
+      "word": "索",
+      "startTime": 12.465124,
+      "endTime": 12.525125,
+      "confidence": 0.24473625
+    },
+    {
+      "word": "的",
+      "startTime": 12.525125,
+      "endTime": 12.585124,
+      "confidence": 0.18135923
+    },
+    {
+      "word": "文",
+      "startTime": 12.585124,
+      "endTime": 12.615124,
+      "confidence": 0.10799495
+    },
+    {
+      "word": "字。",
+      "startTime": 12.615124,
+      "endTime": 12.675124,
+      "confidence": 0.1562672
+    },
+    {
+      "word": "比",
+      "startTime": 13.585166,
+      "endTime": 13.675166,
+      "confidence": 0.8284749
+    },
+    {
+      "word": "如",
+      "startTime": 13.675166,
+      "endTime": 13.805166,
+      "confidence": 0.861776
+    },
+    {
+      "word": "拍",
+      "startTime": 13.805166,
+      "endTime": 13.995167,
+      "confidence": 0.8956792
+    },
+    {
+      "word": "下",
+      "startTime": 13.995167,
+      "endTime": 14.155167,
+      "confidence": 0.9497738
+    },
+    {
+      "word": "一",
+      "startTime": 14.155167,
+      "endTime": 14.215166,
+      "confidence": 0.801261
+    },
+    {
+      "word": "张",
+      "startTime": 14.215166,
+      "endTime": 14.435166,
+      "confidence": 0.95300627
+    },
+    {
+      "word": "纸",
+      "startTime": 14.435166,
+      "endTime": 14.595166,
+      "confidence": 0.96030724
+    },
+    {
+      "word": "质",
+      "startTime": 14.595166,
+      "endTime": 14.715166,
+      "confidence": 0.85583276
+    },
+    {
+      "word": "通",
+      "startTime": 14.715166,
+      "endTime": 14.895166,
+      "confidence": 0.9444962
+    },
+    {
+      "word": "知，",
+      "startTime": 14.895166,
+      "endTime": 15.145166,
+      "confidence": 0.96627116
+    },
+    {
+      "word": "想",
+      "startTime": 15.510208,
+      "endTime": 15.585208,
+      "confidence": 0.5744361
+    },
+    {
+      "word": "从",
+      "startTime": 15.585208,
+      "endTime": 15.675208,
+      "confidence": 0.6512736
+    },
+    {
+      "word": "照",
+      "startTime": 15.675208,
+      "endTime": 15.835208,
+      "confidence": 0.95243996
+    },
+    {
+      "word": "片",
+      "startTime": 15.835208,
+      "endTime": 16.005209,
+      "confidence": 0.9798595
+    },
+    {
+      "word": "里",
+      "startTime": 16.005209,
+      "endTime": 16.125208,
+      "confidence": 0.9204859
+    },
+    {
+      "word": "搜",
+      "startTime": 16.125208,
+      "endTime": 16.315208,
+      "confidence": 0.9179185
+    },
+    {
+      "word": "索",
+      "startTime": 16.315208,
+      "endTime": 16.465208,
+      "confidence": 0.94647783
+    },
+    {
+      "word": "通",
+      "startTime": 16.465208,
+      "endTime": 16.625208,
+      "confidence": 0.9041558
+    },
+    {
+      "word": "知",
+      "startTime": 16.625208,
+      "endTime": 16.805208,
+      "confidence": 0.8680487
+    },
+    {
+      "word": "日",
+      "startTime": 16.805208,
+      "endTime": 16.885208,
+      "confidence": 0.7661585
+    },
+    {
+      "word": "期，",
+      "startTime": 16.885208,
+      "endTime": 17.175209,
+      "confidence": 0.94933295
+    },
+    {
+      "word": "就",
+      "startTime": 17.45025,
+      "endTime": 17.525251,
+      "confidence": 0.8605557
+    },
+    {
+      "word": "可",
+      "startTime": 17.525251,
+      "endTime": 17.64525,
+      "confidence": 0.9552461
+    },
+    {
+      "word": "以",
+      "startTime": 17.64525,
+      "endTime": 17.72525,
+      "confidence": 0.9520892
+    },
+    {
+      "word": "先",
+      "startTime": 17.72525,
+      "endTime": 17.89525,
+      "confidence": 0.93093055
+    },
+    {
+      "word": "用",
+      "startTime": 17.89525,
+      "endTime": 18.04525,
+      "confidence": 0.8459231
+    },
+    {
+      "word": "OCR",
+      "startTime": 18.04525,
+      "endTime": 18.47525,
+      "confidence": 0.8036024
+    },
+    {
+      "word": "识",
+      "startTime": 18.47525,
+      "endTime": 18.685251,
+      "confidence": 0.89467764
+    },
+    {
+      "word": "别",
+      "startTime": 18.685251,
+      "endTime": 18.855251,
+      "confidence": 0.899123
+    },
+    {
+      "word": "照",
+      "startTime": 18.855251,
+      "endTime": 19.015251,
+      "confidence": 0.95255923
+    },
+    {
+      "word": "片",
+      "startTime": 19.015251,
+      "endTime": 19.185251,
+      "confidence": 0.9610921
+    },
+    {
+      "word": "上",
+      "startTime": 19.185251,
+      "endTime": 19.30525,
+      "confidence": 0.8854847
+    },
+    {
+      "word": "的",
+      "startTime": 19.30525,
+      "endTime": 19.39525,
+      "confidence": 0.87869763
+    },
+    {
+      "word": "文",
+      "startTime": 19.39525,
+      "endTime": 19.535252,
+      "confidence": 0.93870527
+    },
+    {
+      "word": "字。",
+      "startTime": 19.535252,
+      "endTime": 19.685251,
+      "confidence": 0.9271628
+    }
+  ],
+  "usage": {
+    "text_words": 123
+  }
+}
