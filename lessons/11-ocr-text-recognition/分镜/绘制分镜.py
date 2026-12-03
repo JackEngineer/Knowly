@@ -24,7 +24,7 @@ SOFT, SHEET, WARM = "#E7EFE4", "#FFFDFA", "#F3E4D6"
 FAINT = "#9AA89F"
 SECTIONS = ("扫描件里的字", "认识 OCR", "先看原件", "纯图像 PDF · 实测", "清晰图 · OCR 实测",
             "同页变模糊 · 猜题", "模糊图 · OCR 实测", "沿出处核对", "回答用户", "读取与核对",
-            "换材料 · 假设练习", "练习答案")
+            "换材料 · 假设练习", "续费核对")
 
 
 def read_scenes():
@@ -137,27 +137,31 @@ def read_inputs():
     return results
 
 
-def exercise(p, reveal):
+def exercise(p):
     p.text(112, 402, "《会员续费说明》· 原图", 32, GREEN, True)
-    scale = p.source(MEMBER, 142, 452, 796)
-    if reveal:
-        p.d.rounded_rectangle((142 + 498 * scale, 452 + 238 * scale,
-                               142 + 544 * scale, 452 + 285 * scale),
-                              radius=5, outline=RUST, width=5)
+    p.source(MEMBER, 142, 452, 796)
     p.card(872, 180, "假设识别结果", fill=WARM)
     p.rows(950, ("关闭自动续费后，到期时会自动扣费。",), 40)
     p.card(1082, 180, "用户问")
     p.rows(1160, ("我已经关了自动续费，到期还会扣费吗？",), 38)
-    if reveal:
-        p.card(1292, 150, "按原图回答", fill=SOFT)
-        p.rows(1367, ("关闭自动续费后，到期时不会自动扣费。",), 38, color=GREEN, bold=True)
-        p.source(CLEAR, 142, 1465, 130)
-        p.source(MEMBER, 292, 1465, 130)
-        p.text(450, 1466, "课程笔记 · 两页说明", 31, GREEN, True)
-        p.text(450, 1510, "下一课 · 数据清洗与去重", 31, MUTED)
-    else:
-        p.card(1292, 170, "哪个字决定了答案？", fill=SOFT)
-        p.text(540, 1400, "？", 64, INK, True, "mm")
+    p.card(1292, 170, "哪个字决定了答案？", fill=SOFT)
+    p.text(540, 1400, "？", 64, INK, True, "mm")
+
+
+def renewal_answer(p):
+    p.card(398, 194, "假设 OCR 识别结果", fill=WARM)
+    p.rows(478, ("关闭自动续费后，到期时会自动扣费。",), 40)
+    p.text(142, 545, "OCR 漏掉了“不会”的“不”", 27, RUST, True)
+    p.card(622, 194, "只看 OCR 的错误答复", fill=WARM)
+    p.rows(697, ("到期还会自动扣费",), 52, color=RUST, bold=True)
+    p.text(112, 849, "《会员续费说明》· 原图", 34, GREEN, True)
+    x, y = 108, 900
+    scale = p.source(MEMBER, x, y, 864)
+    p.d.rounded_rectangle((x + 498 * scale, y + 238 * scale,
+                           x + 544 * scale, y + 285 * scale),
+                          radius=5, outline=RUST, width=5)
+    p.card(1340, 205, "核对后的正确答复", fill=SOFT)
+    p.rows(1413, ("关闭自动续费后，", "到期时不会自动扣费。"), 44, 60, GREEN, True)
 
 
 def draw_scene(background, scene, results, *, before_switch=False):
@@ -267,8 +271,10 @@ def draw_scene(background, scene, results, *, before_switch=False):
         p.card(1080, 400, "识别后，回原图多看一眼", fill=WARM)
         for index, label in enumerate(("日期", "金额", "“能”还是“不能”")):
             p.text(142, 1185 + index * 88, label, 48, INK, True)
-    elif number in (11, 12):
-        exercise(p, number == 12)
+    elif number == 11:
+        exercise(p)
+    elif number == 12:
+        renewal_answer(p)
     if number == 6:
         assert not any("4B" in item.get("value", "") or "B" in item.get("value", "") for item in p.items)
     if number == 11:

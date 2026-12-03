@@ -55,9 +55,14 @@ def main():
     voice = HERE / "voice"
     voice.mkdir(exist_ok=True)
     for scene in scenes:
-        narration = script[scene - 1]
         meta_path = voice / f"{scene:02d}.json"
         audio_path = voice / f"{scene:02d}.mp3"
+        narration = script[scene - 1]
+        # 修订全片的末镜另存，保持旧练习的源音频和字级字幕。
+        if scene == 12:
+            if not meta_path.is_file():
+                raise SystemExit("历史练习第12镜元数据缺失；请先恢复，勿用新版口播覆盖。")
+            narration = json.loads(meta_path.read_text())["narration"]
         if meta_path.is_file() and audio_path.is_file():
             meta = json.loads(meta_path.read_text())
             if (meta["narration"] == narration

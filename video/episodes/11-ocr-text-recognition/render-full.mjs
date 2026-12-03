@@ -12,7 +12,7 @@ const project = path.resolve(source, '../..');
 const repo = path.dirname(project);
 const build = path.join(source, '.build');
 const target = path.resolve(process.argv.slice(2).find(arg => arg !== '--stills')
-  ?? path.join(build, 'Knowly-第11课-OCR文本识别-完整审片-v1.mp4'));
+  ?? path.join(build, 'Knowly-第11课-OCR文本识别-完整审片-v2.mp4'));
 const stillsOnly = process.argv.includes('--stills');
 const timeline = JSON.parse(await readFile(path.join(source, 'full-timing.json'), 'utf8'));
 const {fps, shots, durationInFrames} = timeline;
@@ -20,7 +20,7 @@ const sampleDir = path.join(repo, 'dist/样片/第11课');
 const samples = [
   {name: 'reversal', start: 4, end: 7, file: 'Knowly-第11课-OCR识别对照-带声样片.mp4',
     hash: '24e834166ecaef39e3cfa4c98d6dafce896ef05d5045a8b4219eb3dfa3187a4f'},
-  {name: 'practice', start: 11, end: 12, file: 'Knowly-第11课-续费核对练习-带声样片.mp4',
+  {name: 'practice', start: 11, end: 11, file: 'Knowly-第11课-续费核对练习-带声样片.mp4',
     hash: 'fa7986d84612e6b1b1d9871fabace855bc9cc3304def6c7e102c6146a199a937'},
 ].map(sample => ({...sample, source: path.join(sampleDir, sample.file),
   from: shots[sample.start - 1].from, to: shots[sample.end - 1].to}));
@@ -55,7 +55,8 @@ async function verify(full, parts, partFile) {
   const result = packets(full);
   const evidence = {};
   for (const part of parts) {
-    const original = packets(part.source ?? partFile(part));
+    const original = part.source
+      ? packets(part.source).slice(0, part.to - part.from) : packets(partFile(part));
     const shift = part.from * 90000 / fps;
     if (original.length !== part.to - part.from || original.some((packet, index) => {
       const joined = result[part.from + index];
@@ -88,6 +89,11 @@ try {
       await renderStill({serveUrl, composition, ...browser, frame: shot.to - 1,
         output: path.join(directory, `${shot.id}.png`)});
     }
+    const renewal = shots[11];
+    for (const event of ['wrongAnswer', 'original', 'missingNot', 'correctedAnswer']) {
+      await renderStill({serveUrl, composition, ...browser, frame: renewal.from + renewal.events[event] + 7,
+        output: path.join(directory, `12-${event}.png`)});
+    }
     console.log(directory);
   } else {
     const partFile = part => path.join(work, part.name + '.mp4');
@@ -96,7 +102,8 @@ try {
       'color_range', 'color_space', 'extradata_hash'];
     const list = path.join(work, 'parts.txt');
     for (const sample of samples) {
-      ffmpeg(['-i', sample.source, '-map', '0:v:0', '-c:v', 'copy', '-video_track_timescale', '90000',
+      ffmpeg(['-i', sample.source, '-map', '0:v:0', '-c:v', 'copy', '-frames:v', String(sample.to - sample.from),
+        '-video_track_timescale', '90000',
         partFile(sample)]);
     }
     await writeFile(list, parts.map(part => `file '${part.name}.mp4'\nduration ${((part.to - part.from) / fps).toFixed(9)}\n`).join(''));

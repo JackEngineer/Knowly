@@ -37,6 +37,14 @@ LINES = {
         "如果关键内容只在图片里，", "就对那部分做 OCR。", "识别出来以后，", "日期、金额，",
         "还有“能”还是“不能”，", "都值得回原图多看一眼。",
     ],
+    12: [
+        "如果客服只看这条 OCR 结果，", "他就会回答：", "“到期还会自动扣费。”",
+        "先等等，", "翻回《会员续费说明》的原图，", "对照这两句话。",
+        "原图写的是“不会自动扣费”。", "OCR 漏掉的是“不会”的", "“不”。",
+        "核对后，客服给出答复：", "“关闭自动续费后，", "到期时不会自动扣费。”",
+        "课程笔记里有这两页说明，", "你可以自己跑一遍，", "再对照图片。",
+        "下一课，我们讲数据清洗与去重，", "看看读进来的资料里有哪些重复和杂项，", "怎么处理。",
+    ],
 }
 EVENTS = {
     1: {"question": "刚生成", "document": "客服手里", "task": "知识库又怎么"},
@@ -57,11 +65,29 @@ EVENTS = {
         "imageOnly": "刚才这份", "searchable": "有些扫描", "extract": "导入时", "compare": "再对照",
         "fallback": "如果关键内容", "check": "识别出来", "date": "日期", "amount": "金额", "negation": "还有“能”",
     },
+    12: {
+        "ocr": "如果客服", "wrongAnswer": "“到期还会", "hold": "先等等",
+        "original": "翻回", "compare": "对照这两句话", "missingNot": "“不”。",
+        "correctedAnswer": "“关闭自动续费后", "notes": "课程笔记", "nextLesson": "下一课",
+    },
+}
+
+# 修订音段独立保存，原第 12 镜仍供历史练习样片重建。
+REVISION_SOURCES = {12: HERE / "voice/revisions/v2/12.mp3"}
+CALIBRATIONS = {
+    10: ("a96584e7338484d4abd28fa5c5b8992ff79f2db14dc77c8bf18492f8cfb54ed6", {
+        "还有“能”还是“不能”，": 17.24, "都值得回原图多看一眼。": 18.59,
+    }),
+    12: ("c445b5add1ccc8d17c00dd8afd16a45a6bc683a02736a2e5fa3311822659f841", {
+        "“到期还会": 3.91, "先等等": 6.08, "翻回": 6.92,
+        "对照这两句话": 9.22, "“不”。": 14.76,
+        "“关闭自动续费后": 17.60,
+    }),
 }
 
 
 def prepare_new_shot(scene, narration):
-    source = HERE / "voice" / f"{scene:02d}.mp3"
+    source = REVISION_SOURCES.get(scene, HERE / "voice" / f"{scene:02d}.mp3")
     meta = json.loads(source.with_suffix(".json").read_text())
     assert meta["scene"] == scene and (meta["model"], meta["speaker"]) == (MODEL, SPEAKER)
     assert hashlib.sha256(source.read_bytes()).hexdigest() == meta["sha256"], scene
@@ -82,6 +108,12 @@ def prepare_new_shot(scene, narration):
             starts[len(transcript)] = frames(start)
             transcript += spelled
     assert transcript == letters(narration), (scene, transcript)
+    if scene in CALIBRATIONS:
+        digest, anchors = CALIBRATIONS[scene]
+        assert digest == meta["sha256"], f"第 {scene:02d} 镜换音后需重新核对起音"
+        for phrase, seconds in anchors.items():
+            position = len(letters(narration[:narration.index(phrase)]))
+            starts[position] = frames(seconds)
 
     length = max(math.ceil(len(pcm) / FRAME_BYTES), frames(max(word["endTime"] for word in meta["words"])))
     cues = []
@@ -98,6 +130,8 @@ def prepare_new_shot(scene, narration):
         position = len(letters(narration[: narration.index(phrase)]))
         assert position in starts and starts[position] < length, (scene, phrase)
         events[name] = starts[position]
+    if scene == 12:
+        events["ocr"] = 0
     return {
         "id": scene, "length": length, "speechEnd": length, "pauseFrames": 0, "lingerFrames": 0,
         "cues": cues, "events": events,
@@ -117,7 +151,8 @@ def main():
             scene = timing["id"]
             assert scene not in original
             assert timing["from"] == frame and timing["to"] == frame + timing["length"], timing
-            original[scene] = {name: value for name, value in timing.items() if name not in ("from", "to")}
+            if scene not in REVISION_SOURCES:
+                original[scene] = {name: value for name, value in timing.items() if name not in ("from", "to")}
             frame = timing["to"]
         assert frame == sample["durationInFrames"]
     assert set(original).isdisjoint(LINES) and set(original) | set(LINES) == set(range(1, 13))

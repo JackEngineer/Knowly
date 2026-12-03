@@ -1,13 +1,13 @@
 {
-  "file": "Knowly-第11课-OCR文本识别-完整审片-v1.mp4",
-  "sha256": "5d0baedcceb9c2f15f5ad05edd0855d93c8d14221497aafdd095c3a91e1c2abf",
+  "file": "Knowly-第11课-OCR文本识别-完整审片-v2.mp4",
+  "sha256": "2c4ddd07aaddfd377e0a246f9b79d4e2b3d2038b30b1be6ad2dacf5af054ba3b",
   "resolution": [
     1080,
     1920
   ],
   "fps": 30,
-  "frames": 6144,
-  "duration": 204.8,
+  "frames": 6534,
+  "duration": 217.8,
   "audioSampleRate": 48000,
   "copiedVideo": {
     "reversal": {
@@ -19,7 +19,7 @@
     },
     "practice": {
       "fps": 30,
-      "frames": 1276,
+      "frames": 704,
       "frameOffset": 4868,
       "timestampOffset": 14604000,
       "sourceSha256": "fa7986d84612e6b1b1d9871fabace855bc9cc3304def6c7e102c6146a199a937"

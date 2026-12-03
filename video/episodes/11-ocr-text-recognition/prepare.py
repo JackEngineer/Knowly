@@ -166,14 +166,14 @@ def read_ocr():
 
 
 def main():
-    script = (LESSON / "口播稿.txt").read_text().strip().split("\n\n")
     build = HERE / ".build"
     build.mkdir(exist_ok=True)
     timing = {"ocr": read_ocr()}
     for key, scenes in SAMPLES.items():
         pcm, shots, captions = bytearray(), [], []
         for scene in scenes:
-            shot, waveform = prepare_shot(scene, script[scene - 1])
+            # 全片可修订末镜；历史样片始终使用当时确认的旁白。
+            shot, waveform = prepare_shot(scene, "".join(LINES[scene]))
             start = len(pcm) // FRAME_BYTES
             shot.update({"from": start, "to": start + shot["length"]})
             pcm.extend(waveform)

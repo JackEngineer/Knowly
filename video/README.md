@@ -514,7 +514,7 @@ node video/episodes/11-ocr-text-recognition/render.mjs /private/tmp/第11课-样
 
 ## 第十一课《OCR 文本识别》完整审片
 
-完整审片覆盖 12 镜，6,144 帧，时长 3 分 24.8 秒，画幅 1080 × 1920，30 fps。新增 01–03 和 08–10 镜使用刘飞 2.0 补录。第 04–07 与 11–12 镜直接拼入样片视频流，保留样片字幕、两次各 4 秒作答和揭晓画面。[完整审片 MP4](<../dist/Knowly-第11课-OCR文本识别-完整审片-v1.mp4>) · [112 条独立中文字幕](<../lessons/11-ocr-text-recognition/中文字幕-完整审片.srt>) · [全片时间线](episodes/11-ocr-text-recognition/full-timing.json)
+完整审片 v2 覆盖 12 镜，6,534 帧，时长 3 分 37.8 秒，画幅 1080 × 1920，30 fps。第 12 镜由刘飞 2.0 补录。客服先按假设的 OCR 结果答错，再翻回原图找出漏掉的“不”，最后给出核对后的回答。第 10 镜“能”和“不能”的字幕按原声重新定时。第 04–07 镜和第 11 镜保留带声样片的原画面，两次作答各停 4 秒。[完整审片 v2](<../dist/Knowly-第11课-OCR文本识别-完整审片-v2.mp4>) · [117 条独立中文字幕](<../lessons/11-ocr-text-recognition/中文字幕-完整审片.srt>) · [全片时间线](episodes/11-ocr-text-recognition/full-timing.json)
 
 | 审阅点 | 全片时码 |
 | --- | --- |
@@ -522,10 +522,14 @@ node video/episodes/11-ocr-text-recognition/render.mjs /private/tmp/第11课-样
 | 第 06 镜在同一位置等大切换清晰图和模糊图 | 01:20.267 |
 | 第 06 镜作答 | 01:27.800–01:31.800 |
 | 第 07 镜揭晓 B | 01:45.900 |
+| 第 10 镜“能”与“不能”的字幕 | 02:39.133–02:40.467 |
 | 第 11 镜作答 | 03:01.733–03:05.733 |
-| 第 12 镜揭晓“不” | 03:06.633 |
+| 第 12 镜只看 OCR 给出错误答复 | 03:09.667 |
+| 客服翻回《会员续费说明》原图 | 03:12.667 |
+| 原图圈出漏掉的“不” | 03:20.500 |
+| 给出核对后的正确答复 | 03:23.333 |
 
-两段样片共 3,307 个视频包，内容、PTS、DTS 和时长均与各自片首偏移对齐。全片的编码前 PCM 与样片源 WAV 在对应区间逐采样一致，整条旁白统一编码为 48 kHz AAC。新增镜头先检查末帧，再按镜导出。成片抽检了两处作答和关键切换，逐帧扫描未发现单帧闪烁。配音内容用离线语音识别和波形核对，实际听感待审阅。[导出核验记录](episodes/11-ocr-text-recognition/full-render-verification.json)
+复用的 2,735 个样片视频包通过内容、时长和时间戳比对。第 01–11 镜编码前的 PCM 与 v1 逐采样一致。整条旁白统一编码为 48 kHz AAC。逐帧扫描未见单帧闪烁。片尾从成片抽查错答、打开原图、圈字和正确答复的切点。配音内容用离线语音识别和波形核对，实际听感待审阅。[导出核验记录](episodes/11-ocr-text-recognition/full-render-verification.json) · [片尾起音校准](episodes/11-ocr-text-recognition/voice/revisions/v2/12-alignment.json)
 
 从仓库根目录用归档配音重建。不需要重新调用方舟。独立 Studio 入口为 `full-entry.jsx`，合成为 `Knowly11OcrFull`。
 

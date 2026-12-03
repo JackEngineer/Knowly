@@ -1,0 +1,34 @@
+{
+  "scene": 12,
+  "source": "12.mp3",
+  "sourceSha256": "c445b5add1ccc8d17c00dd8afd16a45a6bc683a02736a2e5fa3311822659f841",
+  "fps": 30,
+  "eventFrameConvention": "相对于第12镜起点；事件起音取不早于波形起音的第一帧",
+  "events": {
+    "ocr": 0,
+    "wrongAnswer": 118,
+    "hold": 183,
+    "original": 208,
+    "compare": 277,
+    "missingNot": 443,
+    "correctedAnswer": 528,
+    "notes": 631,
+    "nextLesson": 754
+  },
+  "method": "服务端字级时标；离线 Whisper base 核对文字与词时标，波形修正错答、等等、翻回、对照、单独的“不”和正确答复。",
+  "listening": "未实际听审",
+  "calibratedStartsSeconds": {
+    "wrongAnswer": 3.91,
+    "hold": 6.08,
+    "original": 6.92,
+    "compare": 9.22,
+    "missingNot": 14.76,
+    "correctedAnswer": 17.6
+  },
+  "ttsCalls": 1,
+  "usage": {
+    "text_words": 185
+  },
+  "oldShot01To11PcmIdentical": true,
+  "oldShot01To11AacDecodedIdentical": true
+}

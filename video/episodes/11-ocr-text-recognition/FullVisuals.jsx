@@ -1,5 +1,6 @@
 import React from 'react';
 import {Img, interpolate} from 'remotion';
+import memberPage from '../../../lessons/11-ocr-text-recognition/实验/输入/会员续费说明.png';
 import {
   Arrow, Card, Label, Outline, Photo, Text, position, clearPage, GREEN, LINE, MUTED, RUST,
   SHEET, SOFT, WARM,
@@ -195,6 +196,83 @@ function ImportChecklist({frame, cues, seen}) {
   </>;
 }
 
+const MEMBER_PAGE = {left: 108, top: 900, width: 864, height: 412};
+const MEMBER_SCALE = MEMBER_PAGE.width / 860;
+
+function RenewalNotes({frame, cues}) {
+  return <>
+    <Card y={398} height={599} title="课程笔记 · 两页说明" fill={SOFT}>
+      <Text x={142} y={488} width={380} size={32} bold>导出链接使用说明</Text>
+      <Text x={556} y={488} width={382} size={32} bold>会员续费说明</Text>
+      <Photo src={clearPage} rect={{left: 142, top: 553, width: 380, height: 208}}
+        data-renewal-notes-export/>
+      <Photo src={memberPage} rect={{left: 556, top: 553, width: 382, height: 182}}
+        data-renewal-notes-member/>
+      <Text y={837} size={45} color={GREEN} bold center>自己跑一遍 → 对照图片</Text>
+      <Text y={918} size={32} color={MUTED} center>识别出的文字，回到原图核对</Text>
+    </Card>
+    <Show frame={frame} at={cues.nextLesson}>
+      <Card y={1041} height={420} title="下一课" fill={WARM}>
+        <Text y={1133} size={56} bold>数据清洗与去重</Text>
+        <Rule x={142} y={1228} width={796}/>
+        <Text y={1276} size={43}>找出资料里的重复和杂项</Text>
+        <Text y={1360} size={43} color={GREEN} bold>再看看怎么处理</Text>
+      </Card>
+    </Show>
+  </>;
+}
+
+function RenewalCorrection({frame, cues, seen}) {
+  if (seen('notes')) return <RenewalNotes frame={frame} cues={cues}/>;
+  const opened = seen('original');
+  const compared = seen('compare');
+  const missing = seen('missingNot');
+  const corrected = seen('correctedAnswer');
+  return <>
+    <Show frame={frame} at={cues.ocr}>
+      <Card y={398} height={194} title="假设 OCR 识别结果" fill={WARM}
+        data-renewal-ocr>
+        <Text y={478} size={40} bold={compared}>
+          关闭自动续费后，到期时<span style={{color: compared ? RUST : undefined,
+            textDecoration: compared ? 'underline' : 'none', textUnderlineOffset: 7}}>
+            会自动扣费。</span>
+        </Text>
+        {missing && <Text y={545} size={27} color={RUST} bold data-renewal-missing>
+          OCR 漏掉了“不会”的“不”
+        </Text>}
+      </Card>
+    </Show>
+    <Show frame={frame} at={cues.wrongAnswer}>
+      <div style={{opacity: corrected ? 0.6 : 1}}>
+        <Card y={622} height={194} title="只看 OCR 的错误答复" fill={WARM}
+          data-renewal-wrong-answer>
+          <Text y={697} size={58} color={RUST} bold center>到期还会自动扣费</Text>
+        </Card>
+      </div>
+    </Show>
+    {seen('hold') && !opened && <Text y={899} size={51} color={RUST} bold center
+      data-renewal-wait>先等等，翻回原图</Text>}
+    {opened && <>
+      <Label y={849}>《会员续费说明》· 原图</Label>
+      <Photo src={memberPage} rect={MEMBER_PAGE} data-renewal-original>
+        {compared && <Rule x={62 * MEMBER_SCALE} y={286 * MEMBER_SCALE}
+          width={695 * MEMBER_SCALE} height={4} color={GREEN} data-renewal-source-line/>}
+        {missing && <div data-renewal-not-circle style={{
+          ...position(498 * MEMBER_SCALE, 238 * MEMBER_SCALE,
+            46 * MEMBER_SCALE, 47 * MEMBER_SCALE),
+          border: `5px solid ${RUST}`, borderRadius: '50%', boxSizing: 'border-box',
+        }}/>}
+      </Photo>
+    </>}
+    <Show frame={frame} at={cues.correctedAnswer}>
+      <Card y={1340} height={205} title="核对后的正确答复" fill={SOFT}
+        data-renewal-correct-answer>
+        <Text y={1410} size={45} color={GREEN} bold>关闭自动续费后，<br/>到期时不会自动扣费。</Text>
+      </Card>
+    </Show>
+  </>;
+}
+
 export function Lesson11FullVisuals({shot, frame, cues, ocr}) {
   const seen = (cue) => frame >= cues[cue];
   switch (shot) {
@@ -204,6 +282,7 @@ export function Lesson11FullVisuals({shot, frame, cues, ocr}) {
     case 8: return <VerifySource frame={frame} cues={cues} seen={seen} ocr={ocr}/>;
     case 9: return <AnswerCustomer frame={frame} cues={cues} seen={seen}/>;
     case 10: return <ImportChecklist frame={frame} cues={cues} seen={seen}/>;
+    case 12: return <RenewalCorrection frame={frame} cues={cues} seen={seen}/>;
     default: throw new Error(`Unsupported OCR lesson shot: ${shot}`);
   }
 }
