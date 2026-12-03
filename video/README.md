@@ -475,7 +475,7 @@ node video/episodes/10-html-parsing/render.mjs /private/tmp/第10课-全片重�
 
 ### 第十课七平台发布包
 
-包内成片与定稿逐字节一致。八张封面取材于本课浏览器实测截图，问句保留去掉标签后能否读对的悬念。TikTok 选帧为 01:14.000。视频号主页与分享卡片为本地模拟。ZIP 共 28 项，重建后整个 ZIP 逐字节一致，SHA-256 为 `0f31f6ee300f544619aa0fd7b7cfb5d74e298b7eb16f96ec18e19594d7b7347a`。[七平台发布包](<../dist/知识库实战学习-第10课-七平台发布包.zip>) · [平台文案和封面](<../lessons/10-html-parsing/发布素材/发布清单.md>)
+包内成片与定稿逐字节一致。八张封面取材于本课浏览器实测截图，问句保留去掉标签后能否读对的悬念。TikTok 选帧为 01:14.000。视频号主页与分享卡片为本地模拟。小红书正文采用纯文本 `#话题`。ZIP 共 28 项，重建后整个 ZIP 逐字节一致，SHA-256 为 `d6ff86bd486f996f19e555ca185a5928665be757298c2140b51cb5cf5695c450`。[七平台发布包](<../dist/知识库实战学习-第10课-七平台发布包.zip>) · [平台文案和封面](<../lessons/10-html-parsing/发布素材/发布清单.md>)
 
 从仓库根目录运行下列命令重建八张封面、三张审阅图和发布包，再核对七平台正文首行和话题。封面排版需要系统中文字体与 Pillow。
 
@@ -485,8 +485,7 @@ python3 -B lessons/10-html-parsing/package-release.py
 python3 -B .agents/skills/knowly-video-production/scripts/check-release-copy.py \
   'dist/知识库实战学习-第10课-七平台发布包.zip' \
   --first-line '知识库实战学习 · 第 10 课《HTML 网页解析》' \
-  --topics 知识库 网页解析 HTML 学习笔记 AI新手村 vibecoding AI编程 RED精选作者评选 \
-  --legacy-linked-xhs-topics
+  --topics 知识库 网页解析 HTML 学习笔记 AI新手村 vibecoding AI编程 RED精选作者评选
 ```
 
 ## 第十一课《OCR 文本识别》带声样片
