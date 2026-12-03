@@ -181,7 +181,8 @@ def main():
         output.writeframes(pcm)
     subprocess.run([
         "ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(audio),
-        "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(HERE / "lesson-liufei.m4a"),
+        "-c:a", "aac", "-aac_pns", "0", "-b:a", "144k", "-movflags", "+faststart",
+        "-movie_timescale", str(SAMPLE_RATE), str(HERE / "lesson-liufei.m4a"),
     ], check=True)
     (LESSON / "中文字幕-完整审片.srt").write_text("\n".join(captions))
     timing = {"fps": FPS, "durationInFrames": len(pcm) // FRAME_BYTES, "shots": shots, "ocr": samples["ocr"]}

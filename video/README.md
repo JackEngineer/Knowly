@@ -537,3 +537,24 @@ node video/episodes/11-ocr-text-recognition/render.mjs /private/tmp/第11课-样
 python3 -B video/episodes/11-ocr-text-recognition/full_voice.py
 node video/episodes/11-ocr-text-recognition/render-full.mjs /private/tmp/第11课-完整审片重导.mp4
 ```
+
+## 第十一课《OCR 文本识别》定稿
+
+2026-12-03，主公确认完整审片 v2 为定稿。全片共 12 镜、117 条中文字幕，时长 3 分 37.8 秒。定稿 SHA-256 为 `2c4ddd07aaddfd377e0a246f9b79d4e2b3d2038b30b1be6ad2dacf5af054ba3b`。[观看定稿 MP4](<../dist/Knowly-第11课-OCR文本识别-完整审片-v2.mp4>) · [定稿口播](<../lessons/11-ocr-text-recognition/口播稿.txt>) · [独立中文字幕](<../lessons/11-ocr-text-recognition/中文字幕-完整审片.srt>) · [逐镜分镜](<../lessons/11-ocr-text-recognition/分镜/分镜表.md>)
+
+定稿旁白从 MP4 复制，10,211 个 AAC 包的内容和时间戳逐一相同。归档 M4A 的 SHA-256 为 `a27fd97ba3c8587f1d16e38401564c63e01c87184bd53fde7a732ccdf05d0f8e`。[定稿旁白](episodes/11-ocr-text-recognition/lesson-liufei.m4a)
+
+### 第十一课七平台发布包
+
+八张封面取自清晰原图和模糊副本。视频号主页和分享卡片经过本地缩略图检查，TikTok 选帧为 01:29.000。B 站列出 12 章，YouTube 合并一组短镜后列出 11 章。ZIP 共 28 项，包内成片与定稿逐字节一致。ZIP 的 SHA-256 为 `4d7deda3517f18bd8e3d33950f3177e9211429e12d76130750317910f604eb9a`。[七平台发布包](<../dist/知识库实战学习-第11课-七平台发布包.zip>) · [平台清单及文案](<../lessons/11-ocr-text-recognition/发布素材/发布清单.md>) · [封面总览](<../lessons/11-ocr-text-recognition/封面设计/七平台封面联系表-本地审阅.jpg>)
+
+从仓库根目录运行下列命令。封面排版需要 Pillow 和 macOS 中文字体。
+
+```sh
+uv run --with pillow python -B lessons/11-ocr-text-recognition/封面设计/render.py
+python3 -B lessons/11-ocr-text-recognition/package-release.py
+python3 -B .agents/skills/knowly-video-production/scripts/check-release-copy.py \
+  'dist/知识库实战学习-第11课-七平台发布包.zip' \
+  --first-line '知识库实战学习 · 第 11 课《OCR 文本识别》' \
+  --topics 知识库 文本识别 OCR 学习笔记 AI新手村 vibecoding AI编程 RED精选作者评选
+```

@@ -1,0 +1,14 @@
+知识库实战学习 · 第 11 课《OCR 文本识别》
+
+整理知识库资料时，我想试试一件事。扫描件上的字明明看得见，为什么程序直接取字时会读空？
+
+这次用虚构笔记应用的《导出链接使用说明》做实验。先把整页当图片放进 PDF，直接取字，再把里面的图取出来做 OCR。接着把同一页缩小再放回原大小，让字变模糊。用同一个程序识别，你猜这次还能认准有效期吗？
+
+拿到扫描件后，可以这样查一遍。
+1. 先试直接取字，看看结果和原页对不对得上。
+2. 关键内容只在图里，就对那部分做 OCR。
+3. 核对日期、金额和影响意思的字，入库时把页码一起记下来。
+
+片尾还有一道续费题。假设识别结果漏了一个字，客服会回答什么？翻回原图后，这个回答还成立吗？
+
+[#知识库](https://www.xiaohongshu.com/search_result?keyword=%25E7%259F%25A5%25E8%25AF%2586%25E5%25BA%2593&type=54&source=web_note_detail_r10) [#文本识别](https://www.xiaohongshu.com/search_result?keyword=%25E6%2596%2587%25E6%259C%25AC%25E8%25AF%2586%25E5%2588%25AB&type=54&source=web_note_detail_r10) [#OCR](https://www.xiaohongshu.com/search_result?keyword=OCR&type=54&source=web_note_detail_r10) [#学习笔记](https://www.xiaohongshu.com/search_result?keyword=%25E5%25AD%25A6%25E4%25B9%25A0%25E7%25AC%2594%25E8%25AE%25B0&type=54&source=web_note_detail_r10) [#AI新手村](https://www.xiaohongshu.com/search_result?keyword=AI%25E6%2596%25B0%25E6%2589%258B%25E6%259D%2591&type=54&source=web_note_detail_r10) [#vibecoding](https://www.xiaohongshu.com/search_result?keyword=vibecoding&type=54&source=web_note_detail_r10) [#AI编程](https://www.xiaohongshu.com/search_result?keyword=AI%25E7%25BC%2596%25E7%25A8%258B&type=54&source=web_note_detail_r10) [#RED精选作者评选](https://www.xiaohongshu.com/search_result?keyword=RED%25E7%25B2%25BE%25E9%2580%2589%25E4%25BD%259C%25E8%2580%2585%25E8%25AF%2584%25E9%2580%2589&type=54&source=web_note_detail_r10)
