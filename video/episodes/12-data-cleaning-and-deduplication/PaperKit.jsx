@@ -6,6 +6,10 @@ export const C = {
   rose: '#f7e6da', dark: '#203c34',
 };
 
+export function reached(motion, event) {
+  return !motion || motion.frame >= motion.events[event];
+}
+
 export function Panel({x, y, w, h, fill = C.white, stroke = C.rule, children, style}) {
   return <div data-paper-panel style={{position: 'absolute', left: x, top: y, width: w, height: h,
     boxSizing: 'border-box', background: fill, border: `2px solid ${stroke}`,

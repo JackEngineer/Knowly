@@ -589,3 +589,31 @@ python3 -B .agents/skills/knowly-video-production/scripts/check-release-copy.py 
 python3 -B video/episodes/12-data-cleaning-and-deduplication/prepare-samples.py
 node video/episodes/12-data-cleaning-and-deduplication/render-samples.mjs /private/tmp/第12课-样片重导
 ```
+
+## 第十二课《数据清洗与去重》完整审片
+
+完整审片 v1 共 14 镜，6,890 帧，1080 × 1920，30 fps。第 05–07 镜和第 12–13 镜直接接入通过的两段样片。其余九镜按刘飞 2.0 原声编排。[完整审片 MP4](<../dist/Knowly-第12课-数据清洗与去重-完整审片-v1.mp4>) · [134 条中文字幕](<../lessons/12-data-cleaning-and-deduplication/中文字幕-完整审片.srt>) · [整课音轨](episodes/12-data-cleaning-and-deduplication/lesson-liufei.m4a) · [镜头与字幕时轴](episodes/12-data-cleaning-and-deduplication/full-timing.json)
+
+| 全片时码 | 画面 |
+| --- | --- |
+| 01:18.867–01:21.867 | 两个时限保持可见，版本名遮住，留 3 秒作答。 |
+| 01:49.500 → 01:56.033 | 先看 A、B 的字面相似度 93.75 分，再按旧版检索，找到 0 条。 |
+| 02:04.033 → 02:13.167 | 客服按新版资料给出假设答复“还没过期”。打开旧版栏目，在原文中标出 24 小时。 |
+| 02:22.467 → 02:26.600 | 新版一条正文带 A、C 两处出处，旧版 B 另存。 |
+| 02:40.800 → 02:46.167 | 先后出现昨天 10 点、今天 10 点和今天 12 点，同一比例尺标出有效期 24 小时和逾期 2 小时。 |
+| 03:09.767–03:14.767 | 基础版和专业版原句留屏，给观众 5 秒判断能否合并。 |
+| 03:20.033 → 03:21.267 | 基础版的“不能”和专业版的“可以”依次划线。 |
+| 03:40.900 → 03:43.833 | 两个答案分别指回原来的栏目，再预告长说明书分段。 |
+
+第 09 镜的“24”和第 11 镜的“2”沿用样片的荧光笔动效。两次标记在旁白念到对应数词时从左向右铺开，原文和时间刻度留在屏幕上。第 11 镜对齐“两”的起音后，完整答复再多留 1 秒供阅读。[Motion Prompt #080 荧光笔标记动画](https://showheyohtaki.github.io/motion-prompt/#080)
+
+整课配音从留存原声拼接，统一编码为 48 kHz AAC。两段已审样片编码前的 PCM 与原时标一致。在完整 MP4 中逐包核对了这五镜的 2,747 个视频包和显示时刻，最终音轨的 10,767 个 AAC 包与整课 M4A 一致。扫描 6,890 帧未检出单帧闪烁，134 条字幕均在安全区。在独立目录中用归档原声重建，输出音轨、时轴和 SRT 与审片版逐字节一致。旁白已用离线语音识别核对，署名声调和整体语气待人工试听。[导出核验记录](episodes/12-data-cleaning-and-deduplication/full-render-verification.json)
+
+从仓库根目录运行以下命令。第一行使用已经保存的录音。第二行预览 14 镜的最后一帧，第三行将整片导出到独立路径，第四行复核导出文件。Studio 合成为 `Knowly12Full`，独立入口为 `episodes/12-data-cleaning-and-deduplication/full-entry.jsx`。
+
+```sh
+python3 -B video/episodes/12-data-cleaning-and-deduplication/full_voice.py
+node video/episodes/12-data-cleaning-and-deduplication/render-full.mjs --stills /private/tmp/第12课-末帧
+node video/episodes/12-data-cleaning-and-deduplication/render-full.mjs /private/tmp/第12课-完整审片重导.mp4
+node video/episodes/12-data-cleaning-and-deduplication/render-full.mjs --verify /private/tmp/第12课-完整审片重导.mp4
+```

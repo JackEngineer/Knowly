@@ -74,7 +74,7 @@ export function verifyStreams(streams, frames, fps, withAudio) {
   }
 }
 
-async function environmentFingerprint(browserExecutable) {
+export async function environmentFingerprint(browserExecutable) {
   const fonts = [];
   for (const folder of ['/System/Library/Fonts', '/Library/Fonts', path.join(os.homedir(), 'Library/Fonts')]) {
     try { fonts.push([folder, await treeHash(folder)]); }
@@ -87,7 +87,7 @@ async function environmentFingerprint(browserExecutable) {
     packages: await fileHash(path.join(project, 'package-lock.json'))};
 }
 
-async function freePort(used) {
+export async function freePort(used) {
   for (;;) {
     const server = createServer();
     await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });

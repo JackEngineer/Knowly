@@ -1,0 +1,12 @@
+[
+  {
+    "kind": "merge", "first": 5, "last": 7,
+    "file": "Knowly-第12课-版本遮挡与误合并-带声样片.mp4",
+    "sha256": "86f92480540d03d7e940facb9713779fc1feea16d8deb97d50ae4299ae1e72a6"
+  },
+  {
+    "kind": "practice", "first": 12, "last": 13,
+    "file": "Knowly-第12课-导出规定判断-带声样片.mp4",
+    "sha256": "938a82c7b9fed783d752d3e87b9784d92857dfc0253a16b33059c6585be9e781"
+  }
+]

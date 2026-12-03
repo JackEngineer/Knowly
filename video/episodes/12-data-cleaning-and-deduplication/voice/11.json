@@ -1,0 +1,398 @@
+{
+  "scene": 11,
+  "narration": "现在可以答开头那位用户了：“按旧版说明，链接有效期是二十四小时。您昨天上午十点生成，今天上午十点就到期了。中午十二点再打开，已经过期两个小时了。”",
+  "model": "doubao-seed-tts-2.0",
+  "speaker": "zh_male_liufei_uranus_bigtts",
+  "sha256": "f4a5b804bb48ee661348396c408451c4f233ef68918f65ec5b17c9f2c488f4df",
+  "log_id": "2026120322220715B79FAF73995540FFBE",
+  "words": [
+    {
+      "word": "现",
+      "startTime": 0,
+      "endTime": 0.175,
+      "confidence": 0.93461376
+    },
+    {
+      "word": "在",
+      "startTime": 0.175,
+      "endTime": 0.285,
+      "confidence": 0.9752006
+    },
+    {
+      "word": "可",
+      "startTime": 0.285,
+      "endTime": 0.395,
+      "confidence": 0.8204976
+    },
+    {
+      "word": "以",
+      "startTime": 0.395,
+      "endTime": 0.445,
+      "confidence": 0.85380745
+    },
+    {
+      "word": "答",
+      "startTime": 0.445,
+      "endTime": 0.595,
+      "confidence": 0.83742803
+    },
+    {
+      "word": "开",
+      "startTime": 0.595,
+      "endTime": 0.745,
+      "confidence": 0.9058011
+    },
+    {
+      "word": "头",
+      "startTime": 0.745,
+      "endTime": 0.885,
+      "confidence": 0.96275324
+    },
+    {
+      "word": "那",
+      "startTime": 0.885,
+      "endTime": 0.975,
+      "confidence": 0.86134255
+    },
+    {
+      "word": "位",
+      "startTime": 0.975,
+      "endTime": 1.095,
+      "confidence": 0.8837853
+    },
+    {
+      "word": "用",
+      "startTime": 1.095,
+      "endTime": 1.225,
+      "confidence": 0.95475185
+    },
+    {
+      "word": "户",
+      "startTime": 1.225,
+      "endTime": 1.385,
+      "confidence": 0.7840307
+    },
+    {
+      "word": "了：“",
+      "startTime": 1.385,
+      "endTime": 1.505,
+      "confidence": 0.6033411
+    },
+    {
+      "word": "按",
+      "startTime": 1.815,
+      "endTime": 2.035,
+      "confidence": 0.901433
+    },
+    {
+      "word": "旧",
+      "startTime": 2.035,
+      "endTime": 2.285,
+      "confidence": 0.84486973
+    },
+    {
+      "word": "版",
+      "startTime": 2.285,
+      "endTime": 2.475,
+      "confidence": 0.9212182
+    },
+    {
+      "word": "说",
+      "startTime": 2.475,
+      "endTime": 2.695,
+      "confidence": 0.9588977
+    },
+    {
+      "word": "明，",
+      "startTime": 2.695,
+      "endTime": 2.935,
+      "confidence": 0.9750699
+    },
+    {
+      "word": "链",
+      "startTime": 3.075,
+      "endTime": 3.325,
+      "confidence": 0.9525598
+    },
+    {
+      "word": "接",
+      "startTime": 3.325,
+      "endTime": 3.495,
+      "confidence": 0.8886531
+    },
+    {
+      "word": "有",
+      "startTime": 3.495,
+      "endTime": 3.635,
+      "confidence": 0.91339463
+    },
+    {
+      "word": "效",
+      "startTime": 3.635,
+      "endTime": 3.805,
+      "confidence": 0.88348746
+    },
+    {
+      "word": "期",
+      "startTime": 3.805,
+      "endTime": 4.025,
+      "confidence": 0.90856063
+    },
+    {
+      "word": "是",
+      "startTime": 4.025,
+      "endTime": 4.205,
+      "confidence": 0.8616934
+    },
+    {
+      "word": "二",
+      "startTime": 4.255,
+      "endTime": 4.365,
+      "confidence": 0.976763
+    },
+    {
+      "word": "十",
+      "startTime": 4.365,
+      "endTime": 4.465,
+      "confidence": 0.9591454
+    },
+    {
+      "word": "四",
+      "startTime": 4.465,
+      "endTime": 4.615,
+      "confidence": 0.95337564
+    },
+    {
+      "word": "小",
+      "startTime": 4.615,
+      "endTime": 4.745,
+      "confidence": 0.96986896
+    },
+    {
+      "word": "时。",
+      "startTime": 4.745,
+      "endTime": 5.035,
+      "confidence": 0.9567662
+    },
+    {
+      "word": "您",
+      "startTime": 5.3550415,
+      "endTime": 5.535042,
+      "confidence": 0.93674034
+    },
+    {
+      "word": "昨",
+      "startTime": 5.535042,
+      "endTime": 5.6750417,
+      "confidence": 0.9557022
+    },
+    {
+      "word": "天",
+      "startTime": 5.6750417,
+      "endTime": 5.785042,
+      "confidence": 0.98058385
+    },
+    {
+      "word": "上",
+      "startTime": 5.785042,
+      "endTime": 5.955042,
+      "confidence": 0.9376671
+    },
+    {
+      "word": "午",
+      "startTime": 5.955042,
+      "endTime": 6.055042,
+      "confidence": 0.93043935
+    },
+    {
+      "word": "十",
+      "startTime": 6.055042,
+      "endTime": 6.2750416,
+      "confidence": 0.98434454
+    },
+    {
+      "word": "点",
+      "startTime": 6.2750416,
+      "endTime": 6.415042,
+      "confidence": 0.9599159
+    },
+    {
+      "word": "生",
+      "startTime": 6.415042,
+      "endTime": 6.6050415,
+      "confidence": 0.9581548
+    },
+    {
+      "word": "成，",
+      "startTime": 6.6050415,
+      "endTime": 6.8450418,
+      "confidence": 0.9615158
+    },
+    {
+      "word": "今",
+      "startTime": 6.9250417,
+      "endTime": 7.0950418,
+      "confidence": 0.97586375
+    },
+    {
+      "word": "天",
+      "startTime": 7.0950418,
+      "endTime": 7.245042,
+      "confidence": 0.96942866
+    },
+    {
+      "word": "上",
+      "startTime": 7.245042,
+      "endTime": 7.4250417,
+      "confidence": 0.9504088
+    },
+    {
+      "word": "午",
+      "startTime": 7.4250417,
+      "endTime": 7.495042,
+      "confidence": 0.9441318
+    },
+    {
+      "word": "十",
+      "startTime": 7.495042,
+      "endTime": 7.6850414,
+      "confidence": 0.9648253
+    },
+    {
+      "word": "点",
+      "startTime": 7.6850414,
+      "endTime": 7.8150415,
+      "confidence": 0.9340385
+    },
+    {
+      "word": "就",
+      "startTime": 7.8150415,
+      "endTime": 7.9050417,
+      "confidence": 0.98078823
+    },
+    {
+      "word": "到",
+      "startTime": 7.9050417,
+      "endTime": 8.065042,
+      "confidence": 0.97031736
+    },
+    {
+      "word": "期",
+      "startTime": 8.065042,
+      "endTime": 8.285042,
+      "confidence": 0.9170548
+    },
+    {
+      "word": "了。",
+      "startTime": 8.285042,
+      "endTime": 8.435041,
+      "confidence": 0.9592982
+    },
+    {
+      "word": "中",
+      "startTime": 8.740084,
+      "endTime": 8.875084,
+      "confidence": 0.8695113
+    },
+    {
+      "word": "午",
+      "startTime": 8.875084,
+      "endTime": 8.955084,
+      "confidence": 0.9226589
+    },
+    {
+      "word": "十",
+      "startTime": 8.955084,
+      "endTime": 9.125084,
+      "confidence": 0.93027
+    },
+    {
+      "word": "二",
+      "startTime": 9.125084,
+      "endTime": 9.235084,
+      "confidence": 0.9788097
+    },
+    {
+      "word": "点",
+      "startTime": 9.235084,
+      "endTime": 9.385084,
+      "confidence": 0.91064024
+    },
+    {
+      "word": "再",
+      "startTime": 9.385084,
+      "endTime": 9.505084,
+      "confidence": 0.939981
+    },
+    {
+      "word": "打",
+      "startTime": 9.505084,
+      "endTime": 9.645083,
+      "confidence": 0.94746095
+    },
+    {
+      "word": "开，",
+      "startTime": 9.645083,
+      "endTime": 9.905084,
+      "confidence": 0.98403066
+    },
+    {
+      "word": "已",
+      "startTime": 10.0650835,
+      "endTime": 10.175083,
+      "confidence": 0.8747693
+    },
+    {
+      "word": "经",
+      "startTime": 10.175083,
+      "endTime": 10.3150835,
+      "confidence": 0.908388
+    },
+    {
+      "word": "过",
+      "startTime": 10.3150835,
+      "endTime": 10.475083,
+      "confidence": 0.9568819
+    },
+    {
+      "word": "期",
+      "startTime": 10.475083,
+      "endTime": 10.675083,
+      "confidence": 0.93856937
+    },
+    {
+      "word": "两",
+      "startTime": 10.675083,
+      "endTime": 10.845083,
+      "confidence": 0.9545555
+    },
+    {
+      "word": "个",
+      "startTime": 10.845083,
+      "endTime": 10.925083,
+      "confidence": 0.72267455
+    },
+    {
+      "word": "小",
+      "startTime": 10.925083,
+      "endTime": 10.985084,
+      "confidence": 0.2488603
+    },
+    {
+      "word": "时",
+      "startTime": 10.985084,
+      "endTime": 11.045084,
+      "confidence": 0.121582724
+    },
+    {
+      "word": "了。”",
+      "startTime": 11.045084,
+      "endTime": 11.075084,
+      "confidence": 0.33846053
+    }
+  ],
+  "usage": {
+    "text_words": 73
+  },
+  "part": "11"
+}

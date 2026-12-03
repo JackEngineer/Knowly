@@ -1,6 +1,6 @@
 import React from 'react';
 import experiment from '../../../lessons/12-data-cleaning-and-deduplication/实验/实测输出.json';
-import {C, Panel, Tag, Text} from './PaperKit';
+import {C, Panel, Tag, Text, reached} from './PaperKit';
 import {MarkScore, RevealVersion} from './MotionMerge';
 
 const sources = experiment['清洗条目'].map((row, index) => ({
@@ -38,21 +38,26 @@ function SourceLine({x = 0, y, source, w = 896, page = true, h = 182}) {
   </Panel>;
 }
 
-function Customer({step}) {
+function Customer({step, motion}) {
+  const opened = reached(motion, 'opened');
   return <>
     <Panel x={0} y={22} w={852} h={425} fill={C.white} stroke={C.rule}>
       <Tag x={32} y={31}>用户来信</Tag>
-      <Text x={32} y={112} w={768} size={48} weight={700}>我用的是旧版。链接过期了吗？</Text>
+      <Text x={32} y={112} w={768} size={48} weight={700}>{opened ? '我用的是旧版。链接过期了吗？' : '我用的是旧版。'}</Text>
       <Rule x={32} y={210} w={780}/>
-      <Text x={33} y={239} w={340} size={31} color={C.mute}>昨天上午 · 生成链接</Text>
-      <Text x={33} y={295} w={330} size={66} style={numeral}>10:00</Text>
-      <Text x={384} y={300} w={65} size={49} color={C.mute}>→</Text>
-      <Text x={481} y={239} w={345} size={31} color={C.mute}>今天中午 · 点开链接</Text>
-      <Text x={481} y={295} w={328} size={66} style={numeral}>12:00</Text>
+      {reached(motion, 'generated') && <>
+        <Text x={33} y={239} w={340} size={31} color={C.mute}>昨天上午 · 生成链接</Text>
+        <Text x={33} y={295} w={330} size={66} style={numeral}>10:00</Text>
+      </>}
+      {opened && <>
+        <Text x={384} y={300} w={65} size={49} color={C.mute}>→</Text>
+        <Text x={481} y={239} w={345} size={31} color={C.mute}>今天中午 · 点开链接</Text>
+        <Text x={481} y={295} w={328} size={66} style={numeral}>12:00</Text>
+      </>}
     </Panel>
     {step >= 1 && <Panel x={72} y={509} w={824} h={278} fill={C.green} stroke={C.rule}>
       <Tag x={31} y={30}>客服搜到的原句</Tag>
-      <Excerpt x={33} y={138} w={755} source={sources[0]} size={46}/>
+      {reached(motion, 'excerpt') && <Excerpt x={33} y={138} w={755} source={sources[0]} size={46}/>}
     </Panel>}
     {step >= 2 && <Panel x={72} y={851} w={824} h={151} fill={C.rose} stroke={C.rule}>
       <Text x={33} y={43} w={752} size={45} color={C.rust} weight={700}>能用这句话答旧版用户吗？</Text>
@@ -60,7 +65,13 @@ function Customer({step}) {
   </>;
 }
 
-function Concepts({step}) {
+function Concepts({step, motion}) {
+  if (!reached(motion, 'first')) return <Panel x={0} y={76} w={896} h={392} fill={C.white} stroke={C.rule}>
+    <Text x={35} y={57} w={817} size={37} color={C.mute}>第十二课</Text>
+    <Text x={35} y={135} w={817} size={64} weight={700}>数据清洗与去重</Text>
+    <Rule x={35} y={275} w={820}/>
+    <Text x={35} y={308} w={817} size={34} color={C.teal}>主讲　吗喽小李</Text>
+  </Panel>;
   return <>
     <Text x={0} y={6} w={890} size={32} color={C.mute}>示意 · 一张帮助页</Text>
     <Panel x={0} y={76} w={896} h={392} fill={C.white} stroke={C.rule}>
@@ -78,18 +89,18 @@ function Concepts({step}) {
     {step >= 2 && <Panel x={0} y={753} w={896} h={251} fill={C.white} stroke={C.rule}>
       <Tag x={30} y={23}>相同规定只存一份</Tag>
       <Text x={32} y={101} w={826} size={41}>桌面版　导出前，请先保存笔记。</Text>
-      <Text x={32} y={179} w={831} size={34} color={C.mute}>出处　使用手册 · 桌面版　／　常见问题 · 桌面版</Text>
+      {reached(motion, 'sources') && <Text x={32} y={179} w={831} size={34} color={C.mute}>出处　使用手册 · 桌面版　／　常见问题 · 桌面版</Text>}
     </Panel>}
   </>;
 }
 
-function Pages({step}) {
+function Pages({step, motion}) {
   return <>
     <Text x={0} y={7} w={896} size={32} color={C.mute}>示例原页摘录　·　A、B、C 标记原文位置</Text>
     <Panel x={0} y={76} w={896} h={527} fill={C.white} stroke={C.rule}>
       <Text x={29} y={30} w={833} size={43} color={C.ink} weight={700}>导出链接详细说明</Text>
       <Rule x={29} y={108} w={832}/>
-      <SourceLine x={24} y={135} w={844} h={160} source={sources[0]} page={false}/>
+      {reached(motion, 'first') && <SourceLine x={24} y={135} w={844} h={160} source={sources[0]} page={false}/>}
       {step >= 1 && <SourceLine x={24} y={319} w={844} h={160} source={sources[1]} page={false}/>}
     </Panel>
     {step >= 2 && <Panel x={0} y={650} w={896} h={337} fill={C.white} stroke={C.rule}>
@@ -100,7 +111,7 @@ function Pages({step}) {
   </>;
 }
 
-function Cleaning({step}) {
+function Cleaning({step, motion}) {
   const lineColor = step === 1 ? C.rust : C.mute;
   return <>
     <Text x={0} y={7} w={895} size={32} color={C.mute}>《导出链接详细说明》页面摘录</Text>
@@ -118,7 +129,7 @@ function Cleaning({step}) {
       </Panel>
     </Panel>
     {step === 1 && <Text x={27} y={795} w={851} size={41} color={C.rust}>这两处只给读者指路，查时限时可以跳过。</Text>}
-    {step >= 2 && <Panel x={0} y={783} w={896} h={226} fill={C.green} stroke={C.rule}>
+    {step >= 2 && reached(motion, 'extracted') && <Panel x={0} y={783} w={896} h={226} fill={C.green} stroke={C.rule}>
       <Tag x={27} y={26}>供搜索的资料</Tag>
       <Text x={28} y={104} w={835} size={41} weight={650}>两页共取三条正文，两张原页都留着。</Text>
     </Panel>}

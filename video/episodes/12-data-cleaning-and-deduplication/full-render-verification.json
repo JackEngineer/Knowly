@@ -1,0 +1,20 @@
+{
+  "frames": 6890,
+  "fps": 30,
+  "copiedVideo": {
+    "merge": {
+      "from": 2137,
+      "frames": 1411,
+      "sourceSha256": "86f92480540d03d7e940facb9713779fc1feea16d8deb97d50ae4299ae1e72a6"
+    },
+    "practice": {
+      "from": 5043,
+      "frames": 1336,
+      "sourceSha256": "938a82c7b9fed783d752d3e87b9784d92857dfc0253a16b33059c6585be9e781"
+    }
+  },
+  "audioPackets": 10767,
+  "audioSha256": "1e68a51fcd7c28053fad623ec39c7a6cb707f7a79b8f3361a332ba678cd94ad5",
+  "singleFrameGlitches": [],
+  "sha256": "97c743861e3a72e539d214267ccc3073de992087a1d567ceb8884c7253e483b2"
+}

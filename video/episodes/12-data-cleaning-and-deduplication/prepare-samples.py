@@ -33,7 +33,7 @@ ANCHORS = {
 }
 
 
-def read_inputs():
+def read_inputs(parts=PARTS):
     story = json.loads((HERE / 'story.json').read_text())
     script = (LESSON / '口播稿.txt').read_text().strip()
     starts = [script.index(s['start']) for s in story] + [len(script)]
@@ -42,7 +42,7 @@ def read_inputs():
     chunks, designs = {}, {}
     for s, a, b in zip(story, starts, starts[1:]):
         scene = s['id']
-        if scene not in PARTS:
+        if scene not in parts:
             continue
         text = script[a:b].strip()
         if scene == 5:
@@ -50,15 +50,15 @@ def read_inputs():
             pieces = [text[:cut], text[cut:]]
         else:
             pieces = [text]
-        chunks.update(zip(PARTS[scene], pieces))
+        chunks.update(zip(parts[scene], pieces, strict=True))
         designs[scene] = s
     return chunks, designs
 
 
-def record_missing(chunks):
+def record_missing(chunks, parts=PARTS):
     directory = HERE / 'voice'
     directory.mkdir(exist_ok=True)
-    for scene, names in PARTS.items():
+    for scene, names in parts.items():
         for name in names:
             audio = directory / (name + '.mp3')
             meta = audio.with_suffix('.json')
