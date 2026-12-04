@@ -1,0 +1,187 @@
+{
+  "source": "原件/知笺使用说明.txt",
+  "question": "我有一篇笔记已经删了 35 天，还能从回收站恢复吗？如果还在，该怎么操作？",
+  "terms": [
+    "回收站",
+    "恢复"
+  ],
+  "max_characters": 100,
+  "cases": {
+    "整份": {
+      "ranking": [
+        {
+          "lines": [
+            1,
+            25
+          ],
+          "characters": 390,
+          "matched_terms": [
+            "回收站",
+            "恢复"
+          ]
+        }
+      ],
+      "retrieved_text": "第一章 创建笔记\n\n在首页点「新建笔记」。先写标题，再在正文里记下要保存的内容。标题可以稍后修改。\n\n在正文里点「添加图片」，从相册选择一张图。图片上传完成后，可以在图片下方继续写字。\n\n写完后点「完成」。回到首页时，新笔记出现在列表顶部，点标题可以重新打开。\n\n第二章 整理笔记\n\n打开一篇笔记，点右上角的菜单，再选「移动到」。选一个已有的文件夹，或新建一个文件夹。\n\n从首页打开文件夹，可以查看里面的笔记。长按一篇笔记，再点「置顶」，可以让它留在列表顶部。\n\n第三章 搜索笔记\n\n点首页顶部的搜索框，输入记得的标题或正文里的词。找到结果后，点标题就能打开原来的笔记。\n\n如果结果太多，可以先进入文件夹，再点搜索。此时只查当前文件夹里的笔记。\n\n第四章 找回误删的笔记\n\n打开回收站，选中误删的笔记，再点「恢复」。\n\n回收站只保留删除未满 30 天的笔记。到期后系统会自动清除。",
+      "kept_text": "第一章 创建笔记\n\n在首页点「新建笔记」。先写标题，再在正文里记下要保存的内容。标题可以稍后修改。\n\n在正文里点「添加图片」，从相册选择一张图。图片上传完成后，可以在图片下方继续写字。\n\n写完后点「完",
+      "kept_characters": 100
+    },
+    "按章": {
+      "ranking": [
+        {
+          "lines": [
+            21,
+            25
+          ],
+          "characters": 66,
+          "matched_terms": [
+            "回收站",
+            "恢复"
+          ]
+        },
+        {
+          "lines": [
+            1,
+            7
+          ],
+          "characters": 130,
+          "matched_terms": []
+        },
+        {
+          "lines": [
+            9,
+            13
+          ],
+          "characters": 98,
+          "matched_terms": []
+        },
+        {
+          "lines": [
+            15,
+            19
+          ],
+          "characters": 90,
+          "matched_terms": []
+        }
+      ],
+      "retrieved_text": "第四章 找回误删的笔记\n\n打开回收站，选中误删的笔记，再点「恢复」。\n\n回收站只保留删除未满 30 天的笔记。到期后系统会自动清除。",
+      "kept_text": "第四章 找回误删的笔记\n\n打开回收站，选中误删的笔记，再点「恢复」。\n\n回收站只保留删除未满 30 天的笔记。到期后系统会自动清除。",
+      "kept_characters": 66
+    },
+    "按段": {
+      "ranking": [
+        {
+          "lines": [
+            23,
+            23
+          ],
+          "characters": 21,
+          "matched_terms": [
+            "回收站",
+            "恢复"
+          ]
+        },
+        {
+          "lines": [
+            25,
+            25
+          ],
+          "characters": 30,
+          "matched_terms": [
+            "回收站"
+          ]
+        },
+        {
+          "lines": [
+            1,
+            1
+          ],
+          "characters": 8,
+          "matched_terms": []
+        },
+        {
+          "lines": [
+            3,
+            3
+          ],
+          "characters": 39,
+          "matched_terms": []
+        },
+        {
+          "lines": [
+            5,
+            5
+          ],
+          "characters": 41,
+          "matched_terms": []
+        },
+        {
+          "lines": [
+            7,
+            7
+          ],
+          "characters": 36,
+          "matched_terms": []
+        },
+        {
+          "lines": [
+            9,
+            9
+          ],
+          "characters": 8,
+          "matched_terms": []
+        },
+        {
+          "lines": [
+            11,
+            11
+          ],
+          "characters": 42,
+          "matched_terms": []
+        },
+        {
+          "lines": [
+            13,
+            13
+          ],
+          "characters": 44,
+          "matched_terms": []
+        },
+        {
+          "lines": [
+            15,
+            15
+          ],
+          "characters": 8,
+          "matched_terms": []
+        },
+        {
+          "lines": [
+            17,
+            17
+          ],
+          "characters": 43,
+          "matched_terms": []
+        },
+        {
+          "lines": [
+            19,
+            19
+          ],
+          "characters": 35,
+          "matched_terms": []
+        },
+        {
+          "lines": [
+            21,
+            21
+          ],
+          "characters": 11,
+          "matched_terms": []
+        }
+      ],
+      "retrieved_text": "打开回收站，选中误删的笔记，再点「恢复」。",
+      "kept_text": "打开回收站，选中误删的笔记，再点「恢复」。",
+      "kept_characters": 21
+    }
+  }
+}
