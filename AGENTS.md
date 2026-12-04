@@ -1,12 +1,13 @@
 # Knowly 知识地图
 
-Knowly 是一套从检索实验开始、逐步搭建 AI 知识库的中文实战课。项目介绍和参与方式见 [README](README.md)。与用户用中文交流，称呼“主公”。
+Knowly 包含中文实战课和配套的本地知识库。项目介绍和参与方式见 [README](README.md)。与用户用中文交流，称呼“主公”。
 
 ## 按任务查阅
 
 | 要做什么 | 从哪里开始 |
 | --- | --- |
 | 确定课号、主题和验收目标 | [八周课程表](docs/curriculum.md#八周课程表) |
+| 运行或扩展本地知识库，复跑检索基线 | [知识库实战](docs/knowledge-base.md) · [命令入口](knowledge_base/__main__.py) · [命令行测试](knowledge_base/test_cli.py) |
 | 新做或续做一课，审查口播、分镜或带声样片 | 使用 [Knowly 视频制作技能](.agents/skills/knowly-video-production/SKILL.md)，按[制作与审阅顺序](docs/production.md#从实验到成片)从该课已确认的阶段继续 |
 | 复现第一课实验，核对讲解或分镜 | [检索实验和实测结果](lessons/01-embedding/video-script.md) · [运行实验](README.md#从第一课开始) · [十镜审图索引](lessons/01-embedding/分镜/审图索引.md) · [定稿复盘](docs/production.md#第一课定稿复盘) |
 | 修改动画、预览、导出或注册新课 | [共享 Remotion 工程](video/README.md) · [合成注册入口](video/src/index.jsx) · [第一课 OpenMotion 源文件](video/episodes/01-embedding/openmotion/) |
