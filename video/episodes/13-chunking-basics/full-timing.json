@@ -1,0 +1,828 @@
+{
+  "fps": 30,
+  "frames": 6088,
+  "audio": "lesson-liufei.m4a",
+  "audioSha256": "f1c62ea2e775992692319c9c4c160dd820caead89f6483ff65a7ec41ed631c72",
+  "practice": [
+    "打开离线模式后，可以在没有网络时打开附件。",
+    "这只适用于断网前已经下载的附件。未下载的附件要联网后再打开。"
+  ],
+  "shots": [
+    {
+      "id": 1,
+      "length": 314,
+      "events": {
+        "first": 2,
+        "second": 118,
+        "third": 232
+      },
+      "cues": [
+        {
+          "from": 2,
+          "text": "“我的笔记删了三十五天，",
+          "to": 58
+        },
+        {
+          "from": 58,
+          "text": "还能从回收站恢复吗？”",
+          "to": 118
+        },
+        {
+          "from": 118,
+          "text": "客服搜到了一份写着答案的说明书。",
+          "to": 188
+        },
+        {
+          "from": 188,
+          "text": "可留给他看的那一截，",
+          "to": 232
+        },
+        {
+          "from": 232,
+          "text": "还在讲怎么新建笔记。",
+          "to": 287
+        },
+        {
+          "from": 287,
+          "text": "答案去哪儿了？",
+          "to": 314
+        }
+      ],
+      "sourceSha256": "7bd832a7f6cde086ef42687666b6b7b46fc8792462922e5bba41cf7ab41010c6",
+      "from": 0,
+      "gridFrom": -1984,
+      "title": "删了 35 天，还能恢复吗？"
+    },
+    {
+      "id": 2,
+      "length": 469,
+      "events": {
+        "first": 129,
+        "second": 270,
+        "third": 436
+      },
+      "cues": [
+        {
+          "from": 0,
+          "text": "大家好，",
+          "to": 20
+        },
+        {
+          "from": 20,
+          "text": "我是吗喽小李。",
+          "to": 70
+        },
+        {
+          "from": 70,
+          "text": "今天是《知识库实战学习》",
+          "to": 129
+        },
+        {
+          "from": 129,
+          "text": "第十三课，",
+          "to": 162
+        },
+        {
+          "from": 162,
+          "text": "《Chunking 原理》。",
+          "to": 203
+        },
+        {
+          "from": 203,
+          "text": "Chunking 就是文档切分。",
+          "to": 270
+        },
+        {
+          "from": 270,
+          "text": "把一份文档拆成一个个片段，",
+          "to": 338
+        },
+        {
+          "from": 338,
+          "text": "搜到相关的片段，",
+          "to": 387
+        },
+        {
+          "from": 387,
+          "text": "就可以直接把那段原文",
+          "to": 436
+        },
+        {
+          "from": 436,
+          "text": "拿来回答问题。",
+          "to": 469
+        }
+      ],
+      "sourceSha256": "cee123764cc81cd19b072f829cb49e6b115217893b04765efa272738780c019c",
+      "from": 314,
+      "gridFrom": -1670,
+      "title": "什么是文档切分？"
+    },
+    {
+      "id": 3,
+      "length": 464,
+      "events": {
+        "first": 2,
+        "second": 131,
+        "third": 324
+      },
+      "cues": [
+        {
+          "from": 2,
+          "text": "还是上一课那个笔记应用。",
+          "to": 62
+        },
+        {
+          "from": 62,
+          "text": "这次我们已经整理好了一份使用说明。",
+          "to": 131
+        },
+        {
+          "from": 131,
+          "text": "里面讲怎么新建、",
+          "to": 175
+        },
+        {
+          "from": 175,
+          "text": "整理、",
+          "to": 192
+        },
+        {
+          "from": 192,
+          "text": "搜索笔记，",
+          "to": 224
+        },
+        {
+          "from": 224,
+          "text": "也讲怎么找回误删的笔记。",
+          "to": 285
+        },
+        {
+          "from": 285,
+          "text": "替客服查一查。",
+          "to": 324
+        },
+        {
+          "from": 324,
+          "text": "用户的笔记删了三十五天，",
+          "to": 373
+        },
+        {
+          "from": 373,
+          "text": "回收站里还有吗？",
+          "to": 414
+        },
+        {
+          "from": 414,
+          "text": "如果还在，",
+          "to": 436
+        },
+        {
+          "from": 436,
+          "text": "该怎么操作？",
+          "to": 464
+        }
+      ],
+      "sourceSha256": "22f223c03248dcf7bc01f6ec355a1dee82997ddf2c76cf5d650249c7391a01af",
+      "from": 783,
+      "gridFrom": -1201,
+      "title": "我们要找哪段原文？"
+    },
+    {
+      "id": 4,
+      "length": 737,
+      "events": {
+        "first": 48,
+        "second": 207,
+        "third": 352
+      },
+      "cues": [
+        {
+          "from": 0,
+          "text": "咱们写了个小程序。",
+          "to": 48
+        },
+        {
+          "from": 48,
+          "text": "它只找“回收站”和“恢复”这两个词，",
+          "to": 135
+        },
+        {
+          "from": 135,
+          "text": "每命中一个词就得一分。",
+          "to": 207
+        },
+        {
+          "from": 207,
+          "text": "同分时，",
+          "to": 235
+        },
+        {
+          "from": 235,
+          "text": "原文靠前的排在前面。",
+          "to": 302
+        },
+        {
+          "from": 302,
+          "text": "程序只取第一条，",
+          "to": 352
+        },
+        {
+          "from": 352,
+          "text": "最多把开头一百个字符交给客服。",
+          "to": 444
+        },
+        {
+          "from": 444,
+          "text": "字、",
+          "to": 454
+        },
+        {
+          "from": 454,
+          "text": "标点、",
+          "to": 469
+        },
+        {
+          "from": 469,
+          "text": "空格和换行都算。",
+          "to": 524
+        },
+        {
+          "from": 524,
+          "text": "这一百个字符是咱们给实验定的额度。",
+          "to": 608
+        },
+        {
+          "from": 608,
+          "text": "给模型准备资料时，",
+          "to": 654
+        },
+        {
+          "from": 654,
+          "text": "通常会按第六课讲过的 Token 计算。",
+          "to": 737
+        }
+      ],
+      "sourceSha256": "edd030e1261edd2c39fbb731f28b4b7539dcbeda0585a53b5a7ad02e565e244b",
+      "from": 1247,
+      "gridFrom": -737,
+      "title": "搜到了，能留下多少？"
+    },
+    {
+      "id": 5,
+      "length": 481,
+      "events": {
+        "first": 5,
+        "second": 150,
+        "third": 326
+      },
+      "cues": [
+        {
+          "from": 5,
+          "text": "先把整份说明书存成一条。",
+          "to": 72
+        },
+        {
+          "from": 72,
+          "text": "程序在整份说明里找到了两个词。",
+          "to": 150
+        },
+        {
+          "from": 150,
+          "text": "给客服的只有开头一百个字符。",
+          "to": 218
+        },
+        {
+          "from": 218,
+          "text": "那一截在第一章，",
+          "to": 255
+        },
+        {
+          "from": 255,
+          "text": "讲的是新建笔记和添加图片。",
+          "to": 326
+        },
+        {
+          "from": 326,
+          "text": "回收站的说明在第四章。",
+          "to": 382
+        },
+        {
+          "from": 382,
+          "text": "整份文档搜到了，",
+          "to": 418
+        },
+        {
+          "from": 418,
+          "text": "回答用得上的那两段还在后面。",
+          "to": 481
+        }
+      ],
+      "sourceSha256": "18a90368e1142c287bf06562dfbe8a9b63ddb639c3be008a7bcdb321beaee0ff",
+      "from": 1984,
+      "gridFrom": 0,
+      "title": "整份命中，开头被留下"
+    },
+    {
+      "id": 6,
+      "length": 647,
+      "events": {
+        "first": 0,
+        "second": 227,
+        "third": 312,
+        "question": 464
+      },
+      "cues": [
+        {
+          "from": 0,
+          "text": "那就拆开，",
+          "to": 26
+        },
+        {
+          "from": 26,
+          "text": "一段一条。",
+          "to": 67
+        },
+        {
+          "from": 67,
+          "text": "这次排第一的是“打开回收站，",
+          "to": 139
+        },
+        {
+          "from": 139,
+          "text": "选中误删的笔记，",
+          "to": 187
+        },
+        {
+          "from": 187,
+          "text": "再点恢复”。",
+          "to": 227
+        },
+        {
+          "from": 227,
+          "text": "两个词都找到了，",
+          "to": 268
+        },
+        {
+          "from": 268,
+          "text": "整段也放得下。",
+          "to": 312
+        },
+        {
+          "from": 312,
+          "text": "假如客服照着回复“打开回收站，",
+          "to": 401
+        },
+        {
+          "from": 401,
+          "text": "选中笔记，",
+          "to": 426
+        },
+        {
+          "from": 426,
+          "text": "再点恢复”，",
+          "to": 464
+        },
+        {
+          "from": 464,
+          "text": "这位用户照做能找回笔记吗？",
+          "to": 647
+        }
+      ],
+      "sourceSha256": "4cdec796dc7002ef687c4223fcd0a2c68eb20982ff17710981638552f02e3172",
+      "pause": {
+        "from": 527,
+        "to": 647,
+        "terminalWord": "吗？",
+        "serviceWordEndSeconds": 17.525166,
+        "sourceSpeechEndSample": 840960,
+        "voiceFloorS16": 33,
+        "sourceDecodedSamples": 855936
+      },
+      "from": 2465,
+      "gridFrom": 481,
+      "title": "照着步骤答，够吗？"
+    },
+    {
+      "id": 7,
+      "length": 453,
+      "events": {
+        "first": 3,
+        "second": 240,
+        "third": 269
+      },
+      "cues": [
+        {
+          "from": 3,
+          "text": "先往原文下方看。",
+          "to": 58
+        },
+        {
+          "from": 58,
+          "text": "紧挨着还有一段，",
+          "to": 94
+        },
+        {
+          "from": 94,
+          "text": "专门说明回收站会保留多久。",
+          "to": 176
+        },
+        {
+          "from": 176,
+          "text": "这一段只命中“回收站”，",
+          "to": 240
+        },
+        {
+          "from": 240,
+          "text": "排第二。",
+          "to": 269
+        },
+        {
+          "from": 269,
+          "text": "程序只取第一条，",
+          "to": 321
+        },
+        {
+          "from": 321,
+          "text": "所以客服手上有操作步骤，",
+          "to": 376
+        },
+        {
+          "from": 376,
+          "text": "仍然缺了判断能不能恢复的条件。",
+          "to": 453
+        }
+      ],
+      "sourceSha256": "51b11e4f0000042885799cde895191aa26c37428440f912b8d793f8ae5825aa2",
+      "from": 3112,
+      "gridFrom": 1128,
+      "title": "另一个条件排在第二"
+    },
+    {
+      "id": 8,
+      "length": 476,
+      "events": {
+        "first": 27,
+        "second": 86,
+        "third": 384
+      },
+      "cues": [
+        {
+          "from": 0,
+          "text": "再试一次，",
+          "to": 27
+        },
+        {
+          "from": 27,
+          "text": "把每一章当成一条。",
+          "to": 86
+        },
+        {
+          "from": 86,
+          "text": "排第一的是第四章，",
+          "to": 136
+        },
+        {
+          "from": 136,
+          "text": "整章只有六十六个字符。",
+          "to": 203
+        },
+        {
+          "from": 203,
+          "text": "两段原文都放进来。",
+          "to": 245
+        },
+        {
+          "from": 245,
+          "text": "第一段告诉你怎么恢复。",
+          "to": 295
+        },
+        {
+          "from": 295,
+          "text": "第二段写的是“回收站只保留删除未满",
+          "to": 384
+        },
+        {
+          "from": 384,
+          "text": "三十天的笔记。",
+          "to": 419
+        },
+        {
+          "from": 419,
+          "text": "到期后系统会自动清除。”",
+          "to": 476
+        }
+      ],
+      "sourceSha256": "117b0efa5c10722bd37ed6ddc0b9aacb9a9fef4e0b78abe8f76a5c6ee8c9404f",
+      "from": 3565,
+      "gridFrom": 1581,
+      "title": "步骤和期限一起返回"
+    },
+    {
+      "id": 9,
+      "length": 375,
+      "events": {
+        "first": 0,
+        "second": 171,
+        "third": 219
+      },
+      "cues": [
+        {
+          "from": 0,
+          "text": "现在客服可以答了。",
+          "to": 50
+        },
+        {
+          "from": 50,
+          "text": "“您的笔记已经删了三十五天，",
+          "to": 109
+        },
+        {
+          "from": 109,
+          "text": "超过了回收站的保留期限，",
+          "to": 171
+        },
+        {
+          "from": 171,
+          "text": "无法从回收站恢复。",
+          "to": 219
+        },
+        {
+          "from": 219,
+          "text": "如果笔记还在回收站里，",
+          "to": 266
+        },
+        {
+          "from": 266,
+          "text": "选中它，",
+          "to": 290
+        },
+        {
+          "from": 290,
+          "text": "再点恢复，",
+          "to": 310
+        },
+        {
+          "from": 310,
+          "text": "就能找回。”",
+          "to": 375
+        }
+      ],
+      "sourceSha256": "6bf7a014899040d15dedd1734c5b9fa63b522847b21ea9f76c54d85a00360dd4",
+      "from": 4041,
+      "gridFrom": 2057,
+      "title": "给这位用户怎么答？"
+    },
+    {
+      "id": 10,
+      "length": 781,
+      "events": {
+        "first": 103,
+        "second": 243,
+        "third": 433,
+        "question": 593
+      },
+      "cues": [
+        {
+          "from": 0,
+          "text": "换一份《离线附件说明》，",
+          "to": 58
+        },
+        {
+          "from": 58,
+          "text": "你来替客服选资料。",
+          "to": 103
+        },
+        {
+          "from": 103,
+          "text": "第一段写着“打开离线模式后，",
+          "to": 167
+        },
+        {
+          "from": 167,
+          "text": "可以在没有网络时打开附件”。",
+          "to": 243
+        },
+        {
+          "from": 243,
+          "text": "第二段写着“这只适用于断网前已经下载的附件。",
+          "to": 352
+        },
+        {
+          "from": 352,
+          "text": "未下载的附件要联网后再打开”。",
+          "to": 433
+        },
+        {
+          "from": 433,
+          "text": "用户说“我出门前开了离线模式，",
+          "to": 503
+        },
+        {
+          "from": 503,
+          "text": "但附件还没下载。",
+          "to": 542
+        },
+        {
+          "from": 542,
+          "text": "上飞机断网后能打开吗？”",
+          "to": 593
+        },
+        {
+          "from": 593,
+          "text": "哪一句决定了答案？",
+          "to": 781
+        }
+      ],
+      "sourceSha256": "5ee38d6d6cc0bdcb16d9225e22134a17b6c3b9d446dd7cf33d80cc664568c176",
+      "pause": {
+        "from": 631,
+        "to": 781,
+        "terminalWord": "案？",
+        "serviceWordEndSeconds": 20.99525,
+        "sourceSpeechEndSample": 1008480,
+        "voiceFloorS16": 33,
+        "sourceDecodedSamples": 1020672
+      },
+      "from": 4416,
+      "gridFrom": 0,
+      "title": "哪个条件决定答案？"
+    },
+    {
+      "id": 11,
+      "length": 415,
+      "events": {
+        "first": 31,
+        "second": 151,
+        "third": 350
+      },
+      "cues": [
+        {
+          "from": 4,
+          "text": "看第二段，",
+          "to": 31
+        },
+        {
+          "from": 31,
+          "text": "断网前必须已经下载。",
+          "to": 92
+        },
+        {
+          "from": 92,
+          "text": "这个附件还没下载，",
+          "to": 135
+        },
+        {
+          "from": 135,
+          "text": "所以要",
+          "to": 151
+        },
+        {
+          "from": 151,
+          "text": "等联网以后才能打开。",
+          "to": 200
+        },
+        {
+          "from": 200,
+          "text": "第一段讲能做什么，",
+          "to": 242
+        },
+        {
+          "from": 242,
+          "text": "第二段讲在什么条件下能做。",
+          "to": 317
+        },
+        {
+          "from": 317,
+          "text": "给这位用户答复，",
+          "to": 350
+        },
+        {
+          "from": 350,
+          "text": "得把条件带上。",
+          "to": 415
+        }
+      ],
+      "sourceSha256": "3802609a1a0ac0c25030090d863bde6a0c0ee62e732a7ada68c8ecfda35e0315",
+      "from": 5197,
+      "gridFrom": 781,
+      "title": "附件还要等联网"
+    },
+    {
+      "id": 12,
+      "length": 476,
+      "events": {
+        "first": 49,
+        "second": 242,
+        "third": 357
+      },
+      "cues": [
+        {
+          "from": 3,
+          "text": "以后拆完一份文档，",
+          "to": 49
+        },
+        {
+          "from": 49,
+          "text": "拿原来的问题搜一次。",
+          "to": 102
+        },
+        {
+          "from": 102,
+          "text": "打开排在前面的片段，",
+          "to": 156
+        },
+        {
+          "from": 156,
+          "text": "看看能不能找到支持答案的原句。",
+          "to": 233
+        },
+        {
+          "from": 233,
+          "text": "遇到",
+          "to": 242
+        },
+        {
+          "from": 242,
+          "text": "步骤和条件各在一段，",
+          "to": 292
+        },
+        {
+          "from": 292,
+          "text": "还要看它们能不能一起被带回来。",
+          "to": 357
+        },
+        {
+          "from": 357,
+          "text": "下一课，",
+          "to": 377
+        },
+        {
+          "from": 377,
+          "text": "我们再试试在哪儿切、",
+          "to": 409
+        },
+        {
+          "from": 409,
+          "text": "切多长。",
+          "to": 476
+        }
+      ],
+      "sourceSha256": "25fcc0c364ff97659d4dd0318056465ffee8de73a52338348f1a3bdc3ceb57ce",
+      "from": 5612,
+      "gridFrom": 1196,
+      "title": "拆完，拿原问题搜一次"
+    }
+  ],
+  "samples": [
+    {
+      "kind": "restoration",
+      "movie": "dist/样片/第13课/Knowly-第13课-恢复步骤与期限-带声样片.mp4",
+      "srt": "dist/样片/第13课/Knowly-第13课-恢复步骤与期限-带声样片.srt",
+      "movieSha256": "60e6cdf60820390345e4c48a372f49fadcff947eb5d1bb443ea6cae28013bbba",
+      "srtSha256": "f795018a897e7aa22d866d6baf20b4d514d7c4c891d81cc109579237ff489923",
+      "frames": 2432,
+      "holdFrames": [
+        1008,
+        1128
+      ],
+      "questionShot": 6,
+      "keyFrames": {
+        "holdFirst": 1008,
+        "holdMiddle": 1068,
+        "holdLast": 1127,
+        "afterHold": 1128,
+        "beforeReveal": 1964,
+        "reveal": 1965
+      },
+      "from": 1984
+    },
+    {
+      "kind": "practice",
+      "movie": "dist/样片/第13课/Knowly-第13课-离线附件判断-带声样片.mp4",
+      "srt": "dist/样片/第13课/Knowly-第13课-离线附件判断-带声样片.srt",
+      "movieSha256": "d75c125c0cb07b89d1ad9110b7c2b29dec6b4c7da223989cb71742cd90e8cd26",
+      "srtSha256": "6cfd7f28c588cd949513d68861ca7f40fa2704d0201e1e44fdf179f32d667c8d",
+      "frames": 1196,
+      "holdFrames": [
+        631,
+        781
+      ],
+      "questionShot": 10,
+      "keyFrames": {
+        "holdFirst": 631,
+        "holdMiddle": 706,
+        "holdLast": 780,
+        "afterHold": 781,
+        "beforeReveal": 811,
+        "reveal": 812,
+        "beforeAnswer": 931,
+        "answer": 932
+      },
+      "from": 4416
+    }
+  ],
+  "aacPrerollOverlapSamples": [
+    7064576
+  ]
+}

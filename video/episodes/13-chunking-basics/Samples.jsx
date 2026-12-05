@@ -1,6 +1,7 @@
-import React from 'react';
+import React, {useLayoutEffect} from 'react';
 import {Audio, Composition, Sequence, useCurrentFrame} from 'remotion';
 import {ChunkingScene} from './Scene';
+import {checkLayout} from './check-layout';
 import story from './story.json';
 import timing from './sample-timing.json';
 import restorationAudio from './restoration.m4a';
@@ -8,16 +9,19 @@ import practiceAudio from './practice.m4a';
 
 const audioByKind = {restoration: restorationAudio, practice: practiceAudio};
 
-function NarratedShot({shot, practice}) {
+export function NarratedShot({shot, practice, validateLayout = false}) {
   const frame = useCurrentFrame();
   const caption = shot.cues.find(cue => frame >= cue.from && frame < cue.to)?.text;
-  const gridFrame = shot.from + frame;
+  const gridFrame = (shot.gridFrom ?? shot.from) + frame;
+  const step = frame >= shot.events.third ? 2 : frame >= shot.events.second ? 1
+    : frame >= shot.events.first ? 0 : -1;
+  useLayoutEffect(() => {
+    if (validateLayout) checkLayout(shot.id, Math.max(0, step));
+  }, [shot.id, step, caption, validateLayout]);
   if (shot.id === 11 && frame < shot.events.first) {
     return <ChunkingScene shot={story[9]} step={2}
       caption={caption} gridFrame={gridFrame} practice={practice}/>;
   }
-  const step = frame >= shot.events.third ? 2 : frame >= shot.events.second ? 1
-    : frame >= shot.events.first ? 0 : -1;
   const scene = shot.id === 11 && frame < shot.events.second
     ? {...story[10], heading: '回到两段原文'} : story[shot.id - 1];
   return <ChunkingScene shot={scene} step={step} caption={caption}

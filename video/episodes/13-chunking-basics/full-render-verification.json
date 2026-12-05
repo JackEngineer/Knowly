@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "frames": 6088,
+  "fps": 30,
+  "audioCodec": "aac",
+  "masterAudioPacketsCompared": 9514,
+  "chapters": 12,
+  "subtitles": 113,
+  "fullDecodedPaddingSamples": 512,
+  "samples": {
+    "restoration": {
+      "fromFrame": 1984,
+      "frames": 2432,
+      "packetsCompared": 2432,
+      "ptsDtsOffsetFrames": 1984,
+      "pcmSamplesCompared": 3891200,
+      "baselinePcmSha256": "5482c2d01e9c44f9ec27882b69b0d93faba2f04030d9566e3d5cee7629a65eeb",
+      "actualPcmSha256": "5482c2d01e9c44f9ec27882b69b0d93faba2f04030d9566e3d5cee7629a65eeb",
+      "pcmIdentical": true,
+      "independentDecodedPaddingSamples": 0,
+      "pcmS32Comparison": {
+        "differentSamples": 1009,
+        "firstSample": 3890176,
+        "lastSample": 3891199,
+        "maximumAbsDifference": 2012
+      },
+      "subtitles": 44,
+      "holdFrames": [
+        2992,
+        3112
+      ],
+      "holdFrameCount": 120,
+      "holdPeakS16": 1
+    },
+    "practice": {
+      "fromFrame": 4416,
+      "frames": 1196,
+      "packetsCompared": 1196,
+      "ptsDtsOffsetFrames": 4416,
+      "pcmSamplesCompared": 1913600,
+      "baselinePcmSha256": "29573b4c5d6dab7e420c051749cabf4b68d8e8d5e5c90e69fdadcc706e592bf8",
+      "actualPcmSha256": "29573b4c5d6dab7e420c051749cabf4b68d8e8d5e5c90e69fdadcc706e592bf8",
+      "pcmIdentical": true,
+      "independentDecodedPaddingSamples": 256,
+      "pcmS32Comparison": {
+        "differentSamples": 0
+      },
+      "subtitles": 19,
+      "holdFrames": [
+        5047,
+        5197
+      ],
+      "holdFrameCount": 150,
+      "holdPeakS16": 2
+    }
+  },
+  "movieSha256": "ceca730a370232015da7aece639524e8299ecf15296ff497ad0123a567c75652",
+  "audioMasterSha256": "f1c62ea2e775992692319c9c4c160dd820caead89f6483ff65a7ec41ed631c72",
+  "aacPrerollOverlapSamples": [
+    7064576
+  ],
+  "singleFrameGlitches": []
+}

@@ -49,23 +49,22 @@ def check_source(scene, narration):
     return audio, info
 
 
-def record_missing(shot_inputs):
+def record_missing(shot_inputs, scenes):
     VOICE.mkdir(exist_ok=True)
-    for scenes in GROUPS.values():
-        for scene in scenes:
-            narration = shot_inputs[scene][1]
-            target = VOICE / f"{scene:02d}.mp3"
-            if target.exists() or target.with_suffix(".json").exists():
-                check_source(scene, narration)
-                print(f"第 {scene:02d} 镜沿用原声", flush=True)
-                continue
-            with tempfile.TemporaryDirectory(dir=VOICE) as directory:
-                audio, info = synthesize(scene, narration, Path(directory).resolve())
-                metadata = Path(directory) / "voice.json"
-                write_json(metadata, info)
-                shutil.move(audio, target)
-                metadata.replace(target.with_suffix(".json"))
-            print(f"第 {scene:02d} 镜已保存刘飞 2.0 音频和时标", flush=True)
+    for scene in scenes:
+        narration = shot_inputs[scene][1]
+        target = VOICE / f"{scene:02d}.mp3"
+        if target.exists() or target.with_suffix(".json").exists():
+            check_source(scene, narration)
+            print(f"第 {scene:02d} 镜沿用原声", flush=True)
+            continue
+        with tempfile.TemporaryDirectory(dir=VOICE) as directory:
+            audio, info = synthesize(scene, narration, Path(directory).resolve())
+            metadata = Path(directory) / "voice.json"
+            write_json(metadata, info)
+            shutil.move(audio, target)
+            metadata.replace(target.with_suffix(".json"))
+        print(f"第 {scene:02d} 镜已保存刘飞 2.0 音频和时标", flush=True)
 
 
 def frame(seconds):
@@ -162,5 +161,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     shot_inputs = inputs()
     if args.record:
-        record_missing(shot_inputs)
+        record_missing(shot_inputs, (scene for group in GROUPS.values() for scene in group))
     prepare(shot_inputs)

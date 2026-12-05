@@ -16,6 +16,7 @@ import {Lesson11FullComposition} from '../episodes/11-ocr-text-recognition/FullC
 import {CleaningSamples} from '../episodes/12-data-cleaning-and-deduplication/Samples';
 import {CleaningFullComposition} from '../episodes/12-data-cleaning-and-deduplication/FullFilm';
 import {ChunkingSamples} from '../episodes/13-chunking-basics/Samples';
+import {ChunkingFullComposition} from '../episodes/13-chunking-basics/FullFilm';
 
 function VideoSeries() {
   return <>
@@ -35,6 +36,7 @@ function VideoSeries() {
     <CleaningSamples/>
     <CleaningFullComposition/>
     <ChunkingSamples/>
+    <ChunkingFullComposition/>
   </>;
 }
 
