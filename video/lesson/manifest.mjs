@@ -94,6 +94,12 @@ export async function readLesson(file, {mode} = {}) {
       requireValue(at > previousAt, `${cardName}.at 必须按卡片顺序逐一出现`);
       previousAt = at;
       const result = {at, label: text(card.label, `${cardName}.label`, 24), text: text(card.text, `${cardName}.text`, 160, true)};
+      if (card.imageLayout !== undefined) {
+        requireValue(card.imageLayout === 'wide', `${cardName}.imageLayout 只支持 wide`);
+        requireValue(card.image !== undefined, `${cardName}.imageLayout 宽幅布局需要图片`);
+        requireValue(shot.cards.length === 1, `${cardName}.imageLayout 宽幅布局只支持单张卡片`);
+        result.imageLayout = card.imageLayout;
+      }
       if (card.image !== undefined) result.image = await readImage(card.image, `${cardName}.image`, assetDirectory);
       cards.push(result);
     }

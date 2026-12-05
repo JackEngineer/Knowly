@@ -14,6 +14,8 @@ node video/lesson/cli.mjs init 12 lessons/12-data-cleaning/口播稿.txt video/e
 
 命令按每段创建一个镜头，已存在的设计文件会受到保护。打开 `story.json`，填写小节 `section`、标题 `heading` 和一至三张 `cards`。每张卡片填短标签 `label`、正文 `text` 和出现时刻 `at`。图片 `image` 可选，填写相对于设计文件的本地 PNG 或 JPEG 路径。口播从原稿读取。
 
+需要放大实拍原文时，本镜只放一张有图卡片，并设置 `imageLayout: "wide"`。截图在上，解释文字在下。先裁到要读的区域，再从导出的竖屏分镜核对块号、切口和原句。
+
 配音前，`at` 可写将来时间线中的事件名，例如 `"question"` 和 `"reveal"`。工具按卡片顺序排出审阅帧。默认截取所有卡片入场后的画面。要检查揭晓前的状态，用 `boardFrame` 指定前一张卡片的事件或具体帧。参考[第十一课 12 镜设计](examples/ocr-story.json)。
 
 以下导出命令可直接用第十一课的真实资料复验。它们把工作文件写到本地缓存目录。第一条生成每镜 PNG 和一份带完整口播、卡片文字与图片的 Markdown 审阅稿。

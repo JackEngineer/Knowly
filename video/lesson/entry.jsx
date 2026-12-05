@@ -18,7 +18,8 @@ function Card({card, index, count, frame}) {
   const imageWidth = card.image ? 370 : 0;
   const width = 824 - (card.image ? imageWidth + 28 : 0);
   const bodyHeight = height - 106;
-  const fontSize = fittedSize(card.text, width, bodyHeight, count === 1 ? 46 : 40, 1.4);
+  const wide = card.imageLayout === 'wide';
+  const fontSize = fittedSize(card.text, wide ? 824 : width, wide ? 194 : bodyHeight, count === 1 ? 46 : 40, 1.4);
   const progress = interpolate(frame - card.at, [0, 10], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   if (frame < card.at) return null;
   return <div style={{position: 'absolute', left: 92, top: 414 + index * (height + 24), width: 896,
@@ -27,12 +28,17 @@ function Card({card, index, count, frame}) {
     transform: `translateY(${(1 - progress) * 12}px)`}}>
     <div style={{color: colors.teal, fontSize: 32, lineHeight: 1.3, fontWeight: 650,
       whiteSpace: 'nowrap', marginBottom: 18}}>{card.label}</div>
-    <div style={{display: 'flex', gap: 28, height: bodyHeight, alignItems: 'center'}}>
+    {wide ? <div style={{display: 'flex', flexDirection: 'column', gap: 24, height: bodyHeight}}>
+      <Img src={card.image} style={{display: 'block', width: 824, height: 'auto',
+        maxHeight: bodyHeight - 218, objectFit: 'contain', flexShrink: 0}}/>
+      <div style={{width: 824, color: colors.ink, fontSize, lineHeight: 1.4,
+        whiteSpace: 'pre-wrap', overflowWrap: 'anywhere'}}>{card.text}</div>
+    </div> : <div style={{display: 'flex', gap: 28, height: bodyHeight, alignItems: 'center'}}>
       {card.image && <Img src={card.image} style={{width: imageWidth, height: bodyHeight,
         objectFit: 'contain', flexShrink: 0}}/>}
       <div style={{width, color: colors.ink, fontSize, lineHeight: 1.4,
         whiteSpace: 'pre-wrap', overflowWrap: 'anywhere'}}>{card.text}</div>
-    </div>
+    </div>}
   </div>;
 }
 
