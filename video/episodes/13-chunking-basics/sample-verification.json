@@ -1,0 +1,80 @@
+{
+  "fps": 30,
+  "sampleRate": 48000,
+  "samples": {
+    "restoration": {
+      "movie": "Knowly-第13课-恢复步骤与期限-带声样片.mp4",
+      "movieSha256": "60e6cdf60820390345e4c48a372f49fadcff947eb5d1bb443ea6cae28013bbba",
+      "srtSha256": "f795018a897e7aa22d866d6baf20b4d514d7c4c891d81cc109579237ff489923",
+      "frames": 2432,
+      "questionShot": 6,
+      "question": "这位用户照做能找回笔记吗？",
+      "terminalWord": "吗？",
+      "pcmMatchesMaster": true,
+      "floorS16": 33,
+      "silencePeakS16": 1,
+      "lastActiveSample": 1612698,
+      "nextActiveSample": 1807073,
+      "speechBandRmsS16": 60,
+      "speechEndSeconds": 33.553333333333335,
+      "nextSpeechSeconds": 37.76,
+      "speechGapSeconds": 4.206666666666667,
+      "speechEndToHoldCutSeconds": 4.046666666666667,
+      "holdFrames": [
+        1008,
+        1128
+      ],
+      "holdFrameCount": 120,
+      "keyFrames": {
+        "holdFirst": 1008,
+        "holdMiddle": 1068,
+        "holdLast": 1127,
+        "afterHold": 1128,
+        "beforeReveal": 1964,
+        "reveal": 1965
+      },
+      "holdImageDelta": {
+        "holdMiddle": 0.00043335746460746463,
+        "holdLast": 0.025255860019808517
+      }
+    },
+    "practice": {
+      "movie": "Knowly-第13课-离线附件判断-带声样片.mp4",
+      "movieSha256": "d75c125c0cb07b89d1ad9110b7c2b29dec6b4c7da223989cb71742cd90e8cd26",
+      "srtSha256": "6cfd7f28c588cd949513d68861ca7f40fa2704d0201e1e44fdf179f32d667c8d",
+      "frames": 1196,
+      "questionShot": 10,
+      "question": "哪一句决定了答案？",
+      "terminalWord": "案？",
+      "pcmMatchesMaster": true,
+      "floorS16": 33,
+      "silencePeakS16": 2,
+      "lastActiveSample": 1009447,
+      "nextActiveSample": 1251874,
+      "speechBandRmsS16": 60,
+      "speechEndSeconds": 21.01,
+      "nextSpeechSeconds": 26.213333333333335,
+      "speechGapSeconds": 5.203333333333333,
+      "speechEndToHoldCutSeconds": 5.023333333333333,
+      "holdFrames": [
+        631,
+        781
+      ],
+      "holdFrameCount": 150,
+      "keyFrames": {
+        "holdFirst": 631,
+        "holdMiddle": 706,
+        "holdLast": 780,
+        "afterHold": 781,
+        "beforeReveal": 811,
+        "reveal": 812,
+        "beforeAnswer": 931,
+        "answer": 932
+      },
+      "holdImageDelta": {
+        "holdMiddle": 0.03507758336084516,
+        "holdLast": 0.14209700772200773
+      }
+    }
+  }
+}

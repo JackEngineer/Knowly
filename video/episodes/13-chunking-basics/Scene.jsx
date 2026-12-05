@@ -210,7 +210,7 @@ export function ChunkingScene({shot, step, gridFrame, caption, practice}) {
     heading={<span data-board-heading style={{fontSize: 62}}>{shot.heading}</span>} caption={caption}>
     <div data-drawing style={{position: 'absolute', left: 92, top: 405, width: 896, height: 1110,
       display: 'flex', flexDirection: 'column', gap: 22}}>
-      <Visual id={shot.id} step={step} practice={practice}/>
+      {step >= 0 && <Visual id={shot.id} step={step} practice={practice}/>}
     </div>
   </LessonPaper>;
 }
