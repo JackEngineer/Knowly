@@ -1,0 +1,485 @@
+{
+  "weknora_version": "v0.9.1",
+  "embedding_model": "qwen3-embedding:0.6b",
+  "embedding_dimension": 1024,
+  "chat_model": "gemma4:e2b",
+  "source": {
+    "path": "WeKnora/website-docs/01-getting-started/03-quickstart.md",
+    "git_blob": "26ab0d3b818f8bc7ed2a1e82a7b39419bd9eed51",
+    "start_heading": "## 注册并登录",
+    "exclusive_end_heading": "## 创建知识库并配置模型",
+    "upload_sha256": "0a396c7f049ac5ce600f2dff89ad52f65a4b8284e5f48ce64e76e43b9c00b11b"
+  },
+  "variants": [
+    {
+      "chunking_config": {
+        "chunk_overlap": 0,
+        "chunk_size": 100,
+        "separators": [
+          "\n\n",
+          "\n",
+          "。"
+        ],
+        "strategy": "recursive"
+      },
+      "indexing_strategy": {
+        "graph_enabled": false,
+        "keyword_enabled": true,
+        "vector_enabled": true,
+        "wiki_enabled": false
+      },
+      "parse_status": "completed",
+      "summary_status": "none",
+      "download_sha256": "0a396c7f049ac5ce600f2dff89ad52f65a4b8284e5f48ce64e76e43b9c00b11b",
+      "chunks": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 53,
+          "text": "## 注册并登录 {#_2-注册并登录}\n\n首次访问进入登录页。部署允许公开注册（`self_serve`"
+        },
+        {
+          "number": 2,
+          "start": 53,
+          "end": 124,
+          "text": "）时，页面显示注册页签；系统没有默认账号。默认配置下，注册会创建个人工作空间，并将新用户设为该空间的 Owner。\n\n<Screenshot\n"
+        },
+        {
+          "number": 3,
+          "start": 124,
+          "end": 191,
+          "text": "  src=\"/screenshots/quickstart-register.png\"\n  caption=\"首次访问的注册页面\"\n"
+        },
+        {
+          "number": 4,
+          "start": 191,
+          "end": 246,
+          "text": "  hint=\"展示注册表单（用户名 / 邮箱 / 密码）与登录入口即可。\" />\n\n注册要求与部署差异：\n\n"
+        },
+        {
+          "number": 5,
+          "start": 246,
+          "end": 325,
+          "text": "- 用户名 2–50 个字符；密码为 8–32 位，至少包含字母和数字。启用复杂密码策略后，还须同时包含大小写字母和特殊字符，界面与 API 使用同一策略；\n"
+        },
+        {
+          "number": 6,
+          "start": 325,
+          "end": 419,
+          "text": "- 团队部署需要通过邀请链接让新成员注册时，由系统管理员在「设置 → 系统设置」把 `auth.registration_mode` 设为 `invite_register`（立即生效）。"
+        },
+        {
+          "number": 7,
+          "start": 419,
+          "end": 514,
+          "text": "`invite_only` / `DISABLE_REGISTRATION=true` 表示禁止密码注册，邀请也不能创建新账号，只允许已有账号登录后加入；\n- 如果部署把默认空间策略设成了 "
+        },
+        {
+          "number": 8,
+          "start": 514,
+          "end": 600,
+          "text": "`tenantless`（`auth.default_tenant_mode`），注册后**不会**自动建空间，而是被引导到 `/onboarding/workspace`"
+        },
+        {
+          "number": 9,
+          "start": 600,
+          "end": 675,
+          "text": "，需要先自建或接受邀请加入一个空间才能继续；\n- 桌面应用免注册，启动即自动创建本地账号并登录；Lite 单二进制在浏览器中访问时仍需注册和登录。\n\n"
+        },
+        {
+          "number": 10,
+          "start": 675,
+          "end": 757,
+          "text": "::: tip 空间与平台权限\n空间 Owner 管理所在空间的成员、模型和知识库。全局系统设置、平台任务队列及跨空间审计需要系统管理员身份，两类权限独立授予。\n\n"
+        },
+        {
+          "number": 11,
+          "start": 757,
+          "end": 856,
+          "text": "首次设置系统管理员时，给 app 配置 `WEKNORA_BOOTSTRAP_SYSTEM_ADMIN_EMAIL`，由部署负责人在开放注册前完成该邮箱的注册。当前已有系统管理员的部署可以直接升级。"
+        },
+        {
+          "number": 12,
+          "start": 856,
+          "end": 907,
+          "text": "[系统管理员指南](../03-features/20-platform-admin.md)\n:::\n"
+        }
+      ],
+      "direct_searches": [
+        {
+          "request": {
+            "query_text": "团队只发邀请链接。现在用的是 invite_only，没有旧账号的同事能注册吗？要允许他用邀请链接注册，应改成哪种模式？",
+            "match_count": 3,
+            "skip_context_enrichment": true
+          },
+          "results": [
+            {
+              "chunk": 7,
+              "match_type": 0
+            },
+            {
+              "chunk": 6,
+              "match_type": 0
+            },
+            {
+              "chunk": 8,
+              "match_type": 0
+            }
+          ]
+        },
+        {
+          "request": {
+            "query_text": "默认空间策略设成 tenantless，新同事注册后会自动获得个人空间吗？接下来怎么进入空间？",
+            "match_count": 3,
+            "skip_context_enrichment": true
+          },
+          "results": [
+            {
+              "chunk": 8,
+              "match_type": 0
+            },
+            {
+              "chunk": 2,
+              "match_type": 0
+            },
+            {
+              "chunk": 7,
+              "match_type": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chunking_config": {
+        "chunk_overlap": 0,
+        "chunk_size": 300,
+        "separators": [
+          "\n\n",
+          "\n",
+          "。"
+        ],
+        "strategy": "recursive"
+      },
+      "indexing_strategy": {
+        "graph_enabled": false,
+        "keyword_enabled": true,
+        "vector_enabled": true,
+        "wiki_enabled": false
+      },
+      "parse_status": "completed",
+      "summary_status": "none",
+      "download_sha256": "0a396c7f049ac5ce600f2dff89ad52f65a4b8284e5f48ce64e76e43b9c00b11b",
+      "chunks": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 246,
+          "text": "## 注册并登录 {#_2-注册并登录}\n\n首次访问进入登录页。部署允许公开注册（`self_serve`）时，页面显示注册页签；系统没有默认账号。默认配置下，注册会创建个人工作空间，并将新用户设为该空间的 Owner。\n\n<Screenshot\n  src=\"/screenshots/quickstart-register.png\"\n  caption=\"首次访问的注册页面\"\n  hint=\"展示注册表单（用户名 / 邮箱 / 密码）与登录入口即可。\" />\n\n注册要求与部署差异：\n\n"
+        },
+        {
+          "number": 2,
+          "start": 246,
+          "end": 527,
+          "text": "- 用户名 2–50 个字符；密码为 8–32 位，至少包含字母和数字。启用复杂密码策略后，还须同时包含大小写字母和特殊字符，界面与 API 使用同一策略；\n- 团队部署需要通过邀请链接让新成员注册时，由系统管理员在「设置 → 系统设置」把 `auth.registration_mode` 设为 `invite_register`（立即生效）。`invite_only` / `DISABLE_REGISTRATION=true` 表示禁止密码注册，邀请也不能创建新账号，只允许已有账号登录后加入；\n- 如果部署把默认空间策略设成了 `tenantless`（"
+        },
+        {
+          "number": 3,
+          "start": 527,
+          "end": 815,
+          "text": "`auth.default_tenant_mode`），注册后**不会**自动建空间，而是被引导到 `/onboarding/workspace`，需要先自建或接受邀请加入一个空间才能继续；\n- 桌面应用免注册，启动即自动创建本地账号并登录；Lite 单二进制在浏览器中访问时仍需注册和登录。\n\n::: tip 空间与平台权限\n空间 Owner 管理所在空间的成员、模型和知识库。全局系统设置、平台任务队列及跨空间审计需要系统管理员身份，两类权限独立授予。\n\n首次设置系统管理员时，给 app 配置 `WEKNORA_BOOTSTRAP_SYSTEM_ADMIN_EMAIL`"
+        },
+        {
+          "number": 4,
+          "start": 815,
+          "end": 907,
+          "text": "，由部署负责人在开放注册前完成该邮箱的注册。当前已有系统管理员的部署可以直接升级。[系统管理员指南](../03-features/20-platform-admin.md)\n:::\n"
+        }
+      ],
+      "direct_searches": [
+        {
+          "request": {
+            "query_text": "团队只发邀请链接。现在用的是 invite_only，没有旧账号的同事能注册吗？要允许他用邀请链接注册，应改成哪种模式？",
+            "match_count": 3,
+            "skip_context_enrichment": true
+          },
+          "results": [
+            {
+              "chunk": 2,
+              "match_type": 0
+            },
+            {
+              "chunk": 3,
+              "match_type": 0
+            },
+            {
+              "chunk": 1,
+              "match_type": 0
+            }
+          ]
+        },
+        {
+          "request": {
+            "query_text": "默认空间策略设成 tenantless，新同事注册后会自动获得个人空间吗？接下来怎么进入空间？",
+            "match_count": 3,
+            "skip_context_enrichment": true
+          },
+          "results": [
+            {
+              "chunk": 3,
+              "match_type": 0
+            },
+            {
+              "chunk": 1,
+              "match_type": 0
+            },
+            {
+              "chunk": 2,
+              "match_type": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chunking_config": {
+        "chunk_overlap": 0,
+        "chunk_size": 512,
+        "separators": [
+          "\n\n",
+          "\n",
+          "。"
+        ],
+        "strategy": "recursive"
+      },
+      "indexing_strategy": {
+        "graph_enabled": false,
+        "keyword_enabled": true,
+        "vector_enabled": true,
+        "wiki_enabled": false
+      },
+      "parse_status": "completed",
+      "summary_status": "none",
+      "download_sha256": "0a396c7f049ac5ce600f2dff89ad52f65a4b8284e5f48ce64e76e43b9c00b11b",
+      "chunks": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 462,
+          "text": "## 注册并登录 {#_2-注册并登录}\n\n首次访问进入登录页。部署允许公开注册（`self_serve`）时，页面显示注册页签；系统没有默认账号。默认配置下，注册会创建个人工作空间，并将新用户设为该空间的 Owner。\n\n<Screenshot\n  src=\"/screenshots/quickstart-register.png\"\n  caption=\"首次访问的注册页面\"\n  hint=\"展示注册表单（用户名 / 邮箱 / 密码）与登录入口即可。\" />\n\n注册要求与部署差异：\n\n- 用户名 2–50 个字符；密码为 8–32 位，至少包含字母和数字。启用复杂密码策略后，还须同时包含大小写字母和特殊字符，界面与 API 使用同一策略；\n- 团队部署需要通过邀请链接让新成员注册时，由系统管理员在「设置 → 系统设置」把 `auth.registration_mode` 设为 `invite_register`（立即生效）。`invite_only` / `DISABLE_REGISTRATION=true`"
+        },
+        {
+          "number": 2,
+          "start": 462,
+          "end": 907,
+          "text": " 表示禁止密码注册，邀请也不能创建新账号，只允许已有账号登录后加入；\n- 如果部署把默认空间策略设成了 `tenantless`（`auth.default_tenant_mode`），注册后**不会**自动建空间，而是被引导到 `/onboarding/workspace`，需要先自建或接受邀请加入一个空间才能继续；\n- 桌面应用免注册，启动即自动创建本地账号并登录；Lite 单二进制在浏览器中访问时仍需注册和登录。\n\n::: tip 空间与平台权限\n空间 Owner 管理所在空间的成员、模型和知识库。全局系统设置、平台任务队列及跨空间审计需要系统管理员身份，两类权限独立授予。\n\n首次设置系统管理员时，给 app 配置 `WEKNORA_BOOTSTRAP_SYSTEM_ADMIN_EMAIL`，由部署负责人在开放注册前完成该邮箱的注册。当前已有系统管理员的部署可以直接升级。[系统管理员指南](../03-features/20-platform-admin.md)\n:::\n"
+        }
+      ],
+      "direct_searches": [
+        {
+          "request": {
+            "query_text": "团队只发邀请链接。现在用的是 invite_only，没有旧账号的同事能注册吗？要允许他用邀请链接注册，应改成哪种模式？",
+            "match_count": 3,
+            "skip_context_enrichment": true
+          },
+          "results": [
+            {
+              "chunk": 2,
+              "match_type": 0
+            },
+            {
+              "chunk": 1,
+              "match_type": 0
+            }
+          ]
+        },
+        {
+          "request": {
+            "query_text": "默认空间策略设成 tenantless，新同事注册后会自动获得个人空间吗？接下来怎么进入空间？",
+            "match_count": 3,
+            "skip_context_enrichment": true
+          },
+          "results": [
+            {
+              "chunk": 2,
+              "match_type": 0
+            },
+            {
+              "chunk": 1,
+              "match_type": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chunking_config": {
+        "chunk_overlap": 40,
+        "chunk_size": 100,
+        "separators": [
+          "\n\n",
+          "\n",
+          "。"
+        ],
+        "strategy": "recursive"
+      },
+      "indexing_strategy": {
+        "graph_enabled": false,
+        "keyword_enabled": true,
+        "vector_enabled": true,
+        "wiki_enabled": false
+      },
+      "parse_status": "completed",
+      "summary_status": "none",
+      "download_sha256": "0a396c7f049ac5ce600f2dff89ad52f65a4b8284e5f48ce64e76e43b9c00b11b",
+      "chunks": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 53,
+          "text": "## 注册并登录 {#_2-注册并登录}\n\n首次访问进入登录页。部署允许公开注册（`self_serve`"
+        },
+        {
+          "number": 2,
+          "start": 22,
+          "end": 112,
+          "text": "首次访问进入登录页。部署允许公开注册（`self_serve`）时，页面显示注册页签；系统没有默认账号。默认配置下，注册会创建个人工作空间，并将新用户设为该空间的 Owner。\n\n"
+        },
+        {
+          "number": 3,
+          "start": 74,
+          "end": 169,
+          "text": "默认配置下，注册会创建个人工作空间，并将新用户设为该空间的 Owner。\n\n<Screenshot\n  src=\"/screenshots/quickstart-register.png\"\n"
+        },
+        {
+          "number": 4,
+          "start": 169,
+          "end": 246,
+          "text": "  caption=\"首次访问的注册页面\"\n  hint=\"展示注册表单（用户名 / 邮箱 / 密码）与登录入口即可。\" />\n\n注册要求与部署差异：\n\n"
+        },
+        {
+          "number": 5,
+          "start": 234,
+          "end": 325,
+          "text": "注册要求与部署差异：\n\n- 用户名 2–50 个字符；密码为 8–32 位，至少包含字母和数字。启用复杂密码策略后，还须同时包含大小写字母和特殊字符，界面与 API 使用同一策略；\n"
+        },
+        {
+          "number": 6,
+          "start": 325,
+          "end": 419,
+          "text": "- 团队部署需要通过邀请链接让新成员注册时，由系统管理员在「设置 → 系统设置」把 `auth.registration_mode` 设为 `invite_register`（立即生效）。"
+        },
+        {
+          "number": 7,
+          "start": 419,
+          "end": 514,
+          "text": "`invite_only` / `DISABLE_REGISTRATION=true` 表示禁止密码注册，邀请也不能创建新账号，只允许已有账号登录后加入；\n- 如果部署把默认空间策略设成了 "
+        },
+        {
+          "number": 8,
+          "start": 497,
+          "end": 577,
+          "text": "- 如果部署把默认空间策略设成了 `tenantless`（`auth.default_tenant_mode`），注册后**不会**自动建空间，而是被引导到 "
+        },
+        {
+          "number": 9,
+          "start": 577,
+          "end": 675,
+          "text": "`/onboarding/workspace`，需要先自建或接受邀请加入一个空间才能继续；\n- 桌面应用免注册，启动即自动创建本地账号并登录；Lite 单二进制在浏览器中访问时仍需注册和登录。\n\n"
+        },
+        {
+          "number": 10,
+          "start": 675,
+          "end": 757,
+          "text": "::: tip 空间与平台权限\n空间 Owner 管理所在空间的成员、模型和知识库。全局系统设置、平台任务队列及跨空间审计需要系统管理员身份，两类权限独立授予。\n\n"
+        },
+        {
+          "number": 11,
+          "start": 717,
+          "end": 815,
+          "text": "全局系统设置、平台任务队列及跨空间审计需要系统管理员身份，两类权限独立授予。\n\n首次设置系统管理员时，给 app 配置 `WEKNORA_BOOTSTRAP_SYSTEM_ADMIN_EMAIL`"
+        },
+        {
+          "number": 12,
+          "start": 815,
+          "end": 907,
+          "text": "，由部署负责人在开放注册前完成该邮箱的注册。当前已有系统管理员的部署可以直接升级。[系统管理员指南](../03-features/20-platform-admin.md)\n:::\n"
+        }
+      ],
+      "direct_searches": [
+        {
+          "request": {
+            "query_text": "团队只发邀请链接。现在用的是 invite_only，没有旧账号的同事能注册吗？要允许他用邀请链接注册，应改成哪种模式？",
+            "match_count": 3,
+            "skip_context_enrichment": true
+          },
+          "results": [
+            {
+              "chunk": 7,
+              "match_type": 0
+            },
+            {
+              "chunk": 6,
+              "match_type": 0
+            },
+            {
+              "chunk": 8,
+              "match_type": 0
+            }
+          ]
+        },
+        {
+          "request": {
+            "query_text": "默认空间策略设成 tenantless，新同事注册后会自动获得个人空间吗？接下来怎么进入空间？",
+            "match_count": 3,
+            "skip_context_enrichment": true
+          },
+          "results": [
+            {
+              "chunk": 8,
+              "match_type": 0
+            },
+            {
+              "chunk": 3,
+              "match_type": 0
+            },
+            {
+              "chunk": 2,
+              "match_type": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quick_qa": [
+    {
+      "chunk_size": 100,
+      "chunk_overlap": 0,
+      "query": "团队只发邀请链接。现在用的是 invite_only，没有旧账号的同事能注册吗？要允许他用邀请链接注册，应改成哪种模式？",
+      "completed": true,
+      "answer": "根据您提供的参考资料，我为您解答关于注册模式的问题：\n\n**1. 团队使用 `invite_only` 时，没有旧账号的同事能注册吗？**\n\n在当前使用 `invite_only` 模式下，**没有旧账号的同事不能注册**。\n\n根据资料：\n*   `invite_only` / `DISABLE_REGISTRATION=true` 表示“禁止密码注册，邀请也不能创建新账号，只允许已有账号登录后加入”[分块 7]。\n\n**2. 要允许他们用邀请链接注册，应改成哪种模式？**\n\n要允许新成员通过邀请链接注册，系统管理员需要在「设置 → 系统设置」中将 `auth.registration_mode` 设置为 `invite_register`，该设置会立即生效[分块 6]。",
+      "stored_reference_ranges": [
+        {
+          "start": 0,
+          "end": 907,
+          "text_length": 907
+        }
+      ]
+    },
+    {
+      "chunk_size": 300,
+      "chunk_overlap": 0,
+      "query": "团队只发邀请链接。现在用的是 invite_only，没有旧账号的同事能注册吗？要允许他用邀请链接注册，应改成哪种模式？",
+      "completed": true,
+      "answer": "根据您提供的参考资料，针对团队部署和邀请链接注册的设置，信息如下：\n\n1.  **当前状态（`invite_only`）：**\n    当系统设置为 `invite_only` 或 `DISABLE_REGISTRATION=true` 时，**禁止创建新账号**，只允许已有账号登录后加入。因此，没有旧账号的同事**不能**通过邀请链接注册新账号。\n\n2.  **允许通过邀请链接注册的设置：**\n    要允许新成员通过邀请链接注册，您需要将系统设置中的 `auth.registration_mode` 设置为 **`invite_register`**（设置后立即生效）。\n\n    *   该设置允许通过邀请链接进行注册。\n    *   系统管理员需要在「设置 → 系统设置」中进行此更改。\n\n请注意，此操作需要系统管理员权限。",
+      "stored_reference_ranges": [
+        {
+          "start": 0,
+          "end": 907,
+          "text_length": 907
+        }
+      ]
+    }
+  ]
+}
