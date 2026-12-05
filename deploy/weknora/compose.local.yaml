@@ -1,0 +1,18 @@
+services:
+  frontend:
+    container_name: !reset null
+    ports: !override
+      - "127.0.0.1:${KNOWLY_PORT}:80"
+  app:
+    container_name: !reset null
+    ports: !reset []
+    # 官方 app 镜像已包含同版本的 config.yaml，命名卷可在未共享宿主目录的 VM 使用。
+    volumes: !override
+      - data-files:/data/files
+      - docreader-tmp:/tmp/docreader:ro
+  docreader:
+    container_name: !reset null
+  postgres:
+    container_name: !reset null
+  redis:
+    container_name: !reset null

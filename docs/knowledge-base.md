@@ -4,6 +4,29 @@
 
 Knowly 选用腾讯开源的 WeKnora，首轮验证固定在 v0.9.1。目标是在团队现有的腾讯服务器上运行官方 Docker Compose，复用工作空间、成员权限、文档解析、检索和带引用的问答。模型优先选团队已获准使用的国内服务。标准部署建议从 4 核 CPU、8 GB 内存起步，本地运行模型另计。部署前核对实例的可用资源。[发行版本](https://github.com/Tencent/WeKnora/releases/tag/v0.9.1) · [部署指南](https://github.com/Tencent/WeKnora/blob/v0.9.1/website-docs/01-getting-started/02-installation.md)
 
+## 本机启动 WeKnora
+
+**已有第 9 课实验的 Mac。** 直接打开 [本地 WeKnora](http://127.0.0.1:18189)，用原账号进入「第 9 课 · Word 离线功能表」。如果关过实验用的虚拟机，从任意目录运行下面两条命令。第一条启动原来的虚拟机，第二条检查它里面的容器。前端容器名为 `WeKnora-frontend`，映射到本机 18189 端口。
+
+```sh
+colima start --profile knowly-weknora --activate=false
+docker --context colima-knowly-weknora ps
+```
+
+**从新克隆启动。** 安装 Git、Python 3 和带 Compose 2.24.4 或更新版本的 Docker。Mac 可以启动 Docker Desktop，Linux 可以启动 Docker Engine。用 `docker info` 确认本机引擎可用。首次运行需要访问 GitHub 和镜像仓库。
+
+```sh
+git clone https://github.com/JackEngineer/Knowly.git
+cd Knowly
+python3 deploy/weknora/start.py
+```
+
+脚本按本项目锁定的版本下载腾讯官方 WeKnora v0.9.1，生成本机配置并启动服务。看到就绪提示后打开 [登录页](http://127.0.0.1:18189)。从同一目录运行 `python3 deploy/weknora/start.py stop` 可停服务，再运行启动命令可用原账号继续。第一次启动时若 18189 已有其他实例，可以用 `KNOWLY_PORT=18190 python3 deploy/weknora/start.py` 创建独立实例，通过 `http://127.0.0.1:18190` 访问。
+
+**第一次做问答。** 在新实例注册并登录。创建文档知识库，在初始化向导里各选一个对话模型和一个向量模型，测试并保存。向量模型用来查找相关片段，对话模型用这些片段生成回答。可选择已开通的模型服务，或使用宿主机上已安装模型的 Ollama。随后上传[第 9 课 Word 原件](../lessons/09-pdf-word-parsing/实验/输入/新版说明.docx)，等状态显示「已完成」再点「查看分块」。启动网页本身无需填写 OpenAI Key。[上游首次使用指南](https://github.com/Tencent/WeKnora/blob/v0.9.1/website-docs/01-getting-started/03-quickstart.md)
+
+**哪些数据要自己留存。** Git 保存启动入口、Compose 配置和课程原件。新实例在本机 `.knowly/weknora/` 保存运行文件和私有 `.env`，账号、模型配置及上传的文档保存在 Docker 数据卷中。日常启停使用同一个 Docker 引擎。迁移到新引擎时，先备份和恢复原部署的 `.env` 和数据卷，再将其中的 `KNOWLY_ENGINE_ID` 更新为新引擎的 `docker info --format '{{.ID}}'` 输出。
+
 ## 第一次实验
 
 **新版笔记应用没网时，能打开正文吗？** 这次实验要查清楚答案来自表格里的哪一格，并验证另一位成员能否查回同一份证据。
@@ -26,7 +49,7 @@ Knowly 选用腾讯开源的 WeKnora，首轮验证固定在 v0.9.1。目标是�
 | 核对回答及引用 | 回答写明「能离线查看标题，但不能离线打开正文」。保存的两条引用分别指向表格正文和自动生成的英文摘要；正文引用带有 DOCX 第 4 个内容块的位置。 |
 | 从知识库下载原件 | 下载文件的 SHA-256 与课程 Word 一致。 |
 
-在这台 Mac 上打开 [WeKnora](http://127.0.0.1:18189)，登录后选择「第 9 课 · Word 离线功能表」。本地账号保存在当前工作树的 `.knowly/lab09/账号.json`，完整回读保存在 `.knowly/lab09/实验结果.json`。要自己再试一次，可以只把问句中的「打开正文」换成「查看标题」，先预测答案，再核对引用落在表格哪一列。
+这次实验的账号和回读结果保存在原实验电脑上。使用该实例时，登录后选择「第 9 课 · Word 离线功能表」。在新电脑上可按[本机启动步骤](#本机启动-weknora)复现实验。试问时，只把问句中的「打开正文」换成「查看标题」，先预测答案，再核对引用落在表格哪一列。
 
 用完可运行 `colima stop --profile knowly-weknora` 释放虚拟机内存。下次运行 `colima start --profile knowly-weknora --activate=false`，确认本机 Ollama 正在运行，再打开网页。
 

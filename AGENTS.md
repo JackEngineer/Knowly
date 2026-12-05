@@ -7,7 +7,7 @@ Knowly 包含中文实战课，选用 WeKnora 搭建多人知识库。项目介�
 | 要做什么 | 从哪里开始 |
 | --- | --- |
 | 确定课号、主题和验收目标 | [八周课程表](docs/curriculum.md#八周课程表) |
-| 搭建 WeKnora 多人知识库，用课程原件验证检索和引用 | [平台选型与首次实验](docs/knowledge-base.md) |
+| 启动 WeKnora，用课程原件验证检索和引用 | [本机启动](docs/knowledge-base.md#本机启动-weknora) · [启动入口](deploy/weknora/start.py) · [首次实验](docs/knowledge-base.md#第一次实验) |
 | 复跑本地关键词检索基线 | [实验命令](docs/knowledge-base.md#本地关键词检索) · [命令入口](knowledge_base/__main__.py) · [命令行测试](knowledge_base/test_cli.py) |
 | 新做或续做一课，审查口播、分镜或带声样片 | 使用 [Knowly 视频制作技能](.agents/skills/knowly-video-production/SKILL.md)，按[制作与审阅顺序](docs/production.md#从实验到成片)从该课已确认的阶段继续 |
 | 复现第一课实验，核对讲解或分镜 | [检索实验和实测结果](lessons/01-embedding/video-script.md) · [运行实验](README.md#从第一课开始) · [十镜审图索引](lessons/01-embedding/分镜/审图索引.md) · [定稿复盘](docs/production.md#第一课定稿复盘) |
