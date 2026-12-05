@@ -1,0 +1,41 @@
+name: 课程发布文案
+
+on:
+  push:
+    paths:
+      - 'lessons/**'
+      - 'dist/**'
+      - 'video/lesson/test_release_materials.py'
+      - '.agents/skills/knowly-video-production/scripts/**'
+      - '.github/workflows/release-materials.yml'
+  pull_request:
+    paths:
+      - 'lessons/**'
+      - 'dist/**'
+      - 'video/lesson/test_release_materials.py'
+      - '.agents/skills/knowly-video-production/scripts/**'
+      - '.github/workflows/release-materials.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-materials:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /video/lesson/test_release_materials.py
+            /.agents/skills/knowly-video-production/scripts/*.py
+            /lessons/*/发布素材/*/*.txt
+            /lessons/*/发布素材/*/*.jpg
+            /dist/*-七平台发布素材.zip
+      - name: 检查完整审片文案与实际交付素材包
+        run: python3 -B -m unittest discover -s video/lesson -p test_release_materials.py -v
+      - name: 检查发布包读取与文案校验回归
+        run: python3 -B -m unittest discover -s .agents/skills/knowly-video-production/scripts -p test_release_materials.py -v
