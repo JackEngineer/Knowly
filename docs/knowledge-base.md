@@ -6,6 +6,8 @@ Knowly 选用腾讯开源的 WeKnora，首轮验证固定在 v0.9.1。目标是�
 
 ## 本机启动 WeKnora
 
+**在 Knowly 内改源码。** 从仓库根目录进入 [WeKnora](../WeKnora/)。源码以腾讯 v0.9.1（`71c32af`）为起点，通过 Git subtree 纳入 Knowly。日常改动直接在 Knowly 提交，普通克隆就包含源码。已配好的课程 Mac 可双击[启动本地开发.command](../WeKnora/启动本地开发.command)打开开发版。开发版使用自己的数据库，默认地址为 `http://127.0.0.1:5173`。[本机开发说明](../WeKnora/本地开发.md)
+
 **已有第 9 课实验的 Mac。** 直接打开 [本地 WeKnora](http://127.0.0.1:18189)，用原账号进入「第 9 课 · Word 离线功能表」。如果关过实验用的虚拟机，从任意目录运行下面两条命令。第一条启动原来的虚拟机，第二条检查它里面的容器。前端容器名为 `WeKnora-frontend`，映射到本机 18189 端口。
 
 ```sh
@@ -21,7 +23,7 @@ cd Knowly
 python3 deploy/weknora/start.py
 ```
 
-脚本按本项目锁定的版本下载腾讯官方 WeKnora v0.9.1，生成本机配置并启动服务。看到就绪提示后打开 [登录页](http://127.0.0.1:18189)。从同一目录运行 `python3 deploy/weknora/start.py stop` 可停服务，再运行启动命令可用原账号继续。第一次启动时若 18189 已有其他实例，可以用 `KNOWLY_PORT=18190 python3 deploy/weknora/start.py` 创建独立实例，通过 `http://127.0.0.1:18190` 访问。
+脚本读取仓库中的[标准版 Compose 清单](../WeKnora/docker-compose.yml)，生成本机配置并启动 v0.9.1 官方镜像。看到就绪提示后打开 [登录页](http://127.0.0.1:18189)。从同一目录运行 `python3 deploy/weknora/start.py stop` 可停服务，再运行启动命令可用原账号继续。第一次启动时若 18189 已有其他实例，可以用 `KNOWLY_PORT=18190 python3 deploy/weknora/start.py` 创建独立实例，通过 `http://127.0.0.1:18190` 访问。
 
 **第一次做问答。** 在新实例注册并登录。创建文档知识库，在初始化向导里各选一个对话模型和一个向量模型，测试并保存。向量模型用来查找相关片段，对话模型用这些片段生成回答。可选择已开通的模型服务，或使用宿主机上已安装模型的 Ollama。随后上传[第 9 课 Word 原件](../lessons/09-pdf-word-parsing/实验/输入/新版说明.docx)，等状态显示「已完成」再点「查看分块」。启动网页本身无需填写 OpenAI Key。[上游首次使用指南](https://github.com/Tencent/WeKnora/blob/v0.9.1/website-docs/01-getting-started/03-quickstart.md)
 

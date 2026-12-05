@@ -64,19 +64,15 @@ class LocalStartupTests(unittest.TestCase):
                     info.assert_called_once_with("docker", "info", "--format", "{{.ID}}")
 
     def test_repeated_initialization_keeps_private_config(self):
-        upstream = self.runtime.parents[1] / "upstream"
-        subprocess.run(["git", "init", "-q", upstream], check=True)
-        subprocess.run(["git", "-C", upstream, "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
-                        "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null",
-                        "commit", "--allow-empty", "-qm", "test fixture"], check=True)
-        subprocess.run(["git", "-C", upstream, "-c", "tag.gpgsign=false", "tag", start.TAG], check=True)
-        head = start.output("git", "-C", upstream, "rev-parse", "HEAD")
-        with patch.object(start, "UPSTREAM", upstream.as_uri()), patch.object(start, "REVISION", head):
+        with patch.object(subprocess, "run", side_effect=AssertionError("首次初始化应直接读取仓库内的配置")):
             start.initialize(18190, "original-engine")
-            env_file = self.runtime / ".env"
-            first = env_file.read_bytes()
-            start.initialize(18191, "other-engine")
-            self.assertEqual(env_file.read_bytes(), first)
+        env_file = self.runtime / ".env"
+        first = env_file.read_bytes()
+        start.initialize(18191, "other-engine")
+        self.assertEqual(env_file.read_bytes(), first)
+        self.assertEqual({item.name for item in self.runtime.iterdir()}, {".env", "docker-compose.yml"})
+        self.assertEqual((self.runtime / "docker-compose.yml").read_bytes(),
+                         (start.SOURCE / "docker-compose.yml").read_bytes())
         values = dict(line.split("=", 1) for line in first.decode().splitlines())
         self.assertEqual(stat.S_IMODE(env_file.stat().st_mode), 0o600)
         self.assertEqual(values["KNOWLY_PORT"], "18190")
@@ -84,3 +80,29 @@ class LocalStartupTests(unittest.TestCase):
         self.assertRegex(values["COMPOSE_PROJECT_NAME"], r"^knowly-[0-9a-f]{12}$")
         self.assertRegex(values["SYSTEM_AES_KEY"], r"^[0-9a-f]{32}$")
         self.assertNotEqual(values["DB_PASSWORD"], values["REDIS_PASSWORD"])
+
+    def test_interrupted_initialization_can_retry(self):
+        with patch.object(start.shutil, "copyfile", side_effect=OSError("读取中断")):
+            with self.assertRaises(OSError):
+                start.initialize(18190, "test")
+        self.assertFalse(self.runtime.exists())
+        start.initialize(18190, "test")
+        self.assertTrue((self.runtime / ".env").is_file())
+        self.assertTrue((self.runtime / "docker-compose.yml").is_file())
+
+    def test_legacy_checkout_keeps_its_compose_file_and_revision_check(self):
+        self.mock_docker()
+        start.initialize(18190, "test")
+        (self.runtime / ".git").mkdir()
+        compose_file = self.runtime / "docker-compose.yml"
+        compose_file.write_text("# legacy instance\n")
+        with patch("sys.argv", ["start.py", "stop"]), patch.object(subprocess, "run") as run:
+            with self.assertRaisesRegex(SystemExit, "版本"):
+                start.main()
+            run.assert_not_called()
+            with patch.object(start, "REVISION", "test"):
+                start.main()
+            args = run.call_args.args[0]
+            self.assertIn(str(compose_file), args)
+            self.assertEqual(args[-1], "stop")
+        self.assertEqual(compose_file.read_text(), "# legacy instance\n")

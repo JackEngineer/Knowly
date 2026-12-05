@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 RUNTIME = HERE.parents[1] / ".knowly" / "weknora"
-UPSTREAM = "https://github.com/Tencent/WeKnora.git"
+SOURCE = HERE.parents[1] / "WeKnora"
 TAG = "v0.9.1"
 REVISION = "71c32af9273482e0dad013d0e3bea2f4d719516c"
 
@@ -68,13 +68,14 @@ def local_port(value):
 
 
 def initialize(port, engine_id):
+    if "v" + (SOURCE / "VERSION").read_text().strip() != TAG:
+        sys.exit("仓库内的 WeKnora 版本与 Docker 镜像版本不符。")
     RUNTIME.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=RUNTIME.parent) as staging:
-        checkout = Path(staging) / "upstream"
-        subprocess.run(["git", "-c", "advice.detachedHead=false", "clone", "--depth", "1",
-                        "--branch", TAG, UPSTREAM, checkout], check=True)
-        if output("git", "-C", checkout, "rev-parse", "HEAD") != REVISION:
-            sys.exit("官方版本的提交号与课程记录不符。")
+        instance = Path(staging) / "instance"
+        instance.mkdir()
+        # 上游清单从相同目录加载 .env；保留实例首次使用的清单以便后续启停。
+        shutil.copyfile(SOURCE / "docker-compose.yml", instance / "docker-compose.yml")
         config = {
             "COMPOSE_PROJECT_NAME": "knowly-" + secrets.token_hex(6),
             "KNOWLY_ENGINE_ID": engine_id,
@@ -89,11 +90,11 @@ def initialize(port, engine_id):
             "DEFAULT_LOCALE": "zh-CN",
             "STORAGE_TYPE": "local",
         }
-        with open(checkout / ".env", "x", opener=lambda path, flags: os.open(path, flags, 0o600)) as env:
+        with open(instance / ".env", "x", opener=lambda path, flags: os.open(path, flags, 0o600)) as env:
             env.writelines(f"{key}={value}\n" for key, value in config.items())
-        # 完整检出与首次的密钥一同就位。并发启动时只保留先完成的那一份。
+        # 清单与密钥一同就位，并发启动时保留先完成的实例。
         try:
-            checkout.rename(RUNTIME)
+            instance.rename(RUNTIME)
         except OSError:
             if not (RUNTIME / ".env").is_file():
                 raise
@@ -115,7 +116,7 @@ def main():
     env_file = RUNTIME / ".env"
     if not env_file.is_file():
         sys.exit(f"缺少 {env_file}。请恢复该实例原来的 .env 以便读取已有数据。")
-    if output("git", "-C", RUNTIME, "rev-parse", "HEAD") != REVISION:
+    if (RUNTIME / ".git").exists() and output("git", "-C", RUNTIME, "rev-parse", "HEAD") != REVISION:
         sys.exit("运行目录中的 WeKnora 版本与课程记录不符。")
     settings = dict(line.split("=", 1) for line in env_file.read_text().splitlines()
                     if line and not line.startswith("#") and "=" in line)
@@ -151,6 +152,6 @@ if __name__ == "__main__":
     try:
         main()
     except FileNotFoundError as error:
-        sys.exit(f"WeKnora 启动工具找不到 {error.filename}，请核对 Git、Docker CLI 和 Docker Compose 安装。")
+        sys.exit(f"WeKnora 启动工具找不到 {error.filename}，请核对该文件或命令是否存在。")
     except (OSError, subprocess.CalledProcessError) as error:
         sys.exit(f"WeKnora 启动工具：{error}")

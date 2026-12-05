@@ -6,15 +6,17 @@ Knowly 是一套给初学者的中文实战课。我们用课程原件搭建多�
 
 ## 动手搭建知识库
 
+**在 Knowly 里二次开发。** WeKnora 源码位于仓库根目录的 `WeKnora/`。在已配好的课程 Mac 上，双击里面的「启动本地开发.command」，浏览器会打开从这份源码运行的开发版。修改界面、知识库逻辑和 Word 解析都在同一个 Knowly 项目里提交。[源码目录](WeKnora/) · [本机开发说明](WeKnora/本地开发.md) · [其他电脑的开发环境配置](WeKnora/website-docs/06-development/01-dev-guide.md)
+
 Knowly 的多人知识库选用腾讯开源的 WeKnora。第一次实验只用一张 Word 表格。你先从原件找出答案，再和另一位成员核对系统找到的片段。仓库里的本地检索工具可以单独运行，用来比较关键词检索结果。[开始 WeKnora 实验](docs/knowledge-base.md#第一次实验) · [运行本地关键词检索](docs/knowledge-base.md#本地关键词检索)
 
-**在新电脑上启动 WeKnora。** 准备好 Git、Python 3 和运行中的 Docker（含 Compose 2.24.4 或更新版本），首次启动需要联网。在克隆后的 Knowly 仓库根目录运行以下命令。
+**在新电脑上启动标准版。** 准备好 Git、Python 3 和运行中的 Docker（含 Compose 2.24.4 或更新版本），首次拉取镜像需要联网。在克隆后的 Knowly 仓库根目录运行以下命令。
 
 ```sh
 python3 deploy/weknora/start.py
 ```
 
-启动后打开 [本地 WeKnora](http://127.0.0.1:18189) 注册自己的账号。启动脚本会下载固定版本的上游程序，并在本机生成部署密钥。已有第 9 课实验的 Mac 可以直接打开同一地址，用原账号登录。[启动、停止与首次模型配置](docs/knowledge-base.md#本机启动-weknora)
+启动后打开 [本地 WeKnora](http://127.0.0.1:18189) 注册自己的账号。这个入口使用仓库中的 Compose 清单和对应版本的官方镜像，在本机生成部署密钥。已有第 9 课实验的 Mac 可以直接打开同一地址，用原账号登录。[启动、停止与首次模型配置](docs/knowledge-base.md#本机启动-weknora)
 
 ## 从第一课开始
 
