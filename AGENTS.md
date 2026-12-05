@@ -14,7 +14,8 @@ Knowly 包含中文实战课，选用 WeKnora 搭建多人知识库。项目介�
 | 复现第一课实验，核对讲解或分镜 | [检索实验和实测结果](lessons/01-embedding/video-script.md) · [运行实验](README.md#从第一课开始) · [十镜审图索引](lessons/01-embedding/分镜/审图索引.md) · [定稿复盘](docs/production.md#第一课定稿复盘) |
 | 修改动画、预览、导出或注册新课 | [共享 Remotion 工程](video/README.md) · [合成注册入口](video/src/index.jsx) · [第一课 OpenMotion 源文件](video/episodes/01-embedding/openmotion/) |
 | 修改或验证第一课网页 | [网页目录 AGENTS.md](lessons/01-embedding/web/AGENTS.md)中的启动命令、构建与浏览器检查 |
-| 制作封面、拟发布文案或更新发布包 | [平台发布指南](docs/publishing.md) · [发布包更新与校验](docs/publishing.md#发布包更新与校验) |
+| 单独制作或重绘课程封面、随完整审片交付七平台海报 | [Knowly 课程封面制作技能](.agents/skills/knowly-cover-production/SKILL.md) · [平台尺寸与视频号裁切](docs/publishing.md#每课商业海报) |
+| 拟发布文案或更新发布包 | [平台发布指南](docs/publishing.md) · [发布包更新与校验](docs/publishing.md#发布包更新与校验) |
 | 整课定稿后复验并清理废稿 | [定稿后的消融实验](docs/production.md#定稿后的消融实验) |
 
 ## 按课找文件
