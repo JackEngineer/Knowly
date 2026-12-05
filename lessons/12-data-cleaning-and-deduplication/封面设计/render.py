@@ -27,7 +27,9 @@ def encode_master(source, size):
             raise ValueError(f"{source.name} 画幅 {image.size} 与目标 {size} 相差超过 6%，请核对构图")
         cover = ImageOps.fit(image.convert("RGB"), size, method=Image.Resampling.LANCZOS)
     buffer = BytesIO()
-    cover.save(buffer, format="JPEG", quality=94, subsampling=0, optimize=True)
+    # 这课的 4K 宽版以质量 90 导出，可保留原尺寸并将文件控制在 2 MB 内。
+    quality = 90 if size == (3840, 2160) else 94
+    cover.save(buffer, format="JPEG", quality=quality, subsampling=0, optimize=True)
     return buffer.getvalue()
 
 
