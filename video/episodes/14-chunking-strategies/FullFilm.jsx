@@ -15,6 +15,8 @@ const baseline = readback.variants.find(({config}) => config.chunk_size === 100 
 const mainSearch = baseline.direct_searches[0];
 const recovery = '打开回收站，选中误删的笔记，\n再点「恢复」。';
 const retention = '回收站只保留删除未满 30 天的笔记。';
+const comparison = readback.variants.filter(({config}) => config.chunk_overlap === 0);
+const containsEvidence = (chunk) => chunk.text.includes('再点「恢复」') || chunk.text.includes('未满 30 天');
 
 function Copy({top, children, size = 48, color = colors.ink, weight = 650, left = 104, width = 872}) {
   return <div style={{...at(left, top, width), color, fontSize: size, fontWeight: weight,
@@ -37,7 +39,7 @@ function Evidence({image, width, height, frame, views, top = 414, displayHeight 
   const view = views[index];
   const prior = views[Math.max(0, index - 1)];
   const duration = Math.max(1, Math.min(18, (views[index + 1]?.at ?? Infinity) - view.at));
-  const t = index === 0 ? 1 : interpolate(frame, [view.at, view.at + duration], [0, 1], {
+  const t = index === 0 || view.instant ? 1 : interpolate(frame, [view.at, view.at + duration], [0, 1], {
     extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
   });
   const progress = t * t * (3 - 2 * t);
@@ -73,15 +75,16 @@ function Opening({shot, frame}) {
 }
 
 function Topics({shot, frame}) {
+  const topics = [
+    ['size', '分块大小', '一块多长？'],
+    ['cut', '切分位置', '优先在哪儿断开？'],
+    ['overlap', '分块重叠', '相邻两块要不要重复一点？'],
+  ];
+  const current = topics.findLast(([key]) => heard(shot, frame, key))?.[0];
   return <>
-    <Copy top={428} size={78}>Chunking 策略</Copy>
-    <Copy top={566} size={43} color={colors.muted}>用同一份《知笺使用说明》试切</Copy>
-    {[
-      ['size', '分块大小', '一块多长？'],
-      ['cut', '切分位置', '优先在哪儿断开？'],
-      ['overlap', '分块重叠', '相邻两块要不要重复一点？'],
-    ].map(([key, label, question], i) => heard(shot, frame, key) &&
-      <Card key={key} top={706 + i * 234} height={179} heading={label}>{question}</Card>)}
+    <Copy top={432} size={46}>用同一份《知笺使用说明》试切</Copy>
+    {topics.map(([key, label, question], i) =>
+      <Card key={key} top={562 + i * 257} height={216} heading={label} active={current === key}>{question}</Card>)}
   </>;
 }
 
@@ -99,42 +102,63 @@ function SourceAnswer({shot, frame}) {
   </>;
 }
 
+function CutComparison({active}) {
+  return <div style={{...at(104, 1118, 872)}}>
+    <div style={{color: colors.teal, fontSize: 33, fontWeight: 750}}>恢复步骤与保留期限落在哪一块？</div>
+    <div style={{display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 18, marginTop: 22}}>
+      {comparison.map(({config, chunks}) => {
+        const found = chunks.filter(containsEvidence).map(({number}) => number);
+        return <div key={config.chunk_size} style={{padding: '18px 13px 20px', borderRadius: 8,
+          border: '2px solid ' + colors.rule, background: colors.card}}>
+          <div style={{fontSize: 28, fontWeight: 750, whiteSpace: 'nowrap'}}>{config.chunk_size} 字符 · {chunks.length} 块</div>
+          <div style={{display: 'flex', gap: 3, height: 21, margin: '18px 0'}}>
+            {chunks.map(chunk => <div key={chunk.number} style={{flex: chunk.end - chunk.start, minWidth: 0,
+              background: active && containsEvidence(chunk) ? colors.teal : colors.rule, borderRadius: 2}}/>)}
+          </div>
+          <div style={{fontSize: 30, fontWeight: 680, color: active ? colors.teal : colors.ink}}>第 {found.join('、')} 块</div>
+        </div>;
+      })}
+    </div>
+    <div style={{marginTop: 18, color: colors.muted, fontSize: 29, fontWeight: 650}}>同一份说明书 · 重叠 0</div>
+  </div>;
+}
+
 function LongBlock({shot, frame, images}) {
   const useful = heard(shot, frame, 'useful');
   return <>
-    <Evidence image={images.entire512} width={630} height={596} frame={frame} displayHeight={762} views={[
+    <Evidence image={images.entire512} width={630} height={596} frame={frame} displayHeight={680} views={[
       {at: 0, crop: [0, 0, 630, 596]},
       {at: eventAt(shot, 'long'), crop: [0, 0, 630, 596],
         marks: [[16, 61, 158, 29, colors.teal], [16, 211, 158, 29, colors.teal], [16, 345, 158, 29, colors.teal]]},
-      {at: eventAt(shot, 'useful'), crop: [10, 473, 445, 122], clip: [12, 473, 442, 117],
+      {at: eventAt(shot, 'useful'), crop: [0, 0, 630, 596],
         marks: [[17, 512, 301, 30], [17, 551, 400, 30]]},
     ]}/>
-    <Copy top={1235} size={33} color={colors.teal}>删了 25 天，还能找回来吗？</Copy>
-    <Copy top={1300} size={47}>{useful ? '要用的是恢复步骤和保留期限' : '命中这块，四章一起回来'}</Copy>
+    <CutComparison active={useful}/>
   </>;
 }
 
 function OverlapIdea({shot, frame}) {
   const size = heard(shot, frame, 'size');
   const overlap = heard(shot, frame, 'overlap');
+  const segment = (left, top, width, repeat = false) => ({...at(left, top, width, 178), display: 'grid',
+    placeItems: 'center', textAlign: 'center', whiteSpace: 'pre-line', fontSize: repeat ? 39 : 36,
+    fontWeight: 690, lineHeight: 1.5, border: `2px solid ${repeat ? colors.rust : colors.teal}`,
+    boxSizing: 'border-box', borderRadius: 6, background: repeat ? colors.gold : colors.green});
   return <>
-    {size && <Copy top={445} color={colors.teal} size={58}>分块大小仍是 100 字符</Copy>}
-    <Copy top={616} size={34} color={colors.muted}>上一块</Copy>
-    <div style={{...at(104, 685, 552, 137), background: colors.green, borderRadius: 6,
-      border: '2px solid ' + colors.teal, boxSizing: 'border-box'}}/>
+    <Copy top={432} color={size ? colors.teal : colors.muted} size={50}>分块大小仍是 100 字符</Copy>
+    <Copy top={451} left={808} width={168} size={30} color={colors.muted}>简化示意</Copy>
+    <Copy top={614} size={34} color={colors.muted}>上一块</Copy>
+    <div style={segment(104, 678, 316)}>{'打开回收站\n选中误删的笔记'}</div>
+    <div style={segment(420, 678, 251, overlap)}>再点「恢复」</div>
+    <Copy top={951} size={34} color={colors.muted} left={691} width={285}>下一块</Copy>
     {overlap && <>
-      <Copy top={906} size={34} color={colors.muted} left={424} width={552}>下一块</Copy>
-      <div style={{...at(424, 685, 232, 137), background: colors.gold, border: '2px solid ' + colors.rust,
-        borderRadius: 6, boxSizing: 'border-box'}}/>
-      <div style={{...at(424, 822, 232, 153), boxSizing: 'border-box',
+      <div style={{...at(420, 856, 251, 157), boxSizing: 'border-box',
         borderLeft: '2px dashed ' + colors.rust, borderRight: '2px dashed ' + colors.rust}}/>
-      <div style={{...at(424, 975, 552, 137), background: colors.green, borderRadius: 6,
-        border: '2px solid ' + colors.teal, boxSizing: 'border-box'}}/>
-      <div style={{...at(424, 975, 232, 137), background: colors.gold, border: '2px solid ' + colors.rust,
-        borderRadius: 6, boxSizing: 'border-box'}}/>
-      <Copy top={1204}>下一块带上一小段前面的文字</Copy>
-      <Copy top={449} left={874} width={102} size={30} color={colors.muted}>示意</Copy>
+      <Copy top={905} left={467} width={185} size={31} color={colors.rust}>同一段文字</Copy>
+      <div style={segment(420, 1013, 251, true)}>再点「恢复」</div>
     </>}
+    <div style={segment(671, 1013, 305)}>{'保留期限\n删除未满 30 天'}</div>
+    <Copy top={1290} size={47}>{overlap ? '重叠后，上一块的末尾也在下一块开头' : '恢复步骤和保留期限分在两块'}</Copy>
   </>;
 }
 
@@ -164,9 +188,9 @@ function OverlapEvidence({shot, frame, images}) {
   return <>
     <Evidence image={images.overlap100} width={630} height={404} frame={frame} displayHeight={745} views={[
       {at: 0, crop: [0, 0, 630, 404]},
-      {at: eventAt(shot, 'repeated'), crop: [0, 19, 534, 378], marks: overlapMarks},
-      {at: eventAt(shot, 'restore'), crop: [0, 90, 459, 243], marks: overlapMarks},
-      {at: eventAt(shot, 'limit'), crop: [5, 222, 468, 176],
+      {at: eventAt(shot, 'repeated'), crop: [0, 0, 630, 404], marks: overlapMarks},
+      {at: eventAt(shot, 'restore'), crop: [0, 128, 535, 276], clip: [0, 128, 535, 276], instant: true, marks: overlapMarks},
+      {at: eventAt(shot, 'limit'), crop: [0, 128, 535, 276], clip: [0, 128, 535, 276], instant: true,
         marks: [[16, 280, 306, 70, colors.teal], [16, 352, 404, 33]]},
     ]}/>
     {repeat && <Copy top={1190} size={31} color={colors.teal}>重叠设为 40 字符 · 这两块实际重复 36 字符</Copy>}
@@ -210,7 +234,7 @@ function ExerciseCut({shot, frame, images}) {
   return <>
     <Evidence image={images.boundary300} width={630} height={328} frame={frame} displayHeight={659} views={[
       {at: 0, crop: [0, 0, 630, 103], clip: [0, 0, 630, 103]},
-      {at: eventAt(shot, 'first'), crop: [2, 10, 420, 91], clip: [0, 0, 630, 103], marks: [firstMark]},
+      {at: eventAt(shot, 'first'), crop: [0, 6, 617, 94], clip: [0, 0, 630, 103], marks: [firstMark]},
       {at: eventAt(shot, 'second'), crop: [2, 16, 624, 192], clip: [0, 0, 630, 205],
         marks: [firstMark, boundaryMark, secondMark]},
     ]}/>
@@ -238,19 +262,14 @@ function ChangedQuestion({shot, frame}) {
 }
 
 function ChooseStrategy({shot, frame}) {
-  const rule = heard(shot, frame, 'rule');
-  const verify = heard(shot, frame, 'verify');
-  return <>
-    {heard(shot, frame, 'evidence') && <Card top={431} height={230} heading="先圈常见问题的依据" active={!rule} size={38}>
-      {'找回笔记 · 恢复步骤 ＋ 保留期限\n限定文件夹 · 搜索方式 ＋ 搜索范围'}
-    </Card>}
-    {rule && <Card top={690} height={230} heading="找适合的断点" active={!verify} size={38}>
-      {'主题结束 → 段落 → 句子\n条件紧挨断点，再试重叠'}
-    </Card>}
-    {verify && <Card top={949} height={244} heading="每次只改一项" active size={38}>
-      {'用原来的问题重查\n看该一起出现的依据有没有一起回来'}
-    </Card>}
-  </>;
+  const steps = [
+    ['evidence', '圈出问题需要的依据', '找回笔记 · 恢复步骤 ＋ 保留期限\n限定文件夹 · 搜索方式 ＋ 搜索范围'],
+    ['rule', '找适合的断点', '主题结束 → 段落 → 句子\n条件紧挨断点，再试重叠'],
+    ['verify', '每次只改一项', '用原来的问题重查\n看该一起出现的依据有没有一起回来'],
+  ];
+  const current = steps.findLast(([key]) => heard(shot, frame, key))?.[0];
+  return steps.map(([key, label, copy], i) =>
+    <Card key={key} top={431 + i * 308} height={262} heading={label} active={current === key} size={41}>{copy}</Card>);
 }
 
 function SearchOrder({shot, frame}) {
@@ -286,11 +305,9 @@ function NextLesson({shot, frame}) {
   const vector = heard(shot, frame, 'vector');
   const store = heard(shot, frame, 'store');
   return <>
-    {vector && <>
-      <Card top={449} width={370} height={230} heading="分块" size={65}>片段</Card>
-      <Copy top={515} left={507} width={86} size={57} color={colors.teal}>→</Copy>
-      <Card top={449} width={370} left={606} height={230} heading="向量化" size={65} active>向量</Card>
-    </>}
+    <Card top={449} width={370} height={230} heading="分块" size={65}>片段</Card>
+    <Copy top={515} left={507} width={86} size={57} color={colors.teal}>→</Copy>
+    <Card top={449} width={370} left={606} height={230} heading="向量化" size={65} active={vector}>向量</Card>
     {store && <Card top={793} height={270} heading="下一课 · 向量数据库" active>
       {'向量存在哪里？\n怎样找到与问题相近的片段？'}
     </Card>}
@@ -320,7 +337,8 @@ function NarratedShot({shot, fps, images}) {
   const [section, finalHeading, Content] = shots[shot.id];
   const heading = shot.id === 18 && !heard(shot, frame, 'second') ? '同一个切口，再找两条依据' : finalHeading;
   const caption = shot.cues.find(cue => frame >= cue.from && frame < cue.to)?.text ?? '';
-  const headingSize = heading.length > 16 ? 54 : heading.length > 13 ? 58 : 68;
+  const units = [...heading].reduce((width, char) => width + (/^[\x20-\x7e]$/.test(char) ? 0.64 : 1), 0);
+  const headingSize = Math.min(68, Math.floor(900 / units));
   return <LessonPaper frame={(shot.gridFrom ?? shot.from) + frame} fps={fps} shot={shot.id}
     lessonNumber="14" totalShots={23} section={section}
     heading={<span style={{fontSize: headingSize}}>{heading}</span>} caption={caption}>

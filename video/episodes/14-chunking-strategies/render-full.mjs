@@ -1,7 +1,6 @@
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {mkdir, mkdtemp, readFile, rename, rm, writeFile} from 'node:fs/promises';
-import os from 'node:os';
+import {mkdir, mkdtemp, readFile, realpath, rename, rm, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
@@ -15,10 +14,10 @@ const here = path.dirname(filename);
 const project = path.resolve(here, '../..');
 const root = path.dirname(project);
 const lesson = path.join(root, 'lessons', path.basename(here));
-const sampleStem = path.join(root, 'dist/样片/第14课/Knowly-第14课-WeKnora分块对照-带声样片');
-const output = path.join(root, 'dist/Knowly-第14课-Chunking策略-完整审片-v1.mp4');
-const outputSrt = path.join(lesson, '中文字幕-完整审片.srt');
-const outputReport = path.join(here, 'full-render-verification.json');
+const sampleStem = path.join(root, 'dist/样片/第14课/Knowly-第14课-WeKnora分块对照-带声样片-v2');
+const output = path.join(root, 'dist/Knowly-第14课-Chunking策略-完整审片-v2.mp4');
+const outputSrt = path.join(lesson, '中文字幕-完整审片-v2.srt');
+const outputReport = path.join(here, 'full-render-verification-v2.json');
 const newShots = [1, 2, 3, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23];
 const imageFiles = {
   boundary100: 'capture/notes/stills/boundary-100.png',
@@ -37,7 +36,7 @@ function require(condition, message) {
 }
 
 function options(args) {
-  const result = {input: here, cache: path.join(project, '.cache/lesson-render/14-full')};
+  const result = {input: here, cache: path.join(project, '.cache/lesson-render/14-full-v2')};
   for (let i = 0; i < args.length; i++) {
     const flag = args[i];
     if (flag === '--check-audio') {
@@ -72,14 +71,25 @@ const audioStream = media => media.streams.find(stream => stream.codec_type === 
 const localSrt = timing => subtitles(timing.shots.map(shot => ({shot, startFrame: shot.from})), fps);
 
 async function loadInputs(directory) {
-  const [timing, reference, report, approvedScript] = await Promise.all([
-    json(path.join(directory, 'full-timing.json')), json(path.join(here, 'sample-timing.json')),
+  const sampleTiming = path.join(here, 'sample-timing-v2.json');
+  const fullTiming = path.join(directory, 'full-timing-v2.json');
+  const [timingBytes, referenceBytes, report, approvedScript] = await Promise.all([
+    readFile(fullTiming), readFile(sampleTiming),
     json(sampleStem + '-verification.json'),
     readFile(path.join(lesson, '分镜/知笺版/口播分镜映射.txt'), 'utf8'),
   ]);
+  const timing = JSON.parse(timingBytes);
+  const reference = JSON.parse(referenceBytes);
   require(timing.fps === fps && timing.shots?.length === 23 && timing.samples?.length === 1
-    && reference.fps === fps && reference.frames === 3130 && report.frames === reference.frames,
-  '需要 23 镜完整时间线和 3130 帧通过的第 04–11 镜');
+    && reference.fps === fps && Number.isInteger(reference.frames) && reference.frames > 0
+    && isDeepStrictEqual(reference.shots?.map(shot => shot.id), [4, 5, 6, 7, 8, 9, 10, 11])
+    && report.fps === fps && report.frames === reference.frames
+    && report.timingSha256 === textHash(referenceBytes) && report.audioSha256 === reference.audioSha256,
+  '需要完整的 23 镜时间线和已核验的 v2 第 04–11 镜');
+  require(timing.model && timing.speaker && timing.model === reference.model && timing.speaker === reference.speaker
+    && reference.model === report.model && reference.speaker === report.speaker, '全片与 v2 样片配音型号或音色不同');
+  require(timing.sources?.length === 23
+    && isDeepStrictEqual(timing.sources.slice(3, 11), reference.sources), '全片与 v2 样片原声来源不同');
   const narration = approvedScript.trim().split(/\n\s*\n/u);
   require(narration.length === 23, '确认口播不是 23 段');
   let cursor = 0;
@@ -100,27 +110,32 @@ async function loadInputs(directory) {
       '第 ' + shot.id + ' 镜字幕与确认口播不同');
     require(shot.events && Object.values(shot.events).every(frame => Number.isInteger(frame)
       && frame >= 0 && frame < shot.length), '第 ' + shot.id + ' 镜画面时标越界');
+    const source = timing.sources[index];
+    require(source.scene === shot.id && source.model === timing.model && source.speaker === timing.speaker
+      && source.sha256 === shot.sourceSha256 && /^[a-f0-9]{64}$/.test(source.sha256)
+      && typeof source.logId === 'string' && source.logId.trim(),
+    '第 ' + shot.id + ' 镜原声与时间线不符');
     cursor += shot.length;
   }
   require(cursor === timing.frames, '完整时轴总长与镜头相加不同');
   const sample = timing.samples[0];
   const sampleMovie = path.resolve(root, sample.movie);
   const sampleSrt = path.resolve(root, sample.srt);
-  const audio = path.join(directory, 'full-audio.m4a');
+  const audio = path.join(directory, 'full-audio-v2.m4a');
   require(timing.audio === path.basename(audio) && sampleMovie === sampleStem + '.mp4'
     && sampleSrt === sampleStem + '.srt' && sample.from === timing.shots[3].from
     && sample.from % 16 === 0 && sample.frames === reference.frames,
-  '原样片来源、接入帧或音轨不符');
+  'v2 样片来源、接入帧或音轨不符');
   const [sampleHash, referenceSrtHash, audioHash, originalSrt] = await Promise.all([
     fileHash(sampleMovie), fileHash(sampleSrt), fileHash(audio), readFile(sampleSrt, 'utf8'),
   ]);
   require(sampleHash === sample.movieSha256 && sampleHash === report.mp4Sha256 &&
     referenceSrtHash === sample.srtSha256 && referenceSrtHash === report.srtSha256 &&
     audioHash === timing.audioSha256 && originalSrt === localSrt(reference),
-  '原样片、字幕或配音与记录的 SHA-256 不同');
+  'v2 样片、字幕或配音与记录的 SHA-256 不同');
   for (const shot of reference.shots) {
     const matched = timing.shots[shot.id - 1];
-    const unchanged = ['length', 'speechEnd', 'pauseFrames', 'events', 'cues'];
+    const unchanged = ['length', 'speechEnd', 'pauseFrames', 'events', 'cues', 'sourceSha256'];
     require(matched.id === shot.id && matched.from === sample.from + shot.from
       && matched.gridFrom === shot.from && unchanged.every(key => isDeepStrictEqual(matched[key], shot[key])),
     '样片第 ' + shot.id + ' 镜的画面、停顿或字幕时标有变化');
@@ -129,7 +144,8 @@ async function loadInputs(directory) {
   const sampleMedia = metadata(sampleMovie);
   verifyStreams(sampleMedia.streams, reference.frames, fps, true);
   return {timing, sample, sampleMedia, sampleMovie, audio, audioHash,
-    referenceSrtHash, sampleHash, sampleSubtitles: reference.shots.flatMap(shot => shot.cues).length};
+    timingSha256: textHash(timingBytes), referenceSrtHash, sampleHash,
+    sampleSubtitles: reference.shots.flatMap(shot => shot.cues).length};
 }
 
 function assertAudio(stream, samples) {
@@ -176,7 +192,7 @@ export function verifySampleAudio(movie, master, from, frames, totalFrames) {
       referenceSha256: textHash(original), shiftedSha256: textHash(shifted),
     };
   }
-  require(pcm.s16le.identical, '整课中实际听到的样片 16 位 PCM 与通过版本不同');
+  require(pcm.s16le.identical, '整课中实际听到的样片 16 位 PCM 与 v2 样片不同');
   return {packetsCompared: before.length, includesPreroll: before[0].pts < 0,
     ptsDtsOffsetSamples: offset, terminalContainerDuration: changes, pcm};
 }
@@ -281,7 +297,7 @@ export function verifySampleVideo(movie, full, from, frames, totalFrames) {
 
 async function assemble(inputs, files, work) {
   const {timing, sample, audio, sampleMovie} = inputs;
-  const sampledVideo = path.join(work, 'approved-video.mp4');
+  const sampledVideo = path.join(work, 'sample-v2-video.mp4');
   ffmpeg(['-i', sampleMovie, '-map', '0:v:0', '-c:v', 'copy', '-video_track_timescale', '90000', sampledVideo]);
   const parts = [];
   for (const shot of timing.shots) {
@@ -302,7 +318,7 @@ async function assemble(inputs, files, work) {
   const chapters = path.join(work, 'chapters.txt');
   const movie = path.join(work, 'full.mp4');
   await Promise.all([writeFile(manifest, list.join('\n') + '\n'), writeFile(chapters, ffmetadata(timing))]);
-  console.log('封装整片并核对通过样片。');
+  console.log('封装整片并核对 v2 样片。');
   ffmpeg(['-f', 'concat', '-safe', '1', '-auto_convert', '0', '-i', manifest, '-i', audio,
     '-f', 'ffmetadata', '-i', chapters, '-map', '0:v:0', '-map', '1:a:0', '-map_metadata', '2', '-map_chapters', '2',
     '-c', 'copy', '-video_track_timescale', '90000', '-movie_timescale', '48000', '-movflags', '+faststart', movie]);
@@ -325,13 +341,14 @@ async function assemble(inputs, files, work) {
   await writeFile(srt, localSrt(timing));
   await writeFile(report, JSON.stringify({
     fps, frames: timing.frames, duration: timing.frames/fps, chapters: meta.chapters.length,
+    model: timing.model, speaker: timing.speaker, timingSha256: inputs.timingSha256,
     subtitles: timing.shots.flatMap(shot => shot.cues).length, decodedVideoFrames: sampleVideo.decodedFrames,
     fullDecode: true, singleFrameGlitches: glitches, audioMasterPacketsCompared: sound.length,
     audioMasterSha256: inputs.audioHash, movieSha256: await fileHash(movie), srtSha256: await fileHash(srt),
-    approvedSample: {
-      fromFrame: sample.from, frameCount: sample.frames, approvedMp4Sha256: inputs.sampleHash,
-      approvedSrtSha256: inputs.referenceSrtHash, subtitlesShiftedByFrames: sample.from,
-      approvedSubtitleCues: inputs.sampleSubtitles, video: sampleVideo, audio: sampleAudio,
+    sample: {
+      fromFrame: sample.from, frameCount: sample.frames, mp4Sha256: inputs.sampleHash,
+      srtSha256: inputs.referenceSrtHash, subtitlesShiftedByFrames: sample.from,
+      subtitleCues: inputs.sampleSubtitles, video: sampleVideo, audio: sampleAudio,
     },
   }, null, 2) + '\n');
   for (const [file, destination] of [[movie, output], [srt, outputSrt], [report, outputReport]]) {
@@ -361,4 +378,5 @@ async function main(args) {
   }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === filename) await main(process.argv.slice(2));
+const invokedPath = process.argv[1] && await realpath(process.argv[1]).catch(() => null);
+if (invokedPath === filename) await main(process.argv.slice(2));

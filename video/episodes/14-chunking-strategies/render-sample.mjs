@@ -17,11 +17,19 @@ if (!outputDirectory || outputDirectory.startsWith('--') || extra.length) {
   throw Error('用法：node video/episodes/14-chunking-strategies/render-sample.mjs <输出目录>');
 }
 const dest = path.resolve(outputDirectory);
-const stem = 'Knowly-第14课-WeKnora分块对照-带声样片';
-const sample = JSON.parse(await readFile(path.join(here, 'sample-timing.json'), 'utf8'));
+const stem = 'Knowly-第14课-WeKnora分块对照-带声样片-v2';
+const timingBytes = await readFile(path.join(here, 'sample-timing-v2.json'));
+const sample = JSON.parse(timingBytes);
 if (sample.fps !== 30 || !Number.isInteger(sample.frames) || sample.frames <= 0
   || JSON.stringify(sample.shots?.map(shot => shot.id)) !== JSON.stringify([4, 5, 6, 7, 8, 9, 10, 11])) {
   throw Error('样片必须使用 30fps，镜号为连续的 04–11');
+}
+if (!sample.model || !sample.speaker || sample.sources?.length !== sample.shots.length
+  || sample.sources.some((source, index) => source.scene !== sample.shots[index].id
+    || source.model !== sample.model || source.speaker !== sample.speaker
+    || source.sha256 !== sample.shots[index].sourceSha256 || !/^[a-f0-9]{64}$/.test(source.sha256)
+    || typeof source.logId !== 'string' || !source.logId.trim())) {
+  throw Error('样片原声与配音时轴不符');
 }
 let cursor = 0;
 for (const shot of sample.shots) {
@@ -41,8 +49,8 @@ for (const shot of sample.shots) {
   cursor += shot.length;
 }
 if (cursor !== sample.frames) throw Error('样片总帧数与镜头不符');
-if (sample.audio !== 'sample.m4a' || !/^[a-f0-9]{64}$/.test(sample.audioSha256 ?? '')) {
-  throw Error('样片必须绑定 sample.m4a 及其 SHA-256');
+if (sample.audio !== 'sample-v2.m4a' || !/^[a-f0-9]{64}$/.test(sample.audioSha256 ?? '')) {
+  throw Error('样片必须绑定 sample-v2.m4a 及其 SHA-256');
 }
 const hash = data => createHash('sha256').update(data).digest('hex');
 const audioPath = path.join(here, sample.audio);
@@ -86,25 +94,32 @@ try {
   if (composition.durationInFrames !== sample.frames || composition.fps !== sample.fps
     || composition.width !== 1080 || composition.height !== 1920) throw Error('合成规格与样片时间线不符');
   const parts = [];
+  const list = ['ffconcat version 1.0'];
+  const micros = frame => Math.round(frame * 1_000_000 / sample.fps);
   for (const shot of sample.shots) {
     const output = path.join(work, 'shot-' + shot.id + '.mp4');
+    const encoded = path.join(work, 'encoded-' + shot.id + '.mp4');
     console.log('渲染第 ' + shot.id + ' 镜，' + shot.length + ' 帧。');
     await renderWithRetry(shot.id, async () => {
       await renderMedia({serveUrl, composition, inputProps, ...browser, port: await freePort(usedPorts),
         codec: 'h264', crf: 17, pixelFormat: 'yuv420p', concurrency: 4, muted: true,
-        outputLocation: output, frameRange: [shot.from, shot.from + shot.length - 1]});
+        outputLocation: encoded, frameRange: [shot.from, shot.from + shot.length - 1]});
+      ffmpeg(['-i', encoded, '-map', '0:v:0', '-c:v', 'copy', '-video_track_timescale', '90000', output]);
+      await rm(encoded, {force: true});
       verifyStreams(probe(output), shot.length, sample.fps, false);
       const glitches = singleFrameGlitches(output);
       if (glitches.length) throw Error('单帧闪烁：' + glitches.join('、'));
     });
-    parts.push({shot: shot.id, frames: shot.length, sha256: hash(await readFile(output)), file: output});
+    parts.push({shot: shot.id, frames: shot.length, sha256: hash(await readFile(output))});
+    const duration = (micros(shot.from + shot.length) - micros(shot.from)) / 1_000_000;
+    list.push("file '" + path.basename(output) + "'", 'duration ' + duration.toFixed(6));
   }
-  const list = path.join(work, 'parts.txt');
-  await writeFile(list, parts.map(part => "file '" + path.basename(part.file) + "'").join('\n') + '\n');
+  const manifest = path.join(work, 'parts.txt');
+  await writeFile(manifest, list.join('\n') + '\n');
   const stage = await mkdtemp(path.join(dest, '.sample-'));
   try {
     const mp4 = path.join(stage, stem + '.mp4');
-    ffmpeg(['-f', 'concat', '-safe', '1', '-auto_convert', '0', '-i', list, '-i', audioPath,
+    ffmpeg(['-f', 'concat', '-safe', '1', '-auto_convert', '0', '-i', manifest, '-i', audioPath,
       '-map', '0:v:0', '-map', '1:a:0', '-c', 'copy', '-video_track_timescale', String(sample.fps * 3000),
       '-movie_timescale', '48000', '-movflags', '+faststart', mp4]);
     const streams = probe(mp4, true);
@@ -113,6 +128,12 @@ try {
     const audio = streams.find(stream => stream.codec_type === 'audio');
     if (Number(video.nb_read_frames) !== sample.frames || audio.start_pts !== 0 || audio.time_base !== '1/48000'
       || audio.duration_ts !== sample.frames * 48000 / sample.fps) throw Error('最终 MP4 解码帧数或音频时长不符');
+    const pts = JSON.parse(run('ffprobe', ['-v', 'error', '-select_streams', 'v:0',
+      '-show_packets', '-show_entries', 'packet=pts', '-of', 'json', mp4])).packets.map(packet => packet.pts);
+    if (video.time_base !== '1/90000' || pts.length !== sample.frames
+      || pts.sort((a, b) => a - b).some((time, frame) => time !== frame * 90000 / sample.fps)) {
+      throw Error('样片视频帧时间戳有重复或空档');
+    }
     ffmpeg(['-xerror', '-i', mp4, '-map', '0:v:0', '-map', '0:a:0', '-f', 'null', '-']);
     if (hash(JSON.stringify(audioPackets(mp4))) !== sourcePacketSha256) throw Error('最终 MP4 音频包或时间戳与原声不一致');
     const glitches = singleFrameGlitches(mp4);
@@ -121,10 +142,11 @@ try {
     await writeFile(srt, subtitles(sample.shots.map(shot => ({shot, startFrame: shot.from})), sample.fps));
     const report = path.join(stage, stem + '-verification.json');
     await writeFile(report, JSON.stringify({fps: sample.fps, frames: sample.frames, duration: sample.frames / sample.fps,
+      model: sample.model, speaker: sample.speaker, timingSha256: hash(timingBytes),
       audioSha256: sample.audioSha256, audioPacketSha256: sourcePacketSha256, audioPacketsUnchanged: true,
       decodedVideoFrames: Number(video.nb_read_frames), fullDecode: true, singleFrameGlitches: glitches,
       mp4Sha256: hash(await readFile(mp4)), srtSha256: hash(await readFile(srt)),
-      shots: parts.map(({file, ...part}) => part)}, null, 2) + '\n');
+      shots: parts}, null, 2) + '\n');
     for (const file of [srt, report, mp4]) {
       const target = path.join(dest, path.basename(file));
       await rename(file, target);

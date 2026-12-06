@@ -33,6 +33,24 @@ function Screenshot({name, images, frame, stages, top=420, height=670}) {
   </div>;
 }
 
+// A close-up fits a specific region of the real screenshot without revealing partial lines outside it.
+function CloseUp({name, images, crop, top, height, marks = []}) {
+  const [width, imageHeight] = dimensions[name];
+  const [x, y, w, h] = crop;
+  const scale = Math.min(976 / w, height / h);
+  return <div data-source={name} style={{...at(52, top, 976, height), display: 'grid',
+    placeItems: 'center', background: '#fafafa'}}>
+    <div style={{position: 'relative', width: w * scale, height: h * scale, overflow: 'hidden'}}>
+      <div style={{...at(-x * scale, -y * scale, width, imageHeight), transform: `scale(${scale})`, transformOrigin: '0 0'}}>
+        <Img src={images[name]} style={{display: 'block', width, height: imageHeight}}/>
+        {marks.map(([mx, my, mw, mh, color = C.rust]) => <div key={`${mx}-${my}`} style={{...at(mx, my, mw, mh),
+          border: `2px solid ${color}`, background: color === C.teal ? '#80b29c1f' : '#ffc7681c',
+          boxSizing: 'border-box', borderRadius: 3}}/>)}
+      </div>
+    </div>
+  </div>;
+}
+
 function Text({top, children, size=46, color=C.ink, center=false}) {
   return <div style={{...at(104,top,872), fontSize:size, lineHeight:1.48, fontWeight:650,
     color, textAlign:center?'center':'left', whiteSpace:'pre-line'}}>{children}</div>;
@@ -43,20 +61,25 @@ function FocusText({top=1174, label, text, color=C.teal, size=48}) {
     <Text top={top+58} size={size}>{text}</Text></>;
 }
 function Parameters({shot,frame,images}) {
-  const values=[['100','size100'],['300','size300'],['512','size512']];
+  const values = [['100', 'size100'], ['300', 'size300'], ['512', 'size512']];
+  const strategy = on(shot, frame, 'strategy');
+  const overlap = on(shot, frame, 'overlap');
+  const spoken = strategy ? undefined : values.findLast(([, key]) => on(shot, frame, key))?.[0];
+  const mark = overlap ? [5, 117, 160, 26] : strategy ? [5, 58, 171, 27] : spoken === '100' ? [5, 87, 163, 26] : undefined;
   return <>
-    <Screenshot name="settings" images={images} frame={frame} top={425} height={430}
-      stages={[{from:0,crop:[0,0,382,172]},
-        {from:event(shot,'strategy'),crop:[8,35,270,107],marks:[[7,57,232,29]]},
-        {from:event(shot,'overlap'),crop:[8,54,270,104],marks:[[7,115,210,29]]}]}/>
-    <div style={{...at(104,900,872), display:'flex', gap:24}}>{values.map(([value,key])=>
-      <div key={key} style={{flex:1,padding:'22px 0',borderBottom:`4px solid ${on(shot,frame,key)?C.teal:C.rule}`,
-        textAlign:'center', fontSize:62, fontWeight:750, color:on(shot,frame,key)?C.teal:'#b5b8ac'}}>
-        {on(shot,frame,key)?value:'—'}<div style={{fontSize:28,fontWeight:500}}>字符</div>
-      </div>)}</div>
-    <Text top={1120} size={42}>{on(shot,frame,'strategy')?'按长度切分':''}{on(shot,frame,'overlap')?' · 重叠0':''}</Text>
-    <Text top={1240} size={45}>各自上传同一份《知笺使用说明》</Text>
-    <Text top={1350} size={31} color={C.muted}>上方为100字符组的设置</Text>
+    <Text top={394} size={32} color={C.muted}>WeKnora · 100 字符组</Text>
+    <CloseUp name="settings" images={images} crop={[0, 15, 224, 139]} top={453} height={570} marks={mark ? [mark] : []}/>
+    <div style={{...at(104,1069,872), display: 'flex', gap: 22}}>{values.map(([value]) => {
+      const active = spoken === value;
+      return <div key={value} data-size-value={value} data-size-active={active}
+        style={{flex: 1, padding: '21px 0 22px', border: `2px solid ${active ? C.teal : C.rule}`,
+          background: active ? '#e3eee1' : '#fffaf0', borderRadius: 8, textAlign: 'center',
+          fontSize: 68, fontWeight: 750, color: active ? C.teal : C.muted}}>
+        {value}<div style={{fontSize: 30, fontWeight: 600}}>字符</div>
+      </div>;
+    })}</div>
+    <Text top={1290} size={38} color={overlap || strategy ? C.teal : C.muted}>按长度切分 · 重叠 0</Text>
+    <Text top={1400} size={45}>各自上传同一份《知笺使用说明》</Text>
   </>;
 }
 function SplitRules({shot,frame}) {
@@ -78,11 +101,16 @@ function Document({shot,frame,images}) {
   </>;
 }
 function ViewChunks({shot,frame,images}) {
-  const viewing=on(shot,frame,'view');
-  return <><Screenshot name={viewing?'viewChunks':'viewBefore'} images={images} frame={frame} top={460} height={650}
-    stages={[{from:0,crop:[0,0,630,242],marks:viewing?[[555,7,69,32]]:[]},
-      {from:event(shot,'stored'),crop:[0,0,525,226],marks:[[3,7,154,34],[8,54,132,43]]}]}/>
-    <FocusText top={1180} label={viewing?'查看分块':'文档已处理完成'} text={on(shot,frame,'stored')?'编号和文字，就是实际保存的片段':'在文档里点「查看分块」'} size={47}/>
+  const viewing = on(shot, frame, 'view');
+  const stored = on(shot, frame, 'stored');
+  const name = viewing ? 'viewChunks' : 'viewBefore';
+  const focus = stored ? [0, 50, 302, 95] : [483, 0, 147, 47];
+  return <>
+    <CloseUp name={name} images={images} crop={focus} top={430} height={358}
+      marks={[stored ? [12, 60, 59, 35] : [555, 6, 70, 33]]}/>
+    <CloseUp name={name} images={images} crop={[0, 0, 630, viewing ? 222 : 239]} top={822} height={412}/>
+    <FocusText top={1280} label={stored ? '共 5 个片段' : viewing ? '查看分块' : '文档已处理完成'}
+      text={stored ? '编号和文字，就是实际保存的片段' : '文档预览 → 查看分块'} size={46}/>
   </>;
 }
 function Hundred({shot,frame,images,reason=false}) {
@@ -91,11 +119,11 @@ function Hundred({shot,frame,images,reason=false}) {
   const stages=reason ? [
     {from:0,crop:[0,0,630,294]},
     {from:event(shot,'search'),crop:[7,20,505,158],marks:[[17,62,494,30]]},
-    {from:event(shot,'capacity'),crop:[7,20,440,158],marks:[[10,22,430,151]]},
+    {from:event(shot,'capacity'),crop:[7,20,516,158],marks:[[10,22,503,151]]},
     {from:event(shot,'limit'),crop:[0,0,630,294],marks:[[5,177,619,13],[17,244,408,30]]},
   ] : [
     {from:0,crop:[0,0,630,294]},
-    {from:event(shot,'fourth'),crop:[7,20,435,158],marks:[[17,135,300,30]]},
+    {from:event(shot,'fourth'),crop:[7,20,516,158],marks:[[17,135,300,30]]},
     {from:event(shot,'fifth'),crop:[7,15,510,275],marks:[[17,135,300,30],[5,177,505,13],[17,244,480,30]]},
   ];
   return <><Screenshot name="boundary100" images={images} frame={frame} height={680} stages={stages}/>
@@ -108,12 +136,15 @@ function Hundred({shot,frame,images,reason=false}) {
 }
 function ThreeHundred({shot,frame,images}) {
   const evidence=on(shot,frame,'evidence'), preceding=on(shot,frame,'preceding');
-  return <><Screenshot name="boundary300" images={images} frame={frame} height={700} stages={[
-    {from:0,crop:[0,0,630,328]},
-    {from:event(shot,'boundary'),crop:[0,0,630,328],marks:[[5,99,619,15]]},
-    {from:event(shot,'evidence'),crop:[8,121,445,200],marks:[[17,242,302,30],[17,282,410,30]]},
-    {from:event(shot,'preceding'),crop:[5,108,515,215],marks:[[17,167,495,30],[17,242,302,30],[17,282,480,30]],markColors:[C.rust,C.teal,C.teal]},
-  ]}/><Rule top={1155}/><FocusText top={1190}
+  const marks = [[17, 242, 302, 30, C.teal], [17, 282, 410, 30, C.teal]];
+  if (preceding) marks.push([17, 167, 495, 30]);
+  return <>{evidence ?
+    <CloseUp name="boundary300" images={images} crop={[0, 110, 536, 218]}
+      top={420} height={700} marks={marks}/> :
+    <Screenshot name="boundary300" images={images} frame={frame} height={700} stages={[
+      {from:0,crop:[0,0,630,328]},
+      {from:event(shot,'boundary'),crop:[0,0,630,328],marks:[[5,99,619,15]]},
+    ]}/>}<Rule top={1155}/><FocusText top={1190}
     label={preceding?'第2块开头，还带着搜索说明':evidence?'两条依据，同在第2块':'第1块末尾 → 第2块开头'}
     text={preceding||evidence?'打开回收站，选中误删的笔记，\n再点「恢复」。\n回收站只保留删除未满30天的笔记。':'打开原来的笔记。\n↓\n如果结果太多……'} size={evidence||preceding?44:42}/></>;
 }
@@ -141,7 +172,7 @@ export function FocusShot({shot,images,fps}) {
   const caption=shot.cues?.find(cue=>frame>=cue.from&&frame<cue.to)?.text ?? '';
   const id=Number(shot.id);
   return <LessonPaper frame={(shot.gridFrom??shot.from)+frame} fps={fps} shot={id} totalShots={23}
-    lessonNumber="14" section={section} heading={<span style={{fontSize:heading.length>13?58:68}}>{heading}</span>} caption={caption}>
+    lessonNumber="14" section={section} heading={<span style={{fontSize: Math.min(68, Math.floor(900 / heading.length))}}>{heading}</span>} caption={caption}>
     {id===4&&<Document {...{shot,frame,images}}/>}
     {id===5&&<Parameters {...{shot,frame,images}}/>}
     {id===6&&<SplitRules {...{shot,frame}}/>}
