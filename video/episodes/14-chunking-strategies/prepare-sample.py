@@ -27,7 +27,7 @@ ANCHORS = {
     10: {"boundary": "换看三百字符", "evidence": "恢复步骤和三十天期限", "preceding": "开头还带了"},
     11: {"whole": "整篇只有一块", "chapters": "关于创建", "restore": "全跟着回收站"},
 }
-HOLD_FRAMES = {4: 12, 5: 24, 6: 15, 7: 24, 8: 75, 9: 48, 10: 90, 11: 105}
+HOLD_FRAMES = {4: 12, 5: 24, 6: 15, 7: 24, 8: 75, 9: 48, 10: 90, 11: 135}
 
 
 def request(shots, speaker):
@@ -40,7 +40,7 @@ def request(shots, speaker):
         content.append({"type": "audio_url", "audio_url": {"url": f"speaker://{speaker}"},
                         "role": "reference_audio"})
     return {"model": MODEL, "content": content, "output_format": "wav",
-            "audio_config": {"sample_rate": SAMPLE_RATE}, "include": ["subtitles.jsonl"]}
+            "audio_config": {"sample_rate": SAMPLE_RATE}, "include": ["subtitles.jsonl", "subtitles.srt"]}
 
 
 def prepare(fps, shots, audio_source, timing_source):
@@ -84,12 +84,19 @@ def prepare(fps, shots, audio_source, timing_source):
                         for pos, at in starts.items() if offset <= pos < next_offset}
         positions = {name: phrase_position(name, phrase, narration, local_starts)
                      for name, phrase in ANCHORS[scene].items()}
-        events = {name: math.ceil(local_starts[pos] * fps) for name, pos in positions.items()}
+        cue_starts = local_starts.copy()
+        for name, onset in info.get("cameraOnsets", {}).get(str(scene), {}).items():
+            position = positions[name]
+            at = onset - begin / SAMPLE_RATE
+            if not 0 <= at < (end - begin) / SAMPLE_RATE or abs(at - local_starts[position]) > 1:
+                raise ValueError(f"第 {scene:02d} 镜的起音复核超出本镜或原始识别附近：{name}")
+            cue_starts[position] = at
+        events = {name: math.ceil(cue_starts[pos] * fps) for name, pos in positions.items()}
         if list(events.values()) != sorted(set(events.values())):
             raise ValueError(f"第 {scene:02d} 镜的画面事件需要依次出现")
         speech_frames = math.ceil((end - begin) * 2 / frame_bytes)
         length = speech_frames + HOLD_FRAMES[scene]
-        cues = subtitle_cues(narration, local_starts, length, fps)
+        cues = subtitle_cues(narration, cue_starts, length, fps)
         timing = {"id": scene, "from": timeline["frames"], "length": length,
                   "speechEnd": speech_frames, "pauseFrames": HOLD_FRAMES[scene],
                   "events": events, "cues": cues}

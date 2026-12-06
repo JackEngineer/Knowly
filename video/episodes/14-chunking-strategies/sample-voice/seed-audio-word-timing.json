@@ -1,0 +1,2360 @@
+{
+  "model": "doubao-seed-audio-1-5-261128",
+  "sha256": "98c7583d72c1ed05a980a4b537471f2398b1624f5674b5d1ae64cd8abd397516",
+  "words": [
+    {
+      "word": "我们",
+      "startTime": 0.0,
+      "endTime": 0.16,
+      "probability": 0.8089041113853455
+    },
+    {
+      "word": "用",
+      "startTime": 0.16,
+      "endTime": 0.38,
+      "probability": 0.9884352684020996
+    },
+    {
+      "word": "的是",
+      "startTime": 0.38,
+      "endTime": 0.6,
+      "probability": 0.9914034008979797
+    },
+    {
+      "word": "We",
+      "startTime": 0.6,
+      "endTime": 0.96,
+      "probability": 0.1603716015815735
+    },
+    {
+      "word": "Kn",
+      "startTime": 0.96,
+      "endTime": 1.12,
+      "probability": 0.0012502656318247318
+    },
+    {
+      "word": "ora",
+      "startTime": 1.12,
+      "endTime": 1.24,
+      "probability": 0.001637717243283987
+    },
+    {
+      "word": "文",
+      "startTime": 1.24,
+      "endTime": 1.46,
+      "probability": 0.86722332239151
+    },
+    {
+      "word": "档",
+      "startTime": 1.46,
+      "endTime": 1.6,
+      "probability": 0.9816747903823853
+    },
+    {
+      "word": "知",
+      "startTime": 1.6,
+      "endTime": 1.8,
+      "probability": 0.9919899106025696
+    },
+    {
+      "word": "识",
+      "startTime": 1.8,
+      "endTime": 1.88,
+      "probability": 0.9525536894798279
+    },
+    {
+      "word": "库",
+      "startTime": 1.88,
+      "endTime": 2.02,
+      "probability": 0.9894829094409943
+    },
+    {
+      "word": "的",
+      "startTime": 2.02,
+      "endTime": 2.16,
+      "probability": 0.9837068319320679
+    },
+    {
+      "word": "分",
+      "startTime": 2.16,
+      "endTime": 2.36,
+      "probability": 0.9842276573181152
+    },
+    {
+      "word": "块",
+      "startTime": 2.36,
+      "endTime": 2.5,
+      "probability": 0.9715043902397156
+    },
+    {
+      "word": "功",
+      "startTime": 2.5,
+      "endTime": 2.7,
+      "probability": 0.9804098010063171
+    },
+    {
+      "word": "能。",
+      "startTime": 2.7,
+      "endTime": 2.96,
+      "probability": 0.9986220598220825
+    },
+    {
+      "word": "把",
+      "startTime": 3.22,
+      "endTime": 3.58,
+      "probability": 0.9822037220001221
+    },
+    {
+      "word": "说",
+      "startTime": 3.58,
+      "endTime": 3.74,
+      "probability": 0.9968422651290894
+    },
+    {
+      "word": "明",
+      "startTime": 3.74,
+      "endTime": 3.86,
+      "probability": 0.9998365640640259
+    },
+    {
+      "word": "书",
+      "startTime": 3.86,
+      "endTime": 4.08,
+      "probability": 0.9991160035133362
+    },
+    {
+      "word": "上",
+      "startTime": 4.08,
+      "endTime": 4.36,
+      "probability": 0.9914593696594238
+    },
+    {
+      "word": "传",
+      "startTime": 4.36,
+      "endTime": 4.52,
+      "probability": 0.9982765913009644
+    },
+    {
+      "word": "到",
+      "startTime": 4.52,
+      "endTime": 4.66,
+      "probability": 0.9862854480743408
+    },
+    {
+      "word": "知",
+      "startTime": 4.66,
+      "endTime": 4.82,
+      "probability": 0.9976928234100342
+    },
+    {
+      "word": "识",
+      "startTime": 4.82,
+      "endTime": 4.9,
+      "probability": 0.9995394051074982
+    },
+    {
+      "word": "库。",
+      "startTime": 4.9,
+      "endTime": 5.08,
+      "probability": 0.9990583658218384
+    },
+    {
+      "word": "系",
+      "startTime": 5.56,
+      "endTime": 5.78,
+      "probability": 0.9921419620513916
+    },
+    {
+      "word": "统",
+      "startTime": 5.78,
+      "endTime": 5.94,
+      "probability": 0.9987165629863739
+    },
+    {
+      "word": "会",
+      "startTime": 5.94,
+      "endTime": 6.18,
+      "probability": 0.951471209526062
+    },
+    {
+      "word": "按",
+      "startTime": 6.18,
+      "endTime": 6.32,
+      "probability": 0.9798114895820618
+    },
+    {
+      "word": "这个",
+      "startTime": 6.32,
+      "endTime": 6.5,
+      "probability": 0.9843037724494934
+    },
+    {
+      "word": "库",
+      "startTime": 6.5,
+      "endTime": 6.72,
+      "probability": 0.9981078505516052
+    },
+    {
+      "word": "的",
+      "startTime": 6.72,
+      "endTime": 6.86,
+      "probability": 0.9947367310523987
+    },
+    {
+      "word": "分",
+      "startTime": 6.86,
+      "endTime": 7.02,
+      "probability": 0.9892492294311523
+    },
+    {
+      "word": "块",
+      "startTime": 7.02,
+      "endTime": 7.2,
+      "probability": 0.998703122138977
+    },
+    {
+      "word": "设",
+      "startTime": 7.2,
+      "endTime": 7.4,
+      "probability": 0.9942722022533417
+    },
+    {
+      "word": "置",
+      "startTime": 7.4,
+      "endTime": 7.54,
+      "probability": 0.9603420495986938
+    },
+    {
+      "word": "来",
+      "startTime": 7.54,
+      "endTime": 7.68,
+      "probability": 0.9935349225997925
+    },
+    {
+      "word": "拆。",
+      "startTime": 7.68,
+      "endTime": 7.9,
+      "probability": 0.9477438628673553
+    },
+    {
+      "word": "拆",
+      "startTime": 8.66,
+      "endTime": 8.98,
+      "probability": 0.9983934462070465
+    },
+    {
+      "word": "出来",
+      "startTime": 8.98,
+      "endTime": 9.14,
+      "probability": 0.9938488602638245
+    },
+    {
+      "word": "的",
+      "startTime": 9.14,
+      "endTime": 9.3,
+      "probability": 0.9994530081748962
+    },
+    {
+      "word": "每",
+      "startTime": 9.3,
+      "endTime": 9.44,
+      "probability": 0.9977791905403137
+    },
+    {
+      "word": "个",
+      "startTime": 9.44,
+      "endTime": 9.58,
+      "probability": 0.9690742492675781
+    },
+    {
+      "word": "片",
+      "startTime": 9.58,
+      "endTime": 9.76,
+      "probability": 0.9953269958496094
+    },
+    {
+      "word": "段",
+      "startTime": 9.76,
+      "endTime": 9.94,
+      "probability": 0.9992331266403198
+    },
+    {
+      "word": "之",
+      "startTime": 9.94,
+      "endTime": 10.42,
+      "probability": 0.600051999092102
+    },
+    {
+      "word": "后",
+      "startTime": 10.42,
+      "endTime": 10.62,
+      "probability": 0.9999731779098511
+    },
+    {
+      "word": "都",
+      "startTime": 10.62,
+      "endTime": 10.88,
+      "probability": 0.8887791037559509
+    },
+    {
+      "word": "可以",
+      "startTime": 10.88,
+      "endTime": 11.08,
+      "probability": 0.9784021973609924
+    },
+    {
+      "word": "单",
+      "startTime": 11.08,
+      "endTime": 11.3,
+      "probability": 0.9943258166313171
+    },
+    {
+      "word": "独",
+      "startTime": 11.3,
+      "endTime": 11.44,
+      "probability": 0.9991959631443024
+    },
+    {
+      "word": "被",
+      "startTime": 11.44,
+      "endTime": 11.58,
+      "probability": 0.9608129262924194
+    },
+    {
+      "word": "搜",
+      "startTime": 11.58,
+      "endTime": 11.76,
+      "probability": 0.9831994473934174
+    },
+    {
+      "word": "到。",
+      "startTime": 11.76,
+      "endTime": 11.92,
+      "probability": 0.990301787853241
+    },
+    {
+      "word": "我",
+      "startTime": 12.5,
+      "endTime": 12.8,
+      "probability": 0.9958999752998352
+    },
+    {
+      "word": "准",
+      "startTime": 12.8,
+      "endTime": 12.98,
+      "probability": 0.9994193017482758
+    },
+    {
+      "word": "备",
+      "startTime": 12.98,
+      "endTime": 13.1,
+      "probability": 0.9999513030052185
+    },
+    {
+      "word": "了",
+      "startTime": 13.1,
+      "endTime": 13.24,
+      "probability": 0.9953233599662781
+    },
+    {
+      "word": "三",
+      "startTime": 13.24,
+      "endTime": 13.42,
+      "probability": 0.8550147414207458
+    },
+    {
+      "word": "个",
+      "startTime": 13.42,
+      "endTime": 13.54,
+      "probability": 0.9959691762924194
+    },
+    {
+      "word": "实",
+      "startTime": 13.54,
+      "endTime": 13.68,
+      "probability": 0.9484144449234009
+    },
+    {
+      "word": "验",
+      "startTime": 13.68,
+      "endTime": 13.8,
+      "probability": 0.9992855489253998
+    },
+    {
+      "word": "库。",
+      "startTime": 13.8,
+      "endTime": 14.0,
+      "probability": 0.9986639618873596
+    },
+    {
+      "word": "分",
+      "startTime": 14.5,
+      "endTime": 14.64,
+      "probability": 0.989107072353363
+    },
+    {
+      "word": "块",
+      "startTime": 14.64,
+      "endTime": 14.78,
+      "probability": 0.9982069730758667
+    },
+    {
+      "word": "大",
+      "startTime": 14.78,
+      "endTime": 14.98,
+      "probability": 0.9920740127563477
+    },
+    {
+      "word": "小",
+      "startTime": 14.98,
+      "endTime": 15.2,
+      "probability": 0.996951699256897
+    },
+    {
+      "word": "分",
+      "startTime": 15.2,
+      "endTime": 15.46,
+      "probability": 0.973793089389801
+    },
+    {
+      "word": "别",
+      "startTime": 15.46,
+      "endTime": 15.6,
+      "probability": 0.9982457160949707
+    },
+    {
+      "word": "设",
+      "startTime": 15.6,
+      "endTime": 15.76,
+      "probability": 0.9981687366962433
+    },
+    {
+      "word": "为",
+      "startTime": 15.76,
+      "endTime": 15.94,
+      "probability": 0.9359288811683655
+    },
+    {
+      "word": "一百、",
+      "startTime": 15.94,
+      "endTime": 16.32,
+      "probability": 0.5437870025634766
+    },
+    {
+      "word": "三百、",
+      "startTime": 16.6,
+      "endTime": 16.92,
+      "probability": 0.9617182016372681
+    },
+    {
+      "word": "五百一十二",
+      "startTime": 17.32,
+      "endTime": 17.74,
+      "probability": 0.9915319085121155
+    },
+    {
+      "word": "字",
+      "startTime": 17.74,
+      "endTime": 18.08,
+      "probability": 0.9908011555671692
+    },
+    {
+      "word": "符。",
+      "startTime": 18.08,
+      "endTime": 18.26,
+      "probability": 0.7110648155212402
+    },
+    {
+      "word": "三",
+      "startTime": 18.82,
+      "endTime": 19.0,
+      "probability": 0.9742082357406616
+    },
+    {
+      "word": "组",
+      "startTime": 19.0,
+      "endTime": 19.16,
+      "probability": 0.9990796744823456
+    },
+    {
+      "word": "都",
+      "startTime": 19.16,
+      "endTime": 19.38,
+      "probability": 0.9973095655441284
+    },
+    {
+      "word": "选",
+      "startTime": 19.38,
+      "endTime": 19.58,
+      "probability": 0.999019593000412
+    },
+    {
+      "word": "按",
+      "startTime": 19.58,
+      "endTime": 19.8,
+      "probability": 0.8509238362312317
+    },
+    {
+      "word": "长",
+      "startTime": 19.8,
+      "endTime": 20.02,
+      "probability": 0.9133726358413696
+    },
+    {
+      "word": "度",
+      "startTime": 20.02,
+      "endTime": 20.18,
+      "probability": 0.9972537159919739
+    },
+    {
+      "word": "切",
+      "startTime": 20.18,
+      "endTime": 20.38,
+      "probability": 0.9626285433769226
+    },
+    {
+      "word": "分。",
+      "startTime": 20.38,
+      "endTime": 20.54,
+      "probability": 0.9803123474121094
+    },
+    {
+      "word": "重",
+      "startTime": 21.02,
+      "endTime": 21.18,
+      "probability": 0.9897559285163879
+    },
+    {
+      "word": "叠",
+      "startTime": 21.18,
+      "endTime": 21.34,
+      "probability": 0.9743734002113342
+    },
+    {
+      "word": "设",
+      "startTime": 21.34,
+      "endTime": 21.52,
+      "probability": 0.995908111333847
+    },
+    {
+      "word": "为",
+      "startTime": 21.52,
+      "endTime": 21.66,
+      "probability": 0.9973999261856079
+    },
+    {
+      "word": "零。",
+      "startTime": 21.66,
+      "endTime": 21.88,
+      "probability": 0.890162467956543
+    },
+    {
+      "word": "再",
+      "startTime": 22.4,
+      "endTime": 22.58,
+      "probability": 0.7082183361053467
+    },
+    {
+      "word": "各",
+      "startTime": 22.58,
+      "endTime": 22.76,
+      "probability": 0.9095487594604492
+    },
+    {
+      "word": "自",
+      "startTime": 22.76,
+      "endTime": 22.92,
+      "probability": 0.9912549257278442
+    },
+    {
+      "word": "上",
+      "startTime": 22.92,
+      "endTime": 23.08,
+      "probability": 0.9994531273841858
+    },
+    {
+      "word": "传",
+      "startTime": 23.08,
+      "endTime": 23.28,
+      "probability": 0.9998799860477448
+    },
+    {
+      "word": "同",
+      "startTime": 23.28,
+      "endTime": 23.5,
+      "probability": 0.9940500855445862
+    },
+    {
+      "word": "一",
+      "startTime": 23.5,
+      "endTime": 23.64,
+      "probability": 0.9907180666923523
+    },
+    {
+      "word": "份",
+      "startTime": 23.64,
+      "endTime": 23.76,
+      "probability": 0.9924030303955078
+    },
+    {
+      "word": "说",
+      "startTime": 23.76,
+      "endTime": 23.9,
+      "probability": 0.9974416494369507
+    },
+    {
+      "word": "明",
+      "startTime": 23.9,
+      "endTime": 24.04,
+      "probability": 0.9998892545700073
+    },
+    {
+      "word": "书。",
+      "startTime": 24.04,
+      "endTime": 24.24,
+      "probability": 0.9986097812652588
+    },
+    {
+      "word": "切",
+      "startTime": 25.04,
+      "endTime": 25.26,
+      "probability": 0.9942915439605713
+    },
+    {
+      "word": "分",
+      "startTime": 25.26,
+      "endTime": 25.42,
+      "probability": 0.9921568632125854
+    },
+    {
+      "word": "器",
+      "startTime": 25.42,
+      "endTime": 25.62,
+      "probability": 0.9979588985443115
+    },
+    {
+      "word": "优",
+      "startTime": 25.62,
+      "endTime": 25.86,
+      "probability": 0.9410910606384277
+    },
+    {
+      "word": "先",
+      "startTime": 25.86,
+      "endTime": 26.06,
+      "probability": 0.9995755553245544
+    },
+    {
+      "word": "找",
+      "startTime": 26.06,
+      "endTime": 26.24,
+      "probability": 0.9943289160728455
+    },
+    {
+      "word": "段",
+      "startTime": 26.24,
+      "endTime": 26.46,
+      "probability": 0.8187964558601379
+    },
+    {
+      "word": "落",
+      "startTime": 26.46,
+      "endTime": 26.6,
+      "probability": 0.99992835521698
+    },
+    {
+      "word": "之",
+      "startTime": 26.6,
+      "endTime": 26.78,
+      "probability": 0.9938600063323975
+    },
+    {
+      "word": "间",
+      "startTime": 26.78,
+      "endTime": 26.92,
+      "probability": 0.9985198378562927
+    },
+    {
+      "word": "的",
+      "startTime": 26.92,
+      "endTime": 27.0,
+      "probability": 0.9981514811515808
+    },
+    {
+      "word": "空",
+      "startTime": 27.0,
+      "endTime": 27.18,
+      "probability": 0.99369215965271
+    },
+    {
+      "word": "行。",
+      "startTime": 27.18,
+      "endTime": 27.42,
+      "probability": 0.9271653294563293
+    },
+    {
+      "word": "遇",
+      "startTime": 27.42,
+      "endTime": 28.12,
+      "probability": 0.8688104450702667
+    },
+    {
+      "word": "到",
+      "startTime": 28.12,
+      "endTime": 28.24,
+      "probability": 0.9834190607070923
+    },
+    {
+      "word": "太",
+      "startTime": 28.24,
+      "endTime": 28.44,
+      "probability": 0.9877365231513977
+    },
+    {
+      "word": "长",
+      "startTime": 28.44,
+      "endTime": 28.66,
+      "probability": 0.9980186223983765
+    },
+    {
+      "word": "的",
+      "startTime": 28.66,
+      "endTime": 28.78,
+      "probability": 0.9873045086860657
+    },
+    {
+      "word": "段",
+      "startTime": 28.78,
+      "endTime": 28.92,
+      "probability": 0.9657008647918701
+    },
+    {
+      "word": "落",
+      "startTime": 28.92,
+      "endTime": 29.1,
+      "probability": 0.9999289512634277
+    },
+    {
+      "word": "再",
+      "startTime": 29.1,
+      "endTime": 29.6,
+      "probability": 0.7473464608192444
+    },
+    {
+      "word": "试",
+      "startTime": 29.6,
+      "endTime": 29.84,
+      "probability": 0.3622373342514038
+    },
+    {
+      "word": "换",
+      "startTime": 29.84,
+      "endTime": 30.06,
+      "probability": 0.8137410581111908
+    },
+    {
+      "word": "行",
+      "startTime": 30.06,
+      "endTime": 30.34,
+      "probability": 0.9126343131065369
+    },
+    {
+      "word": "和",
+      "startTime": 30.34,
+      "endTime": 30.6,
+      "probability": 0.9670755863189697
+    },
+    {
+      "word": "句",
+      "startTime": 30.6,
+      "endTime": 30.8,
+      "probability": 0.8763734102249146
+    },
+    {
+      "word": "号",
+      "startTime": 30.8,
+      "endTime": 31.06,
+      "probability": 0.9946947693824768
+    },
+    {
+      "word": "其",
+      "startTime": 31.58,
+      "endTime": 31.94,
+      "probability": 0.8893322944641113
+    },
+    {
+      "word": "他",
+      "startTime": 31.94,
+      "endTime": 32.12,
+      "probability": 0.8894959688186646
+    },
+    {
+      "word": "设",
+      "startTime": 32.12,
+      "endTime": 32.28,
+      "probability": 0.9956465661525726
+    },
+    {
+      "word": "置",
+      "startTime": 32.28,
+      "endTime": 32.48,
+      "probability": 0.9965709447860718
+    },
+    {
+      "word": "和",
+      "startTime": 32.48,
+      "endTime": 32.74,
+      "probability": 0.9985082745552063
+    },
+    {
+      "word": "向",
+      "startTime": 32.74,
+      "endTime": 32.92,
+      "probability": 0.45455506443977356
+    },
+    {
+      "word": "量",
+      "startTime": 32.92,
+      "endTime": 33.04,
+      "probability": 0.3187307119369507
+    },
+    {
+      "word": "模",
+      "startTime": 33.04,
+      "endTime": 33.2,
+      "probability": 0.9968037605285645
+    },
+    {
+      "word": "型",
+      "startTime": 33.2,
+      "endTime": 33.36,
+      "probability": 0.9959891438484192
+    },
+    {
+      "word": "都",
+      "startTime": 33.36,
+      "endTime": 33.52,
+      "probability": 0.993941068649292
+    },
+    {
+      "word": "一",
+      "startTime": 33.52,
+      "endTime": 33.72,
+      "probability": 0.996857762336731
+    },
+    {
+      "word": "样",
+      "startTime": 33.72,
+      "endTime": 33.88,
+      "probability": 0.9998189806938171
+    },
+    {
+      "word": "所以",
+      "startTime": 34.58,
+      "endTime": 34.94,
+      "probability": 0.9680511951446533
+    },
+    {
+      "word": "看到",
+      "startTime": 34.94,
+      "endTime": 35.3,
+      "probability": 0.7677504420280457
+    },
+    {
+      "word": "不同",
+      "startTime": 35.3,
+      "endTime": 35.62,
+      "probability": 0.9993756413459778
+    },
+    {
+      "word": "的",
+      "startTime": 35.62,
+      "endTime": 35.8,
+      "probability": 0.9980360865592957
+    },
+    {
+      "word": "断",
+      "startTime": 35.8,
+      "endTime": 35.92,
+      "probability": 0.698504313826561
+    },
+    {
+      "word": "点",
+      "startTime": 35.92,
+      "endTime": 36.08,
+      "probability": 0.9876657724380493
+    },
+    {
+      "word": "时",
+      "startTime": 36.08,
+      "endTime": 36.38,
+      "probability": 0.9934892654418945
+    },
+    {
+      "word": "我们",
+      "startTime": 36.38,
+      "endTime": 36.86,
+      "probability": 0.9743218421936035
+    },
+    {
+      "word": "就",
+      "startTime": 36.86,
+      "endTime": 37.04,
+      "probability": 0.9981690645217896
+    },
+    {
+      "word": "知道",
+      "startTime": 37.04,
+      "endTime": 37.34,
+      "probability": 0.9979155659675598
+    },
+    {
+      "word": "差",
+      "startTime": 37.34,
+      "endTime": 37.8,
+      "probability": 0.9646596312522888
+    },
+    {
+      "word": "别",
+      "startTime": 37.8,
+      "endTime": 38.0,
+      "probability": 0.9951519966125488
+    },
+    {
+      "word": "来",
+      "startTime": 38.0,
+      "endTime": 38.28,
+      "probability": 0.9944562911987305
+    },
+    {
+      "word": "自",
+      "startTime": 38.28,
+      "endTime": 38.44,
+      "probability": 0.9993367791175842
+    },
+    {
+      "word": "分",
+      "startTime": 38.44,
+      "endTime": 38.62,
+      "probability": 0.94818115234375
+    },
+    {
+      "word": "块",
+      "startTime": 38.62,
+      "endTime": 38.78,
+      "probability": 0.9929024577140808
+    },
+    {
+      "word": "大",
+      "startTime": 38.78,
+      "endTime": 38.98,
+      "probability": 0.9842450022697449
+    },
+    {
+      "word": "小",
+      "startTime": 38.98,
+      "endTime": 39.22,
+      "probability": 0.9986481070518494
+    },
+    {
+      "word": "等",
+      "startTime": 39.660000000000004,
+      "endTime": 40.02,
+      "probability": 0.9802405834197998
+    },
+    {
+      "word": "文",
+      "startTime": 40.02,
+      "endTime": 40.2,
+      "probability": 0.9805541038513184
+    },
+    {
+      "word": "档",
+      "startTime": 40.2,
+      "endTime": 40.32,
+      "probability": 0.9557721316814423
+    },
+    {
+      "word": "处",
+      "startTime": 40.32,
+      "endTime": 40.5,
+      "probability": 0.9977318644523621
+    },
+    {
+      "word": "理",
+      "startTime": 40.5,
+      "endTime": 40.64,
+      "probability": 0.9987504482269287
+    },
+    {
+      "word": "完",
+      "startTime": 40.64,
+      "endTime": 40.82,
+      "probability": 0.9872338771820068
+    },
+    {
+      "word": "在",
+      "startTime": 40.82,
+      "endTime": 41.3,
+      "probability": 0.8198102712631226
+    },
+    {
+      "word": "文",
+      "startTime": 41.3,
+      "endTime": 41.48,
+      "probability": 0.9932554960250854
+    },
+    {
+      "word": "档",
+      "startTime": 41.48,
+      "endTime": 41.6,
+      "probability": 0.9990160167217255
+    },
+    {
+      "word": "里",
+      "startTime": 41.6,
+      "endTime": 41.76,
+      "probability": 0.9454576373100281
+    },
+    {
+      "word": "点",
+      "startTime": 41.76,
+      "endTime": 41.96,
+      "probability": 0.9963327646255493
+    },
+    {
+      "word": "查",
+      "startTime": 41.96,
+      "endTime": 42.28,
+      "probability": 0.8567689061164856
+    },
+    {
+      "word": "看",
+      "startTime": 42.28,
+      "endTime": 42.48,
+      "probability": 0.991624653339386
+    },
+    {
+      "word": "分",
+      "startTime": 42.48,
+      "endTime": 42.66,
+      "probability": 0.9919213056564331
+    },
+    {
+      "word": "块",
+      "startTime": 42.66,
+      "endTime": 42.88,
+      "probability": 0.9988445043563843
+    },
+    {
+      "word": "屏",
+      "startTime": 43.4,
+      "endTime": 43.76,
+      "probability": 0.9518589973449707
+    },
+    {
+      "word": "幕",
+      "startTime": 43.76,
+      "endTime": 43.9,
+      "probability": 0.9998382329940796
+    },
+    {
+      "word": "上",
+      "startTime": 43.9,
+      "endTime": 44.04,
+      "probability": 0.994867205619812
+    },
+    {
+      "word": "的",
+      "startTime": 44.04,
+      "endTime": 44.14,
+      "probability": 0.9986187219619751
+    },
+    {
+      "word": "编",
+      "startTime": 44.14,
+      "endTime": 44.3,
+      "probability": 0.9910871386528015
+    },
+    {
+      "word": "号",
+      "startTime": 44.3,
+      "endTime": 44.58,
+      "probability": 0.9986981153488159
+    },
+    {
+      "word": "和",
+      "startTime": 44.58,
+      "endTime": 44.72,
+      "probability": 0.9984264373779297
+    },
+    {
+      "word": "文",
+      "startTime": 44.72,
+      "endTime": 44.9,
+      "probability": 0.9973475933074951
+    },
+    {
+      "word": "字",
+      "startTime": 44.9,
+      "endTime": 45.12,
+      "probability": 0.9999195337295532
+    },
+    {
+      "word": "就是",
+      "startTime": 45.12,
+      "endTime": 45.68,
+      "probability": 0.9898304343223572
+    },
+    {
+      "word": "这",
+      "startTime": 45.68,
+      "endTime": 45.86,
+      "probability": 0.9969691634178162
+    },
+    {
+      "word": "份",
+      "startTime": 45.86,
+      "endTime": 46.02,
+      "probability": 0.991696298122406
+    },
+    {
+      "word": "说",
+      "startTime": 46.02,
+      "endTime": 46.18,
+      "probability": 0.9962933659553528
+    },
+    {
+      "word": "明",
+      "startTime": 46.18,
+      "endTime": 46.32,
+      "probability": 0.9999562501907349
+    },
+    {
+      "word": "书",
+      "startTime": 46.32,
+      "endTime": 46.54,
+      "probability": 0.9997240006923676
+    },
+    {
+      "word": "实",
+      "startTime": 46.54,
+      "endTime": 46.98,
+      "probability": 0.9741160273551941
+    },
+    {
+      "word": "际",
+      "startTime": 46.98,
+      "endTime": 47.16,
+      "probability": 0.9993778467178345
+    },
+    {
+      "word": "被",
+      "startTime": 47.16,
+      "endTime": 47.38,
+      "probability": 0.9972586631774902
+    },
+    {
+      "word": "拆",
+      "startTime": 47.38,
+      "endTime": 47.6,
+      "probability": 0.9852830767631531
+    },
+    {
+      "word": "出来",
+      "startTime": 47.6,
+      "endTime": 47.82,
+      "probability": 0.9940279722213745
+    },
+    {
+      "word": "的",
+      "startTime": 47.82,
+      "endTime": 47.94,
+      "probability": 0.9991235136985779
+    },
+    {
+      "word": "片",
+      "startTime": 47.94,
+      "endTime": 48.12,
+      "probability": 0.9953998923301697
+    },
+    {
+      "word": "段",
+      "startTime": 48.12,
+      "endTime": 48.3,
+      "probability": 0.9957826137542725
+    },
+    {
+      "word": "先",
+      "startTime": 49.02,
+      "endTime": 49.38,
+      "probability": 0.9827590584754944
+    },
+    {
+      "word": "看",
+      "startTime": 49.38,
+      "endTime": 49.58,
+      "probability": 0.9992958307266235
+    },
+    {
+      "word": "一",
+      "startTime": 49.58,
+      "endTime": 49.8,
+      "probability": 0.3750319480895996
+    },
+    {
+      "word": "百",
+      "startTime": 49.8,
+      "endTime": 49.94,
+      "probability": 0.991256833076477
+    },
+    {
+      "word": "字",
+      "startTime": 49.94,
+      "endTime": 50.1,
+      "probability": 0.989682674407959
+    },
+    {
+      "word": "符",
+      "startTime": 50.1,
+      "endTime": 50.24,
+      "probability": 0.7768266797065735
+    },
+    {
+      "word": "这",
+      "startTime": 50.24,
+      "endTime": 50.4,
+      "probability": 0.9867790937423706
+    },
+    {
+      "word": "组",
+      "startTime": 50.4,
+      "endTime": 50.6,
+      "probability": 0.9913916289806366
+    },
+    {
+      "word": "一",
+      "startTime": 50.6,
+      "endTime": 51.1,
+      "probability": 0.8413602113723755
+    },
+    {
+      "word": "共",
+      "startTime": 51.1,
+      "endTime": 51.24,
+      "probability": 0.9994739890098572
+    },
+    {
+      "word": "五",
+      "startTime": 51.24,
+      "endTime": 51.52,
+      "probability": 0.8476259112358093
+    },
+    {
+      "word": "块",
+      "startTime": 51.52,
+      "endTime": 51.72,
+      "probability": 0.9951437711715698
+    },
+    {
+      "word": "第",
+      "startTime": 52.22,
+      "endTime": 52.58,
+      "probability": 0.9710199236869812
+    },
+    {
+      "word": "四",
+      "startTime": 52.58,
+      "endTime": 52.8,
+      "probability": 0.9855901598930359
+    },
+    {
+      "word": "块",
+      "startTime": 52.8,
+      "endTime": 52.96,
+      "probability": 0.9962691068649292
+    },
+    {
+      "word": "末",
+      "startTime": 52.96,
+      "endTime": 53.12,
+      "probability": 0.6984990835189819
+    },
+    {
+      "word": "尾",
+      "startTime": 53.12,
+      "endTime": 53.3,
+      "probability": 0.9959429800510406
+    },
+    {
+      "word": "是",
+      "startTime": 53.3,
+      "endTime": 53.56,
+      "probability": 0.9966524243354797
+    },
+    {
+      "word": "恢",
+      "startTime": 53.56,
+      "endTime": 53.7,
+      "probability": 0.994699090719223
+    },
+    {
+      "word": "复",
+      "startTime": 53.7,
+      "endTime": 53.84,
+      "probability": 0.9984019994735718
+    },
+    {
+      "word": "步",
+      "startTime": 53.84,
+      "endTime": 54.02,
+      "probability": 0.9440283179283142
+    },
+    {
+      "word": "骤",
+      "startTime": 54.02,
+      "endTime": 54.18,
+      "probability": 0.9150934815406799
+    },
+    {
+      "word": "第",
+      "startTime": 54.6,
+      "endTime": 54.96,
+      "probability": 0.9890433549880981
+    },
+    {
+      "word": "五",
+      "startTime": 54.96,
+      "endTime": 55.14,
+      "probability": 0.9895859360694885
+    },
+    {
+      "word": "块",
+      "startTime": 55.14,
+      "endTime": 55.38,
+      "probability": 0.9934066534042358
+    },
+    {
+      "word": "才",
+      "startTime": 55.38,
+      "endTime": 55.72,
+      "probability": 0.7956777215003967
+    },
+    {
+      "word": "写",
+      "startTime": 55.72,
+      "endTime": 55.92,
+      "probability": 0.999080091714859
+    },
+    {
+      "word": "未",
+      "startTime": 55.92,
+      "endTime": 56.12,
+      "probability": 0.7723860740661621
+    },
+    {
+      "word": "满",
+      "startTime": 56.12,
+      "endTime": 56.26,
+      "probability": 0.9942331910133362
+    },
+    {
+      "word": "三",
+      "startTime": 56.26,
+      "endTime": 56.46,
+      "probability": 0.7443909645080566
+    },
+    {
+      "word": "十",
+      "startTime": 56.46,
+      "endTime": 56.6,
+      "probability": 0.9991310238838196
+    },
+    {
+      "word": "天",
+      "startTime": 56.6,
+      "endTime": 56.78,
+      "probability": 0.997112512588501
+    },
+    {
+      "word": "两",
+      "startTime": 57.24,
+      "endTime": 57.64,
+      "probability": 0.7322015762329102
+    },
+    {
+      "word": "句",
+      "startTime": 57.64,
+      "endTime": 57.82,
+      "probability": 0.899150550365448
+    },
+    {
+      "word": "本",
+      "startTime": 57.82,
+      "endTime": 58.02,
+      "probability": 0.9785878658294678
+    },
+    {
+      "word": "来",
+      "startTime": 58.02,
+      "endTime": 58.14,
+      "probability": 0.998230516910553
+    },
+    {
+      "word": "放",
+      "startTime": 58.14,
+      "endTime": 58.28,
+      "probability": 0.9853882193565369
+    },
+    {
+      "word": "得",
+      "startTime": 58.28,
+      "endTime": 58.4,
+      "probability": 0.657249391078949
+    },
+    {
+      "word": "下",
+      "startTime": 58.4,
+      "endTime": 58.6,
+      "probability": 0.9919703006744385
+    },
+    {
+      "word": "可",
+      "startTime": 58.6,
+      "endTime": 59.16,
+      "probability": 0.9847571849822998
+    },
+    {
+      "word": "第",
+      "startTime": 59.16,
+      "endTime": 59.32,
+      "probability": 0.9831962585449219
+    },
+    {
+      "word": "四",
+      "startTime": 59.32,
+      "endTime": 59.46,
+      "probability": 0.9253029823303223
+    },
+    {
+      "word": "块",
+      "startTime": 59.46,
+      "endTime": 59.6,
+      "probability": 0.9906863570213318
+    },
+    {
+      "word": "前",
+      "startTime": 59.6,
+      "endTime": 59.84,
+      "probability": 0.834158718585968
+    },
+    {
+      "word": "面",
+      "startTime": 59.84,
+      "endTime": 60.1,
+      "probability": 0.998375415802002
+    },
+    {
+      "word": "已经",
+      "startTime": 60.1,
+      "endTime": 60.5,
+      "probability": 0.9626129865646362
+    },
+    {
+      "word": "装",
+      "startTime": 60.5,
+      "endTime": 60.74,
+      "probability": 0.9947426319122314
+    },
+    {
+      "word": "了",
+      "startTime": 60.74,
+      "endTime": 60.9,
+      "probability": 0.9687627553939819
+    },
+    {
+      "word": "上",
+      "startTime": 60.9,
+      "endTime": 61.08,
+      "probability": 0.9940213561058044
+    },
+    {
+      "word": "一",
+      "startTime": 61.08,
+      "endTime": 61.22,
+      "probability": 0.9951400756835938
+    },
+    {
+      "word": "章",
+      "startTime": 61.22,
+      "endTime": 61.36,
+      "probability": 0.7758966088294983
+    },
+    {
+      "word": "的",
+      "startTime": 61.36,
+      "endTime": 61.48,
+      "probability": 0.9918608069419861
+    },
+    {
+      "word": "一",
+      "startTime": 61.48,
+      "endTime": 61.62,
+      "probability": 0.9827357530593872
+    },
+    {
+      "word": "段",
+      "startTime": 61.62,
+      "endTime": 61.74,
+      "probability": 0.9951457381248474
+    },
+    {
+      "word": "搜",
+      "startTime": 61.74,
+      "endTime": 61.92,
+      "probability": 0.9966029524803162
+    },
+    {
+      "word": "索",
+      "startTime": 61.92,
+      "endTime": 62.06,
+      "probability": 0.999815434217453
+    },
+    {
+      "word": "说",
+      "startTime": 62.06,
+      "endTime": 62.24,
+      "probability": 0.996479332447052
+    },
+    {
+      "word": "明",
+      "startTime": 62.24,
+      "endTime": 62.44,
+      "probability": 0.9999669790267944
+    },
+    {
+      "word": "切",
+      "startTime": 62.92,
+      "endTime": 63.32,
+      "probability": 0.9005333781242371
+    },
+    {
+      "word": "分",
+      "startTime": 63.32,
+      "endTime": 63.46,
+      "probability": 0.8785479664802551
+    },
+    {
+      "word": "器",
+      "startTime": 63.46,
+      "endTime": 63.66,
+      "probability": 0.990675687789917
+    },
+    {
+      "word": "接",
+      "startTime": 63.66,
+      "endTime": 63.9,
+      "probability": 0.9908099174499512
+    },
+    {
+      "word": "着",
+      "startTime": 63.9,
+      "endTime": 64.04,
+      "probability": 0.9989537000656128
+    },
+    {
+      "word": "往",
+      "startTime": 64.04,
+      "endTime": 64.14,
+      "probability": 0.9992127418518066
+    },
+    {
+      "word": "下",
+      "startTime": 64.14,
+      "endTime": 64.32,
+      "probability": 0.9955713152885437
+    },
+    {
+      "word": "读",
+      "startTime": 64.32,
+      "endTime": 64.52,
+      "probability": 0.790767103433609
+    },
+    {
+      "word": "放",
+      "startTime": 64.52,
+      "endTime": 65.16,
+      "probability": 0.9169719815254211
+    },
+    {
+      "word": "不",
+      "startTime": 65.16,
+      "endTime": 65.3,
+      "probability": 0.9982054233551025
+    },
+    {
+      "word": "下",
+      "startTime": 65.3,
+      "endTime": 65.46,
+      "probability": 0.8063181042671204
+    },
+    {
+      "word": "下一",
+      "startTime": 65.46,
+      "endTime": 65.76,
+      "probability": 0.9939117431640625
+    },
+    {
+      "word": "段",
+      "startTime": 65.76,
+      "endTime": 65.96,
+      "probability": 0.9952977299690247
+    },
+    {
+      "word": "就",
+      "startTime": 65.96,
+      "endTime": 66.4,
+      "probability": 0.9758521914482117
+    },
+    {
+      "word": "把",
+      "startTime": 66.4,
+      "endTime": 66.54,
+      "probability": 0.9979129433631897
+    },
+    {
+      "word": "三十",
+      "startTime": 66.54,
+      "endTime": 66.78,
+      "probability": 0.8297681212425232
+    },
+    {
+      "word": "天",
+      "startTime": 66.78,
+      "endTime": 66.98,
+      "probability": 0.9927543997764587
+    },
+    {
+      "word": "的",
+      "startTime": 66.98,
+      "endTime": 67.08,
+      "probability": 0.9903286099433899
+    },
+    {
+      "word": "条",
+      "startTime": 67.08,
+      "endTime": 67.24,
+      "probability": 0.9966732263565063
+    },
+    {
+      "word": "件",
+      "startTime": 67.24,
+      "endTime": 67.44,
+      "probability": 0.999747097492218
+    },
+    {
+      "word": "留",
+      "startTime": 67.44,
+      "endTime": 67.76,
+      "probability": 0.9965170621871948
+    },
+    {
+      "word": "给",
+      "startTime": 67.76,
+      "endTime": 67.9,
+      "probability": 0.9937822222709656
+    },
+    {
+      "word": "了",
+      "startTime": 67.9,
+      "endTime": 68.02,
+      "probability": 0.9921147227287292
+    },
+    {
+      "word": "下一",
+      "startTime": 68.02,
+      "endTime": 68.22,
+      "probability": 0.9925454258918762
+    },
+    {
+      "word": "块",
+      "startTime": 68.22,
+      "endTime": 68.54,
+      "probability": 0.9979946613311768
+    },
+    {
+      "word": "换",
+      "startTime": 69.24000000000001,
+      "endTime": 69.64,
+      "probability": 0.9307897388935089
+    },
+    {
+      "word": "看",
+      "startTime": 69.64,
+      "endTime": 69.84,
+      "probability": 0.9805909991264343
+    },
+    {
+      "word": "三百",
+      "startTime": 69.84,
+      "endTime": 70.16,
+      "probability": 0.5240716934204102
+    },
+    {
+      "word": "字",
+      "startTime": 70.16,
+      "endTime": 70.4,
+      "probability": 0.9843802452087402
+    },
+    {
+      "word": "符",
+      "startTime": 70.4,
+      "endTime": 70.52,
+      "probability": 0.7000187188386917
+    },
+    {
+      "word": "那",
+      "startTime": 70.52,
+      "endTime": 70.7,
+      "probability": 0.8008484244346619
+    },
+    {
+      "word": "一",
+      "startTime": 70.7,
+      "endTime": 70.84,
+      "probability": 0.5391818284988403
+    },
+    {
+      "word": "库",
+      "startTime": 70.84,
+      "endTime": 70.96,
+      "probability": 0.7515701055526733
+    },
+    {
+      "word": "一",
+      "startTime": 70.96,
+      "endTime": 71.64,
+      "probability": 0.9212653040885925
+    },
+    {
+      "word": "共",
+      "startTime": 71.64,
+      "endTime": 71.78,
+      "probability": 0.9986516833305359
+    },
+    {
+      "word": "两",
+      "startTime": 71.78,
+      "endTime": 71.96,
+      "probability": 0.852631151676178
+    },
+    {
+      "word": "块",
+      "startTime": 71.96,
+      "endTime": 72.22,
+      "probability": 0.9959569573402405
+    },
+    {
+      "word": "第二",
+      "startTime": 72.22,
+      "endTime": 73.0,
+      "probability": 0.876657247543335
+    },
+    {
+      "word": "块",
+      "startTime": 73.0,
+      "endTime": 73.26,
+      "probability": 0.9974036812782288
+    },
+    {
+      "word": "里",
+      "startTime": 73.26,
+      "endTime": 73.48,
+      "probability": 0.9763254523277283
+    },
+    {
+      "word": "恢",
+      "startTime": 73.48,
+      "endTime": 73.9,
+      "probability": 0.9841364622116089
+    },
+    {
+      "word": "复",
+      "startTime": 73.9,
+      "endTime": 74.04,
+      "probability": 0.9992038607597351
+    },
+    {
+      "word": "步",
+      "startTime": 74.04,
+      "endTime": 74.24,
+      "probability": 0.9910106658935547
+    },
+    {
+      "word": "骤",
+      "startTime": 74.24,
+      "endTime": 74.38,
+      "probability": 0.9753037393093109
+    },
+    {
+      "word": "和",
+      "startTime": 74.38,
+      "endTime": 74.7,
+      "probability": 0.9984490871429443
+    },
+    {
+      "word": "三十",
+      "startTime": 74.7,
+      "endTime": 74.94,
+      "probability": 0.9834288954734802
+    },
+    {
+      "word": "天",
+      "startTime": 74.94,
+      "endTime": 75.16,
+      "probability": 0.9954602122306824
+    },
+    {
+      "word": "期",
+      "startTime": 75.16,
+      "endTime": 75.32,
+      "probability": 0.8546260595321655
+    },
+    {
+      "word": "限",
+      "startTime": 75.32,
+      "endTime": 75.54,
+      "probability": 0.9752336740493774
+    },
+    {
+      "word": "挨",
+      "startTime": 75.54,
+      "endTime": 75.82,
+      "probability": 0.9413747191429138
+    },
+    {
+      "word": "在",
+      "startTime": 75.82,
+      "endTime": 75.96,
+      "probability": 0.9954250454902649
+    },
+    {
+      "word": "一起",
+      "startTime": 75.96,
+      "endTime": 76.24,
+      "probability": 0.9992021918296814
+    },
+    {
+      "word": "开",
+      "startTime": 76.24,
+      "endTime": 76.96,
+      "probability": 0.9753631949424744
+    },
+    {
+      "word": "头",
+      "startTime": 76.96,
+      "endTime": 77.16,
+      "probability": 0.996812641620636
+    },
+    {
+      "word": "还",
+      "startTime": 77.16,
+      "endTime": 77.36,
+      "probability": 0.9975804090499878
+    },
+    {
+      "word": "带",
+      "startTime": 77.36,
+      "endTime": 77.5,
+      "probability": 0.9973116815090179
+    },
+    {
+      "word": "了",
+      "startTime": 77.5,
+      "endTime": 77.64,
+      "probability": 0.9942988157272339
+    },
+    {
+      "word": "一",
+      "startTime": 77.64,
+      "endTime": 77.74,
+      "probability": 0.9855569005012512
+    },
+    {
+      "word": "小",
+      "startTime": 77.74,
+      "endTime": 77.88,
+      "probability": 0.9976080656051636
+    },
+    {
+      "word": "段",
+      "startTime": 77.88,
+      "endTime": 78.02,
+      "probability": 0.9977389574050903
+    },
+    {
+      "word": "搜",
+      "startTime": 78.02,
+      "endTime": 78.26,
+      "probability": 0.9980340301990509
+    },
+    {
+      "word": "索",
+      "startTime": 78.26,
+      "endTime": 78.4,
+      "probability": 0.9998551309108734
+    },
+    {
+      "word": "说",
+      "startTime": 78.4,
+      "endTime": 78.56,
+      "probability": 0.9989578723907471
+    },
+    {
+      "word": "明",
+      "startTime": 78.56,
+      "endTime": 78.92,
+      "probability": 0.9999722242355347
+    },
+    {
+      "word": "再",
+      "startTime": 78.92,
+      "endTime": 79.72,
+      "probability": 0.9679553508758545
+    },
+    {
+      "word": "看",
+      "startTime": 79.72,
+      "endTime": 79.92,
+      "probability": 0.9989233613014221
+    },
+    {
+      "word": "五百一十二",
+      "startTime": 79.92,
+      "endTime": 80.44,
+      "probability": 0.9793257713317871
+    },
+    {
+      "word": "字",
+      "startTime": 80.44,
+      "endTime": 80.8,
+      "probability": 0.9993249177932739
+    },
+    {
+      "word": "符",
+      "startTime": 80.8,
+      "endTime": 80.94,
+      "probability": 0.9961050152778625
+    },
+    {
+      "word": "那",
+      "startTime": 80.94,
+      "endTime": 81.1,
+      "probability": 0.9562500715255737
+    },
+    {
+      "word": "一",
+      "startTime": 81.1,
+      "endTime": 81.22,
+      "probability": 0.9897011518478394
+    },
+    {
+      "word": "库",
+      "startTime": 81.22,
+      "endTime": 81.38,
+      "probability": 0.9536003470420837
+    },
+    {
+      "word": "整",
+      "startTime": 81.38,
+      "endTime": 82.14,
+      "probability": 0.9902414679527283
+    },
+    {
+      "word": "篇",
+      "startTime": 82.14,
+      "endTime": 82.34,
+      "probability": 0.8645123243331909
+    },
+    {
+      "word": "只",
+      "startTime": 82.34,
+      "endTime": 82.52,
+      "probability": 0.8607956767082214
+    },
+    {
+      "word": "有一",
+      "startTime": 82.52,
+      "endTime": 82.76,
+      "probability": 0.9990217685699463
+    },
+    {
+      "word": "块",
+      "startTime": 82.76,
+      "endTime": 83.02,
+      "probability": 0.9961152076721191
+    },
+    {
+      "word": "关",
+      "startTime": 83.02,
+      "endTime": 83.82,
+      "probability": 0.9822522401809692
+    },
+    {
+      "word": "于",
+      "startTime": 83.82,
+      "endTime": 83.98,
+      "probability": 0.9970085024833679
+    },
+    {
+      "word": "创",
+      "startTime": 83.98,
+      "endTime": 84.18,
+      "probability": 0.9911900758743286
+    },
+    {
+      "word": "建",
+      "startTime": 84.18,
+      "endTime": 84.42,
+      "probability": 0.9888191819190979
+    },
+    {
+      "word": "整",
+      "startTime": 84.42,
+      "endTime": 84.88,
+      "probability": 0.5597949624061584
+    },
+    {
+      "word": "理",
+      "startTime": 84.88,
+      "endTime": 85.14,
+      "probability": 0.9994671940803528
+    },
+    {
+      "word": "和",
+      "startTime": 85.14,
+      "endTime": 85.46,
+      "probability": 0.9978312849998474
+    },
+    {
+      "word": "搜",
+      "startTime": 85.46,
+      "endTime": 85.64,
+      "probability": 0.9990148544311523
+    },
+    {
+      "word": "索",
+      "startTime": 85.64,
+      "endTime": 85.78,
+      "probability": 0.9999547600746155
+    },
+    {
+      "word": "笔",
+      "startTime": 85.78,
+      "endTime": 85.96,
+      "probability": 0.9610817730426788
+    },
+    {
+      "word": "记",
+      "startTime": 85.96,
+      "endTime": 86.08,
+      "probability": 0.9550238847732544
+    },
+    {
+      "word": "的",
+      "startTime": 86.08,
+      "endTime": 86.2,
+      "probability": 0.9985796213150024
+    },
+    {
+      "word": "内",
+      "startTime": 86.2,
+      "endTime": 86.34,
+      "probability": 0.9932477474212646
+    },
+    {
+      "word": "容",
+      "startTime": 86.34,
+      "endTime": 86.54,
+      "probability": 0.9997181296348572
+    },
+    {
+      "word": "全",
+      "startTime": 86.54,
+      "endTime": 87.04,
+      "probability": 0.8454904556274414
+    },
+    {
+      "word": "跟",
+      "startTime": 87.04,
+      "endTime": 87.26,
+      "probability": 0.9300071597099304
+    },
+    {
+      "word": "着",
+      "startTime": 87.26,
+      "endTime": 87.38,
+      "probability": 0.9258551597595215
+    },
+    {
+      "word": "回",
+      "startTime": 87.38,
+      "endTime": 87.52,
+      "probability": 0.9661319851875305
+    },
+    {
+      "word": "收",
+      "startTime": 87.52,
+      "endTime": 87.66,
+      "probability": 0.9648116827011108
+    },
+    {
+      "word": "站",
+      "startTime": 87.66,
+      "endTime": 87.84,
+      "probability": 0.7245849967002869
+    },
+    {
+      "word": "那",
+      "startTime": 87.84,
+      "endTime": 87.98,
+      "probability": 0.8372882008552551
+    },
+    {
+      "word": "一",
+      "startTime": 87.98,
+      "endTime": 88.1,
+      "probability": 0.897123396396637
+    },
+    {
+      "word": "章",
+      "startTime": 88.1,
+      "endTime": 88.22,
+      "probability": 0.9667254090309143
+    },
+    {
+      "word": "一起",
+      "startTime": 88.22,
+      "endTime": 88.6,
+      "probability": 0.8972240686416626
+    },
+    {
+      "word": "回",
+      "startTime": 88.6,
+      "endTime": 88.88,
+      "probability": 0.9990503191947937
+    },
+    {
+      "word": "来了",
+      "startTime": 88.88,
+      "endTime": 89.08,
+      "probability": 0.9624353051185608
+    }
+  ],
+  "timingBasis": {
+    "asr": "Systran/faster-whisper-small",
+    "rawFile": "seed-audio-raw-word-timing.json",
+    "normalizations": [
+      {
+        "rawWordIndex": 72,
+        "raw": "100、",
+        "reason": "数字转写",
+        "word": "一百、",
+        "startTime": 15.94,
+        "endTime": 16.32,
+        "probability": 0.5437870025634766
+      },
+      {
+        "rawWordIndex": 73,
+        "raw": "300、",
+        "reason": "数字转写",
+        "word": "三百、",
+        "startTime": 16.6,
+        "endTime": 16.92,
+        "probability": 0.9617182016372681
+      },
+      {
+        "rawWordIndex": 74,
+        "raw": "512",
+        "reason": "连读数字转写",
+        "word": "五百一十二",
+        "startTime": 17.32,
+        "endTime": 17.74,
+        "probability": 0.9915319085121155
+      },
+      {
+        "rawWordIndex": 91,
+        "raw": "0。",
+        "reason": "数字转写",
+        "word": "零。",
+        "startTime": 21.66,
+        "endTime": 21.88,
+        "probability": 0.890162467956543
+      },
+      {
+        "rawWordIndex": 123,
+        "raw": "在",
+        "reason": "同音字，结合核定口播",
+        "word": "再",
+        "startTime": 29.1,
+        "endTime": 29.6,
+        "probability": 0.7473464608192444
+      },
+      {
+        "rawWordIndex": 124,
+        "raw": "世",
+        "reason": "同音字，结合核定口播",
+        "word": "试",
+        "startTime": 29.6,
+        "endTime": 29.84,
+        "probability": 0.3622373342514038
+      },
+      {
+        "rawWordIndex": 135,
+        "raw": "像",
+        "reason": "同音字，结合核定口播",
+        "word": "向",
+        "startTime": 32.74,
+        "endTime": 32.92,
+        "probability": 0.45455506443977356
+      },
+      {
+        "rawWordIndex": 136,
+        "raw": "样",
+        "reason": "近音，句中术语为向量，仍需分段核对读音",
+        "word": "量",
+        "startTime": 32.92,
+        "endTime": 33.04,
+        "probability": 0.3187307119369507
+      },
+      {
+        "rawWordIndex": 213,
+        "raw": "墨",
+        "reason": "同音字，结合核定口播",
+        "word": "末",
+        "startTime": 52.96,
+        "endTime": 53.12,
+        "probability": 0.6984990835189819
+      },
+      {
+        "rawWordIndex": 248,
+        "raw": "张",
+        "reason": "同音字，前指说明书章节",
+        "word": "章",
+        "startTime": 61.22,
+        "endTime": 61.36,
+        "probability": 0.7758966088294983
+      },
+      {
+        "rawWordIndex": 271,
+        "raw": "30",
+        "reason": "数字转写",
+        "word": "三十",
+        "startTime": 66.54,
+        "endTime": 66.78,
+        "probability": 0.8297681212425232
+      },
+      {
+        "rawWordIndex": 283,
+        "raw": "300",
+        "reason": "数字转写",
+        "word": "三百",
+        "startTime": 69.84,
+        "endTime": 70.16,
+        "probability": 0.5240716934204102
+      },
+      {
+        "rawWordIndex": 286,
+        "raw": "内",
+        "reason": "口语读音，结合核定口播",
+        "word": "那",
+        "startTime": 70.52,
+        "endTime": 70.7,
+        "probability": 0.8008484244346619
+      },
+      {
+        "rawWordIndex": 301,
+        "raw": "30",
+        "reason": "数字转写",
+        "word": "三十",
+        "startTime": 74.7,
+        "endTime": 74.94,
+        "probability": 0.9834288954734802
+      },
+      {
+        "rawWordIndex": 322,
+        "raw": "512",
+        "reason": "连读数字转写",
+        "word": "五百一十二",
+        "startTime": 79.92,
+        "endTime": 80.44,
+        "probability": 0.9793257713317871
+      },
+      {
+        "rawWordIndex": 326,
+        "raw": "内",
+        "reason": "口语读音，结合核定口播",
+        "word": "那",
+        "startTime": 80.94,
+        "endTime": 81.1,
+        "probability": 0.9562500715255737
+      },
+      {
+        "rawWordIndex": 356,
+        "raw": "张",
+        "reason": "同音字，前指说明书章节",
+        "word": "章",
+        "startTime": 88.1,
+        "endTime": 88.22,
+        "probability": 0.9667254090309143
+      }
+    ]
+  },
+  "source": {
+    "channel": "火山方舟模型体验",
+    "title": "知识库分块实战讲解",
+    "generatedAt": "2026-12-06 11:14 Asia/Shanghai",
+    "requests": 1,
+    "freeMinutesBefore": 60,
+    "freeMinutesAfter": 58.5,
+    "rawAsrSha256": "25357c7867e8c5ef6d31b33a652976c05e4c4d0406fe4376d90cdc44663a2712"
+  },
+  "cameraOnsetBasis": "使用原始录音上的停顿后起声位置复核短句；FFmpeg silencedetect −43 dBFS，最短停顿 0.20 秒。再试、向量模型和结尾另外在原始音轨上作小窗识别。",
+  "cameraOnsets": {
+    "4": {
+      "split": 5.625
+    },
+    "5": {
+      "size300": 16.676,
+      "size512": 17.356,
+      "strategy": 18.826,
+      "overlap": 21.036
+    },
+    "6": {
+      "blank": 25.102,
+      "line": 29.498,
+      "fixed": 31.805
+    },
+    "7": {
+      "stored": 43.667
+    },
+    "8": {
+      "fourth": 52.524,
+      "fifth": 54.875
+    },
+    "9": {
+      "capacity": 65.015,
+      "limit": 66.319
+    },
+    "10": {
+      "boundary": 69.553,
+      "evidence": 73.832,
+      "preceding": 76.836
+    },
+    "11": {
+      "whole": 82.033,
+      "chapters": 83.737,
+      "restore": 86.903
+    }
+  }
+}

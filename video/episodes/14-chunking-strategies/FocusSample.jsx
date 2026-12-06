@@ -118,7 +118,7 @@ function ThreeHundred({shot,frame,images}) {
     text={preceding||evidence?'打开回收站，选中误删的笔记，\n再点「恢复」。\n回收站只保留删除未满30天的笔记。':'打开原来的笔记。\n↓\n如果结果太多……'} size={evidence||preceding?44:42}/></>;
 }
 function FiveTwelve({shot,frame,images}) {
-  const finalFrom=Math.max(0,shot.length-65);
+  const finalFrom=Math.max(0,shot.length-96);
   const final=frame>=finalFrom;
   const chapters=on(shot,frame,'chapters'), restore=on(shot,frame,'restore')&&!final;
   return <><Screenshot name="entire512" images={images} frame={frame} top={405} height={845} stages={[
