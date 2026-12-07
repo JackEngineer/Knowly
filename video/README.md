@@ -623,3 +623,15 @@ node video/episodes/12-data-cleaning-and-deduplication/render-full.mjs --verify 
 2026 年 12 月 7 日定稿。七个平台使用同一份 4 分 40.67 秒的竖屏成片。正式包内的 MP4 与 SRT 同名，分别与通过审片的原件逐字节一致。[正式发布包](../dist/知识库实战学习-第14课-七平台发布包.zip) · [定稿 MP4](../dist/Knowly-第14课-刘飞2.0-紧凑版审片.mp4) · [中文字幕](../lessons/14-chunking-strategies/中文字幕-刘飞2.0紧凑版.srt) · [发布清单与 SHA-256](../lessons/14-chunking-strategies/发布素材/发布清单.md#工程归档) · [实机切口、读屏时码与重建命令](../lessons/14-chunking-strategies/课程原稿.md#刘飞-20-配乐定稿)
 
 剪辑使用已归档的 Seed Audio 1.5 整课录音。旁白、音乐、纸声分别留有音轨，调整配乐时可直接重混。[逐镜时轴](episodes/14-chunking-strategies/liufei-paced-timing.json) · [混音脚本](episodes/14-chunking-strategies/mix-liufei.py) · [成片核验](episodes/14-chunking-strategies/liufei-paced-render-verification.json)
+
+### 第十四课定稿隔离复验
+
+以 `e872d3b41` 为基线，在隔离副本从 Seed 原声、逐字时标和实拍截图重建 23 镜。旧试片、旧录音、旧时轴和原渲染缓存均移出。重导时，启动 Node 的环境中须能运行 `python3 -c "import av, numpy"`。23 镜各自从空缓存导出。干声、音乐与纸声分轨、混音、逐镜时轴及 127 条字幕与定稿逐字节相同。重导 MP4 的 23 章及连续解码音频也与定稿一致。
+
+重新渲染的 8,420 帧与通过版的平均 SSIM 为 0.999402。差异最大的一帧位于 01:51.100，两边均展示 100 字符设置下第 4、5 块的原句、切口和同一句字幕。在同一路径移走、放回旧资料，两次构建的 236 个渲染输入文件完全相同。两种状态下单独导出的第 756 帧和第 3,333 帧 PNG 也逐像素相同。正式发布包封存于 `a7abd223c`，其中的 MP4 与通过版原片逐字节相同。
+
+在另一份副本从八张定稿 JPG 重建封面 ZIP、联系表及两张视频号预览，再重建 23 项封面与文案素材包，均与原件逐字节相同。正式发布包的离线清单可打开其余全部 28 个文件。分别用旧成片、旧字幕、错置的横版封面及仅含封面的 ZIP 试打包，四种情况均中止，原有正式包完好。[发布清单与校验值](../lessons/14-chunking-strategies/发布素材/发布清单.md#工程归档)
+
+清理了旧拼镜目录中 23 份重复的无声 MP4，共 24,240,008 字节。常规渲染缓存仍有每一份原件，按[旧拼镜回执](episodes/14-chunking-strategies/liufei-paced-visuals-receipt.json)中每条 `sha256` 找到对应的 `artifact.mp4`，复制为回执中的 `name` 即可恢复。已逐项恢复核对，也从定稿的 H.264 视频包按镜头重新封装，还原了全部 23 个文件。本课另移出一份可从 `voice_timing.py` 逐字节重建的 Python 字节码。移出这些缓存后，重建的正式发布包与交付版一致。
+
+保留了成片核验记录引用的 98 张关键帧、已通过的样片、旧开场重导所用的 v1 底片、旧紧凑版及三份蜂鸣取证录音。未跟踪的 v2 试片、逐镜录音与时轴仍供旧版工程读取。
