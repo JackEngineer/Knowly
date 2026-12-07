@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {mkdtemp, rm, writeFile} from 'node:fs/promises';
+import {mkdir, mkdtemp, rm, writeFile} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -24,6 +24,7 @@ test('没有音频也能读取镜头，补齐分镜帧与空字幕', async t => 
   assert.equal(result.shots[0].boardFrame, 59);
   assert.deepEqual(result.shots[0].cues, []);
   assert.equal(result.audio, undefined);
+  assert.equal(Object.hasOwn(result.shots[0].cards[0], 'imageLayout'), false);
 });
 
 test('分镜可以指定揭晓前一帧，保留后续卡片与字幕区间', async t => {
@@ -49,6 +50,24 @@ test('本地图片内联，未生成的音频路径由渲染阶段检查', async
   assert.equal(result.shots[0].cards[0].image, `data:image/png;base64,${bytes.toString('base64')}`);
 });
 
+test('引用设计的分镜保留宽幅图片布局、事件时标与图片相对路径', async t => {
+  const input = lesson();
+  const shot = input.shots[0];
+  delete shot.frames;
+  shot.cards[0] = {...shot.cards[0], at: 'evidence', image: 'page.png', imageLayout: 'wide'};
+  shot.boardFrame = 'evidence';
+  const {file, dir} = await fixture(t, {design: 'design/story.json'});
+  const bytes = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl2nXQAAAAASUVORK5CYII=', 'base64');
+  await mkdir(path.join(dir, 'design'));
+  await writeFile(path.join(dir, 'design/story.json'), JSON.stringify(input));
+  await writeFile(path.join(dir, 'design/page.png'), bytes);
+  const result = await readLesson(file, {mode: 'boards'});
+  assert.equal(result.shots[0].cards[0].imageLayout, 'wide');
+  assert.equal(result.shots[0].cards[0].at, 29);
+  assert.equal(result.shots[0].boardFrame, 29);
+  assert.equal(result.shots[0].cards[0].image, `data:image/png;base64,${bytes.toString('base64')}`);
+});
+
 for (const [name, change, expected] of [
   ['缺少镜号', value => delete value.shots[0].id, /id/],
   ['重复镜号', value => value.shots.push(structuredClone(value.shots[0])), /id/],
@@ -71,6 +90,12 @@ for (const [name, change, expected] of [
   ['负字幕起点', value => value.shots[0].cues = [{from: -1, to: 30, text: '甲'}], /from/],
   ['远程图片', value => value.shots[0].cards[0].image = 'https://example.com/page.png', /本地路径/],
   ['内联图片输入', value => value.shots[0].cards[0].image = 'data:image/png;base64,abc', /本地路径/],
+  ['未知图片布局', value => value.shots[0].cards[0].imageLayout = 'full', /imageLayout/],
+  ['无图宽幅卡片', value => value.shots[0].cards[0].imageLayout = 'wide', /需要图片/],
+  ['多卡宽幅布局', value => {
+    Object.assign(value.shots[0].cards[0], {image: 'page.png', imageLayout: 'wide'});
+    value.shots[0].cards.push({at: 20, label: '结果', text: '核对后再回答。'});
+  }, /只支持单张卡片/],
   ['远程音频', value => value.audio = 'https://example.com/voice.wav', /本地路径/],
 ]) {
   test(`拒绝${name}`, async t => {

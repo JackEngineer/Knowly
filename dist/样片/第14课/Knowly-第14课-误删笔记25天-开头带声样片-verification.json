@@ -1,0 +1,28 @@
+{
+  "fps": 30,
+  "frames": 1181,
+  "newOpeningFrames": 476,
+  "retainedFromFrame": 476,
+  "narration": "Doubao-Seed-Audio-1.5",
+  "events": {
+    "remember": 12,
+    "restore": 114,
+    "limit": 168,
+    "under": 278,
+    "split": 411
+  },
+  "sourceMovieSha256": "46665be77625a7efd285e73d8178ccdba052c1a099bcb5a923100e07804a4638",
+  "sourceSrtSha256": "f4c0edc4c9d907aee431d8d94e68911d445c4ba7e20eaf0413a8ee568cffcecb",
+  "evidenceSha256": "9c59b7c19270627d5f0b61c971ff677d288b900344fd808417576f253f5dc21e",
+  "retainedVideoPackets": 705,
+  "audioPackets": 1847,
+  "audioSamples": 1889600,
+  "pcmFormatsCompared": [
+    "s16le",
+    "s32le"
+  ],
+  "fullDecode": true,
+  "singleFrameGlitches": [],
+  "movieSha256": "a295f41e8b3c941ceb315f2cd27c3d719bc42c2126046f4b7583ef1811551416",
+  "srtSha256": "1ee2a33bfd26bbedf3a65de9ac09e3ec099a2baa0a8ea2a79f643fba50da1cfa"
+}

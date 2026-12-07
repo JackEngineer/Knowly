@@ -1,0 +1,334 @@
+{
+  "fps": 30,
+  "frames": 3130,
+  "audio": "sample.m4a",
+  "shots": [
+    {
+      "id": 4,
+      "from": 0,
+      "length": 379,
+      "speechEnd": 367,
+      "pauseFrames": 12,
+      "events": {
+        "document": 0,
+        "split": 169
+      },
+      "cues": [
+        {
+          "from": 0,
+          "text": "我们用的是 WeKnora 文档知识库的分块功能。",
+          "to": 97
+        },
+        {
+          "from": 97,
+          "text": "把说明书上传到知识库，",
+          "to": 169
+        },
+        {
+          "from": 169,
+          "text": "系统会按这个库的分块设置来拆。",
+          "to": 260
+        },
+        {
+          "from": 260,
+          "text": "拆出来的每个片段，",
+          "to": 299
+        },
+        {
+          "from": 299,
+          "text": "之后都可以单独被搜到。",
+          "to": 379
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "from": 379,
+      "length": 397,
+      "speechEnd": 373,
+      "pauseFrames": 24,
+      "events": {
+        "size100": 112,
+        "size300": 134,
+        "size512": 155,
+        "strategy": 199,
+        "overlap": 265
+      },
+      "cues": [
+        {
+          "from": 9,
+          "text": "我准备了三个实验库，",
+          "to": 69
+        },
+        {
+          "from": 69,
+          "text": "分块大小分别设为一百、",
+          "to": 134
+        },
+        {
+          "from": 134,
+          "text": "三百、",
+          "to": 155
+        },
+        {
+          "from": 155,
+          "text": "五百一十二字符。",
+          "to": 199
+        },
+        {
+          "from": 199,
+          "text": "三组都选「按长度切分」，",
+          "to": 265
+        },
+        {
+          "from": 265,
+          "text": "重叠设为零，",
+          "to": 306
+        },
+        {
+          "from": 306,
+          "text": "再各自上传同一份说明书。",
+          "to": 397
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "from": 776,
+      "length": 459,
+      "speechEnd": 444,
+      "pauseFrames": 15,
+      "events": {
+        "blank": 14,
+        "line": 146,
+        "fixed": 215
+      },
+      "cues": [
+        {
+          "from": 14,
+          "text": "切分器优先找段落之间的空行，",
+          "to": 84
+        },
+        {
+          "from": 84,
+          "text": "遇到太长的段落，",
+          "to": 146
+        },
+        {
+          "from": 146,
+          "text": "再试换行和句号。",
+          "to": 215
+        },
+        {
+          "from": 215,
+          "text": "其他设置和向量模型都一样。",
+          "to": 299
+        },
+        {
+          "from": 299,
+          "text": "所以，",
+          "to": 309
+        },
+        {
+          "from": 309,
+          "text": "看到不同的断点时，",
+          "to": 353
+        },
+        {
+          "from": 353,
+          "text": "我们就知道差别来自分块大小。",
+          "to": 459
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "from": 1235,
+      "length": 301,
+      "speechEnd": 277,
+      "pauseFrames": 24,
+      "events": {
+        "view": 76,
+        "stored": 127
+      },
+      "cues": [
+        {
+          "from": 7,
+          "text": "等文档处理完，",
+          "to": 42
+        },
+        {
+          "from": 42,
+          "text": "在文档里点「查看分块」。",
+          "to": 127
+        },
+        {
+          "from": 127,
+          "text": "屏幕上的编号和文字，",
+          "to": 171
+        },
+        {
+          "from": 171,
+          "text": "就是这份说明书实际被拆出来的片段。",
+          "to": 301
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "from": 1536,
+      "length": 326,
+      "speechEnd": 251,
+      "pauseFrames": 75,
+      "events": {
+        "fourth": 116,
+        "fifth": 187
+      },
+      "cues": [
+        {
+          "from": 11,
+          "text": "先看一百字符这组，",
+          "to": 59
+        },
+        {
+          "from": 59,
+          "text": "一共五块。",
+          "to": 116
+        },
+        {
+          "from": 116,
+          "text": "第四块末尾是恢复步骤，",
+          "to": 187
+        },
+        {
+          "from": 187,
+          "text": "第五块才写未满三十天。",
+          "to": 326
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "from": 1862,
+      "length": 405,
+      "speechEnd": 357,
+      "pauseFrames": 48,
+      "events": {
+        "search": 117,
+        "capacity": 241,
+        "limit": 280
+      },
+      "cues": [
+        {
+          "from": 7,
+          "text": "两句本来放得下，",
+          "to": 48
+        },
+        {
+          "from": 48,
+          "text": "可第四块前面已经装了上一章的一段搜索说明。",
+          "to": 178
+        },
+        {
+          "from": 178,
+          "text": "切分器接着往下读，",
+          "to": 241
+        },
+        {
+          "from": 241,
+          "text": "放不下下一段，",
+          "to": 280
+        },
+        {
+          "from": 280,
+          "text": "就把三十天的条件留给了下一块。",
+          "to": 405
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "from": 2267,
+      "length": 391,
+      "speechEnd": 301,
+      "pauseFrames": 90,
+      "events": {
+        "boundary": 20,
+        "evidence": 149,
+        "preceding": 239
+      },
+      "cues": [
+        {
+          "from": 20,
+          "text": "换看三百字符那一库，",
+          "to": 63
+        },
+        {
+          "from": 63,
+          "text": "一共两块。",
+          "to": 100
+        },
+        {
+          "from": 100,
+          "text": "第二块里，",
+          "to": 149
+        },
+        {
+          "from": 149,
+          "text": "恢复步骤和三十天期限挨在一起，",
+          "to": 239
+        },
+        {
+          "from": 239,
+          "text": "开头还带了一小段搜索说明。",
+          "to": 391
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "from": 2658,
+      "length": 472,
+      "speechEnd": 337,
+      "pauseFrames": 135,
+      "events": {
+        "whole": 94,
+        "chapters": 145,
+        "restore": 240
+      },
+      "cues": [
+        {
+          "from": 0,
+          "text": "再看五百一十二字符那一库，",
+          "to": 94
+        },
+        {
+          "from": 94,
+          "text": "整篇只有一块。",
+          "to": 145
+        },
+        {
+          "from": 145,
+          "text": "关于创建、",
+          "to": 165
+        },
+        {
+          "from": 165,
+          "text": "整理和搜索笔记的内容，",
+          "to": 240
+        },
+        {
+          "from": 240,
+          "text": "全跟着回收站那一章一起回来了。",
+          "to": 472
+        }
+      ]
+    }
+  ],
+  "source": {
+    "model": "doubao-seed-audio-1-5-261128",
+    "sha256": "98c7583d72c1ed05a980a4b537471f2398b1624f5674b5d1ae64cd8abd397516",
+    "timingSha256": "a456f44b46a33f45b61154c0b75f2acb939c4b17f96cf46b8947d9a7e9300998"
+  },
+  "audioSha256": "525399715aecc3abc873d1ba7a01bff342625496b72d963d1e269c943d2d9331"
+}

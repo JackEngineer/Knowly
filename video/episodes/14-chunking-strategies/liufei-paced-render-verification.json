@@ -1,0 +1,927 @@
+{
+  "model": "doubao-seed-audio-1-5-261128",
+  "speaker": "zh_male_liufei_uranus_bigtts",
+  "fps": 30,
+  "frames": 8420,
+  "duration": 280.6666666666667,
+  "chapters": 23,
+  "captions": 127,
+  "decodedVideoFrames": 8420,
+  "audioStreamCount": 1,
+  "audioSource": "video/episodes/14-chunking-strategies/liufei-paced-mix.m4a",
+  "voiceSource": "video/episodes/14-chunking-strategies/liufei-paced-voice.m4a",
+  "voiceSha256": "842befd9ff239aaa775965e5ff74963bb7f133743c3341c927a8fa9e90d1a382",
+  "mixSha256": "8eec2f3b05019f4e5379ab67e2293292c68c567cddaad2d9eae6666286584623",
+  "mixVerificationSha256": "6e6d40c34dd48935fafa3f8fa2d2831910704bcdc75e101e7f2e7dcbcddbfb86",
+  "mixVerification": {
+    "model": "doubao-seed-audio-1-5-261128",
+    "speaker": "zh_male_liufei_uranus_bigtts",
+    "mix": "liufei-paced-mix.m4a",
+    "mixSha256": "8eec2f3b05019f4e5379ab67e2293292c68c567cddaad2d9eae6666286584623",
+    "voice": "liufei-paced-voice.m4a",
+    "voiceSha256": "842befd9ff239aaa775965e5ff74963bb7f133743c3341c927a8fa9e90d1a382",
+    "timingSha256": "690a4ae2458db98fa3c758a9b2e7ebbe73feda57e31f06a0e6ab5fb1b4a6c6b0",
+    "scriptSha256": "0fb4bf9d199612f35a6527a579a94e88fdab3d75ac17b51190315215026c1ce1",
+    "sampleRate": 48000,
+    "channels": 2,
+    "fps": 30,
+    "frames": 8420,
+    "samples": 13472000,
+    "durationSeconds": 280.6666666666667,
+    "decodedSamples": 13472768,
+    "voiceBefore": {
+      "integratedLufs": -22.81,
+      "truePeakDbtp": -0.54,
+      "loudnessRangeLu": 4.1
+    },
+    "voiceLinearGainDb": 1.8899999999999988,
+    "voiceInitialGainDb": -2.26,
+    "masterLinearGainDb": 4.149999999999999,
+    "masterReference": {
+      "integratedLufs": -25.15,
+      "truePeakDbtp": -5.77,
+      "loudnessRangeLu": 4.2
+    },
+    "voiceAfter": {
+      "integratedLufs": -20.92,
+      "truePeakDbtp": -1.660299956639813,
+      "monoToStereoPeakAdjustmentDb": -3.010299956639812,
+      "samplePeakDbfs": -1.6741622022944709
+    },
+    "final": {
+      "integratedLufs": -21,
+      "truePeakDbtp": -1.63,
+      "loudnessRangeLu": 4.2
+    },
+    "music": {
+      "originalComposition": true,
+      "externalSources": [],
+      "paidCalls": 0,
+      "seed": 14076,
+      "bpm": 76,
+      "chords": "Gadd9 D/F# Em7 Cmaj9",
+      "instruments": [
+        "木质拨弦",
+        "柔和延音和弦",
+        "低弦",
+        "稀疏木击"
+      ],
+      "sections": [
+        {
+          "fromSeconds": 0,
+          "toSeconds": 54.8,
+          "arrangement": "温暖拨弦与柔和低弦"
+        },
+        {
+          "fromSeconds": 54.8,
+          "toSeconds": 155.667,
+          "arrangement": "拨弦分解和弦与稀疏木击"
+        },
+        {
+          "fromSeconds": 155.667,
+          "toSeconds": 219.233,
+          "arrangement": "延音和弦与两音回答"
+        },
+        {
+          "fromSeconds": 219.233,
+          "toSeconds": 280.667,
+          "arrangement": "收束旋律与末尾留白"
+        }
+      ],
+      "stem": "liufei-music-stem.flac",
+      "stemSha256": "032323a0a376a54d0d47f44e752ac54e1d6dfa8fcc6fe0667e523141667c8bd7",
+      "unduckedIntegratedLufs": -33,
+      "duckedRmsDbfs": -36.825641389156495
+    },
+    "ducking": {
+      "voiceWindowMs": 20,
+      "voiceThresholdDbfs": -43,
+      "holdMs": 500,
+      "speechReductionDb": -5,
+      "transitionMs": 180,
+      "voiceMinusMusicMedianDb": 15.317903518676758,
+      "voiceMinusMusic10thPercentileDb": 5.468587112426758,
+      "quietRegions": [
+        {
+          "shot": 2,
+          "kind": "自主作答",
+          "fromSeconds": 34.8,
+          "toSeconds": 35.3,
+          "musicGainDb": -20,
+          "actualMusicRmsDbfs": -48.307987678758906,
+          "actualEnvelopeMaxDb": -19.99999987057016
+        },
+        {
+          "shot": 3,
+          "kind": "原文读屏",
+          "fromSeconds": 35.3,
+          "toSeconds": 54.8,
+          "musicGainDb": -8,
+          "actualMusicRmsDbfs": -39.05109975091279,
+          "actualEnvelopeMaxDb": -7.999999988978489
+        },
+        {
+          "shot": 8,
+          "kind": "原文读屏",
+          "fromSeconds": 105.9,
+          "toSeconds": 115.56666666666666,
+          "musicGainDb": -8,
+          "actualMusicRmsDbfs": -38.631271087200844,
+          "actualEnvelopeMaxDb": -7.999999988978489
+        },
+        {
+          "shot": 9,
+          "kind": "原文读屏",
+          "fromSeconds": 115.56666666666666,
+          "toSeconds": 128.86666666666667,
+          "musicGainDb": -8,
+          "actualMusicRmsDbfs": -38.90010845889379,
+          "actualEnvelopeMaxDb": -7.999999988978489
+        },
+        {
+          "shot": 10,
+          "kind": "原文读屏",
+          "fromSeconds": 128.86666666666667,
+          "toSeconds": 141.23333333333332,
+          "musicGainDb": -8,
+          "actualMusicRmsDbfs": -38.66971535693286,
+          "actualEnvelopeMaxDb": -7.999999988978489
+        },
+        {
+          "shot": 11,
+          "kind": "原文读屏",
+          "fromSeconds": 141.23333333333332,
+          "toSeconds": 155.66666666666666,
+          "musicGainDb": -8,
+          "actualMusicRmsDbfs": -38.80539184395169,
+          "actualEnvelopeMaxDb": -7.999999988978489
+        },
+        {
+          "shot": 15,
+          "kind": "原文读屏",
+          "fromSeconds": 175.9,
+          "toSeconds": 192.76666666666668,
+          "musicGainDb": -8,
+          "actualMusicRmsDbfs": -39.898972016431465,
+          "actualEnvelopeMaxDb": -7.999999988978489
+        },
+        {
+          "shot": 17,
+          "kind": "原文读屏",
+          "fromSeconds": 197.06666666666666,
+          "toSeconds": 208.36666666666667,
+          "musicGainDb": -8,
+          "actualMusicRmsDbfs": -42.607632902565655,
+          "actualEnvelopeMaxDb": -7.999999988978489
+        },
+        {
+          "shot": 17,
+          "kind": "自主作答",
+          "fromSeconds": 203.06666666666666,
+          "toSeconds": 208.36666666666667,
+          "musicGainDb": -20,
+          "actualMusicRmsDbfs": -53.4284206477175,
+          "actualEnvelopeMaxDb": -19.99999987057016
+        },
+        {
+          "shot": 18,
+          "kind": "原文读屏",
+          "fromSeconds": 208.36666666666667,
+          "toSeconds": 219.23333333333332,
+          "musicGainDb": -8,
+          "actualMusicRmsDbfs": -39.37577914333309,
+          "actualEnvelopeMaxDb": -7.999999988978489
+        },
+        {
+          "shot": 21,
+          "kind": "原文读屏",
+          "fromSeconds": 249.23333333333332,
+          "toSeconds": 261.1,
+          "musicGainDb": -8,
+          "actualMusicRmsDbfs": -38.68775344247771,
+          "actualEnvelopeMaxDb": -7.999999988978489
+        }
+      ]
+    },
+    "foley": {
+      "stem": "liufei-paper-stem.flac",
+      "stemSha256": "66756621d3b191ea05fb2c0c7f428cf237196099d640035854810d9ec1577f16",
+      "source": "固定随机种子的宽带纸纤维噪声与包络拟音，无系统提示音",
+      "events": [
+        {
+          "shot": 1,
+          "event": "visualDelete",
+          "kind": "erase",
+          "frame": 0,
+          "fromSeconds": 0,
+          "timingBasis": "PovOpening.jsx Desk：删除动画从本镜首帧持续0.65秒；remember标记为25天后的回想，不用于误删音效",
+          "durationSeconds": 0.72,
+          "toSeconds": 0.72,
+          "monoSourcePeakDbfs": -27.330630593428637
+        },
+        {
+          "shot": 1,
+          "event": "split",
+          "kind": "cut",
+          "frame": 417,
+          "fromSeconds": 13.9,
+          "durationSeconds": 0.34,
+          "toSeconds": 14.24,
+          "monoSourcePeakDbfs": -27.330630593428637
+        },
+        {
+          "shot": 3,
+          "event": "restore",
+          "kind": "turn",
+          "frame": 1190,
+          "fromSeconds": 39.666666666666664,
+          "durationSeconds": 0.82,
+          "toSeconds": 40.486666666666665,
+          "monoSourcePeakDbfs": -27.330630593428637
+        },
+        {
+          "shot": 8,
+          "event": "fifth",
+          "kind": "cut",
+          "frame": 3330,
+          "fromSeconds": 111,
+          "durationSeconds": 0.34,
+          "toSeconds": 111.34,
+          "monoSourcePeakDbfs": -27.330630593428637
+        },
+        {
+          "shot": 10,
+          "event": "boundary",
+          "kind": "turn",
+          "frame": 3869,
+          "fromSeconds": 128.96666666666667,
+          "durationSeconds": 0.82,
+          "toSeconds": 129.78666666666666,
+          "monoSourcePeakDbfs": -27.330630593428637
+        },
+        {
+          "shot": 13,
+          "event": "overlap",
+          "kind": "overlap",
+          "frame": 4978,
+          "fromSeconds": 165.93333333333334,
+          "durationSeconds": 0.65,
+          "toSeconds": 166.58333333333334,
+          "monoSourcePeakDbfs": -27.330630593428637
+        },
+        {
+          "shot": 15,
+          "event": "repeated",
+          "kind": "overlap",
+          "frame": 5341,
+          "fromSeconds": 178.03333333333333,
+          "durationSeconds": 0.65,
+          "toSeconds": 178.68333333333334,
+          "monoSourcePeakDbfs": -27.330630593428637
+        },
+        {
+          "shot": 18,
+          "event": "first",
+          "kind": "reveal",
+          "frame": 6309,
+          "fromSeconds": 210.3,
+          "durationSeconds": 0.44,
+          "toSeconds": 210.74,
+          "monoSourcePeakDbfs": -27.330630593428637
+        },
+        {
+          "shot": 22,
+          "event": "returned",
+          "kind": "reveal",
+          "frame": 7836,
+          "fromSeconds": 261.2,
+          "durationSeconds": 0.44,
+          "toSeconds": 261.64,
+          "monoSourcePeakDbfs": -27.330630593428637
+        }
+      ]
+    },
+    "oldBeeps": {
+      "file": "liufei-paced-mix.m4a",
+      "sha256": "8eec2f3b05019f4e5379ab67e2293292c68c567cddaad2d9eae6666286584623",
+      "marks": []
+    },
+    "voiceSampleAlignment": "干声线性增益加整轨线性增益，未压缩、未剪词、未移时、未变速；伴奏与干声按48k采样点相加",
+    "listeningStatus": "客观音频检查完成；混音整体听感留待主公随成片试听"
+  },
+  "audioPackets": 13158,
+  "audioPacketsUnchanged": true,
+  "pcm": {
+    "s16le": {
+      "identical": true,
+      "bytes": 53891072,
+      "sha256": "8167b1ae7ff43d040b4e228b9cb695a3562b1b989da092b3f986b3acffd3fa8a"
+    },
+    "s32le": {
+      "identical": true,
+      "bytes": 107782144,
+      "sha256": "3fbd011a9360e72d83ae7b9c7b22c2dcf1c4d41a4ee7c51b489954223927ba2c"
+    }
+  },
+  "timingSha256": "690a4ae2458db98fa3c758a9b2e7ebbe73feda57e31f06a0e6ab5fb1b4a6c6b0",
+  "movieSha256": "9f79bd586039e2a26a5c5e3acf9cff92d393d5d31509a671d63bc170cca65277",
+  "srtSha256": "091d78df6f5e9cab8a7d2e5ce75a4cfc03758cb6aafbad6f2ae6e34e89101801",
+  "fullDecode": true,
+  "singleFrameGlitches": [],
+  "beepCheck": {
+    "file": "full.mp4",
+    "sha256": "9f79bd586039e2a26a5c5e3acf9cff92d393d5d31509a671d63bc170cca65277",
+    "marks": []
+  },
+  "visualSource": "本地源组件和真实 WeKnora 截图，逐镜无声重绘",
+  "keyframes": [
+    {
+      "name": "01-end",
+      "frame": 452,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/01-end.jpg",
+      "sha256": "f27c276fa996247fc52810d860675b49049a000e2f5a18b6f1eea374d38d1afe"
+    },
+    {
+      "name": "1-remember-14",
+      "frame": 14,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-remember-14.jpg",
+      "sha256": "48115513795f42765539d8e87b7b0282f8818d2f9fbee61d3e56dedd1a690279"
+    },
+    {
+      "name": "1-remember-15",
+      "frame": 15,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-remember-15.jpg",
+      "sha256": "71347d05777c584025009c4e889aacb7b51e58060080b3c05bc8284632728b93"
+    },
+    {
+      "name": "1-remember-39",
+      "frame": 39,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-remember-39.jpg",
+      "sha256": "960f6fb3ef99c30e315ea887720c148e55c339dbeacc4e058bc46e19334632bf"
+    },
+    {
+      "name": "1-evidence-100",
+      "frame": 100,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-evidence-100.jpg",
+      "sha256": "4bebdf686f1338351535025defc8d1602067fd755b3b941b20cae37bdd6522a3"
+    },
+    {
+      "name": "1-evidence-101",
+      "frame": 101,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-evidence-101.jpg",
+      "sha256": "734d4c7f19fb9fbd42984a91d762cd5feb812cc3dd52cfb84cd060e58cb89cc2"
+    },
+    {
+      "name": "1-evidence-125",
+      "frame": 125,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-evidence-125.jpg",
+      "sha256": "ac2e9447ad52c63fcac9bbb55527ad9f0d36bf346bbe4975c98bdf0935a15089"
+    },
+    {
+      "name": "1-restore-154",
+      "frame": 154,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-restore-154.jpg",
+      "sha256": "ac32252c9abf48e2676827d05eb4cd172f2385c6f64f266a30b499b3572fb7d9"
+    },
+    {
+      "name": "1-restore-155",
+      "frame": 155,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-restore-155.jpg",
+      "sha256": "f4695042be449bb6edbb92e00e3697c15a0cdc19b637f65f09aa464cbffde3ac"
+    },
+    {
+      "name": "1-restore-179",
+      "frame": 179,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-restore-179.jpg",
+      "sha256": "5405199772f26c8da20e57a9ca67fd34902562b139c04e8e88ee4c384ece6eb8"
+    },
+    {
+      "name": "1-limit-202",
+      "frame": 202,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-limit-202.jpg",
+      "sha256": "416de086a2cbed6bba15ff14eef01477c7afb30111019cb97b28ccc3e6b54bc1"
+    },
+    {
+      "name": "1-limit-203",
+      "frame": 203,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-limit-203.jpg",
+      "sha256": "3f45499c66e9f0be2e7bdc69754d159711bd848fafb660619d2887eaea6449c8"
+    },
+    {
+      "name": "1-limit-227",
+      "frame": 227,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-limit-227.jpg",
+      "sha256": "cf969f94f7fe32434574420554df34ed77c0d3a0048b1efb8e8db69ca0c6ae1b"
+    },
+    {
+      "name": "1-under-291",
+      "frame": 291,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-under-291.jpg",
+      "sha256": "1d2ac6f4a5a6a616d68c5744f7fdb8ab2a940aacef5dfcb6622197aebca7378b"
+    },
+    {
+      "name": "1-under-292",
+      "frame": 292,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-under-292.jpg",
+      "sha256": "adce74c4478cbf446780ec78e0de0fd704b792cf207f18c35cb04b86172fd750"
+    },
+    {
+      "name": "1-under-316",
+      "frame": 316,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-under-316.jpg",
+      "sha256": "d90982e946862cf81b278d652b3c3f273b76d61486c1895bf233bd70b0783838"
+    },
+    {
+      "name": "1-question-341",
+      "frame": 341,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-question-341.jpg",
+      "sha256": "df0945af66a0719cbe5050f0c3ac286c3c77df3326df0587243c4815802034b2"
+    },
+    {
+      "name": "1-question-342",
+      "frame": 342,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-question-342.jpg",
+      "sha256": "e734c00226bf336f8e03031fd39f36a664848dffb423f7361653f7eeeed78ff4"
+    },
+    {
+      "name": "1-question-366",
+      "frame": 366,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-question-366.jpg",
+      "sha256": "c71e33b08e5c69a1220a3d57d4cf30848075a6efc45237e894f3802d8df57ab7"
+    },
+    {
+      "name": "1-split-416",
+      "frame": 416,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-split-416.jpg",
+      "sha256": "0cfc9c799967ff1b26662ca1f4d6638d8613634f4592c9c0394da73a96171c50"
+    },
+    {
+      "name": "1-split-417",
+      "frame": 417,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-split-417.jpg",
+      "sha256": "3c885db8862d5b5a6540d78a4d8cf896aa3df9eee6b70e00398cf87b3a5b7bfd"
+    },
+    {
+      "name": "1-split-441",
+      "frame": 441,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/1-split-441.jpg",
+      "sha256": "e03b436ffcc3e56e6871cdadb9edf2098504ae1a0de29fd3b50151142b4540ab"
+    },
+    {
+      "name": "02-end",
+      "frame": 1058,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/02-end.jpg",
+      "sha256": "a183a3d593f4c91d09ef4d1ccb5e8c40b77203515a995f2a2fbacdca3a41b4f4"
+    },
+    {
+      "name": "03-end",
+      "frame": 1643,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/03-end.jpg",
+      "sha256": "b89a2045b6a4dd3bbc7c251b2c5a2f4677b5d792f6bce4275598c5cf5dd6e6e9"
+    },
+    {
+      "name": "3-restore-130",
+      "frame": 1189,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/3-restore-130.jpg",
+      "sha256": "1c6a841ff3bd75a6c9e4936bedce306ad3bb2a07b34a28b19949edd2e3481861"
+    },
+    {
+      "name": "3-restore-131",
+      "frame": 1190,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/3-restore-131.jpg",
+      "sha256": "5682771e6eea6658f8cf98d7b99476eb8b9a67ef1568e3482fcaded24d9287a1"
+    },
+    {
+      "name": "3-restore-155",
+      "frame": 1214,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/3-restore-155.jpg",
+      "sha256": "2f318dab9849e348aaacf42ff6a2428d14ec9015dc4ccdb89e2e3b07768c8773"
+    },
+    {
+      "name": "3-limit-249",
+      "frame": 1308,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/3-limit-249.jpg",
+      "sha256": "6c218a3334f867b4dc963df6354e007169ea8c2ca30bdb065894b660452d0f7a"
+    },
+    {
+      "name": "3-limit-250",
+      "frame": 1309,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/3-limit-250.jpg",
+      "sha256": "2c33fede00d2d83e105849d7cddd96005fb286f3163e21b838bb1fa89e3aec7c"
+    },
+    {
+      "name": "3-limit-274",
+      "frame": 1333,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/3-limit-274.jpg",
+      "sha256": "6c2454d5f8e06a802e98b77692cade080f9a31c5e2f6ef88ff54a25b7543c582"
+    },
+    {
+      "name": "3-answer-391",
+      "frame": 1450,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/3-answer-391.jpg",
+      "sha256": "040b5f6f119d04be7c4f3e4eadecf9d4d4636ae94ea8aa3fdd114ddce86d90f3"
+    },
+    {
+      "name": "3-answer-392",
+      "frame": 1451,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/3-answer-392.jpg",
+      "sha256": "a18e47a7f166399271dfaa79e585a0b247e3aaf54f146930d1a7c15d2e2d8f5e"
+    },
+    {
+      "name": "3-answer-416",
+      "frame": 1475,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/3-answer-416.jpg",
+      "sha256": "b43914c93cf8e881be0cb886592e220594177fabf0237ef56ba1feebeefcba42"
+    },
+    {
+      "name": "04-end",
+      "frame": 2063,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/04-end.jpg",
+      "sha256": "be22d0f50608142c6f6d6eb1a90580ca2d36ad995adb343814f76a648a2c785c"
+    },
+    {
+      "name": "05-end",
+      "frame": 2451,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/05-end.jpg",
+      "sha256": "850c8f89fc5bbf399ada73297115a02ff8ad5f18194dd9963786250de04ff07d"
+    },
+    {
+      "name": "06-end",
+      "frame": 2880,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/06-end.jpg",
+      "sha256": "d75b4658ec093b15ac907044259fe58a243712e6915eb462fe4a596eb202f4fe"
+    },
+    {
+      "name": "07-end",
+      "frame": 3176,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/07-end.jpg",
+      "sha256": "8631da8f07f96269793ee7cfab2489f0e24e018b521e115b556972e9e4f4231b"
+    },
+    {
+      "name": "08-end",
+      "frame": 3466,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/08-end.jpg",
+      "sha256": "f269c3d8ab51d35e6f9bab0e9231eed1a270bb1bc63fc7c4c7354e10198e55e1"
+    },
+    {
+      "name": "8-fourth-86",
+      "frame": 3263,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/8-fourth-86.jpg",
+      "sha256": "b051d47d98c1144016183673047cb1e221ccf59d2484094a32a1c740c7bf6c75"
+    },
+    {
+      "name": "8-fourth-87",
+      "frame": 3264,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/8-fourth-87.jpg",
+      "sha256": "a54178d9cc21c36d9ebd76fa274ccf6d6c958d5565083f7cd7364a81abe69430"
+    },
+    {
+      "name": "8-fourth-111",
+      "frame": 3288,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/8-fourth-111.jpg",
+      "sha256": "38d010df4d439ba13b595da890edaa1a62b1c58479a6b33fa6d1a6aa6a48c0d2"
+    },
+    {
+      "name": "8-fifth-152",
+      "frame": 3329,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/8-fifth-152.jpg",
+      "sha256": "fabaf2d3a4b2caebc3a0a0dceab1d6195369d5089b1c88f8c9a11dc2ee9288e0"
+    },
+    {
+      "name": "8-fifth-153",
+      "frame": 3330,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/8-fifth-153.jpg",
+      "sha256": "23a997f0f447cb58565911af5f62f8688a0c33db7421977dbc7d3e01a354f9a9"
+    },
+    {
+      "name": "8-fifth-177",
+      "frame": 3354,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/8-fifth-177.jpg",
+      "sha256": "70f57f6ea35d5b4de92fec0b03addcffe3206dc1e79311adf01da7fe40e96c62"
+    },
+    {
+      "name": "09-end",
+      "frame": 3865,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/09-end.jpg",
+      "sha256": "6c0894faf8f985413382b4ac728d12c0674381802b8f367ffd5f014c38f09723"
+    },
+    {
+      "name": "10-end",
+      "frame": 4236,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/10-end.jpg",
+      "sha256": "054744429f3734b6b4b43895877cd32cac5bf9ba560c68f8177bb33c4c9b2c15"
+    },
+    {
+      "name": "10-boundary-2",
+      "frame": 3868,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/10-boundary-2.jpg",
+      "sha256": "518de8498278e98032694d3c46fca3646c0d5c180febb1319bb77e7141da427d"
+    },
+    {
+      "name": "10-boundary-3",
+      "frame": 3869,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/10-boundary-3.jpg",
+      "sha256": "73a1b6763bcfdec18862a9660dc5c177514996bced21bbc29c8ec9c9b5b8dc5f"
+    },
+    {
+      "name": "10-boundary-27",
+      "frame": 3893,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/10-boundary-27.jpg",
+      "sha256": "e4dd6f77d47ad3ae948e26fc1294f67d0a0e1e4ea4b4ecacb01ef4e82c34eb19"
+    },
+    {
+      "name": "10-evidence-119",
+      "frame": 3985,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/10-evidence-119.jpg",
+      "sha256": "1e5ab773de928ec73712c7c0fef4fcf3f3087d2b20cb7927222d7cfbf4f4a1ef"
+    },
+    {
+      "name": "10-evidence-120",
+      "frame": 3986,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/10-evidence-120.jpg",
+      "sha256": "844d42a1008ae769f9b91d2b0fa6c30538afebd91e89e3ee5578019f17db2beb"
+    },
+    {
+      "name": "10-evidence-144",
+      "frame": 4010,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/10-evidence-144.jpg",
+      "sha256": "40da672acd41ca8aa2529ad9030390c70f0edaae8e73b0d95809769b94b77f8a"
+    },
+    {
+      "name": "10-preceding-209",
+      "frame": 4075,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/10-preceding-209.jpg",
+      "sha256": "b4b0cbdc640b88459babbe4acab1ca07e0b8179b20c0fbcf316654d58aac777f"
+    },
+    {
+      "name": "10-preceding-210",
+      "frame": 4076,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/10-preceding-210.jpg",
+      "sha256": "8b76a463d2aeb3d1d7bd55cb97d7d3efd5f89c66bca5041835074ecdb9445b29"
+    },
+    {
+      "name": "10-preceding-234",
+      "frame": 4100,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/10-preceding-234.jpg",
+      "sha256": "caa0d9e3b714101faf117fc49e837b9266068742168ad1381402c2dc6d97f2b8"
+    },
+    {
+      "name": "11-end",
+      "frame": 4669,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/11-end.jpg",
+      "sha256": "a5a086fc5b7d7d4676c62cf6a932bbe5b7e6691735a36a29f5f3f725a92a2e90"
+    },
+    {
+      "name": "12-end",
+      "frame": 4859,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/12-end.jpg",
+      "sha256": "72f64d184644e743fa4efcca722ede946a619e33acdedf8cfcb2789724a90884"
+    },
+    {
+      "name": "13-end",
+      "frame": 5092,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/13-end.jpg",
+      "sha256": "4a2ddf68db73d868d826f4266de52206190965bd50989300a78b8a4bcf3059a6"
+    },
+    {
+      "name": "14-end",
+      "frame": 5276,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/14-end.jpg",
+      "sha256": "e213d692b0105c419b952f77345c8c2d11e7b67b6cc418eb62307b0dc0471263"
+    },
+    {
+      "name": "15-end",
+      "frame": 5782,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/15-end.jpg",
+      "sha256": "bf689fec23f046ad6dcebe868ea4fa7912ee39127794fd074b3d830d83003085"
+    },
+    {
+      "name": "15-repeated-63",
+      "frame": 5340,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/15-repeated-63.jpg",
+      "sha256": "5f40b4fd2d358a482bde8c82d36233fdee9f7c9a0eb00807a63836447b8cec29"
+    },
+    {
+      "name": "15-repeated-64",
+      "frame": 5341,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/15-repeated-64.jpg",
+      "sha256": "18f122aa6de552271b0fae6b9fd2cd53323547bdb88705ad37b4d608e201f0da"
+    },
+    {
+      "name": "15-repeated-88",
+      "frame": 5365,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/15-repeated-88.jpg",
+      "sha256": "946ab9297c5225e268401282af9b8448d4a88e4519f7c0d74dc80f47dc2ed555"
+    },
+    {
+      "name": "15-restore-127",
+      "frame": 5404,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/15-restore-127.jpg",
+      "sha256": "030e092390446f66e5764cb551764b430e98e8ce539a08c0ebbf54af0839800c"
+    },
+    {
+      "name": "15-restore-128",
+      "frame": 5405,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/15-restore-128.jpg",
+      "sha256": "e0372e3e9252c340b2fcae3c01aa9533b9e73d37f3baa7657f1fbbeeb322d601"
+    },
+    {
+      "name": "15-restore-152",
+      "frame": 5429,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/15-restore-152.jpg",
+      "sha256": "ac11491117c08499167cac6406c81d4b35074fc0fa1bfed915da77fe9a6ad1a4"
+    },
+    {
+      "name": "15-limit-220",
+      "frame": 5497,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/15-limit-220.jpg",
+      "sha256": "6f98960d5b8e71dec4432512ce75b40c0fb0b9423f41779b7a8e19098bd2ce98"
+    },
+    {
+      "name": "15-limit-221",
+      "frame": 5498,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/15-limit-221.jpg",
+      "sha256": "75c4c7ea7bc078f9f143fb0672118df5333ac52586015ad569675aa081445b35"
+    },
+    {
+      "name": "15-limit-245",
+      "frame": 5522,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/15-limit-245.jpg",
+      "sha256": "971c7a3aed9ac9cc7a006158df6cd8e4fec9eea0d6fbc89e0ac86665d109d48e"
+    },
+    {
+      "name": "15-deadline-304",
+      "frame": 5581,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/15-deadline-304.jpg",
+      "sha256": "b47b26580d2094f30c59a2d086a4bf3e47cd560d3bcc8f0042d49c6350d15204"
+    },
+    {
+      "name": "15-deadline-305",
+      "frame": 5582,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/15-deadline-305.jpg",
+      "sha256": "943f0ab98f67234a3a0ca1e120898fb5498cb7494eb906bc38ed041226528461"
+    },
+    {
+      "name": "15-deadline-329",
+      "frame": 5606,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/15-deadline-329.jpg",
+      "sha256": "8fc4714d2f4db8ac985c6a1853e40579bc11538de21f21ba66be2794000455f4"
+    },
+    {
+      "name": "16-end",
+      "frame": 5911,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/16-end.jpg",
+      "sha256": "781b884878b9211ccf6ace1ea38b97b83d4beace60b06712f57ca061e7906b08"
+    },
+    {
+      "name": "17-end",
+      "frame": 6250,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/17-end.jpg",
+      "sha256": "2dce3cac7a55663d121066561b0a384e18532f39274e66fed0623033fb10bb9a"
+    },
+    {
+      "name": "18-end",
+      "frame": 6576,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/18-end.jpg",
+      "sha256": "810d5212c6af9833facbc5c2d2f12b8e7751447e007c5439918a20e8d45c1359"
+    },
+    {
+      "name": "18-first-57",
+      "frame": 6308,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/18-first-57.jpg",
+      "sha256": "ac51bce41e5696ab08792624a6d2a6f8eed769cd8499e0481ea13067082b9d51"
+    },
+    {
+      "name": "18-first-58",
+      "frame": 6309,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/18-first-58.jpg",
+      "sha256": "f279c5846cf7527ab29b8b5feed200c18c28bb6a944067c95d046f758a0ed68b"
+    },
+    {
+      "name": "18-first-82",
+      "frame": 6333,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/18-first-82.jpg",
+      "sha256": "0a63a776e8cbe40cf1608403b93ed03e3276a9ed12cbfcf17032720203732bd7"
+    },
+    {
+      "name": "18-second-162",
+      "frame": 6413,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/18-second-162.jpg",
+      "sha256": "be9b0684b72463e7b8b7dc7d7284392fd5f4ae8d8e817f6c82d1b0527c870ee4"
+    },
+    {
+      "name": "18-second-163",
+      "frame": 6414,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/18-second-163.jpg",
+      "sha256": "ec2aa423d7bdacd35bb21732d8a2d3677e0a8370e8732e908133a8852b0e4814"
+    },
+    {
+      "name": "18-second-187",
+      "frame": 6438,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/18-second-187.jpg",
+      "sha256": "cea8a6c1bc9570c93ebb697249b6863bc8a1402a8b468ca90a93ea8fa5ebd612"
+    },
+    {
+      "name": "19-end",
+      "frame": 6750,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/19-end.jpg",
+      "sha256": "d5b3878b568493a0194b5d32c0f902b908842c6e9fbe96e2e2de92e1584ae479"
+    },
+    {
+      "name": "20-end",
+      "frame": 7476,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/20-end.jpg",
+      "sha256": "1097502b4359345a57e48e6b748deb84f45c0940405ff062648135a1fda4f7a1"
+    },
+    {
+      "name": "21-end",
+      "frame": 7832,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/21-end.jpg",
+      "sha256": "42458d1f1e5bc82094ad6f54790ffba57915bd3219bee710c21d461b063b437e"
+    },
+    {
+      "name": "21-first-266",
+      "frame": 7743,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/21-first-266.jpg",
+      "sha256": "09d44034131db10473cb34e0f347e1370661afa46fc2289adbc7f63036f58772"
+    },
+    {
+      "name": "21-first-267",
+      "frame": 7744,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/21-first-267.jpg",
+      "sha256": "e0edb4480fcecf768c39ace6a3fbedadc25af492d0c09fa8e2caec8f651dcb29"
+    },
+    {
+      "name": "21-first-291",
+      "frame": 7768,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/21-first-291.jpg",
+      "sha256": "3f5e97e960446bac26729d737a69521d621f58aeddf4b7cccec7e13aed43d14b"
+    },
+    {
+      "name": "21-second-306",
+      "frame": 7783,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/21-second-306.jpg",
+      "sha256": "aab11cd76f26d16e2cab10f965a04bf43f02da2589b0eb76f043a3b020ef8294"
+    },
+    {
+      "name": "21-second-307",
+      "frame": 7784,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/21-second-307.jpg",
+      "sha256": "04b47c2467d26f7743109621c4703a91b88cbc6e9a8814e8f5746879144d55ae"
+    },
+    {
+      "name": "21-second-331",
+      "frame": 7808,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/21-second-331.jpg",
+      "sha256": "3cef4b9eeff4fe9ee4d91397f0374058fa9d48954d7f46f032c282da2e10762d"
+    },
+    {
+      "name": "22-end",
+      "frame": 8161,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/22-end.jpg",
+      "sha256": "392d7e0657376681a253b6f59a6d0187a28920ae93ad03401cbaef3a69015d2f"
+    },
+    {
+      "name": "22-returned-2",
+      "frame": 7835,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/22-returned-2.jpg",
+      "sha256": "f74debe42bebe699ef147966159a8b29dd733fe68003f459964ea16490288087"
+    },
+    {
+      "name": "22-returned-3",
+      "frame": 7836,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/22-returned-3.jpg",
+      "sha256": "9432c7f7a57a18f6946b0167dd59859b584349e08942b415c50869e96f312306"
+    },
+    {
+      "name": "22-returned-27",
+      "frame": 7860,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/22-returned-27.jpg",
+      "sha256": "352eddaf024903bd23c96d5bb23d2405468496344c6e33a2004afbbd49bbf84f"
+    },
+    {
+      "name": "22-verify-184",
+      "frame": 8017,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/22-verify-184.jpg",
+      "sha256": "7c00f368aee0e2c8dbfb12ad621a480df0a294e0cea2b92d5827c250d865801e"
+    },
+    {
+      "name": "22-verify-185",
+      "frame": 8018,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/22-verify-185.jpg",
+      "sha256": "567fb6eaefe0ef9404c94cdd99d335ccb387c08f838bf540c89b428f8cc6b1cb"
+    },
+    {
+      "name": "22-verify-209",
+      "frame": 8042,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/22-verify-209.jpg",
+      "sha256": "d78c1c09a949d0b164a7473349b3d22eb3424e8bf35130bba1d7feb62afa242e"
+    },
+    {
+      "name": "23-end",
+      "frame": 8419,
+      "file": "video/.cache/lesson-render/14-liufei-paced/final-keyframes/23-end.jpg",
+      "sha256": "3e280faa83edc32d6db13b0ec092ff7318148c83923e7e6109c2ca8e3a736ce6"
+    }
+  ]
+}

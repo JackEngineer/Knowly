@@ -1,0 +1,52 @@
+{
+  "fps": 30,
+  "frames": 9350,
+  "duration": 311.6666666666667,
+  "chapters": 23,
+  "subtitles": 129,
+  "decodedVideoFrames": 9350,
+  "fullDecode": true,
+  "singleFrameGlitches": [],
+  "audioMasterPacketsCompared": 14611,
+  "audioMasterSha256": "8fe2d1da4287b4111aa0b2273eec6d4dc287c55e65dbbaaee2f723df144ff016",
+  "movieSha256": "46665be77625a7efd285e73d8178ccdba052c1a099bcb5a923100e07804a4638",
+  "srtSha256": "f4c0edc4c9d907aee431d8d94e68911d445c4ba7e20eaf0413a8ee568cffcecb",
+  "approvedSample": {
+    "fromFrame": 1856,
+    "frameCount": 3130,
+    "approvedMp4Sha256": "35ab069d28bbfee64436bef826cc277643a550d311d1a15323c52697a68c7173",
+    "approvedSrtSha256": "39fe01c46e6c9b473ee93be99d4e2c94ad86f1812af38ef56850604acc5c0b1c",
+    "subtitlesShiftedByFrames": 1856,
+    "approvedSubtitleCues": 42,
+    "video": {
+      "packetsCompared": 3130,
+      "ptsDtsOffsetFrames": 1856,
+      "decodedFrames": 9350
+    },
+    "audio": {
+      "packetsCompared": 4892,
+      "includesPreroll": true,
+      "ptsDtsOffsetSamples": 2969600,
+      "terminalContainerDuration": [
+        {
+          "sourceSamples": 640,
+          "fullSamples": 1024
+        }
+      ],
+      "pcm": {
+        "s16le": {
+          "samplesCompared": 5008000,
+          "identical": true,
+          "referenceSha256": "d277c9f07404fe877f7d618c43db5e85ab10e4ef1124a411aea13fb784a60eb9",
+          "shiftedSha256": "d277c9f07404fe877f7d618c43db5e85ab10e4ef1124a411aea13fb784a60eb9"
+        },
+        "s32le": {
+          "samplesCompared": 5008000,
+          "identical": true,
+          "referenceSha256": "b6e65b39c4246f53cb4bf851a1239dd2a7f036c85126a449396aab4c8f518b1a",
+          "shiftedSha256": "b6e65b39c4246f53cb4bf851a1239dd2a7f036c85126a449396aab4c8f518b1a"
+        }
+      }
+    }
+  }
+}

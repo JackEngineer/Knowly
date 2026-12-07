@@ -1,0 +1,55 @@
+{
+  "fps": 30,
+  "frames": 3130,
+  "duration": 104.33333333333333,
+  "audioSha256": "525399715aecc3abc873d1ba7a01bff342625496b72d963d1e269c943d2d9331",
+  "audioPacketSha256": "5710181b7a2355c5d20960bc8b33705fb19ba836bc5445edd9d527f5e43c6abc",
+  "audioPacketsUnchanged": true,
+  "decodedVideoFrames": 3130,
+  "fullDecode": true,
+  "singleFrameGlitches": [],
+  "mp4Sha256": "35ab069d28bbfee64436bef826cc277643a550d311d1a15323c52697a68c7173",
+  "srtSha256": "39fe01c46e6c9b473ee93be99d4e2c94ad86f1812af38ef56850604acc5c0b1c",
+  "shots": [
+    {
+      "shot": 4,
+      "frames": 379,
+      "sha256": "d2605a16fd6e73de6a1745235da8db04b19d4d3fcf04ecc088c27384e2415069"
+    },
+    {
+      "shot": 5,
+      "frames": 397,
+      "sha256": "4a6358bb9143e586dfadf76c819073dc92446e5c504b7ab7e2342ba471763c16"
+    },
+    {
+      "shot": 6,
+      "frames": 459,
+      "sha256": "2376f8780310c55dcad06ddf42fdda6c8500e2f3e41714ef39129c1fc645b988"
+    },
+    {
+      "shot": 7,
+      "frames": 301,
+      "sha256": "105b47d632eddc84ca3fc8097a999d4a839199cbb6cf48523e624de33d315b3c"
+    },
+    {
+      "shot": 8,
+      "frames": 326,
+      "sha256": "6769907b0d671878fe748ec778614fcccd90d364a412cdbc4739917c284c35d8"
+    },
+    {
+      "shot": 9,
+      "frames": 405,
+      "sha256": "6ea95d2c9be56ca2d809fa5b938e580f0f44135389dc611d93fbbd67b52b6d21"
+    },
+    {
+      "shot": 10,
+      "frames": 391,
+      "sha256": "d59721dc8eb328b0739b3e1bbfc1b0a2385c646d1776acd7e867d16b7143d3a6"
+    },
+    {
+      "shot": 11,
+      "frames": 472,
+      "sha256": "140d536c8b2d4b119efe9152290fb9cbd5bd9b13ac93f0c70de9c1b33daf2b2f"
+    }
+  ]
+}

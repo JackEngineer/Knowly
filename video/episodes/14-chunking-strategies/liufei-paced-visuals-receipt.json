@@ -1,0 +1,102 @@
+{
+  "timingSha256": "690a4ae2458db98fa3c758a9b2e7ebbe73feda57e31f06a0e6ab5fb1b4a6c6b0",
+  "sourceStamp": "562a6fe2c084c5507e6df816cff8710ee311e25e2d60fe6951226cdd50af7db7",
+  "files": [
+    {
+      "name": "shot-01.mp4",
+      "sha256": "78e8cf6d2e0280d8adb2bd6d9730cdb256b471f313894fa14ed15d9825c3b27a"
+    },
+    {
+      "name": "shot-02.mp4",
+      "sha256": "0ec444823a52d32d5ffa6621dad3c20cfbb30d8e8000dfba5b47f608338ab734"
+    },
+    {
+      "name": "shot-03.mp4",
+      "sha256": "88f74ddfe928344e5c2bcfe59cb1f894c82b2701d1e0e72d2c8de8f5b3894de3"
+    },
+    {
+      "name": "shot-04.mp4",
+      "sha256": "fdb94e96a1b6ee4032738a75caf049f4d7e28349393695984d42e9a2dc26ee86"
+    },
+    {
+      "name": "shot-05.mp4",
+      "sha256": "0b8a34a67500168e4dddfe29bce4cf129cb362e20798cb97515347a24343ff76"
+    },
+    {
+      "name": "shot-06.mp4",
+      "sha256": "bafa9ea94133ea877159ba353e0883211c71fb8d8a8486ddabf90543b3fd39c3"
+    },
+    {
+      "name": "shot-07.mp4",
+      "sha256": "1e686ad2a4615a7b57dfb4d5a8f28c11f42c2b20901d95737c5426a5e617ea31"
+    },
+    {
+      "name": "shot-08.mp4",
+      "sha256": "36e3e79a21ddfd1144bc5c12438bed74c7ed7f36d78d210ab828f7da00101165"
+    },
+    {
+      "name": "shot-09.mp4",
+      "sha256": "162b7407428a41f713931da476b3b81e5a76b029c224e717586c256a4db2761f"
+    },
+    {
+      "name": "shot-10.mp4",
+      "sha256": "235b9f4a3d2d1018c51ebf972a22471cf2574bfa90aa44b8c874f02150e82b19"
+    },
+    {
+      "name": "shot-11.mp4",
+      "sha256": "00de148438e4f9f33020a9fa8378a64370bc39901cbf79b273385364446d7bd2"
+    },
+    {
+      "name": "shot-12.mp4",
+      "sha256": "696733ad860d6cbf20edf9b2321c8e43f602518cf70e436a33129a9771d97233"
+    },
+    {
+      "name": "shot-13.mp4",
+      "sha256": "b2bbc584be17b7e80eb80fead3f4e88af5fa19292e1ff8c3a1eacc2984ca7025"
+    },
+    {
+      "name": "shot-14.mp4",
+      "sha256": "dd5d35c100a2bb9b032e70e1806e6673302038ffe582d7ca2c2dddeb6070faa4"
+    },
+    {
+      "name": "shot-15.mp4",
+      "sha256": "58efc7edb21600ca44c5d16766c8efc590c0c6cf1c0e9bf085cc77ac02af8e1f"
+    },
+    {
+      "name": "shot-16.mp4",
+      "sha256": "5ffa09df0f1dc879422dc3a21b4753abd257d1bb8ca910f24d14aa0a023d8264"
+    },
+    {
+      "name": "shot-17.mp4",
+      "sha256": "5fc572f61ecbe7c917cb579fa0e66e0656ad99d4fb62445036e4c39c68424a0f"
+    },
+    {
+      "name": "shot-18.mp4",
+      "sha256": "47b2e4b542ab28968bb0bba27de748d85b3a264f24fad76229911bb616249b2b"
+    },
+    {
+      "name": "shot-19.mp4",
+      "sha256": "12f52dcfa128daf997c808b9f83c533b0fe2bb307360e9507b74fbb7fbbac2d2"
+    },
+    {
+      "name": "shot-20.mp4",
+      "sha256": "eb4e6d397696f634f569a9ff9c40d5c3d97a13ac0000ea8f8d5da901f4feaf5f"
+    },
+    {
+      "name": "shot-21.mp4",
+      "sha256": "744e2ce3163a66ca087e1783a10ccbfe3c1419f90146e31b994c7df8e7c4e25b"
+    },
+    {
+      "name": "shot-22.mp4",
+      "sha256": "24a09c37479558c93ee46343ee6691547c4fe7549d7d8c577eaeaa2cd6ed7e1b"
+    },
+    {
+      "name": "shot-23.mp4",
+      "sha256": "ee6a738935b6069feee047d184125a6351d64c792f0507a8cb0e1b754bf60290"
+    }
+  ],
+  "openingRefresh": {
+    "previousSourceStamp": "d8d0c52ee8d96618574ae01dd57df8293af1f78690e3b79c50538b34bf9e1d21",
+    "proofFrom": 101
+  }
+}

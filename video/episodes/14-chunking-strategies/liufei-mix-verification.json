@@ -1,0 +1,296 @@
+{
+  "model": "doubao-seed-audio-1-5-261128",
+  "speaker": "zh_male_liufei_uranus_bigtts",
+  "mix": "liufei-paced-mix.m4a",
+  "mixSha256": "8eec2f3b05019f4e5379ab67e2293292c68c567cddaad2d9eae6666286584623",
+  "voice": "liufei-paced-voice.m4a",
+  "voiceSha256": "842befd9ff239aaa775965e5ff74963bb7f133743c3341c927a8fa9e90d1a382",
+  "timingSha256": "690a4ae2458db98fa3c758a9b2e7ebbe73feda57e31f06a0e6ab5fb1b4a6c6b0",
+  "scriptSha256": "0fb4bf9d199612f35a6527a579a94e88fdab3d75ac17b51190315215026c1ce1",
+  "sampleRate": 48000,
+  "channels": 2,
+  "fps": 30,
+  "frames": 8420,
+  "samples": 13472000,
+  "durationSeconds": 280.6666666666667,
+  "decodedSamples": 13472768,
+  "voiceBefore": {
+    "integratedLufs": -22.81,
+    "truePeakDbtp": -0.54,
+    "loudnessRangeLu": 4.1
+  },
+  "voiceLinearGainDb": 1.8899999999999988,
+  "voiceInitialGainDb": -2.26,
+  "masterLinearGainDb": 4.149999999999999,
+  "masterReference": {
+    "integratedLufs": -25.15,
+    "truePeakDbtp": -5.77,
+    "loudnessRangeLu": 4.2
+  },
+  "voiceAfter": {
+    "integratedLufs": -20.92,
+    "truePeakDbtp": -1.660299956639813,
+    "monoToStereoPeakAdjustmentDb": -3.010299956639812,
+    "samplePeakDbfs": -1.6741622022944709
+  },
+  "final": {
+    "integratedLufs": -21.0,
+    "truePeakDbtp": -1.63,
+    "loudnessRangeLu": 4.2
+  },
+  "music": {
+    "originalComposition": true,
+    "externalSources": [],
+    "paidCalls": 0,
+    "seed": 14076,
+    "bpm": 76,
+    "chords": "Gadd9 D/F# Em7 Cmaj9",
+    "instruments": [
+      "木质拨弦",
+      "柔和延音和弦",
+      "低弦",
+      "稀疏木击"
+    ],
+    "sections": [
+      {
+        "fromSeconds": 0,
+        "toSeconds": 54.8,
+        "arrangement": "温暖拨弦与柔和低弦"
+      },
+      {
+        "fromSeconds": 54.8,
+        "toSeconds": 155.667,
+        "arrangement": "拨弦分解和弦与稀疏木击"
+      },
+      {
+        "fromSeconds": 155.667,
+        "toSeconds": 219.233,
+        "arrangement": "延音和弦与两音回答"
+      },
+      {
+        "fromSeconds": 219.233,
+        "toSeconds": 280.667,
+        "arrangement": "收束旋律与末尾留白"
+      }
+    ],
+    "stem": "liufei-music-stem.flac",
+    "stemSha256": "032323a0a376a54d0d47f44e752ac54e1d6dfa8fcc6fe0667e523141667c8bd7",
+    "unduckedIntegratedLufs": -33.0,
+    "duckedRmsDbfs": -36.825641389156495
+  },
+  "ducking": {
+    "voiceWindowMs": 20,
+    "voiceThresholdDbfs": -43,
+    "holdMs": 500,
+    "speechReductionDb": -5,
+    "transitionMs": 180,
+    "voiceMinusMusicMedianDb": 15.317903518676758,
+    "voiceMinusMusic10thPercentileDb": 5.468587112426758,
+    "quietRegions": [
+      {
+        "shot": 2,
+        "kind": "自主作答",
+        "fromSeconds": 34.8,
+        "toSeconds": 35.3,
+        "musicGainDb": -20,
+        "actualMusicRmsDbfs": -48.307987678758906,
+        "actualEnvelopeMaxDb": -19.99999987057016
+      },
+      {
+        "shot": 3,
+        "kind": "原文读屏",
+        "fromSeconds": 35.3,
+        "toSeconds": 54.8,
+        "musicGainDb": -8,
+        "actualMusicRmsDbfs": -39.05109975091279,
+        "actualEnvelopeMaxDb": -7.999999988978489
+      },
+      {
+        "shot": 8,
+        "kind": "原文读屏",
+        "fromSeconds": 105.9,
+        "toSeconds": 115.56666666666666,
+        "musicGainDb": -8,
+        "actualMusicRmsDbfs": -38.631271087200844,
+        "actualEnvelopeMaxDb": -7.999999988978489
+      },
+      {
+        "shot": 9,
+        "kind": "原文读屏",
+        "fromSeconds": 115.56666666666666,
+        "toSeconds": 128.86666666666667,
+        "musicGainDb": -8,
+        "actualMusicRmsDbfs": -38.90010845889379,
+        "actualEnvelopeMaxDb": -7.999999988978489
+      },
+      {
+        "shot": 10,
+        "kind": "原文读屏",
+        "fromSeconds": 128.86666666666667,
+        "toSeconds": 141.23333333333332,
+        "musicGainDb": -8,
+        "actualMusicRmsDbfs": -38.66971535693286,
+        "actualEnvelopeMaxDb": -7.999999988978489
+      },
+      {
+        "shot": 11,
+        "kind": "原文读屏",
+        "fromSeconds": 141.23333333333332,
+        "toSeconds": 155.66666666666666,
+        "musicGainDb": -8,
+        "actualMusicRmsDbfs": -38.80539184395169,
+        "actualEnvelopeMaxDb": -7.999999988978489
+      },
+      {
+        "shot": 15,
+        "kind": "原文读屏",
+        "fromSeconds": 175.9,
+        "toSeconds": 192.76666666666668,
+        "musicGainDb": -8,
+        "actualMusicRmsDbfs": -39.898972016431465,
+        "actualEnvelopeMaxDb": -7.999999988978489
+      },
+      {
+        "shot": 17,
+        "kind": "原文读屏",
+        "fromSeconds": 197.06666666666666,
+        "toSeconds": 208.36666666666667,
+        "musicGainDb": -8,
+        "actualMusicRmsDbfs": -42.607632902565655,
+        "actualEnvelopeMaxDb": -7.999999988978489
+      },
+      {
+        "shot": 17,
+        "kind": "自主作答",
+        "fromSeconds": 203.06666666666666,
+        "toSeconds": 208.36666666666667,
+        "musicGainDb": -20,
+        "actualMusicRmsDbfs": -53.4284206477175,
+        "actualEnvelopeMaxDb": -19.99999987057016
+      },
+      {
+        "shot": 18,
+        "kind": "原文读屏",
+        "fromSeconds": 208.36666666666667,
+        "toSeconds": 219.23333333333332,
+        "musicGainDb": -8,
+        "actualMusicRmsDbfs": -39.37577914333309,
+        "actualEnvelopeMaxDb": -7.999999988978489
+      },
+      {
+        "shot": 21,
+        "kind": "原文读屏",
+        "fromSeconds": 249.23333333333332,
+        "toSeconds": 261.1,
+        "musicGainDb": -8,
+        "actualMusicRmsDbfs": -38.68775344247771,
+        "actualEnvelopeMaxDb": -7.999999988978489
+      }
+    ]
+  },
+  "foley": {
+    "stem": "liufei-paper-stem.flac",
+    "stemSha256": "66756621d3b191ea05fb2c0c7f428cf237196099d640035854810d9ec1577f16",
+    "source": "固定随机种子的宽带纸纤维噪声与包络拟音，无系统提示音",
+    "events": [
+      {
+        "shot": 1,
+        "event": "visualDelete",
+        "kind": "erase",
+        "frame": 0,
+        "fromSeconds": 0.0,
+        "timingBasis": "PovOpening.jsx Desk：删除动画从本镜首帧持续0.65秒；remember标记为25天后的回想，不用于误删音效",
+        "durationSeconds": 0.72,
+        "toSeconds": 0.72,
+        "monoSourcePeakDbfs": -27.330630593428637
+      },
+      {
+        "shot": 1,
+        "event": "split",
+        "kind": "cut",
+        "frame": 417,
+        "fromSeconds": 13.9,
+        "durationSeconds": 0.34,
+        "toSeconds": 14.24,
+        "monoSourcePeakDbfs": -27.330630593428637
+      },
+      {
+        "shot": 3,
+        "event": "restore",
+        "kind": "turn",
+        "frame": 1190,
+        "fromSeconds": 39.666666666666664,
+        "durationSeconds": 0.82,
+        "toSeconds": 40.486666666666665,
+        "monoSourcePeakDbfs": -27.330630593428637
+      },
+      {
+        "shot": 8,
+        "event": "fifth",
+        "kind": "cut",
+        "frame": 3330,
+        "fromSeconds": 111.0,
+        "durationSeconds": 0.34,
+        "toSeconds": 111.34,
+        "monoSourcePeakDbfs": -27.330630593428637
+      },
+      {
+        "shot": 10,
+        "event": "boundary",
+        "kind": "turn",
+        "frame": 3869,
+        "fromSeconds": 128.96666666666667,
+        "durationSeconds": 0.82,
+        "toSeconds": 129.78666666666666,
+        "monoSourcePeakDbfs": -27.330630593428637
+      },
+      {
+        "shot": 13,
+        "event": "overlap",
+        "kind": "overlap",
+        "frame": 4978,
+        "fromSeconds": 165.93333333333334,
+        "durationSeconds": 0.65,
+        "toSeconds": 166.58333333333334,
+        "monoSourcePeakDbfs": -27.330630593428637
+      },
+      {
+        "shot": 15,
+        "event": "repeated",
+        "kind": "overlap",
+        "frame": 5341,
+        "fromSeconds": 178.03333333333333,
+        "durationSeconds": 0.65,
+        "toSeconds": 178.68333333333334,
+        "monoSourcePeakDbfs": -27.330630593428637
+      },
+      {
+        "shot": 18,
+        "event": "first",
+        "kind": "reveal",
+        "frame": 6309,
+        "fromSeconds": 210.3,
+        "durationSeconds": 0.44,
+        "toSeconds": 210.74,
+        "monoSourcePeakDbfs": -27.330630593428637
+      },
+      {
+        "shot": 22,
+        "event": "returned",
+        "kind": "reveal",
+        "frame": 7836,
+        "fromSeconds": 261.2,
+        "durationSeconds": 0.44,
+        "toSeconds": 261.64,
+        "monoSourcePeakDbfs": -27.330630593428637
+      }
+    ]
+  },
+  "oldBeeps": {
+    "file": "liufei-paced-mix.m4a",
+    "sha256": "8eec2f3b05019f4e5379ab67e2293292c68c567cddaad2d9eae6666286584623",
+    "marks": []
+  },
+  "voiceSampleAlignment": "干声线性增益加整轨线性增益，未压缩、未剪词、未移时、未变速；伴奏与干声按48k采样点相加",
+  "listeningStatus": "客观音频检查完成；混音整体听感留待主公随成片试听"
+}

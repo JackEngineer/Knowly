@@ -1,0 +1,1346 @@
+{
+  "fps": 30,
+  "frames": 9350,
+  "audio": "full-audio.m4a",
+  "audioSha256": "8fe2d1da4287b4111aa0b2273eec6d4dc287c55e65dbbaaee2f723df144ff016",
+  "shots": [
+    {
+      "id": 1,
+      "length": 476,
+      "speechEnd": 427,
+      "pauseFrames": 49,
+      "cues": [
+        {
+          "from": 0,
+          "text": "删了二十五天的笔记，",
+          "to": 42
+        },
+        {
+          "from": 42,
+          "text": "还能找回来吗？",
+          "to": 95
+        },
+        {
+          "from": 95,
+          "text": "说明书上，",
+          "to": 114
+        },
+        {
+          "from": 114,
+          "text": "一句写怎么恢复，",
+          "to": 168
+        },
+        {
+          "from": 168,
+          "text": "一句写能保留多久。",
+          "to": 238
+        },
+        {
+          "from": 238,
+          "text": "两句加起来明明不到一百个字符。",
+          "to": 334
+        },
+        {
+          "from": 334,
+          "text": "为什么按一百字符切，",
+          "to": 387
+        },
+        {
+          "from": 387,
+          "text": "还是把它们分开了？",
+          "to": 476
+        }
+      ],
+      "events": {
+        "evidence": 95,
+        "split": 334
+      },
+      "title": "不到100字符，为什么分开？",
+      "source": {
+        "file": "seed-audio-original.mp3",
+        "startSample": 0,
+        "endSample": 712800,
+        "lastVoicedSample": 682080,
+        "anchors": {
+          "evidence": {
+            "phrase": "说明书上",
+            "textOffset": 15,
+            "asrSample": 151680,
+            "onsetSample": 151680
+          },
+          "split": {
+            "phrase": "为什么按一百字符切",
+            "textOffset": 48,
+            "asrSample": 530880,
+            "onsetSample": 533760
+          }
+        }
+      },
+      "from": 0,
+      "gridFrom": -1856
+    },
+    {
+      "id": 2,
+      "length": 705,
+      "speechEnd": 587,
+      "pauseFrames": 118,
+      "cues": [
+        {
+          "from": 20,
+          "text": "大家好，",
+          "to": 49
+        },
+        {
+          "from": 49,
+          "text": "我是吗喽小李。",
+          "to": 90
+        },
+        {
+          "from": 90,
+          "text": "今天是《知识库实战学习》第十四课，",
+          "to": 182
+        },
+        {
+          "from": 182,
+          "text": "《Chunking 策略》。",
+          "to": 235
+        },
+        {
+          "from": 235,
+          "text": "上一课讲了为什么要把文档切成块。",
+          "to": 322
+        },
+        {
+          "from": 322,
+          "text": "今天我们用同一份说明书来看三个问题。",
+          "to": 440
+        },
+        {
+          "from": 440,
+          "text": "一块多长？",
+          "to": 480
+        },
+        {
+          "from": 480,
+          "text": "优先在哪儿断开？",
+          "to": 516
+        },
+        {
+          "from": 516,
+          "text": "相邻两块要不要重复一点？",
+          "to": 705
+        }
+      ],
+      "events": {
+        "size": 440,
+        "cut": 480,
+        "overlap": 516
+      },
+      "title": "这份文档怎么切？",
+      "source": {
+        "file": "seed-audio-original.mp3",
+        "startSample": 712800,
+        "endSample": 1672320,
+        "lastVoicedSample": 1651680,
+        "anchors": {
+          "size": {
+            "phrase": "一块多长",
+            "textOffset": 65,
+            "asrSample": 1399680,
+            "onsetSample": 1416000
+          },
+          "cut": {
+            "phrase": "优先在哪儿断开",
+            "textOffset": 69,
+            "asrSample": 1473600,
+            "onsetSample": 1479360
+          },
+          "overlap": {
+            "phrase": "相邻两块要不要重复一点",
+            "textOffset": 76,
+            "asrSample": 1536960,
+            "onsetSample": 1536960
+          }
+        }
+      },
+      "from": 476,
+      "gridFrom": -1380
+    },
+    {
+      "id": 3,
+      "length": 675,
+      "speechEnd": 626,
+      "pauseFrames": 49,
+      "cues": [
+        {
+          "from": 15,
+          "text": "还是上一课的《知笺使用说明》。",
+          "to": 80
+        },
+        {
+          "from": 80,
+          "text": "回收站那一章写着，",
+          "to": 141
+        },
+        {
+          "from": 141,
+          "text": "打开回收站，",
+          "to": 188
+        },
+        {
+          "from": 188,
+          "text": "选中误删的笔记，",
+          "to": 229
+        },
+        {
+          "from": 229,
+          "text": "再点恢复。",
+          "to": 283
+        },
+        {
+          "from": 283,
+          "text": "下一句写，",
+          "to": 303
+        },
+        {
+          "from": 303,
+          "text": "回收站只保留删除未满三十天的笔记。",
+          "to": 409
+        },
+        {
+          "from": 409,
+          "text": "二十五天还没到期。",
+          "to": 495
+        },
+        {
+          "from": 495,
+          "text": "要把问题答全，",
+          "to": 536
+        },
+        {
+          "from": 536,
+          "text": "得找回期限，",
+          "to": 575
+        },
+        {
+          "from": 575,
+          "text": "也得找回恢复步骤。",
+          "to": 675
+        }
+      ],
+      "events": {
+        "restore": 141,
+        "limit": 283,
+        "answer": 409
+      },
+      "title": "答全，要找到两句",
+      "source": {
+        "file": "seed-audio-original.mp3",
+        "startSample": 1672320,
+        "endSample": 2702400,
+        "lastVoicedSample": 2671200,
+        "anchors": {
+          "restore": {
+            "phrase": "打开回收站",
+            "textOffset": 20,
+            "asrSample": 1896960,
+            "onsetSample": 1896960
+          },
+          "limit": {
+            "phrase": "下一句写",
+            "textOffset": 36,
+            "asrSample": 2093760,
+            "onsetSample": 2124960
+          },
+          "answer": {
+            "phrase": "二十五天还没到期",
+            "textOffset": 56,
+            "asrSample": 2326080,
+            "onsetSample": 2326080
+          }
+        }
+      },
+      "from": 1181,
+      "gridFrom": -675
+    },
+    {
+      "id": 4,
+      "from": 1856,
+      "length": 379,
+      "speechEnd": 367,
+      "pauseFrames": 12,
+      "events": {
+        "document": 0,
+        "split": 169
+      },
+      "cues": [
+        {
+          "from": 0,
+          "text": "我们用的是 WeKnora 文档知识库的分块功能。",
+          "to": 97
+        },
+        {
+          "from": 97,
+          "text": "把说明书上传到知识库，",
+          "to": 169
+        },
+        {
+          "from": 169,
+          "text": "系统会按这个库的分块设置来拆。",
+          "to": 260
+        },
+        {
+          "from": 260,
+          "text": "拆出来的每个片段，",
+          "to": 299
+        },
+        {
+          "from": 299,
+          "text": "之后都可以单独被搜到。",
+          "to": 379
+        }
+      ],
+      "title": "上传后，按本库设置拆分",
+      "gridFrom": 0
+    },
+    {
+      "id": 5,
+      "from": 2235,
+      "length": 397,
+      "speechEnd": 373,
+      "pauseFrames": 24,
+      "events": {
+        "size100": 112,
+        "size300": 134,
+        "size512": 155,
+        "strategy": 199,
+        "overlap": 265
+      },
+      "cues": [
+        {
+          "from": 9,
+          "text": "我准备了三个实验库，",
+          "to": 69
+        },
+        {
+          "from": 69,
+          "text": "分块大小分别设为一百、",
+          "to": 134
+        },
+        {
+          "from": 134,
+          "text": "三百、",
+          "to": 155
+        },
+        {
+          "from": 155,
+          "text": "五百一十二字符。",
+          "to": 199
+        },
+        {
+          "from": 199,
+          "text": "三组都选「按长度切分」，",
+          "to": 265
+        },
+        {
+          "from": 265,
+          "text": "重叠设为零，",
+          "to": 306
+        },
+        {
+          "from": 306,
+          "text": "再各自上传同一份说明书。",
+          "to": 397
+        }
+      ],
+      "title": "同一份原文，只改大小",
+      "gridFrom": 379
+    },
+    {
+      "id": 6,
+      "from": 2632,
+      "length": 459,
+      "speechEnd": 444,
+      "pauseFrames": 15,
+      "events": {
+        "blank": 14,
+        "line": 146,
+        "fixed": 215
+      },
+      "cues": [
+        {
+          "from": 14,
+          "text": "切分器优先找段落之间的空行，",
+          "to": 84
+        },
+        {
+          "from": 84,
+          "text": "遇到太长的段落，",
+          "to": 146
+        },
+        {
+          "from": 146,
+          "text": "再试换行和句号。",
+          "to": 215
+        },
+        {
+          "from": 215,
+          "text": "其他设置和向量模型都一样。",
+          "to": 299
+        },
+        {
+          "from": 299,
+          "text": "所以，",
+          "to": 309
+        },
+        {
+          "from": 309,
+          "text": "看到不同的断点时，",
+          "to": 353
+        },
+        {
+          "from": 353,
+          "text": "我们就知道差别来自分块大小。",
+          "to": 459
+        }
+      ],
+      "title": "同一规则，找不同断点",
+      "gridFrom": 776
+    },
+    {
+      "id": 7,
+      "from": 3091,
+      "length": 301,
+      "speechEnd": 277,
+      "pauseFrames": 24,
+      "events": {
+        "view": 76,
+        "stored": 127
+      },
+      "cues": [
+        {
+          "from": 7,
+          "text": "等文档处理完，",
+          "to": 42
+        },
+        {
+          "from": 42,
+          "text": "在文档里点「查看分块」。",
+          "to": 127
+        },
+        {
+          "from": 127,
+          "text": "屏幕上的编号和文字，",
+          "to": 171
+        },
+        {
+          "from": 171,
+          "text": "就是这份说明书实际被拆出来的片段。",
+          "to": 301
+        }
+      ],
+      "title": "处理完成后，点「查看分块」",
+      "gridFrom": 1235
+    },
+    {
+      "id": 8,
+      "from": 3392,
+      "length": 326,
+      "speechEnd": 251,
+      "pauseFrames": 75,
+      "events": {
+        "fourth": 116,
+        "fifth": 187
+      },
+      "cues": [
+        {
+          "from": 11,
+          "text": "先看一百字符这组，",
+          "to": 59
+        },
+        {
+          "from": 59,
+          "text": "一共五块。",
+          "to": 116
+        },
+        {
+          "from": 116,
+          "text": "第四块末尾是恢复步骤，",
+          "to": 187
+        },
+        {
+          "from": 187,
+          "text": "第五块才写未满三十天。",
+          "to": 326
+        }
+      ],
+      "title": "第4块与第5块之间",
+      "gridFrom": 1536
+    },
+    {
+      "id": 9,
+      "from": 3718,
+      "length": 405,
+      "speechEnd": 357,
+      "pauseFrames": 48,
+      "events": {
+        "search": 117,
+        "capacity": 241,
+        "limit": 280
+      },
+      "cues": [
+        {
+          "from": 7,
+          "text": "两句本来放得下，",
+          "to": 48
+        },
+        {
+          "from": 48,
+          "text": "可第四块前面已经装了上一章的一段搜索说明。",
+          "to": 178
+        },
+        {
+          "from": 178,
+          "text": "切分器接着往下读，",
+          "to": 241
+        },
+        {
+          "from": 241,
+          "text": "放不下下一段，",
+          "to": 280
+        },
+        {
+          "from": 280,
+          "text": "就把三十天的条件留给了下一块。",
+          "to": 405
+        }
+      ],
+      "title": "第4块前面，已经装了什么？",
+      "gridFrom": 1862
+    },
+    {
+      "id": 10,
+      "from": 4123,
+      "length": 391,
+      "speechEnd": 301,
+      "pauseFrames": 90,
+      "events": {
+        "boundary": 20,
+        "evidence": 149,
+        "preceding": 239
+      },
+      "cues": [
+        {
+          "from": 20,
+          "text": "换看三百字符那一库，",
+          "to": 63
+        },
+        {
+          "from": 63,
+          "text": "一共两块。",
+          "to": 100
+        },
+        {
+          "from": 100,
+          "text": "第二块里，",
+          "to": 149
+        },
+        {
+          "from": 149,
+          "text": "恢复步骤和三十天期限挨在一起，",
+          "to": 239
+        },
+        {
+          "from": 239,
+          "text": "开头还带了一小段搜索说明。",
+          "to": 391
+        }
+      ],
+      "title": "断点移了，两条依据留在第2块",
+      "gridFrom": 2267
+    },
+    {
+      "id": 11,
+      "from": 4514,
+      "length": 472,
+      "speechEnd": 337,
+      "pauseFrames": 135,
+      "events": {
+        "whole": 94,
+        "chapters": 145,
+        "restore": 240
+      },
+      "cues": [
+        {
+          "from": 0,
+          "text": "再看五百一十二字符那一库，",
+          "to": 94
+        },
+        {
+          "from": 94,
+          "text": "整篇只有一块。",
+          "to": 145
+        },
+        {
+          "from": 145,
+          "text": "关于创建、",
+          "to": 165
+        },
+        {
+          "from": 165,
+          "text": "整理和搜索笔记的内容，",
+          "to": 240
+        },
+        {
+          "from": 240,
+          "text": "全跟着回收站那一章一起回来了。",
+          "to": 472
+        }
+      ],
+      "title": "整篇391字符，只有第1块",
+      "gridFrom": 2658
+    },
+    {
+      "id": 12,
+      "length": 229,
+      "speechEnd": 198,
+      "pauseFrames": 31,
+      "cues": [
+        {
+          "from": 27,
+          "text": "命中一个较长的块，",
+          "to": 70
+        },
+        {
+          "from": 70,
+          "text": "会带回更多文字。",
+          "to": 121
+        },
+        {
+          "from": 121,
+          "text": "哪些有用，",
+          "to": 154
+        },
+        {
+          "from": 154,
+          "text": "要拿问题来判断。",
+          "to": 229
+        }
+      ],
+      "events": {
+        "long": 27,
+        "useful": 121
+      },
+      "title": "更多文字，哪些用得上？",
+      "source": {
+        "file": "seed-audio-original.mp3",
+        "startSample": 2702400,
+        "endSample": 3027840,
+        "lastVoicedSample": 3017280,
+        "anchors": {
+          "long": {
+            "phrase": "命中一个较长的块",
+            "textOffset": 0,
+            "asrSample": 2731200,
+            "onsetSample": 2743680
+          },
+          "useful": {
+            "phrase": "哪些有用",
+            "textOffset": 15,
+            "asrSample": 2893440,
+            "onsetSample": 2893440
+          }
+        }
+      },
+      "from": 4986,
+      "gridFrom": 3130
+    },
+    {
+      "id": 13,
+      "length": 272,
+      "speechEnd": 245,
+      "pauseFrames": 27,
+      "cues": [
+        {
+          "from": 17,
+          "text": "如果想留着一百这个大小，",
+          "to": 69
+        },
+        {
+          "from": 69,
+          "text": "也可以试重叠。",
+          "to": 132
+        },
+        {
+          "from": 132,
+          "text": "重叠就是让下一块带上一小段前面的文字。",
+          "to": 272
+        }
+      ],
+      "events": {
+        "size": 17,
+        "overlap": 132
+      },
+      "title": "下一块，带上一小段",
+      "source": {
+        "file": "seed-audio-original.mp3",
+        "startSample": 3027840,
+        "endSample": 3430080,
+        "lastVoicedSample": 3417600,
+        "anchors": {
+          "size": {
+            "phrase": "如果想留着一百",
+            "textOffset": 0,
+            "asrSample": 3041280,
+            "onsetSample": 3054240
+          },
+          "overlap": {
+            "phrase": "重叠就是",
+            "textOffset": 17,
+            "asrSample": 3229440,
+            "onsetSample": 3239040
+          }
+        }
+      },
+      "from": 5215,
+      "gridFrom": 3359
+    },
+    {
+      "id": 14,
+      "length": 233,
+      "speechEnd": 192,
+      "pauseFrames": 41,
+      "cues": [
+        {
+          "from": 7,
+          "text": "第四个库仍用一百字符，",
+          "to": 72
+        },
+        {
+          "from": 72,
+          "text": "只把重叠设为四十，",
+          "to": 135
+        },
+        {
+          "from": 135,
+          "text": "再导入同一份原文。",
+          "to": 233
+        }
+      ],
+      "events": {
+        "change": 72,
+        "upload": 135
+      },
+      "title": "第四个库，只改重叠",
+      "source": {
+        "file": "seed-audio-original.mp3",
+        "startSample": 3430080,
+        "endSample": 3754560,
+        "lastVoicedSample": 3736800,
+        "anchors": {
+          "change": {
+            "phrase": "只把重叠设为四十",
+            "textOffset": 10,
+            "asrSample": 3544320,
+            "onsetSample": 3544320
+          },
+          "upload": {
+            "phrase": "再导入同一份原文",
+            "textOffset": 18,
+            "asrSample": 3645120,
+            "onsetSample": 3645120
+          }
+        }
+      },
+      "from": 5487,
+      "gridFrom": 3631
+    },
+    {
+      "id": 15,
+      "length": 450,
+      "speechEnd": 352,
+      "pauseFrames": 98,
+      "cues": [
+        {
+          "from": 14,
+          "text": "第五块末尾和第六块开头",
+          "to": 84
+        },
+        {
+          "from": 84,
+          "text": "实际重复了三十六个字符，",
+          "to": 156
+        },
+        {
+          "from": 156,
+          "text": "正好是回收站标题和恢复步骤。",
+          "to": 250
+        },
+        {
+          "from": 250,
+          "text": "现在第六块往下接着读，",
+          "to": 306
+        },
+        {
+          "from": 306,
+          "text": "就能读到三十天。",
+          "to": 450
+        }
+      ],
+      "events": {
+        "repeated": 84,
+        "restore": 156,
+        "limit": 250
+      },
+      "title": "第5块末尾，第6块开头",
+      "source": {
+        "file": "seed-audio-original.mp3",
+        "startSample": 3754560,
+        "endSample": 4329600,
+        "lastVoicedSample": 4317600,
+        "anchors": {
+          "repeated": {
+            "phrase": "实际重复了三十六个字符",
+            "textOffset": 11,
+            "asrSample": 3888960,
+            "onsetSample": 3888960
+          },
+          "restore": {
+            "phrase": "正好是回收站标题和恢复步骤",
+            "textOffset": 22,
+            "asrSample": 3981120,
+            "onsetSample": 4004079
+          },
+          "limit": {
+            "phrase": "现在第六块往下接着读",
+            "textOffset": 35,
+            "asrSample": 4142400,
+            "onsetSample": 4154395
+          }
+        }
+      },
+      "from": 5720,
+      "gridFrom": 3864
+    },
+    {
+      "id": 16,
+      "length": 167,
+      "speechEnd": 129,
+      "pauseFrames": 38,
+      "cues": [
+        {
+          "from": 17,
+          "text": "这次从五块变成了六块，",
+          "to": 72
+        },
+        {
+          "from": 72,
+          "text": "一些原文存了两次。",
+          "to": 167
+        }
+      ],
+      "events": {
+        "six": 17,
+        "repeated": 72
+      },
+      "title": "5块变6块",
+      "source": {
+        "file": "seed-audio-original.mp3",
+        "startSample": 4329600,
+        "endSample": 4558080,
+        "lastVoicedSample": 4535520,
+        "anchors": {
+          "six": {
+            "phrase": "这次从五块变成了六块",
+            "textOffset": 0,
+            "asrSample": 4343040,
+            "onsetSample": 4356480
+          },
+          "repeated": {
+            "phrase": "一些原文存了两次",
+            "textOffset": 10,
+            "asrSample": 4444800,
+            "onsetSample": 4444800
+          }
+        }
+      },
+      "from": 6170,
+      "gridFrom": 4314
+    },
+    {
+      "id": 17,
+      "length": 350,
+      "speechEnd": 192,
+      "pauseFrames": 158,
+      "cues": [
+        {
+          "from": 14,
+          "text": "再试一道不同的题。",
+          "to": 58
+        },
+        {
+          "from": 58,
+          "text": "我只记得一句正文，",
+          "to": 113
+        },
+        {
+          "from": 113,
+          "text": "想在某个文件夹里搜，",
+          "to": 173
+        },
+        {
+          "from": 173,
+          "text": "怎么办？",
+          "to": 350
+        }
+      ],
+      "events": {},
+      "title": "只记得正文，想限定文件夹",
+      "source": {
+        "file": "seed-audio-original.mp3",
+        "startSample": 4558080,
+        "endSample": 4877760,
+        "lastVoicedSample": 4855200,
+        "anchors": {}
+      },
+      "from": 6337,
+      "gridFrom": 4481
+    },
+    {
+      "id": 18,
+      "length": 436,
+      "speechEnd": 333,
+      "pauseFrames": 103,
+      "cues": [
+        {
+          "from": 9,
+          "text": "先看三百字符那组。",
+          "to": 77
+        },
+        {
+          "from": 77,
+          "text": "第一块告诉你能搜标题或正文里的词。",
+          "to": 188
+        },
+        {
+          "from": 188,
+          "text": "第二块才说，",
+          "to": 213
+        },
+        {
+          "from": 213,
+          "text": "先进入文件夹再搜索，",
+          "to": 275
+        },
+        {
+          "from": 275,
+          "text": "就只查这个文件夹。",
+          "to": 436
+        }
+      ],
+      "events": {
+        "first": 77,
+        "second": 188
+      },
+      "title": "这题的依据，在第1块与第2块",
+      "source": {
+        "file": "seed-audio-original.mp3",
+        "startSample": 4877760,
+        "endSample": 5431200,
+        "lastVoicedSample": 5410080,
+        "anchors": {
+          "first": {
+            "phrase": "第一块告诉你",
+            "textOffset": 8,
+            "asrSample": 4972800,
+            "onsetSample": 4999678
+          },
+          "second": {
+            "phrase": "第二块才说",
+            "textOffset": 24,
+            "asrSample": 5166720,
+            "onsetSample": 5178427
+          }
+        }
+      },
+      "from": 6687,
+      "gridFrom": 4831
+    },
+    {
+      "id": 19,
+      "length": 229,
+      "speechEnd": 174,
+      "pauseFrames": 55,
+      "cues": [
+        {
+          "from": 14,
+          "text": "上一题的两条依据能在一个块里读完，",
+          "to": 103
+        },
+        {
+          "from": 103,
+          "text": "换了题，",
+          "to": 141
+        },
+        {
+          "from": 141,
+          "text": "依据又分开了。",
+          "to": 229
+        }
+      ],
+      "events": {
+        "changed": 103
+      },
+      "title": "相同切法，换题再检查",
+      "source": {
+        "file": "seed-audio-original.mp3",
+        "startSample": 5431200,
+        "endSample": 5749440,
+        "lastVoicedSample": 5707680,
+        "anchors": {
+          "changed": {
+            "phrase": "换了题",
+            "textOffset": 16,
+            "asrSample": 5595840,
+            "onsetSample": 5595840
+          }
+        }
+      },
+      "from": 7123,
+      "gridFrom": 5267
+    },
+    {
+      "id": 20,
+      "length": 810,
+      "speechEnd": 760,
+      "pauseFrames": 50,
+      "cues": [
+        {
+          "from": 0,
+          "text": "所以，",
+          "to": 24
+        },
+        {
+          "from": 24,
+          "text": "定切法之前，",
+          "to": 66
+        },
+        {
+          "from": 66,
+          "text": "可以先在原文里圈出几道常见问题要用到的句子。",
+          "to": 205
+        },
+        {
+          "from": 205,
+          "text": "原文有清楚的标题，",
+          "to": 254
+        },
+        {
+          "from": 254,
+          "text": "就先考虑在主题结束的地方切。",
+          "to": 341
+        },
+        {
+          "from": 341,
+          "text": "一节太长，",
+          "to": 374
+        },
+        {
+          "from": 374,
+          "text": "再找段落和句子的断点。",
+          "to": 446
+        },
+        {
+          "from": 446,
+          "text": "某个条件紧挨着断点，",
+          "to": 503
+        },
+        {
+          "from": 503,
+          "text": "再试重叠。",
+          "to": 548
+        },
+        {
+          "from": 548,
+          "text": "每次只改一项，",
+          "to": 593
+        },
+        {
+          "from": 593,
+          "text": "拿原来的问题重查，",
+          "to": 647
+        },
+        {
+          "from": 647,
+          "text": "看看该一起出现的依据有没有一起回来。",
+          "to": 810
+        }
+      ],
+      "events": {
+        "evidence": 66,
+        "rule": 205,
+        "verify": 548
+      },
+      "title": "先圈依据，再试断点",
+      "source": {
+        "file": "seed-audio-shot20-original.mp3",
+        "startSample": 0,
+        "endSample": 1223836,
+        "lastVoicedSample": 1215360,
+        "anchors": {
+          "evidence": {
+            "phrase": "可以先在原文里圈出",
+            "textOffset": 7,
+            "asrSample": 103680,
+            "onsetSample": 104442
+          },
+          "rule": {
+            "phrase": "原文有清楚的标题",
+            "textOffset": 28,
+            "asrSample": 317760,
+            "onsetSample": 327804
+          },
+          "verify": {
+            "phrase": "每次只改一项",
+            "textOffset": 76,
+            "asrSample": 874560,
+            "onsetSample": 876662
+          }
+        }
+      },
+      "from": 7352,
+      "gridFrom": 5496
+    },
+    {
+      "id": 21,
+      "length": 449,
+      "speechEnd": 351,
+      "pauseFrames": 98,
+      "cues": [
+        {
+          "from": 15,
+          "text": "看完分块，",
+          "to": 42
+        },
+        {
+          "from": 42,
+          "text": "再拿开头同一道题，",
+          "to": 96
+        },
+        {
+          "from": 96,
+          "text": "分别在各自的库里查。",
+          "to": 155
+        },
+        {
+          "from": 155,
+          "text": "以一百字符、",
+          "to": 198
+        },
+        {
+          "from": 198,
+          "text": "没有重叠这组为例，",
+          "to": 244
+        },
+        {
+          "from": 244,
+          "text": "搜索先返回",
+          "to": 290
+        },
+        {
+          "from": 290,
+          "text": "第四块，",
+          "to": 308
+        },
+        {
+          "from": 308,
+          "text": "再返回",
+          "to": 333
+        },
+        {
+          "from": 333,
+          "text": "第五块。",
+          "to": 449
+        }
+      ],
+      "events": {
+        "first": 290,
+        "second": 333
+      },
+      "title": "块号与搜索次序，分开读",
+      "source": {
+        "file": "seed-audio-original.mp3",
+        "startSample": 7041600,
+        "endSample": 7615200,
+        "lastVoicedSample": 7602240,
+        "anchors": {
+          "first": {
+            "phrase": "第四块",
+            "textOffset": 39,
+            "asrSample": 7504320,
+            "onsetSample": 7504320
+          },
+          "second": {
+            "phrase": "第五块",
+            "textOffset": 45,
+            "asrSample": 7574400,
+            "onsetSample": 7574400
+          }
+        }
+      },
+      "from": 8162,
+      "gridFrom": 6306
+    },
+    {
+      "id": 22,
+      "length": 389,
+      "speechEnd": 338,
+      "pauseFrames": 51,
+      "cues": [
+        {
+          "from": 12,
+          "text": "恢复步骤和期限确实切在两块，",
+          "to": 87
+        },
+        {
+          "from": 87,
+          "text": "但这两块都能找回来。",
+          "to": 150
+        },
+        {
+          "from": 150,
+          "text": "检查切分时，",
+          "to": 196
+        },
+        {
+          "from": 196,
+          "text": "先看证据在哪一块，",
+          "to": 249
+        },
+        {
+          "from": 249,
+          "text": "再看检索实际上给了我们哪几块。",
+          "to": 389
+        }
+      ],
+      "events": {
+        "returned": 12,
+        "verify": 196
+      },
+      "title": "切在两块，也能一起找回来",
+      "source": {
+        "file": "seed-audio-original.mp3",
+        "startSample": 7615200,
+        "endSample": 8180160,
+        "lastVoicedSample": 8154720,
+        "anchors": {
+          "returned": {
+            "phrase": "恢复步骤和期限",
+            "textOffset": 0,
+            "asrSample": 7627200,
+            "onsetSample": 7632960
+          },
+          "verify": {
+            "phrase": "先看证据在哪一块",
+            "textOffset": 27,
+            "asrSample": 7928640,
+            "onsetSample": 7928640
+          }
+        }
+      },
+      "from": 8611,
+      "gridFrom": 6755
+    },
+    {
+      "id": 23,
+      "length": 350,
+      "speechEnd": 299,
+      "pauseFrames": 51,
+      "cues": [
+        {
+          "from": 17,
+          "text": "下一课，",
+          "to": 47
+        },
+        {
+          "from": 47,
+          "text": "我们看看这些片段变成向量以后，",
+          "to": 128
+        },
+        {
+          "from": 128,
+          "text": "知识库把它们存在哪里，",
+          "to": 194
+        },
+        {
+          "from": 194,
+          "text": "又怎样找出和问题相近的片段。",
+          "to": 350
+        }
+      ],
+      "events": {
+        "vector": 56,
+        "store": 128
+      },
+      "title": "片段变成向量以后",
+      "source": {
+        "file": "seed-audio-original.mp3",
+        "startSample": 8180160,
+        "endSample": 8666853,
+        "lastVoicedSample": 8658240,
+        "anchors": {
+          "vector": {
+            "phrase": "这些片段变成向量以后",
+            "textOffset": 7,
+            "asrSample": 8269440,
+            "onsetSample": 8269440
+          },
+          "store": {
+            "phrase": "知识库把它们存在哪里",
+            "textOffset": 17,
+            "asrSample": 8381760,
+            "onsetSample": 8383680
+          }
+        }
+      },
+      "from": 9000,
+      "gridFrom": 7144
+    }
+  ],
+  "samples": [
+    {
+      "frames": 3130,
+      "movie": "dist/样片/第14课/Knowly-第14课-WeKnora分块对照-带声样片.mp4",
+      "srt": "dist/样片/第14课/Knowly-第14课-WeKnora分块对照-带声样片.srt",
+      "movieSha256": "35ab069d28bbfee64436bef826cc277643a550d311d1a15323c52697a68c7173",
+      "srtSha256": "39fe01c46e6c9b473ee93be99d4e2c94ad86f1812af38ef56850604acc5c0b1c",
+      "from": 1856
+    }
+  ],
+  "sources": [
+    {
+      "file": "seed-audio-original.mp3",
+      "model": "doubao-seed-audio-1-5-261128",
+      "sha256": "e38a7b36856d0af4bae7f76acbb3b5654f4b81df7de91b0ca0a554c5e10a12db",
+      "timingSha256": "00c09a312182c65936ae5ac39407d9575254ed37d0bb68f743a3cc0be6dbee01",
+      "gainDb": -3.8,
+      "omittedScenes": [
+        {
+          "id": 20,
+          "startSample": 5749440,
+          "endSample": 7041600
+        }
+      ]
+    },
+    {
+      "file": "seed-audio-shot20-original.mp3",
+      "model": "doubao-seed-audio-1-5-261128",
+      "sha256": "a506ceef2d5d945caec23df3dae47b3b45e15e20adac4d51582c9fa1cd5dffcf",
+      "timingSha256": "c06ecc2a13856fd3cb3b973062d97b794912c3bddd4c47adfe112307c2cd9acc",
+      "gainDb": -4.9
+    }
+  ],
+  "aacPrerollOverlapSamples": [
+    2968576
+  ]
+}
