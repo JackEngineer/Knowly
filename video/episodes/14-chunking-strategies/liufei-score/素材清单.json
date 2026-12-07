@@ -1,0 +1,91 @@
+{
+  "purpose": "独立素材试听；无旁白；不是课程最终混音",
+  "originalComposition": true,
+  "externalSources": [],
+  "paidCalls": 0,
+  "script": "../mix-liufei.py",
+  "command": "python3 -B mix-liufei.py --assets",
+  "scriptSha256": "0fb4bf9d199612f35a6527a579a94e88fdab3d75ac17b51190315215026c1ce1",
+  "sampleRate": 48000,
+  "seed": 14076,
+  "bpm": 76,
+  "previewTiming": {
+    "fps": 30,
+    "frames": 1920
+  },
+  "sections": [
+    {
+      "fromSeconds": 0,
+      "toSeconds": 14.08,
+      "arrangement": "温暖拨弦与柔和低弦"
+    },
+    {
+      "fromSeconds": 14.08,
+      "toSeconds": 33.28,
+      "arrangement": "拨弦分解和弦与稀疏木击"
+    },
+    {
+      "fromSeconds": 33.28,
+      "toSeconds": 49.28,
+      "arrangement": "延音和弦与两音回答"
+    },
+    {
+      "fromSeconds": 49.28,
+      "toSeconds": 64.0,
+      "arrangement": "收束旋律与末尾留白"
+    }
+  ],
+  "editable": "配器、和弦、旋律、节奏、拟音包络均在生产脚本中",
+  "oldBeeps": {
+    "file": "原创配乐-试听.flac",
+    "sha256": "122a20db0e11f469da4e455df0b31d618891116297da1c8590298327b3905817",
+    "marks": []
+  },
+  "files": [
+    {
+      "file": "原创配乐-试听.flac",
+      "sha256": "122a20db0e11f469da4e455df0b31d618891116297da1c8590298327b3905817",
+      "durationSeconds": 64,
+      "loudness": {
+        "integratedLufs": -21.99,
+        "truePeakDbtp": -7.87,
+        "loudnessRangeLu": 2.3
+      }
+    },
+    {
+      "file": "误删-纸面摩擦.flac",
+      "sha256": "707495796ff6a365fa1958a060082f1ab44855e7b600e171888ac61fccbdfa29",
+      "effect": "erase",
+      "soundStartsSeconds": 0.12,
+      "soundDurationSeconds": 0.72
+    },
+    {
+      "file": "原文-轻翻页.flac",
+      "sha256": "09b18c48d563e345d8180c50f6d2fc11b03d16fbd920a0cd5e4f4b04d380f8d6",
+      "effect": "turn",
+      "soundStartsSeconds": 0.12,
+      "soundDurationSeconds": 0.82
+    },
+    {
+      "file": "切口-短纸擦.flac",
+      "sha256": "9e22ae4ac5e1b7f9550ab6c57b06c110174285377da4a4d6ff5a42acf58fa25b",
+      "effect": "cut",
+      "soundStartsSeconds": 0.12,
+      "soundDurationSeconds": 0.34
+    },
+    {
+      "file": "重叠-双层纸擦.flac",
+      "sha256": "055d65ee8fa05a9119d75072145911be4e0ec41b2ec393402fb3cca6012675f9",
+      "effect": "overlap",
+      "soundStartsSeconds": 0.12,
+      "soundDurationSeconds": 0.65
+    },
+    {
+      "file": "揭晓-落纸.flac",
+      "sha256": "47a6a06c6e57ebd93382f274c3090dcb86134070303afc01b628f88a5ce09d28",
+      "effect": "reveal",
+      "soundStartsSeconds": 0.12,
+      "soundDurationSeconds": 0.44
+    }
+  ]
+}
