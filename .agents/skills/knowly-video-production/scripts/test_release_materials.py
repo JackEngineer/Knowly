@@ -1,5 +1,6 @@
 """七平台发布素材的命令行回归测试。"""
 from pathlib import Path
+import struct
 import subprocess
 import sys
 import tempfile
@@ -7,6 +8,23 @@ import unittest
 from zipfile import ZipFile
 
 SCRIPTS = Path(__file__).resolve().parent
+COVER_DIMENSIONS = {
+    '01-抖音/封面.jpg': (1080, 1440),
+    '01-抖音/横版封面-4比3.jpg': (1200, 900),
+    '02-小红书/封面.jpg': (1080, 1440),
+    '03-微信视频号/封面.jpg': (1080, 1440),
+    '04-快手/封面.jpg': (1080, 1920),
+    '05-B站/封面.jpg': (1200, 900),
+    '06-YouTube/封面.jpg': (3840, 2160),
+    '07-TikTok/封面.jpg': (1080, 1920),
+}
+
+
+def fake_jpeg(width: int, height: int, components: int = 3) -> bytes:
+    """构造仅含 SOF0 帧头的最小合法 JPEG 字节流供测试夹具使用。"""
+    sof_payload = struct.pack('>BHHB', 8, height, width, components) + b'\x00' * (components * 3)
+    sof_segment = b'\xff\xc0' + struct.pack('>H', len(sof_payload) + 2) + sof_payload
+    return b'\xff\xd8' + sof_segment + b'\xff\xd9'
 FIRST = '知识库实战学习 · 第 99 课《测试课程》'
 TOPICS = ['知识库', '学习笔记']
 PLATFORMS = (
@@ -33,8 +51,8 @@ class ReleaseMaterialsTests(unittest.TestCase):
             if platform != '05-B站':
                 value += '\n#知识库 #学习笔记\n'
             self.write(f'{platform}/{body}', value)
-            self.write(f'{platform}/封面.jpg', b'cover-fixture')
-        self.write('01-抖音/横版封面-4比3.jpg', b'wide-cover-fixture')
+            self.write(f'{platform}/封面.jpg', fake_jpeg(*COVER_DIMENSIONS[f'{platform}/封面.jpg']))
+        self.write('01-抖音/横版封面-4比3.jpg', fake_jpeg(*COVER_DIMENSIONS['01-抖音/横版封面-4比3.jpg']))
         self.write('05-B站/投稿标签.txt', '\n'.join(TOPICS) + '\n')
         self.output = self.root / 'dist/知识库实战学习-第99课-七平台发布素材.zip'
 
@@ -135,6 +153,25 @@ class ReleaseMaterialsTests(unittest.TestCase):
         result = self.run_cli('package-release-materials.py', self.lesson)
         self.assert_rejected(result, '07-TikTok/封面.jpg')
         self.assertFalse(self.output.exists())
+
+    def test_wrong_cover_dimension_or_format_prevents_package(self):
+        self.write('06-YouTube/封面.jpg', fake_jpeg(1080, 1440))
+        result = self.run_cli('package-release-materials.py', self.lesson)
+        self.assert_rejected(result, '06-YouTube/封面.jpg')
+        self.assertFalse(self.output.exists())
+
+    def test_too_long_wechat_short_title_rejected(self):
+        self.write('03-微信视频号/短标题.txt', '这是一条故意超过十六个字符限制的微信视频号短标题\n')
+        result = self.run_cli('package-release-materials.py', self.lesson)
+        self.assert_rejected(result, '03-微信视频号/短标题.txt')
+
+    def test_short_chapter_gap_rejected(self):
+        self.write(
+            '05-B站/投稿简介.txt',
+            FIRST + '\n\n实测向量检索与片段回归。\n\n章节\n00:00 开场\n00:18 建表\n00:24 仅六秒短章\n',
+        )
+        result = self.run_cli('package-release-materials.py', self.lesson)
+        self.assert_rejected(result, '05-B站/投稿简介.txt')
 
 
 if __name__ == '__main__':
