@@ -617,3 +617,9 @@ node video/episodes/12-data-cleaning-and-deduplication/render-full.mjs --stills 
 node video/episodes/12-data-cleaning-and-deduplication/render-full.mjs /private/tmp/第12课-完整审片重导.mp4
 node video/episodes/12-data-cleaning-and-deduplication/render-full.mjs --verify /private/tmp/第12课-完整审片重导.mp4
 ```
+
+## 第十四课《Chunking 策略》刘飞 2.0 配乐审片
+
+[竖屏审片](../dist/Knowly-第14课-刘飞2.0-紧凑版审片.mp4) · [字幕](../lessons/14-chunking-strategies/中文字幕-刘飞2.0紧凑版.srt) · [实机切口、读屏时码与重建命令](../lessons/14-chunking-strategies/课程原稿.md#刘飞-20-配乐审片)
+
+剪辑使用已归档的 Seed Audio 1.5 整课录音。旁白、音乐、纸声分别留有音轨，调整配乐时可直接重混。[逐镜时轴](episodes/14-chunking-strategies/liufei-paced-timing.json) · [混音脚本](episodes/14-chunking-strategies/mix-liufei.py) · [成片核验](episodes/14-chunking-strategies/liufei-paced-render-verification.json)

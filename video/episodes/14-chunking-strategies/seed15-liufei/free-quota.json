@@ -1,0 +1,25 @@
+{
+  "model": "doubao-seed-audio-1-5",
+  "resource_pack_type": "FreeInference",
+  "unit": "ms",
+  "before": {
+    "sync_time": "2026-12-07T11:43:05+08:00",
+    "total": 3305000,
+    "consumed": 0,
+    "remaining": 3305000
+  },
+  "after": {
+    "sync_time": "2026-12-07T12:00:57+08:00",
+    "total": 3305000,
+    "consumed": 258199,
+    "remaining": 3046801
+  },
+  "generation_usage_ms": 258200,
+  "rate_cny_per_minute": 1,
+  "cash_bill_verified": false,
+  "cash_bill_check": {
+    "date": "2026-12-07",
+    "project": "default",
+    "status": "Split billing is not enabled for this account."
+  }
+}
