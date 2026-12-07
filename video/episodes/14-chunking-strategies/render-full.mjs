@@ -197,7 +197,7 @@ export function verifySampleAudio(movie, master, from, frames, totalFrames) {
     ptsDtsOffsetSamples: offset, terminalContainerDuration: changes, pcm};
 }
 
-async function renderNewShots(inputs, settings, work) {
+export async function renderNewShots(inputs, settings, work) {
   const {timing, sampleMedia} = inputs;
   const available = settings.shots ?? newShots;
   const sample = {...timing, shots: timing.shots.filter(shot => newShots.includes(shot.id))};

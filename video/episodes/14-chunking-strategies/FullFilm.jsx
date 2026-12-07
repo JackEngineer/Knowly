@@ -94,8 +94,10 @@ function SourceAnswer({shot, frame}) {
   const showAnswer = heard(shot, frame, 'answer');
   return <>
     <Copy top={429} size={38} color={colors.muted}>《知笺使用说明》 · 第四章 找回误删的笔记</Copy>
-    {showRestore && <Card top={546} height={230} heading="恢复步骤" active={!showLimit}>{recovery}</Card>}
-    {showLimit && <Card top={808} height={171} heading="保留期限" size={38} active={!showAnswer}>{retention}</Card>}
+    {(shot.showSourceOnEntry || showRestore) && <Card top={546} height={230} heading="恢复步骤"
+      active={showRestore && !showLimit}>{recovery}</Card>}
+    {(shot.showSourceOnEntry || showLimit) && <Card top={808} height={171} heading="保留期限" size={38}
+      active={showLimit && !showAnswer}>{retention}</Card>}
     {showAnswer && <Card top={1069} height={275} heading="按原文回答 · 删了 25 天" active>
       {'未满 30 天，还能找回。\n打开回收站 → 选中笔记 → 恢复'}
     </Card>}
@@ -216,7 +218,12 @@ function BlockCount({shot, frame}) {
   </>;
 }
 
-function ExerciseQuestion() {
+function ExerciseQuestion({shot}) {
+  if (shot.reading) return <>
+    <Copy top={439} size={51}>我只记得<span style={{color: colors.teal}}>一句正文</span>，<br/>
+      想在<span style={{color: colors.rust}}>某个文件夹</span>里搜，怎么办？</Copy>
+    <Card top={704} height={648} heading="《知笺使用说明》 · 第三章 搜索笔记" size={41}>{shot.reading}</Card>
+  </>;
   return <Copy top={540} size={66}>
     我只记得<span style={{color: colors.teal}}>一句正文</span>，<br/>
     想在<span style={{color: colors.rust}}>某个文件夹</span>里搜，<br/>
