@@ -6,7 +6,7 @@
 
 每课保留讲义、原理图、代码实验或实践任务、口播稿、分镜表、分镜图、画面制作说明和验收题。视频面向零基础成年人，采用 9:16 竖屏，按“概念与原理 → 实战 → 总结 → 下一课”展开。时长随讲解和读屏节奏确定。
 
-新课从[开工四问](../.agents/skills/knowly-video-production/SKILL.md#新课开工四问)开始。先给主公看本课的四个答案和改写后的提示词，再用改写稿执行下面的制作步骤。
+新课先做[开工四问](../.agents/skills/knowly-video-production/SKILL.md#新课开工四问)，再[查动效，想清楚知识点怎么演](#开工前查动效)。给主公看本课的四个答案、改写后的提示词和动效候选，再执行下面的制作步骤。
 
 第 12 课先定了一个能检验去重质量的问题：“整理完以后，还能查到旧版链接多久过期吗？”从两张示例 HTML 抄出原句，《详细说明》的旧版栏写着 24 小时，两张网页的新版栏都写着 48 小时。用 Python 对同一批原文分别跑两种规则，只比正文字面时，按旧版查到 0 条；先对版本再对正文，查到 1 条，还能点回旧版原段。这样，别人可以用原页和同一道题判断哪次合并出了错。[两页原件与预期答案](../lessons/12-data-cleaning-and-deduplication/实验/人工核对表.md) · [实验程序](../lessons/12-data-cleaning-and-deduplication/实验/run.py)
 
@@ -23,6 +23,14 @@
 讲稿、字幕与实验放在 `lessons/<课程目录>/`。全系列使用一个 Remotion 工程，首次在仓库根目录运行 `npm --prefix video ci`。做下一课时，在 `video/episodes/<课程目录>/` 添加该课的合成、镜头与素材，到[系列入口](../video/src/index.jsx)注册合成，再运行 `npm --prefix video run studio` 选择要预览的课程。[视频工程说明](../video/README.md)
 
 第一课沿用 OpenMotion 归档中的配音、插图和字幕时间线。Remotion 直接读取这些源文件，预览和导出均无需安装 OpenMotion。[原始时间线](../video/episodes/01-embedding/openmotion/index.html) · [原始分镜](../video/episodes/01-embedding/openmotion/compositions/)
+
+## 开工前查动效
+
+1. **先查当期目录。** 每课动笔前调用 `motion-prompt` 技能，用 `list` 查看当前版本有哪些效果，再按本课的教学动作查候选。优先看动态图形、镜头和图解。先写清观众要跟着哪份资料、看见哪个条件改变、亲眼核对什么结果，再为这些动作挑示例。
+2. **把选择写进开工记录。** 在本课的开工提示词中记下知识点、候选编号、示例链接和画面动作。让同一份资料或同一个问题贯穿前后，观众能顺着动作看出因果。口播通过后，再在分镜注明旁白触发词、动作结果和读屏停留。实际制作前用 `get` 和 `kit` 读取所用元素和依赖，按技能的移植说明实现并保留署名。[Motion Prompt 示例库](https://showheyohtaki.github.io/motion-prompt/)
+3. **用带声样片检查。** 让一个镜头有一个主要动作。按实际旁白触发，动作结束后留出稳定画面给观众读原文。做预测题时，让题目和已有线索在停顿期间保持清楚，答案随旁白揭晓。用手机尺寸带声看一遍，检查能否指出变化发生在哪里、原文怎样证明结果。
+
+以第 14 课为例，可以让同一份说明书贯穿三种切法。每次展示 WeKnora 的真实切口，用变焦带观众找到切口两侧。讲到实际重复的文字时，再用荧光笔划出第 5、6 块的相同原句。练习先让观众判断该读哪两块，等旁白揭晓时，沿切口显现第二块的依据。[第 14 课实测与审片](../lessons/14-chunking-strategies/课程原稿.md) · [#028 变焦推近](https://showheyohtaki.github.io/motion-prompt/#028) · [#080 荧光笔标记动画](https://showheyohtaki.github.io/motion-prompt/#080) · [#005 遮罩显现](https://showheyohtaki.github.io/motion-prompt/#005)
 
 ## WeKnora 实机演示
 
