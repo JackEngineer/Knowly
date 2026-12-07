@@ -618,8 +618,8 @@ node video/episodes/12-data-cleaning-and-deduplication/render-full.mjs /private/
 node video/episodes/12-data-cleaning-and-deduplication/render-full.mjs --verify /private/tmp/第12课-完整审片重导.mp4
 ```
 
-## 第十四课《Chunking 策略》刘飞 2.0 配乐审片
+## 第十四课《Chunking 策略》刘飞 2.0 配乐定稿
 
-[竖屏审片](../dist/Knowly-第14课-刘飞2.0-紧凑版审片.mp4) · [字幕](../lessons/14-chunking-strategies/中文字幕-刘飞2.0紧凑版.srt) · [实机切口、读屏时码与重建命令](../lessons/14-chunking-strategies/课程原稿.md#刘飞-20-配乐审片)
+2026 年 12 月 7 日定稿。七个平台使用同一份 4 分 40.67 秒的竖屏成片。正式包内的 MP4 与 SRT 同名，分别与通过审片的原件逐字节一致。[正式发布包](../dist/知识库实战学习-第14课-七平台发布包.zip) · [定稿 MP4](../dist/Knowly-第14课-刘飞2.0-紧凑版审片.mp4) · [中文字幕](../lessons/14-chunking-strategies/中文字幕-刘飞2.0紧凑版.srt) · [发布清单与 SHA-256](../lessons/14-chunking-strategies/发布素材/发布清单.md#工程归档) · [实机切口、读屏时码与重建命令](../lessons/14-chunking-strategies/课程原稿.md#刘飞-20-配乐定稿)
 
 剪辑使用已归档的 Seed Audio 1.5 整课录音。旁白、音乐、纸声分别留有音轨，调整配乐时可直接重混。[逐镜时轴](episodes/14-chunking-strategies/liufei-paced-timing.json) · [混音脚本](episodes/14-chunking-strategies/mix-liufei.py) · [成片核验](episodes/14-chunking-strategies/liufei-paced-render-verification.json)
