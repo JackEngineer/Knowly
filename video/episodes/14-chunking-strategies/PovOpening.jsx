@@ -212,7 +212,7 @@ export default function Opening(props) {
     ...props.events
   };
   const frame = useCurrentFrame();
-  const start = Math.max(0, events.restore - Math.round(fps * .63));
+  const start = props.proofFrom ?? Math.max(0, events.restore - Math.round(fps * .63));
   const proof = frame >= start;
   const dissolve = out(clamp((frame - start + 1) / (fps * .22)));
   const cue = cues.find(c => frame >= c.from && frame < c.to);
