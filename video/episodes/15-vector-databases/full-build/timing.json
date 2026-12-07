@@ -1,0 +1,923 @@
+{
+  "fps": 30,
+  "durationInFrames": 9602,
+  "shots": [
+    {
+      "id": 1,
+      "length": 612,
+      "speechEnd": 612,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 2,
+          "text": "飞机上没网，",
+          "to": 38
+        },
+        {
+          "from": 38,
+          "text": "我才想起来，",
+          "to": 75
+        },
+        {
+          "from": 75,
+          "text": "笔记里的附件忘了提前下载。",
+          "to": 174
+        },
+        {
+          "from": 174,
+          "text": "现在还能打开吗？",
+          "to": 243
+        },
+        {
+          "from": 243,
+          "text": "上一课，",
+          "to": 264
+        },
+        {
+          "from": 264,
+          "text": "我们按一百字符把一份笔记软件的说明书切成了五块。",
+          "to": 404
+        },
+        {
+          "from": 404,
+          "text": "可我既不知道该翻哪一块，",
+          "to": 472
+        },
+        {
+          "from": 472,
+          "text": "也不知道这份说明书里到底写没写附件的事。",
+          "to": 612
+        }
+      ],
+      "events": {
+        "question": 2,
+        "chunks": 363,
+        "dilemma": 416
+      },
+      "sourceSha256": "f2a32564d7b3fd870d2952edb30e9e6ae90444423c5cda7b736d5c82989e15d6",
+      "voiceSettings": {
+        "anchors": {
+          "question": "飞机上没网",
+          "chunks": "切成了五块",
+          "dilemma": "既不知道该翻哪一块"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 0,
+      "to": 612
+    },
+    {
+      "id": 2,
+      "length": 327,
+      "speechEnd": 327,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 13,
+          "text": "大家好，",
+          "to": 28
+        },
+        {
+          "from": 28,
+          "text": "我是吗喽小李。",
+          "to": 87
+        },
+        {
+          "from": 87,
+          "text": "今天是《知识库实战学习》第十五课。",
+          "to": 197
+        },
+        {
+          "from": 197,
+          "text": "我们来看看，",
+          "to": 235
+        },
+        {
+          "from": 235,
+          "text": "为什么需要向量数据库。",
+          "to": 327
+        }
+      ],
+      "events": {
+        "course": 154,
+        "topic": 235
+      },
+      "sourceSha256": "f2a32564d7b3fd870d2952edb30e9e6ae90444423c5cda7b736d5c82989e15d6",
+      "voiceSettings": {
+        "anchors": {
+          "course": "第十五课",
+          "topic": "为什么需要向量数据库"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 612,
+      "to": 939
+    },
+    {
+      "id": 3,
+      "length": 969,
+      "speechEnd": 969,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 17,
+          "text": "只有五块文字，",
+          "to": 63
+        },
+        {
+          "from": 63,
+          "text": "自己翻一遍也翻得完。",
+          "to": 130
+        },
+        {
+          "from": 130,
+          "text": "可团队要是攒了几百份说明书，",
+          "to": 222
+        },
+        {
+          "from": 222,
+          "text": "每个人又都用自己的话来问，",
+          "to": 293
+        },
+        {
+          "from": 293,
+          "text": "该怎么办？",
+          "to": 341
+        },
+        {
+          "from": 341,
+          "text": "如果每次提问都把全部资料重新算一遍向量，",
+          "to": 479
+        },
+        {
+          "from": 479,
+          "text": "既慢又费资源。",
+          "to": 540
+        },
+        {
+          "from": 540,
+          "text": "要是把它们存进平时查名单、",
+          "to": 621
+        },
+        {
+          "from": 621,
+          "text": "查订单的普通数据库，",
+          "to": 688
+        },
+        {
+          "from": 688,
+          "text": "普通数据库擅长按编号和准确字眼查，",
+          "to": 798
+        },
+        {
+          "from": 798,
+          "text": "不擅长拿着一串上千个小数，",
+          "to": 879
+        },
+        {
+          "from": 879,
+          "text": "去比哪段话意思更接近。",
+          "to": 969
+        }
+      ],
+      "events": {
+        "scale": 162,
+        "recompute": 420,
+        "normaldb": 568
+      },
+      "sourceSha256": "f2a32564d7b3fd870d2952edb30e9e6ae90444423c5cda7b736d5c82989e15d6",
+      "voiceSettings": {
+        "anchors": {
+          "scale": "攒了几百份说明书",
+          "recompute": "重新算一遍向量",
+          "normaldb": "存进平时查名单"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 939,
+      "to": 1908
+    },
+    {
+      "id": 4,
+      "length": 953,
+      "speechEnd": 953,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 11,
+          "text": "这就是向量数据库要解决的事。",
+          "to": 95
+        },
+        {
+          "from": 95,
+          "text": "它能把资料的向量长期存下来，",
+          "to": 182
+        },
+        {
+          "from": 182,
+          "text": "按意思帮你找回原文。",
+          "to": 267
+        },
+        {
+          "from": 267,
+          "text": "资料入库时，",
+          "to": 309
+        },
+        {
+          "from": 309,
+          "text": "向量模型先给每个片段算出一串数，",
+          "to": 412
+        },
+        {
+          "from": 412,
+          "text": "也就是它的向量。",
+          "to": 471
+        },
+        {
+          "from": 471,
+          "text": "向量数据库把这串数和片段编号一起存好。",
+          "to": 613
+        },
+        {
+          "from": 613,
+          "text": "以后有人提问，",
+          "to": 658
+        },
+        {
+          "from": 658,
+          "text": "只要用同一个模型给问题算一条向量，",
+          "to": 761
+        },
+        {
+          "from": 761,
+          "text": "再去库里找相近的向量，",
+          "to": 838
+        },
+        {
+          "from": 838,
+          "text": "顺着编号就能读到对应的原文。",
+          "to": 953
+        }
+      ],
+      "events": {
+        "definition": 106,
+        "ingest": 267,
+        "query": 613
+      },
+      "sourceSha256": "f2a32564d7b3fd870d2952edb30e9e6ae90444423c5cda7b736d5c82989e15d6",
+      "voiceSettings": {
+        "anchors": {
+          "definition": "把资料的向量长期存下来",
+          "ingest": "资料入库时",
+          "query": "以后有人提问"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 1908,
+      "to": 2861
+    },
+    {
+      "id": 5,
+      "length": 855,
+      "speechEnd": 855,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 20,
+          "text": "我在 WeKnora 里建了一个文档知识库，",
+          "to": 140
+        },
+        {
+          "from": 140,
+          "text": "先上传上一课的《知笺使用说明》。",
+          "to": 254
+        },
+        {
+          "from": 254,
+          "text": "文档处理完，",
+          "to": 293
+        },
+        {
+          "from": 293,
+          "text": "在「查看分块」里能数出五块。",
+          "to": 424
+        },
+        {
+          "from": 424,
+          "text": "打开 WeKnora 底层存向量的数据库，",
+          "to": 532
+        },
+        {
+          "from": 532,
+          "text": "里面确实有五条向量，",
+          "to": 605
+        },
+        {
+          "from": 605,
+          "text": "每条都有一千零二十四个数。",
+          "to": 695
+        },
+        {
+          "from": 695,
+          "text": "顺着片段编号，",
+          "to": 741
+        },
+        {
+          "from": 741,
+          "text": "这五条都能对回说明书里的原文。",
+          "to": 855
+        }
+      ],
+      "events": {
+        "upload": 148,
+        "chunks": 344,
+        "vectors": 634
+      },
+      "sourceSha256": "f2a32564d7b3fd870d2952edb30e9e6ae90444423c5cda7b736d5c82989e15d6",
+      "voiceSettings": {
+        "anchors": {
+          "upload": "上传上一课的",
+          "chunks": "能数出五块",
+          "vectors": "一千零二十四个数"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 2861,
+      "to": 3716
+    },
+    {
+      "id": 6,
+      "length": 593,
+      "speechEnd": 593,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 13,
+          "text": "接着，",
+          "to": 25
+        },
+        {
+          "from": 25,
+          "text": "为了只看向量库自己找回了什么，",
+          "to": 108
+        },
+        {
+          "from": 108,
+          "text": "我用 WeKnora 的检索功能做一次纯向量搜索。",
+          "to": 230
+        },
+        {
+          "from": 230,
+          "text": "关掉关键词匹配，",
+          "to": 279
+        },
+        {
+          "from": 279,
+          "text": "也不设最低分数门槛，",
+          "to": 341
+        },
+        {
+          "from": 341,
+          "text": "每次固定取前三条。",
+          "to": 409
+        },
+        {
+          "from": 409,
+          "text": "输入的问题是「附件没提前下载，",
+          "to": 504
+        },
+        {
+          "from": 504,
+          "text": "飞机上没网还能打开吗？」",
+          "to": 593
+        }
+      ],
+      "events": {
+        "mode": 187,
+        "settings": 230,
+        "query": 409
+      },
+      "sourceSha256": "f2a32564d7b3fd870d2952edb30e9e6ae90444423c5cda7b736d5c82989e15d6",
+      "voiceSettings": {
+        "anchors": {
+          "mode": "纯向量搜索",
+          "settings": "关掉关键词匹配",
+          "query": "输入的问题是"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 3716,
+      "to": 4309
+    },
+    {
+      "id": 7,
+      "length": 1016,
+      "speechEnd": 1016,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 11,
+          "text": "排第一的是说明书的第四块，",
+          "to": 95
+        },
+        {
+          "from": 95,
+          "text": "后半段写着「打开回收站，",
+          "to": 196
+        },
+        {
+          "from": 196,
+          "text": "选中误删的笔记，",
+          "to": 266
+        },
+        {
+          "from": 266,
+          "text": "再点『恢复』」，",
+          "to": 309
+        },
+        {
+          "from": 309,
+          "text": "相似度大约只有零点四四。",
+          "to": 406
+        },
+        {
+          "from": 406,
+          "text": "另外两条是第三块和第二块，",
+          "to": 494
+        },
+        {
+          "from": 494,
+          "text": "讲的是搜索和整理笔记。",
+          "to": 588
+        },
+        {
+          "from": 588,
+          "text": "为什么回收站也能排第一？",
+          "to": 665
+        },
+        {
+          "from": 665,
+          "text": "因为我们没设分数门槛，",
+          "to": 733
+        },
+        {
+          "from": 733,
+          "text": "系统只能从库里现有的五块中硬挑最接近的三块。",
+          "to": 879
+        },
+        {
+          "from": 879,
+          "text": "翻完这份说明书，",
+          "to": 921
+        },
+        {
+          "from": 921,
+          "text": "里面压根没写离线附件怎么办。",
+          "to": 1016
+        }
+      ],
+      "events": {
+        "top1": 11,
+        "others": 406,
+        "reason": 680
+      },
+      "sourceSha256": "f2a32564d7b3fd870d2952edb30e9e6ae90444423c5cda7b736d5c82989e15d6",
+      "voiceSettings": {
+        "anchors": {
+          "top1": "排第一的是说明书的第四块",
+          "others": "另外两条是第三块和第二块",
+          "reason": "没设分数门槛"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 4309,
+      "to": 5325
+    },
+    {
+      "id": 8,
+      "length": 426,
+      "speechEnd": 306,
+      "pauseFrames": 120,
+      "cues": [
+        {
+          "from": 3,
+          "text": "现在往同一个库里补一份《离线附件说明》。",
+          "to": 120
+        },
+        {
+          "from": 120,
+          "text": "先猜一下：",
+          "to": 158
+        },
+        {
+          "from": 158,
+          "text": "加了新文档之后，",
+          "to": 206
+        },
+        {
+          "from": 206,
+          "text": "原来那五块需要重新算一遍向量吗？",
+          "to": 426
+        }
+      ],
+      "events": {
+        "add": 50,
+        "guess": 120
+      },
+      "sourceSha256": "341898b0f250bd638e2e2f348a6b7df6434bb8febb67f66fb7c7d537f32a6f82",
+      "voiceSettings": {
+        "anchors": {
+          "add": "补一份",
+          "guess": "先猜一下"
+        },
+        "pauseFrames": 120,
+        "calibration": null
+      },
+      "from": 5325,
+      "to": 5751
+    },
+    {
+      "id": 9,
+      "length": 448,
+      "speechEnd": 448,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 8,
+          "text": "再打开存向量的数据库数一数，",
+          "to": 88
+        },
+        {
+          "from": 88,
+          "text": "现在是六条。",
+          "to": 130
+        },
+        {
+          "from": 130,
+          "text": "原来那五条的编号和里面的数，",
+          "to": 205
+        },
+        {
+          "from": 205,
+          "text": "都跟刚才一模一样，",
+          "to": 259
+        },
+        {
+          "from": 259,
+          "text": "一条都没重算。",
+          "to": 313
+        },
+        {
+          "from": 313,
+          "text": "多出来的第六条，",
+          "to": 356
+        },
+        {
+          "from": 356,
+          "text": "正好指向新加的附件说明。",
+          "to": 448
+        }
+      ],
+      "events": {
+        "count": 88,
+        "unchanged": 259,
+        "added": 313
+      },
+      "sourceSha256": "341898b0f250bd638e2e2f348a6b7df6434bb8febb67f66fb7c7d537f32a6f82",
+      "voiceSettings": {
+        "anchors": {
+          "count": "现在是六条",
+          "unchanged": "一条都没重算",
+          "added": "多出来的第六条"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 5751,
+      "to": 6199
+    },
+    {
+      "id": 10,
+      "length": 1215,
+      "speechEnd": 1215,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 11,
+          "text": "还是刚才那个问题，",
+          "to": 48
+        },
+        {
+          "from": 48,
+          "text": "一个字都没改，",
+          "to": 83
+        },
+        {
+          "from": 83,
+          "text": "再查一次。",
+          "to": 120
+        },
+        {
+          "from": 120,
+          "text": "这回排第一的换成了《离线附件说明》，",
+          "to": 221
+        },
+        {
+          "from": 221,
+          "text": "相似度一下升到了大约零点七一。",
+          "to": 310
+        },
+        {
+          "from": 310,
+          "text": "刚才讲回收站的第四块退到了第二，",
+          "to": 394
+        },
+        {
+          "from": 394,
+          "text": "分数还是零点四四。",
+          "to": 462
+        },
+        {
+          "from": 462,
+          "text": "打开新命中的这段原文，",
+          "to": 525
+        },
+        {
+          "from": 525,
+          "text": "上面写着「打开离线模式后，",
+          "to": 595
+        },
+        {
+          "from": 595,
+          "text": "可以在没有网络时打开附件」。",
+          "to": 671
+        },
+        {
+          "from": 671,
+          "text": "紧接着下一句写了条件：",
+          "to": 734
+        },
+        {
+          "from": 734,
+          "text": "「这只适用于断网前已经下载的附件。",
+          "to": 843
+        },
+        {
+          "from": 843,
+          "text": "未下载的附件要联网后再打开。」",
+          "to": 953
+        },
+        {
+          "from": 953,
+          "text": "所以回到开头的问题，",
+          "to": 1006
+        },
+        {
+          "from": 1006,
+          "text": "我在飞机上开了离线模式也没用。",
+          "to": 1109
+        },
+        {
+          "from": 1109,
+          "text": "附件没提前下载，",
+          "to": 1155
+        },
+        {
+          "from": 1155,
+          "text": "得等有网再打开。",
+          "to": 1215
+        }
+      ],
+      "events": {
+        "rerank": 120,
+        "quote1": 462,
+        "quote2": 671
+      },
+      "sourceSha256": "341898b0f250bd638e2e2f348a6b7df6434bb8febb67f66fb7c7d537f32a6f82",
+      "voiceSettings": {
+        "anchors": {
+          "rerank": "这回排第一的换成了",
+          "quote1": "打开新命中的这段原文",
+          "quote2": "紧接着下一句写了条件"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 6199,
+      "to": 7414
+    },
+    {
+      "id": 11,
+      "length": 636,
+      "speechEnd": 516,
+      "pauseFrames": 120,
+      "cues": [
+        {
+          "from": 0,
+          "text": "两份资料都留在库里，",
+          "to": 68
+        },
+        {
+          "from": 68,
+          "text": "咱们不重新上传旧说明书，",
+          "to": 141
+        },
+        {
+          "from": 141,
+          "text": "只换一个问题试试。",
+          "to": 213
+        },
+        {
+          "from": 213,
+          "text": "「删掉的笔记最多在回收站留多久？」",
+          "to": 320
+        },
+        {
+          "from": 320,
+          "text": "你猜这次排第一的，",
+          "to": 376
+        },
+        {
+          "from": 376,
+          "text": "还是刚才讲回收站的第四块，",
+          "to": 454
+        },
+        {
+          "from": 454,
+          "text": "还是会换到别处？",
+          "to": 636
+        }
+      ],
+      "events": {
+        "keep": 77,
+        "newquery": 213,
+        "guess": 320
+      },
+      "sourceSha256": "8a552ac82e549c33e445b848d2d594346c0773b35ad73ae992d23b46ac322e69",
+      "voiceSettings": {
+        "anchors": {
+          "keep": "不重新上传旧说明书",
+          "newquery": "删掉的笔记最多在回收站留多久",
+          "guess": "你猜这次排第一的"
+        },
+        "pauseFrames": 120,
+        "calibration": null
+      },
+      "from": 7414,
+      "to": 8050
+    },
+    {
+      "id": 12,
+      "length": 842,
+      "speechEnd": 842,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 22,
+          "text": "这次排第一的是《知笺使用说明》的第五块，",
+          "to": 136
+        },
+        {
+          "from": 136,
+          "text": "相似度大约零点八三。",
+          "to": 210
+        },
+        {
+          "from": 210,
+          "text": "原文写着「回收站只保留删除未满三十天的笔记」。",
+          "to": 357
+        },
+        {
+          "from": 357,
+          "text": "第四块写的是怎么恢复，",
+          "to": 422
+        },
+        {
+          "from": 422,
+          "text": "第五块才写了保留期限。",
+          "to": 525
+        },
+        {
+          "from": 525,
+          "text": "我没有重新上传，",
+          "to": 571
+        },
+        {
+          "from": 571,
+          "text": "也没有重算向量，",
+          "to": 624
+        },
+        {
+          "from": 624,
+          "text": "只换了一句问法，",
+          "to": 681
+        },
+        {
+          "from": 681,
+          "text": "向量库就顺着之前存好的向量，",
+          "to": 763
+        },
+        {
+          "from": 763,
+          "text": "直接找回了另一段原文。",
+          "to": 842
+        }
+      ],
+      "events": {
+        "hit": 34,
+        "compare": 357,
+        "reuse": 763
+      },
+      "sourceSha256": "8a552ac82e549c33e445b848d2d594346c0773b35ad73ae992d23b46ac322e69",
+      "voiceSettings": {
+        "anchors": {
+          "hit": "排第一的是",
+          "compare": "第四块写的是怎么恢复",
+          "reuse": "直接找回了另一段原文"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 8050,
+      "to": 8892
+    },
+    {
+      "id": 13,
+      "length": 710,
+      "speechEnd": 710,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 15,
+          "text": "资料入库时算一次向量，",
+          "to": 79
+        },
+        {
+          "from": 79,
+          "text": "就能留给后面许多不同的问题反复用。",
+          "to": 173
+        },
+        {
+          "from": 173,
+          "text": "补进新资料不用重算旧的，",
+          "to": 243
+        },
+        {
+          "from": 243,
+          "text": "每次按意思命中片段，",
+          "to": 303
+        },
+        {
+          "from": 303,
+          "text": "还能顺着编号回到原文件核对条件。",
+          "to": 424
+        },
+        {
+          "from": 424,
+          "text": "下一课，",
+          "to": 453
+        },
+        {
+          "from": 453,
+          "text": "我们打开这次用的 PostgreSQL，",
+          "to": 542
+        },
+        {
+          "from": 542,
+          "text": "看看它的 pgvector 扩展，",
+          "to": 612
+        },
+        {
+          "from": 612,
+          "text": "是怎样把一条向量存进数据表的。",
+          "to": 710
+        }
+      ],
+      "events": {
+        "reuse": 87,
+        "incremental": 173,
+        "next": 424
+      },
+      "sourceSha256": "8a552ac82e549c33e445b848d2d594346c0773b35ad73ae992d23b46ac322e69",
+      "voiceSettings": {
+        "anchors": {
+          "reuse": "留给后面许多不同的问题反复用",
+          "incremental": "补进新资料不用重算旧的",
+          "next": "下一课"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 8892,
+      "to": 9602
+    }
+  ],
+  "audioSha256": "63386084c9cf52de24db4bbf68a28202d14c47d31db2844a4c8b85b93b1dbb94"
+}

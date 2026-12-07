@@ -1,0 +1,27 @@
+{
+  "endpoint_id": "ep-20261207151738-hv652",
+  "model": "doubao-seed-audio-1-5-261128",
+  "speaker_requested": "zh_male_liufei_uranus_bigtts",
+  "task_type": "reference_generation",
+  "request_id": "021796630560535322de7e6e5ca2c4770340b38d79315cfaa2e4a",
+  "created_unix": 1796630560,
+  "output_format": "wav",
+  "audio_config": {
+    "sample_rate": 24000
+  },
+  "audible_watermark_requested": false,
+  "usage": {
+    "duration_ms": 70000,
+    "final_duration_ms": 67917
+  },
+  "narration": {
+    "file": "narration.wav",
+    "sha256": "8a552ac82e549c33e445b848d2d594346c0773b35ad73ae992d23b46ac322e69"
+  },
+  "subtitles": [
+    {
+      "file": "word-timings.jsonl",
+      "sha256": "a02446e8b59c1c23bc380fb0bc8f84344f7f712b16a12c0aa50b4e6a34e38117"
+    }
+  ]
+}

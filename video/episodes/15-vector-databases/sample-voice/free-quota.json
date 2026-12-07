@@ -1,0 +1,20 @@
+{
+  "model": "doubao-seed-audio-1-5",
+  "resource_pack_type": "FreeInference",
+  "unit": "ms",
+  "before": {
+    "sync_time": "2026-12-07T12:00:57+08:00",
+    "total": 3305000,
+    "consumed": 258199,
+    "remaining": 3046801
+  },
+  "after_query": {
+    "sync_time": "2026-12-07T12:00:57+08:00",
+    "total": 3305000,
+    "consumed": 258199,
+    "remaining": 3046801,
+    "note": "控制面资源包快照 sync_time 尚未刷新到本次 15:20 调用；本次生成回执 usage.duration_ms 为 65480。"
+  },
+  "generation_usage_ms": 65480,
+  "final_duration_ms": 64569
+}

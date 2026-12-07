@@ -1,0 +1,73 @@
+{
+  "1": {
+    "question": 2,
+    "chunks": 363,
+    "dilemma": 416
+  },
+  "2": {
+    "course": 154,
+    "topic": 235
+  },
+  "3": {
+    "scale": 162,
+    "recompute": 420,
+    "normaldb": 568
+  },
+  "4": {
+    "definition": 106,
+    "ingest": 267,
+    "query": 613
+  },
+  "5": {
+    "upload": 148,
+    "chunks": 344,
+    "vectors": 634
+  },
+  "6": {
+    "mode": 187,
+    "settings": 230,
+    "query": 409
+  },
+  "7": {
+    "top1": 11,
+    "others": 406,
+    "reason": 680
+  },
+  "8": {
+    "add": 50,
+    "guess": 120,
+    "countdownStart": 306
+  },
+  "9": {
+    "count": 88,
+    "verifyStart": 130,
+    "unchanged": 259,
+    "added": 313
+  },
+  "10": {
+    "rerank": 120,
+    "scoreUp": 276,
+    "oldDrop": 310,
+    "quote1": 462,
+    "quote2": 671,
+    "highlight1": 766,
+    "highlight2": 843,
+    "conclusion": 953
+  },
+  "11": {
+    "keep": 77,
+    "newquery": 213,
+    "guess": 320,
+    "countdownStart": 516
+  },
+  "12": {
+    "hit": 34,
+    "compare": 357,
+    "reuse": 763
+  },
+  "13": {
+    "reuse": 87,
+    "incremental": 173,
+    "next": 424
+  }
+}

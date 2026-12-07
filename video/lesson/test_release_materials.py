@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import re
+import struct
 import subprocess
 import sys
 import tempfile
@@ -10,7 +11,13 @@ from zipfile import BadZipFile, ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / ".agents/skills/knowly-video-production/scripts"))
-from release_materials import PLATFORMS, material_paths, validate_materials
+from release_materials import COVER_SPECS, PLATFORMS, material_paths, validate_materials
+
+
+def _fake_jpeg(width: int, height: int, components: int = 3) -> bytes:
+    """构造仅含 SOF0 帧头的最小合法 JPEG 字节流供包测试使用。"""
+    sof = struct.pack(">BHHB", 8, height, width, components) + b"\x00" * (components * 3)
+    return b"\xff\xd8\xff\xc0" + struct.pack(">H", len(sof) + 2) + sof + b"\xff\xd9"
 
 
 def complete_lesson_numbers(paths):
@@ -68,7 +75,7 @@ def archive_errors(root, paths):
                 if damaged := package.testzip():
                     errors.append(f"{archive.name}：ZIP 校验失败 {damaged}")
                 errors.extend(f"{archive.name}: {message}" for message in
-                              validate_materials(package.read))
+                              validate_materials(package.read, check_cover_specs=True, check_chapter_min_gap=10))
                 for name in sorted(expected.intersection(names)):
                     if package.read(name) != (lessons[0] / name).read_bytes():
                         errors.append(f"{archive.name}: {name}：包内文件与源文件不一致")
@@ -103,7 +110,9 @@ class ReleaseMaterialsTests(unittest.TestCase):
                 encoding="utf-8",
             )
             for name in platform.covers:
-                (directory / name).write_bytes(b"cover-fixture")
+                spec_key = f"发布素材/{platform.directory}/{name}"
+                width, height = COVER_SPECS[spec_key][0]
+                (directory / name).write_bytes(_fake_jpeg(width, height))
             if platform.tags:
                 (directory / platform.tags).write_text("知识库,学习笔记", encoding="utf-8")
 
