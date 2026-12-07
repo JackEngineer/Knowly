@@ -1,0 +1,220 @@
+{
+  "fps": 30,
+  "durationInFrames": 2089,
+  "shots": [
+    {
+      "id": 8,
+      "length": 426,
+      "speechEnd": 306,
+      "pauseFrames": 120,
+      "cues": [
+        {
+          "from": 3,
+          "text": "现在往同一个库里补一份《离线附件说明》。",
+          "to": 120
+        },
+        {
+          "from": 120,
+          "text": "先猜一下：",
+          "to": 158
+        },
+        {
+          "from": 158,
+          "text": "加了新文档之后，",
+          "to": 206
+        },
+        {
+          "from": 206,
+          "text": "原来那五块需要重新算一遍向量吗？",
+          "to": 426
+        }
+      ],
+      "events": {
+        "add": 50,
+        "guess": 120
+      },
+      "sourceSha256": "341898b0f250bd638e2e2f348a6b7df6434bb8febb67f66fb7c7d537f32a6f82",
+      "voiceSettings": {
+        "anchors": {
+          "add": "补一份",
+          "guess": "先猜一下"
+        },
+        "pauseFrames": 120,
+        "calibration": null
+      },
+      "from": 0,
+      "to": 426
+    },
+    {
+      "id": 9,
+      "length": 448,
+      "speechEnd": 448,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 8,
+          "text": "再打开存向量的数据库数一数，",
+          "to": 88
+        },
+        {
+          "from": 88,
+          "text": "现在是六条。",
+          "to": 130
+        },
+        {
+          "from": 130,
+          "text": "原来那五条的编号和里面的数，",
+          "to": 205
+        },
+        {
+          "from": 205,
+          "text": "都跟刚才一模一样，",
+          "to": 259
+        },
+        {
+          "from": 259,
+          "text": "一条都没重算。",
+          "to": 313
+        },
+        {
+          "from": 313,
+          "text": "多出来的第六条，",
+          "to": 356
+        },
+        {
+          "from": 356,
+          "text": "正好指向新加的附件说明。",
+          "to": 448
+        }
+      ],
+      "events": {
+        "count": 88,
+        "unchanged": 259,
+        "added": 313
+      },
+      "sourceSha256": "341898b0f250bd638e2e2f348a6b7df6434bb8febb67f66fb7c7d537f32a6f82",
+      "voiceSettings": {
+        "anchors": {
+          "count": "现在是六条",
+          "unchanged": "一条都没重算",
+          "added": "多出来的第六条"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 426,
+      "to": 874
+    },
+    {
+      "id": 10,
+      "length": 1215,
+      "speechEnd": 1215,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 11,
+          "text": "还是刚才那个问题，",
+          "to": 48
+        },
+        {
+          "from": 48,
+          "text": "一个字都没改，",
+          "to": 83
+        },
+        {
+          "from": 83,
+          "text": "再查一次。",
+          "to": 120
+        },
+        {
+          "from": 120,
+          "text": "这回排第一的换成了《离线附件说明》，",
+          "to": 221
+        },
+        {
+          "from": 221,
+          "text": "相似度一下升到了大约零点七一。",
+          "to": 310
+        },
+        {
+          "from": 310,
+          "text": "刚才讲回收站的第四块退到了第二，",
+          "to": 394
+        },
+        {
+          "from": 394,
+          "text": "分数还是零点四四。",
+          "to": 462
+        },
+        {
+          "from": 462,
+          "text": "打开新命中的这段原文，",
+          "to": 525
+        },
+        {
+          "from": 525,
+          "text": "上面写着「打开离线模式后，",
+          "to": 595
+        },
+        {
+          "from": 595,
+          "text": "可以在没有网络时打开附件」。",
+          "to": 671
+        },
+        {
+          "from": 671,
+          "text": "紧接着下一句写了条件：",
+          "to": 734
+        },
+        {
+          "from": 734,
+          "text": "「这只适用于断网前已经下载的附件。",
+          "to": 843
+        },
+        {
+          "from": 843,
+          "text": "未下载的附件要联网后再打开。」",
+          "to": 953
+        },
+        {
+          "from": 953,
+          "text": "所以回到开头的问题，",
+          "to": 1006
+        },
+        {
+          "from": 1006,
+          "text": "我在飞机上开了离线模式也没用。",
+          "to": 1109
+        },
+        {
+          "from": 1109,
+          "text": "附件没提前下载，",
+          "to": 1155
+        },
+        {
+          "from": 1155,
+          "text": "得等有网再打开。",
+          "to": 1215
+        }
+      ],
+      "events": {
+        "rerank": 120,
+        "quote1": 462,
+        "quote2": 671
+      },
+      "sourceSha256": "341898b0f250bd638e2e2f348a6b7df6434bb8febb67f66fb7c7d537f32a6f82",
+      "voiceSettings": {
+        "anchors": {
+          "rerank": "这回排第一的换成了",
+          "quote1": "打开新命中的这段原文",
+          "quote2": "紧接着下一句写了条件"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 874,
+      "to": 2089
+    }
+  ],
+  "audioSha256": "ba3a6969f672500d4e1128d1360c3d5b73e8503564db9d9bd8a89558bb19d472"
+}

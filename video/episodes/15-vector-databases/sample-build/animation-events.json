@@ -1,0 +1,23 @@
+{
+  "8": {
+    "add": 50,
+    "guess": 120,
+    "countdownStart": 306
+  },
+  "9": {
+    "count": 88,
+    "verifyStart": 130,
+    "unchanged": 259,
+    "added": 313
+  },
+  "10": {
+    "rerank": 120,
+    "scoreUp": 276,
+    "oldDrop": 310,
+    "quote1": 462,
+    "quote2": 671,
+    "highlight1": 766,
+    "highlight2": 843,
+    "conclusion": 953
+  }
+}
