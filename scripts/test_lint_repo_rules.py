@@ -59,6 +59,13 @@ class RepoRulesLinterTests(unittest.TestCase):
         errors = linter.check_voice_timings(self.root)
         self.assertTrue(any("word-timings.jsonl" in err for err in errors), errors)
 
+    def test_ci_sparse_checks_docs_and_skips_unfetched_lesson_paths(self):
+        (self.root / "AGENTS.md").write_text("[大纲](docs/guide.md) [旧原稿](lessons/01-embedding/课程原稿.md)\n", encoding="utf-8")
+        self.assertEqual(linter.run_all_checks(self.root, ci_sparse=True), [])
+        (self.root / "AGENTS.md").write_text("[缺失指南](docs/missing.md)\n", encoding="utf-8")
+        errors = linter.run_all_checks(self.root, ci_sparse=True)
+        self.assertTrue(any("docs/missing.md" in err for err in errors), errors)
+
 
 if __name__ == "__main__":
     unittest.main()

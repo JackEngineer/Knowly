@@ -20,8 +20,19 @@ REF_LINK_RE = re.compile(r"^\[([^\]]+)\]:\s*(\S+)", re.MULTILINE)
 SNOWMAN_ALLOWLIST = frozenset({
     "video/episodes/15-vector-databases/sample-voice/word-timings.jsonl",
 })
-# CI sparse-checkout 未检出大型二进制/子树目录
-CI_SPARSE_SKIP_PREFIXES = ("WeKnora", "dist", "lessons/01-embedding/openmotion")
+# CI sparse-checkout 未检出大型源码/历史课实验/视频组件目录
+CI_SPARSE_SKIP_PREFIXES = ("WeKnora", "dist", "deploy", "knowledge_base", "video/episodes")
+
+
+def _is_in_ci_sparse_checkout(repo_rel: str) -> bool:
+    """判断路径是否位于 CI sparse-checkout 检出集合之内。"""
+    if any(repo_rel == p or repo_rel.startswith(p + "/") for p in CI_SPARSE_SKIP_PREFIXES):
+        return False
+    if repo_rel.startswith("lessons/"):
+        return repo_rel == "lessons/01-embedding/web/AGENTS.md" or bool(
+            re.fullmatch(r"lessons/[^/]+/发布素材/[^/]+/[^/]+\.(txt|jpg)", repo_rel)
+        )
+    return True
 
 
 def _is_entry_filename(name: str) -> bool:
@@ -116,12 +127,7 @@ def check_markdown_links(root: Path, ci_sparse: bool = False) -> list[str]:
             except ValueError:
                 errors.append(f"{doc_rel}：链接越出仓库根目录 {raw}")
                 continue
-            if ci_sparse and any(
-                repo_rel == prefix or repo_rel.startswith(prefix + "/")
-                for prefix in CI_SPARSE_SKIP_PREFIXES
-            ):
-                continue
-            if ci_sparse and ("episodes/" in repo_rel and not repo_rel.endswith((".md", ".mjs", ".py", ".jsx", ".json"))):
+            if ci_sparse and not _is_in_ci_sparse_checkout(repo_rel):
                 continue
             if not resolved.exists():
                 errors.append(f"{doc_rel}：本地链接目标不存在 -> {raw}")
