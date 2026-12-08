@@ -1,0 +1,17 @@
+实测打脸：pgvector HNSW 参数翻倍反变慢 62%！
+
+本机 PostgreSQL 17.11 + pgvector 0.8.4（20,000 × 1024d halfvec）实测：建索引慢了 2.87 倍（6.21s → 17.81s）、查询中位延迟反慢 62%（0.180ms → 0.292ms），Recall@10 仅提升 0.3%（99.7% → 100.0%）。
+
+本课拆解 HNSW 四层小世界图机制、EXPLAIN (ANALYZE, BUFFERS) 180,576 vs 1,048 读页证据、四组参数横评，以及 maintenance_work_mem 设为 16MB 时触发真实溢写警告暴慢 5.47 倍的工程避坑。
+
+Chapters:
+00:00 HNSW 参数翻倍反变慢实测
+00:17 HNSW 四层立体路网：为什么快 145 倍
+00:49 EXPLAIN BUFFERS：砍掉 99.4% 读页
+01:11 m 与 ef_construction 建图参数机制
+01:26 瘦图翻车实测：m=4 与 m=8 局部死胡同
+01:52 默认甜点 m=16 vs 盲目翻倍 m=32 横评
+02:29 maintenance_work_mem 爆内存实测：慢 5.47 倍
+02:58 原件核对与两条抄作业工程结论
+
+#RAG #HNSW #pgvector #PostgreSQL #向量数据库 #AI知识库 #大模型开发

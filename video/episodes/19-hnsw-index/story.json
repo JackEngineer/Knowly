@@ -1,0 +1,116 @@
+{
+  "lessonNumber": "19",
+  "fps": 30,
+  "gridOrigin": 8,
+  "script": "../../../lessons/19-hnsw-index/口播稿.txt",
+  "shots": [
+    {
+      "id": 1,
+      "section": "实测反常识",
+      "heading": "HNSW 参数翻倍，反而更慢？",
+      "cards": [],
+      "anchors": {
+        "doubleParam": "参数 m 和 ef_construction 直接翻倍",
+        "buildSlow": "建索引慢了将近三倍",
+        "querySlow": "查询耗时反而暴涨百分之六十二",
+        "recallTiny": "结果召回率只多了百分之零点三",
+        "realBench": "这不是云评测"
+      }
+    },
+    {
+      "id": 2,
+      "section": "原理拆解",
+      "heading": "HNSW 四层立体路网：为什么快 145 倍？",
+      "cards": [],
+      "anchors": {
+        "whyFast": "为什么 HNSW 默认配置就能比全表扫描快一百四十五倍",
+        "hnswName": "HNSW 中文叫分层可导航小世界图",
+        "transit": "高铁、地铁加步行的四层立体路网",
+        "layer3": "最顶层第三层只留五个枢纽节点",
+        "layer21": "往下第二层七十八个节点",
+        "layer0": "最后落到最底层两万个节点精细找邻居"
+      }
+    },
+    {
+      "id": 3,
+      "section": "硬核证据",
+      "heading": "EXPLAIN BUFFERS：砍掉 99.4% 数据页读取",
+      "cards": [],
+      "anchors": {
+        "planIntro": "硬核证据直接看数据库执行计划",
+        "pgEnv": "在本地 PostgreSQL 17 加 pgvector 0.8.4 上",
+        "seqBlocks": "精确全表扫描每次要硬读十八万零五百七十六个数据页",
+        "seqMs": "中位耗时二十六点一四毫秒",
+        "hnswBlocks": "走 HNSW 索引只读一千零四十八个数据页",
+        "cutIo": "直接砍掉百分之九十九点四的读页量",
+        "hnswMs": "耗时降到零点一八毫秒"
+      }
+    },
+    {
+      "id": 4,
+      "section": "建图参数",
+      "heading": "m 与 ef_construction 到底管什么？",
+      "cards": [],
+      "anchors": {
+        "howChoose": "m 和 ef_construction 到底怎么选",
+        "mRole": "m 控制每个节点最多连几条路",
+        "efcRole": "ef_construction 控制建图时花多大功夫挑邻居",
+        "fixedEf": "固定查询参数 ef_search 等于四十"
+      }
+    },
+    {
+      "id": 5,
+      "section": "瘦图翻车",
+      "heading": "m=4 / m=8 实测：图太瘦直接进死胡同",
+      "cards": [],
+      "anchors": {
+        "thinIntro": "先看瘦图翻车组",
+        "m4Speed": "m 设为四、ef_construction 设为十六",
+        "deadEnd": "搜索一跳就卡死在局部死胡同",
+        "m4Crash": "前十召回率直接崩到百分之十七",
+        "m8StillBad": "加到 m 等于八、ef_construction 等于三十二"
+      }
+    },
+    {
+      "id": 6,
+      "section": "甜点 vs 翻倍",
+      "heading": "m=16 甜点区 vs m=32 盲目翻倍",
+      "cards": [],
+      "anchors": {
+        "sweetIntro": "再看默认甜点组和盲目翻倍组",
+        "m16Sweet": "官方默认 m 等于十六、ef_construction 等于六十四",
+        "m16Recall": "前十召回率直接飙到百分之九十九点七",
+        "m32Build": "把参数翻倍到 m 等于三十二",
+        "m32Query": "查询反而慢到零点二九二毫秒",
+        "m32Gain": "换来的召回率只从百分之九十九点七涨到百分之百"
+      }
+    },
+    {
+      "id": 7,
+      "section": "内存大坑",
+      "heading": "maintenance_work_mem 爆内存实测：慢 5.47 倍",
+      "cards": [],
+      "anchors": {
+        "memPit": "比盲目拉满 m 更隐蔽的翻车坑",
+        "mem256": "把建图内存给够二百五十六兆",
+        "mem16": "如果内存只有十六兆",
+        "pgNotice": "PostgreSQL 直接弹出真实警告",
+        "slow547": "建索引时间瞬间飙到三十三点九七秒"
+      }
+    },
+    {
+      "id": 8,
+      "section": "核对与抄作业",
+      "heading": "原件核对 + 两条直接抄作业的工程结论",
+      "cards": [],
+      "anchors": {
+        "verifyQuery": "回到开场实测问句",
+        "manualCheck": "核对五十六号",
+        "rule1": "工程抄作业记住两条",
+        "rule2": "建索引前先执行一条 SET maintenance_work_mem",
+        "pinnedSql": "完整建表、调内存和压测 SQL 我已经放到置顶评论",
+        "debate": "你线上 pgvector 的 HNSW 参数是直接用默认 m 等于十六"
+      }
+    }
+  ]
+}

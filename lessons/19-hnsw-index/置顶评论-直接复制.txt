@@ -1,0 +1,20 @@
+【置顶自评 · 完整可抄作业 SQL + 避坑参数表】
+
+-- 1. 建索引前先调大建图内存（必须大于 HNSW 图体积，否则中途溢写暴慢 5 倍以上）
+SET maintenance_work_mem = '256MB';
+
+-- 2. 十万级以内知识库，直接锁死 pgvector 默认甜点参数（本机 20,000 × 1024d 实测 99.7% 召回 / 0.180ms）
+CREATE INDEX idx_chunks_hnsw
+ON chunks USING hnsw (embedding halfvec_cosine_ops)
+WITH (m = 16, ef_construction = 64);
+
+-- 3. 查询期按需调 ef_search（默认 40 即可，千万别先盲目翻倍 m）
+SET hnsw.ef_search = 40;
+
+-- 4. 压测排查读页量（对比 Seq Scan vs HNSW Index Scan）
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT id FROM chunks
+ORDER BY embedding <=> '[...]'::halfvec(1024)
+LIMIT 10;
+
+你们线上 pgvector 目前跑了多少条向量？HNSW 用的默认 m=16 还是自己调过参数？评论区交流一下踩过的坑👇

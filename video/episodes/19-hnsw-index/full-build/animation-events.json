@@ -1,0 +1,92 @@
+{
+  "1": {
+    "hookStart": 0,
+    "doubleParam": 61,
+    "buildSlow": 146,
+    "querySlow": 200,
+    "recallTiny": 273,
+    "realBench": 346,
+    "benchScale": 407
+  },
+  "2": {
+    "whyFast": 3,
+    "oneSentence": 132,
+    "hnswName": 194,
+    "transit": 360,
+    "m16Example": 451,
+    "layer3": 538,
+    "jumpRegion": 618,
+    "layer21": 680,
+    "narrowDown": 795,
+    "layer0": 838
+  },
+  "3": {
+    "planIntro": 4,
+    "pgEnv": 81,
+    "seqBlocks": 198,
+    "seqMs": 324,
+    "hnswBlocks": 397,
+    "cutIo": 506,
+    "hnswMs": 579
+  },
+  "4": {
+    "howChoose": 4,
+    "mRole": 121,
+    "efcRole": 191,
+    "fixedEf": 295,
+    "fourConfigs": 376
+  },
+  "5": {
+    "thinIntro": 0,
+    "m4Speed": 61,
+    "m4FastQuery": 212,
+    "deadEnd": 310,
+    "m4Crash": 385,
+    "m4Zero": 463,
+    "m8StillBad": 535,
+    "m8Worst": 711
+  },
+  "6": {
+    "sweetIntro": 3,
+    "m16Sweet": 99,
+    "m16Query": 262,
+    "m16Recall": 317,
+    "m16Perf": 414,
+    "m32Build": 489,
+    "m32SlowBuild": 626,
+    "m32Neighbors": 753,
+    "m32Query": 810,
+    "m32Gain": 930,
+    "m32Tiny": 1040
+  },
+  "7": {
+    "memPit": 4,
+    "sameM16": 145,
+    "mem256": 211,
+    "mem16": 359,
+    "tuple6074": 410,
+    "pgNotice": 487,
+    "spillDisk": 663,
+    "slow547": 713
+  },
+  "8": {
+    "defaultMem": 3,
+    "verifyQuery": 95,
+    "questionText": 156,
+    "hitTop3": 297,
+    "manualCheck": 418,
+    "offlineRule": 554,
+    "onlineRule": 653,
+    "rule1": 748,
+    "lockM16": 862,
+    "noWaste": 982,
+    "rule2": 1137,
+    "inRam": 1234,
+    "pinnedSql": 1315,
+    "collectCta": 1434,
+    "askProd": 1508,
+    "debate": 1578,
+    "orLarger": 1716,
+    "commentCta": 1779
+  }
+}

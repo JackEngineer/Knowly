@@ -1,0 +1,328 @@
+{
+  "generated_at": "2026-12-08T19:40:22+08:00",
+  "environment": {
+    "pg_version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg13+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "pgvector_version": "0.8.4",
+    "embed_model": "qwen3-embedding:0.6b",
+    "total_vectors": 20000,
+    "dimension": 1024,
+    "storage_type": "halfvec(1024)",
+    "seed": 20261208,
+    "bench_queries": 30,
+    "default_ef_search": 40
+  },
+  "source_files_sha256_prefix": {
+    "知笺使用说明.txt": "2192beec180f62b5",
+    "离线附件说明.txt": "73f419aa2303407d"
+  },
+  "query_text": "附件没提前下载，飞机上没网还能打开吗？",
+  "offline_manual_row": {
+    "id": 56,
+    "end_at": 62,
+    "start_at": 0,
+    "chunk_index": 0,
+    "indexed_text": "离线附件说明.txt\n离线查看附件\n\n打开离线模式后，可以在没有网络时打开附件。\n\n这只适用于断网前已经下载的附件。未下载的附件要联网后再打开。",
+    "chunk_content": "离线查看附件\n\n打开离线模式后，可以在没有网络时打开附件。\n\n这只适用于断网前已经下载的附件。未下载的附件要联网后再打开。\n",
+    "knowledge_title": "离线附件说明.txt"
+  },
+  "benchmark": {
+    "table_size_bytes": 57163776,
+    "table_size_mb": 54.52,
+    "exact_baseline": {
+      "median_query_ms": 26.135,
+      "median_buffers_blocks": 180576
+    },
+    "hnsw_configs": [
+      {
+        "label": "m4_efc16",
+        "m": 4,
+        "ef_construction": 16,
+        "ef_search": 40,
+        "build_seconds": 1.125,
+        "index_size_bytes": 54624256,
+        "index_size_mb": 52.09,
+        "median_query_ms": 0.107,
+        "p95_query_ms": 0.177,
+        "median_buffers_blocks": 671,
+        "avg_recall_at_10": 0.17,
+        "min_recall_at_10": 0.0,
+        "perfect_queries": 0,
+        "zero_recall_queries": 18
+      },
+      {
+        "label": "m8_efc32",
+        "m": 8,
+        "ef_construction": 32,
+        "ef_search": 40,
+        "build_seconds": 3.077,
+        "index_size_bytes": 54624256,
+        "index_size_mb": 52.09,
+        "median_query_ms": 0.162,
+        "p95_query_ms": 0.549,
+        "median_buffers_blocks": 877,
+        "avg_recall_at_10": 0.7367,
+        "min_recall_at_10": 0.0,
+        "perfect_queries": 6,
+        "zero_recall_queries": 4
+      },
+      {
+        "label": "m16_efc64",
+        "m": 16,
+        "ef_construction": 64,
+        "ef_search": 40,
+        "build_seconds": 6.211,
+        "index_size_bytes": 54624256,
+        "index_size_mb": 52.09,
+        "median_query_ms": 0.18,
+        "p95_query_ms": 0.549,
+        "median_buffers_blocks": 1048,
+        "avg_recall_at_10": 0.9967,
+        "min_recall_at_10": 0.9,
+        "perfect_queries": 29,
+        "zero_recall_queries": 0
+      },
+      {
+        "label": "m32_efc128",
+        "m": 32,
+        "ef_construction": 128,
+        "ef_search": 40,
+        "build_seconds": 17.81,
+        "index_size_bytes": 54624256,
+        "index_size_mb": 52.09,
+        "median_query_ms": 0.292,
+        "p95_query_ms": 0.474,
+        "median_buffers_blocks": 1367,
+        "avg_recall_at_10": 1.0,
+        "min_recall_at_10": 1.0,
+        "perfect_queries": 30,
+        "zero_recall_queries": 0
+      }
+    ],
+    "maintenance_work_mem_test": {
+      "m": 16,
+      "ef_construction": 64,
+      "mem_256mb_build_seconds": 6.211,
+      "mem_16mb_build_seconds": 33.966,
+      "slowdown_ratio": 5.47,
+      "pg_notices": [
+        "NOTICE:  hnsw graph no longer fits into maintenance_work_mem after 6074 tuples",
+        "DETAIL:  Building will take significantly more time.",
+        "HINT:  Increase maintenance_work_mem to speed up builds."
+      ]
+    },
+    "layer_distribution_model": {
+      "m=4": {
+        "mL": 0.7213,
+        "layers": [
+          {
+            "layer": 0,
+            "expected_nodes": 20000
+          },
+          {
+            "layer": 1,
+            "expected_nodes": 5000.0
+          },
+          {
+            "layer": 2,
+            "expected_nodes": 1250.0
+          },
+          {
+            "layer": 3,
+            "expected_nodes": 312.5
+          },
+          {
+            "layer": 4,
+            "expected_nodes": 78.1
+          },
+          {
+            "layer": 5,
+            "expected_nodes": 19.5
+          },
+          {
+            "layer": 6,
+            "expected_nodes": 4.9
+          },
+          {
+            "layer": 7,
+            "expected_nodes": 1.2
+          }
+        ]
+      },
+      "m=8": {
+        "mL": 0.4809,
+        "layers": [
+          {
+            "layer": 0,
+            "expected_nodes": 20000
+          },
+          {
+            "layer": 1,
+            "expected_nodes": 2500.0
+          },
+          {
+            "layer": 2,
+            "expected_nodes": 312.5
+          },
+          {
+            "layer": 3,
+            "expected_nodes": 39.1
+          },
+          {
+            "layer": 4,
+            "expected_nodes": 4.9
+          },
+          {
+            "layer": 5,
+            "expected_nodes": 0.6
+          }
+        ]
+      },
+      "m=16": {
+        "mL": 0.3607,
+        "layers": [
+          {
+            "layer": 0,
+            "expected_nodes": 20000
+          },
+          {
+            "layer": 1,
+            "expected_nodes": 1250.0
+          },
+          {
+            "layer": 2,
+            "expected_nodes": 78.1
+          },
+          {
+            "layer": 3,
+            "expected_nodes": 4.9
+          }
+        ]
+      },
+      "m=32": {
+        "mL": 0.2885,
+        "layers": [
+          {
+            "layer": 0,
+            "expected_nodes": 20000
+          },
+          {
+            "layer": 1,
+            "expected_nodes": 625.0
+          },
+          {
+            "layer": 2,
+            "expected_nodes": 19.5
+          },
+          {
+            "layer": 3,
+            "expected_nodes": 0.6
+          }
+        ]
+      }
+    },
+    "real_query_exact_top10": [
+      {
+        "id": 10391,
+        "dist": 0.28098931129664373,
+        "source_group": "kb_archive"
+      },
+      {
+        "id": 10241,
+        "dist": 0.28766587973186886,
+        "source_group": "kb_archive"
+      },
+      {
+        "id": 56,
+        "dist": 0.28946770870539473,
+        "source_group": "kb_offline"
+      },
+      {
+        "id": 10271,
+        "dist": 0.2957604172329643,
+        "source_group": "kb_archive"
+      },
+      {
+        "id": 10331,
+        "dist": 0.29939506282311623,
+        "source_group": "kb_archive"
+      },
+      {
+        "id": 10301,
+        "dist": 0.3019529467172456,
+        "source_group": "kb_archive"
+      },
+      {
+        "id": 10211,
+        "dist": 0.30790994295353113,
+        "source_group": "kb_archive"
+      },
+      {
+        "id": 10257,
+        "dist": 0.3115017185537553,
+        "source_group": "kb_archive"
+      },
+      {
+        "id": 10481,
+        "dist": 0.3127795119113923,
+        "source_group": "kb_archive"
+      },
+      {
+        "id": 10467,
+        "dist": 0.31370699018275006,
+        "source_group": "kb_archive"
+      }
+    ],
+    "real_query_hnsw_m16_top10": [
+      {
+        "id": 10391,
+        "dist": 0.28098931129664373,
+        "source_group": "kb_archive"
+      },
+      {
+        "id": 10241,
+        "dist": 0.28766587973186886,
+        "source_group": "kb_archive"
+      },
+      {
+        "id": 56,
+        "dist": 0.28946770870539473,
+        "source_group": "kb_offline"
+      },
+      {
+        "id": 10271,
+        "dist": 0.2957604172329643,
+        "source_group": "kb_archive"
+      },
+      {
+        "id": 10331,
+        "dist": 0.29939506282311623,
+        "source_group": "kb_archive"
+      },
+      {
+        "id": 10301,
+        "dist": 0.3019529467172456,
+        "source_group": "kb_archive"
+      },
+      {
+        "id": 10211,
+        "dist": 0.30790994295353113,
+        "source_group": "kb_archive"
+      },
+      {
+        "id": 10257,
+        "dist": 0.3115017185537553,
+        "source_group": "kb_archive"
+      },
+      {
+        "id": 10481,
+        "dist": 0.3127795119113923,
+        "source_group": "kb_archive"
+      },
+      {
+        "id": 10467,
+        "dist": 0.31370699018275006,
+        "source_group": "kb_archive"
+      }
+    ]
+  }
+}
