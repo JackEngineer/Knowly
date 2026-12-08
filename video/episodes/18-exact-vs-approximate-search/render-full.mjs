@@ -73,7 +73,7 @@ async function main() {
 
     const outDir = path.join(repoRoot, 'dist');
     await mkdir(outDir, {recursive: true});
-    const target = path.join(outDir, 'Knowly-第18课-精确搜索与近似搜索-完整审片-v1.mp4');
+    const target = path.join(outDir, 'Knowly-第18课-精确搜索与近似搜索-完整审片-v2.mp4');
 
     const parts = [];
     for (const [index, shot] of timing.shots.entries()) {
