@@ -76,7 +76,7 @@ async function main() {
           pixelFormat: 'yuv420p',
           muted: true,
         });
-        verifyStreams(probe(partFile), shot.length, timing.fps, false);
+        verifyStreams(probe(partFile), shot.length, timing.fps, false, 1920, 1080);
         const glitches = singleFrameGlitches(partFile);
         if (glitches.length) throw new Error(`第 ${shot.id} 镜存在单帧闪烁：${glitches.join('、')}`);
       });
@@ -103,7 +103,7 @@ async function main() {
       joined,
     ]);
 
-    verifyStreams(probe(joined), timing.durationInFrames, timing.fps, true);
+    verifyStreams(probe(joined), timing.durationInFrames, timing.fps, true, 1920, 1080);
     const fullGlitches = singleFrameGlitches(joined);
     if (fullGlitches.length) throw new Error(`拼接后全片存在单帧闪烁：${fullGlitches.join('、')}`);
 

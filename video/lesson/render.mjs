@@ -55,13 +55,13 @@ export function selectShots(lesson, {mode, ids}) {
   return {selected, totalFrames: startFrame};
 }
 
-export function verifyStreams(streams, frames, fps, withAudio) {
+export function verifyStreams(streams, frames, fps, withAudio, expectedWidth = 1080, expectedHeight = 1920) {
   const video = streams.find(stream => stream.codec_type === 'video');
   const audio = streams.find(stream => stream.codec_type === 'audio');
   const rate = video?.avg_frame_rate?.split('/').map(Number);
   const duration = frames / fps;
   if (streams.length !== (withAudio ? 2 : 1) || video?.codec_name !== 'h264'
-    || video.width !== 1080 || video.height !== 1920 || !['yuv420p', 'yuvj420p'].includes(video.pix_fmt)
+    || video.width !== expectedWidth || video.height !== expectedHeight || !['yuv420p', 'yuvj420p'].includes(video.pix_fmt)
     || !rate || Math.abs(rate[0] / rate[1] - fps) > 1e-6 || Number(video.nb_frames) !== frames
     || !Number.isFinite(Number(video.duration)) || Math.abs(Number(video.duration) - duration) > 1 / fps
     || (withAudio && (audio?.codec_name !== 'aac' || Number(audio.sample_rate) !== 48000
@@ -70,7 +70,7 @@ export function verifyStreams(streams, frames, fps, withAudio) {
       'pix_fmt', 'avg_frame_rate', 'nb_frames', 'duration', 'sample_rate'].filter(key => stream[key] !== undefined)
       .map(key => [key, stream[key]])));
     throw new Error(`导出的视频帧数、画幅、帧率或声画时长与时间线不符；预期 ${JSON.stringify({frames, fps,
-      width: 1080, height: 1920, duration, withAudio})}；实际 ${JSON.stringify(actual)}`);
+      width: expectedWidth, height: expectedHeight, duration, withAudio})}；实际 ${JSON.stringify(actual)}`);
   }
 }
 
