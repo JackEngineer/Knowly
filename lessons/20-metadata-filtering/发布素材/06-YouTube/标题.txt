@@ -1,0 +1,1 @@
+Why pgvector HNSW + WHERE Returns 0 Rows (Benchmarked 608x Faster Fixes) | Lesson 20 Metadata Filtering

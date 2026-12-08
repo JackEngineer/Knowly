@@ -1,0 +1,20 @@
+【置顶自评 · pgvector 元数据过滤三档选型 SQL 直接抄作业】
+
+-- 场景 1：宽松过滤（命中 > 10%）：零改表开启 pgvector 0.8+ 迭代扫描，解决默认后过滤欠召回
+-- 本机 20,000 × 1024d 20% 过滤实测：Recall@10 从 23.7% → 99.0%，0.384ms（快全表 15.5 倍）
+SET hnsw.iterative_scan = relaxed_order; -- 需严格距离序可用 strict_order
+
+-- 场景 2：高频固定业务切面（如现行有效库 / 核心租户）：建 Partial HNSW 部分索引
+-- 本机 0.6%（120 条）实测：索引仅 0.32MB（< 全局 1%），0.072ms（比迭代扫描快 202 倍），Recall 100%
+CREATE INDEX idx_chunks_offline_active_hnsw
+ON chunks USING hnsw (embedding halfvec_cosine_ops)
+WITH (m = 16, ef_construction = 64)
+WHERE source_group = 'kb_offline' AND status = 'active';
+
+-- 场景 3：极窄组合条件（筛完仅几十~几百条）：高频字段拆标量列建 B-Tree，灵活标签放 JSONB 建 GIN
+-- 本机 0.15%（30 条）实测：Bitmap Index Scan + 精确排序仅 298 页 / 0.071ms（比迭代扫描快 608 倍），Recall 100%
+CREATE INDEX idx_chunks_meta_btree ON chunks (source_group, status);
+CREATE INDEX idx_chunks_tags_gin ON chunks USING gin (tags jsonb_path_ops);
+
+-- 提醒：同一张表既有全局 HNSW 又有 B-Tree/GIN 时，极窄过滤可用 EXPLAIN (ANALYZE, BUFFERS) 检查是否误走了全局 HNSW
+你们线上知识库的元数据过滤是全塞一个 JSONB 字段，还是把租户/状态拆成独立列建了 B-Tree？评论区报一下你的表结构👇

@@ -1,0 +1,7 @@
+实测避坑：给 pgvector 加一句 WHERE 过滤，LIMIT 10 居然直接返回 0 条！
+
+库里明明有 120 条现行有效文档，给 HNSW 向量搜索加一句 WHERE 过滤却交白卷，不加过滤又全是历史废稿。本机 PostgreSQL 17.11 + pgvector 0.8.4 两万条 1024 维 halfvec 实测：默认后过滤（iterative_scan = off）连 20% 宽松条件都凑不齐 10 条（Recall@10 仅 23.7%）。
+
+开启迭代扫描一行 SQL 就能把 20% 场景拉回 99.0% 召回，但过滤收紧到 0.6% / 0.15% 时反倒慢到 43.16ms！用 Partial HNSW 部分索引（0.072ms，快 202 倍）或标量 B-Tree + JSONB GIN 前置精确排序（0.071ms，快 608 倍）直接 100% 召回。三套抄作业 SQL 已放评论区置顶，你的元数据是全塞 JSONB 还是拆了独立列？评论区聊聊。
+
+#RAG #Metadata #pgvector #PostgreSQL #向量数据库 #AI知识库 #大模型开发

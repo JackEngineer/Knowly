@@ -1,0 +1,528 @@
+{
+  "generated_at": "2026-12-08T23:10:05+08:00",
+  "environment": {
+    "pg_version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg13+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "pgvector_version": "0.8.4",
+    "embed_model": "qwen3-embedding:0.6b",
+    "total_vectors": 20000,
+    "dimension": 1024,
+    "storage_type": "halfvec(1024)",
+    "seed": 20261208,
+    "bench_queries": 30,
+    "default_ef_search": 40
+  },
+  "source_files_sha256_prefix": {
+    "知笺使用说明.txt": "2192beec180f62b5",
+    "离线附件说明.txt": "73f419aa2303407d"
+  },
+  "query_text": "附件没提前下载，飞机上没网还能打开吗？",
+  "offline_manual_row": {
+    "id": 56,
+    "end_at": 62,
+    "start_at": 0,
+    "chunk_index": 0,
+    "indexed_text": "离线附件说明.txt\n离线查看附件\n\n打开离线模式后，可以在没有网络时打开附件。\n\n这只适用于断网前已经下载的附件。未下载的附件要联网后再打开。",
+    "chunk_content": "离线查看附件\n\n打开离线模式后，可以在没有网络时打开附件。\n\n这只适用于断网前已经下载的附件。未下载的附件要联网后再打开。\n",
+    "knowledge_title": "离线附件说明.txt"
+  },
+  "filter_scenarios": [
+    {
+      "key": "broad_20pct",
+      "name": "宽松过滤（约 20%）",
+      "where_sql": "status = 'active'"
+    },
+    {
+      "key": "strict_0p6pct",
+      "name": "严格过滤（0.6%）",
+      "where_sql": "source_group = 'kb_offline' AND status = 'active'"
+    },
+    {
+      "key": "narrow_0p15pct",
+      "name": "极窄 JSONB 过滤（0.15%）",
+      "where_sql": "source_group = 'kb_offline' AND status = 'active' AND tags @> '{\"verified\": true}'::jsonb"
+    }
+  ],
+  "benchmark": {
+    "table_stats": {
+      "total": 20000,
+      "broad_20pct": 4000,
+      "strict_0p6pct": 120,
+      "narrow_0p15pct": 30,
+      "table_size_bytes": 58736640,
+      "table_size_mb": 56.02
+    },
+    "index_footprint": {
+      "global_hnsw_build_seconds": 5.214,
+      "global_hnsw_size_bytes": 54624256,
+      "global_hnsw_size_mb": 52.09,
+      "partial_hnsw_build_seconds": 0.018,
+      "partial_hnsw_size_bytes": 335872,
+      "partial_hnsw_size_mb": 0.32,
+      "btree_size_kb": 160.0,
+      "gin_size_kb": 128.0
+    },
+    "exact_seq_baseline": {
+      "broad_20pct": {
+        "avg_returned": 10,
+        "median_query_ms": 5.954,
+        "median_buffers_blocks": 37152
+      },
+      "strict_0p6pct": {
+        "avg_returned": 10,
+        "median_query_ms": 0.758,
+        "median_buffers_blocks": 2232
+      },
+      "narrow_0p15pct": {
+        "avg_returned": 10,
+        "median_query_ms": 1.257,
+        "median_buffers_blocks": 1422
+      }
+    },
+    "global_hnsw_modes": {
+      "off": {
+        "broad_20pct": {
+          "avg_returned": 2.37,
+          "min_returned": 0,
+          "underfilled_queries": 30,
+          "zero_result_queries": 2,
+          "avg_recall_at_10": 0.2367,
+          "min_recall_at_10": 0.0,
+          "median_query_ms": 0.224,
+          "p95_query_ms": 0.339,
+          "median_buffers_blocks": 1268,
+          "sample_plan_nodes": "Index Scan(idx_global_hnsw)"
+        },
+        "strict_0p6pct": {
+          "avg_returned": 0,
+          "min_returned": 0,
+          "underfilled_queries": 30,
+          "zero_result_queries": 30,
+          "avg_recall_at_10": 0.0,
+          "min_recall_at_10": 0.0,
+          "median_query_ms": 0.211,
+          "p95_query_ms": 0.356,
+          "median_buffers_blocks": 1252,
+          "sample_plan_nodes": "Index Scan(idx_global_hnsw)"
+        },
+        "narrow_0p15pct": {
+          "avg_returned": 0,
+          "min_returned": 0,
+          "underfilled_queries": 30,
+          "zero_result_queries": 30,
+          "avg_recall_at_10": 0.0,
+          "min_recall_at_10": 0.0,
+          "median_query_ms": 0.207,
+          "p95_query_ms": 0.274,
+          "median_buffers_blocks": 1252,
+          "sample_plan_nodes": "Index Scan(idx_global_hnsw)"
+        }
+      },
+      "relaxed_order": {
+        "broad_20pct": {
+          "avg_returned": 10,
+          "min_returned": 10,
+          "underfilled_queries": 0,
+          "zero_result_queries": 0,
+          "avg_recall_at_10": 0.99,
+          "min_recall_at_10": 0.9,
+          "median_query_ms": 0.384,
+          "p95_query_ms": 0.7,
+          "median_buffers_blocks": 1913,
+          "sample_plan_nodes": "Index Scan(idx_global_hnsw)"
+        },
+        "strict_0p6pct": {
+          "avg_returned": 10,
+          "min_returned": 10,
+          "underfilled_queries": 0,
+          "zero_result_queries": 0,
+          "avg_recall_at_10": 0.8533,
+          "min_recall_at_10": 0.7,
+          "median_query_ms": 14.533,
+          "p95_query_ms": 19.334,
+          "median_buffers_blocks": 24004,
+          "sample_plan_nodes": "Index Scan(idx_global_hnsw)"
+        },
+        "narrow_0p15pct": {
+          "avg_returned": 10,
+          "min_returned": 10,
+          "underfilled_queries": 0,
+          "zero_result_queries": 0,
+          "avg_recall_at_10": 0.9967,
+          "min_recall_at_10": 0.9,
+          "median_query_ms": 43.156,
+          "p95_query_ms": 55.741,
+          "median_buffers_blocks": 65045,
+          "sample_plan_nodes": "Index Scan(idx_global_hnsw)"
+        }
+      },
+      "strict_order": {
+        "broad_20pct": {
+          "avg_returned": 10,
+          "min_returned": 10,
+          "underfilled_queries": 0,
+          "zero_result_queries": 0,
+          "avg_recall_at_10": 0.9667,
+          "min_recall_at_10": 0.8,
+          "median_query_ms": 0.355,
+          "p95_query_ms": 0.556,
+          "median_buffers_blocks": 1914,
+          "sample_plan_nodes": "Index Scan(idx_global_hnsw)"
+        },
+        "strict_0p6pct": {
+          "avg_returned": 10,
+          "min_returned": 10,
+          "underfilled_queries": 0,
+          "zero_result_queries": 0,
+          "avg_recall_at_10": 0.7067,
+          "min_recall_at_10": 0.4,
+          "median_query_ms": 18.292,
+          "p95_query_ms": 24.539,
+          "median_buffers_blocks": 29552,
+          "sample_plan_nodes": "Index Scan(idx_global_hnsw)"
+        },
+        "narrow_0p15pct": {
+          "avg_returned": 10,
+          "min_returned": 10,
+          "underfilled_queries": 0,
+          "zero_result_queries": 0,
+          "avg_recall_at_10": 0.89,
+          "min_recall_at_10": 0.7,
+          "median_query_ms": 42.511,
+          "p95_query_ms": 52.12,
+          "median_buffers_blocks": 65533,
+          "sample_plan_nodes": "Index Scan(idx_global_hnsw)"
+        }
+      }
+    },
+    "partial_hnsw_strict_0p6pct": {
+      "avg_returned": 10,
+      "min_returned": 10,
+      "underfilled_queries": 0,
+      "zero_result_queries": 0,
+      "avg_recall_at_10": 1.0,
+      "min_recall_at_10": 1.0,
+      "median_query_ms": 0.072,
+      "p95_query_ms": 0.083,
+      "median_buffers_blocks": 416,
+      "sample_plan_nodes": "Index Scan(idx_partial_offline_active)"
+    },
+    "prefilter_exact_fallback": {
+      "strict_0p6pct": {
+        "avg_returned": 10,
+        "min_returned": 10,
+        "underfilled_queries": 0,
+        "zero_result_queries": 0,
+        "avg_recall_at_10": 1.0,
+        "min_recall_at_10": 1.0,
+        "median_query_ms": 0.139,
+        "p95_query_ms": 0.146,
+        "median_buffers_blocks": 1092,
+        "sample_plan_nodes": "Index Scan(idx_meta_btree)"
+      },
+      "narrow_0p15pct": {
+        "avg_returned": 10,
+        "min_returned": 10,
+        "underfilled_queries": 0,
+        "zero_result_queries": 0,
+        "avg_recall_at_10": 1.0,
+        "min_recall_at_10": 1.0,
+        "median_query_ms": 0.071,
+        "p95_query_ms": 0.109,
+        "median_buffers_blocks": 298,
+        "sample_plan_nodes": "Bitmap Heap Scan + Bitmap Index Scan(idx_meta_btree) + Bitmap Index Scan(idx_meta_tags_gin)"
+      }
+    },
+    "real_query_comparison": {
+      "unfiltered_hnsw_top10": [
+        {
+          "id": 14159,
+          "dist": 0.141742,
+          "status": "deprecated",
+          "doc_year": 2023,
+          "source_group": "kb_archive"
+        },
+        {
+          "id": 14099,
+          "dist": 0.152164,
+          "status": "deprecated",
+          "doc_year": 2023,
+          "source_group": "kb_archive"
+        },
+        {
+          "id": 14111,
+          "dist": 0.153034,
+          "status": "deprecated",
+          "doc_year": 2023,
+          "source_group": "kb_archive"
+        },
+        {
+          "id": 14147,
+          "dist": 0.154238,
+          "status": "deprecated",
+          "doc_year": 2023,
+          "source_group": "kb_archive"
+        },
+        {
+          "id": 14123,
+          "dist": 0.156266,
+          "status": "deprecated",
+          "doc_year": 2023,
+          "source_group": "kb_archive"
+        },
+        {
+          "id": 14183,
+          "dist": 0.158196,
+          "status": "deprecated",
+          "doc_year": 2023,
+          "source_group": "kb_archive"
+        },
+        {
+          "id": 14171,
+          "dist": 0.158724,
+          "status": "deprecated",
+          "doc_year": 2023,
+          "source_group": "kb_archive"
+        },
+        {
+          "id": 14075,
+          "dist": 0.159701,
+          "status": "deprecated",
+          "doc_year": 2023,
+          "source_group": "kb_archive"
+        },
+        {
+          "id": 14124,
+          "dist": 0.163687,
+          "status": "deprecated",
+          "doc_year": 2024,
+          "source_group": "kb_archive"
+        },
+        {
+          "id": 14135,
+          "dist": 0.167845,
+          "status": "deprecated",
+          "doc_year": 2023,
+          "source_group": "kb_archive"
+        }
+      ],
+      "filtered_exact_top10": [
+        {
+          "id": 56,
+          "dist": 0.289468,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 54,
+          "dist": 0.557875,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 53,
+          "dist": 0.596603,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 52,
+          "dist": 0.597035,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 55,
+          "dist": 0.61974,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 51,
+          "dist": 0.667457,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 10008,
+          "dist": 0.916064,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 10050,
+          "dist": 0.92506,
+          "status": "active",
+          "doc_year": 2025,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 10018,
+          "dist": 0.938157,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 10027,
+          "dist": 0.945791,
+          "status": "active",
+          "doc_year": 2025,
+          "source_group": "kb_offline"
+        }
+      ],
+      "filtered_hnsw_off_top10": [],
+      "filtered_hnsw_strict_iter_top10": [
+        {
+          "id": 56,
+          "dist": 0.289468,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 54,
+          "dist": 0.557875,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 53,
+          "dist": 0.596603,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 52,
+          "dist": 0.597035,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 55,
+          "dist": 0.61974,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 51,
+          "dist": 0.667457,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 10008,
+          "dist": 0.916064,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 10050,
+          "dist": 0.92506,
+          "status": "active",
+          "doc_year": 2025,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 10018,
+          "dist": 0.938157,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 10027,
+          "dist": 0.945791,
+          "status": "active",
+          "doc_year": 2025,
+          "source_group": "kb_offline"
+        }
+      ],
+      "filtered_partial_hnsw_top10": [
+        {
+          "id": 56,
+          "dist": 0.289468,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 54,
+          "dist": 0.557875,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 53,
+          "dist": 0.596603,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 52,
+          "dist": 0.597035,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 55,
+          "dist": 0.61974,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 51,
+          "dist": 0.667457,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 10008,
+          "dist": 0.916064,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 10050,
+          "dist": 0.92506,
+          "status": "active",
+          "doc_year": 2025,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 10018,
+          "dist": 0.938157,
+          "status": "active",
+          "doc_year": 2026,
+          "source_group": "kb_offline"
+        },
+        {
+          "id": 10027,
+          "dist": 0.945791,
+          "status": "active",
+          "doc_year": 2025,
+          "source_group": "kb_offline"
+        }
+      ]
+    },
+    "pg_stderr": []
+  }
+}

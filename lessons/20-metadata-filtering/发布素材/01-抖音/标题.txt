@@ -1,0 +1,1 @@
+给向量搜索加 WHERE 过滤却搜出 0 条？pgvector 元数据筛选三档避坑实测｜第 20 课 Metadata 元数据

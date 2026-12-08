@@ -1,0 +1,5 @@
+实测避坑：给 pgvector 加一句 WHERE 过滤，LIMIT 10 居然直接返回 0 条！
+
+库里明明有 120 条有效现行文档，加了 WHERE 元数据过滤反而返回空列表，不加过滤又被历史废稿霸榜。本机 PostgreSQL 17.11 + pgvector 0.8.4 两万条向量实测：一行 SET hnsw.iterative_scan = relaxed_order 救回 20% 宽松场景（99.0% 召回），高频切面用 Partial HNSW 快 202 倍，极窄 JSONB 用 B-Tree + GIN 前置精确排序快 608 倍。三套抄作业 SQL 已放评论区置顶。
+
+#RAG #Metadata #pgvector #PostgreSQL #向量数据库 #AI知识库 #大模型开发

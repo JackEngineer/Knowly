@@ -1,0 +1,1 @@
+Why WHERE Filtering Returns 0 Rows in pgvector HNSW | Lesson 20 Metadata Filtering

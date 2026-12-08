@@ -1,0 +1,20 @@
+实测避坑：给 pgvector 加一句 WHERE 过滤，LIMIT 10 居然直接返回 0 条！
+
+Benchmarked on local PostgreSQL 17.11 + pgvector 0.8.4 with 20,000 × 1024-dim halfvec vectors (Ollama qwen3-embedding:0.6b). Adding a standard WHERE metadata filter to default HNSW (hnsw.iterative_scan = off) causes severe post-filter starvation: 30/30 queries return 0 rows on 0.6% strict filters, and even 20% broad filters drop to 23.7% Recall@10.
+
+In Lesson 20 (Metadata Filtering), we benchmark three production-grade fixes across selectivity tiers:
+- Broad filters (>10%): SET hnsw.iterative_scan = relaxed_order restores 99.0% Recall@10 at 0.384ms (15.5x faster than Seq Scan).
+- Frequent fixed slices (0.6%): Partial HNSW Index shrinks index size from 52.09MB to 0.32MB (<1%), builds in 18ms, and runs in 0.072ms (202x faster than iterative scan, 100% recall).
+- Ultra-narrow JSONB filters (0.15%): Scalar B-Tree + JSONB GIN (jsonb_path_ops) bitmap pre-filtering + exact cosine sort reads only 298 blocks in 0.071ms (608x faster than iterative scan, 100% recall).
+
+Chapters:
+00:00 Hook: WHERE Filter Returns 0 Rows vs Unfiltered Legacy Pollution
+00:19 What Is Metadata & Real Query Pollution Evidence
+00:53 Root Cause: HNSW Post-Filtering Starvation (ef_search=40)
+01:34 Fix 1: hnsw.iterative_scan = relaxed_order Rescues 20% Filter
+02:06 Reversal: Why Iterative Scan Explodes to 43.16ms on Narrow Filters
+02:41 Fix 2: Partial HNSW Index (<1% Size, 202x Faster, 100% Recall)
+03:20 Fix 3: Scalar B-Tree + JSONB GIN Pre-Filtering (608x Faster)
+03:59 Source Manual Verification & 3-Tier SQL Cheat Sheet
+
+#RAG #Metadata #pgvector #PostgreSQL #向量数据库 #AI知识库 #大模型开发

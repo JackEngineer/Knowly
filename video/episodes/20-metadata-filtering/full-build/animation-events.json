@@ -1,0 +1,98 @@
+{
+  "1": {
+    "hookSql": 0,
+    "valid120": 109,
+    "zeroHit": 167,
+    "noFilter": 229,
+    "allLegacy": 255,
+    "realBench": 335,
+    "benchEnv": 383,
+    "benchScale": 479
+  },
+  "2": {
+    "defineMeta": 3,
+    "archiveTag": 138,
+    "tagList": 219,
+    "librarySpine": 357,
+    "semanticOnly": 493,
+    "realQuery": 583,
+    "pollutedTop10": 758,
+    "zeroValid": 866,
+    "kickedOut": 913
+  },
+  "3": {
+    "whyZero": 3,
+    "postFilter": 165,
+    "iterOff": 247,
+    "ignoreWhere": 395,
+    "grab40": 459,
+    "sieveWhere": 608,
+    "emptyResult": 747,
+    "broad20": 860,
+    "allUnder": 970,
+    "recallCrash": 1061
+  },
+  "4": {
+    "oneLineFix": 38,
+    "setRelaxed": 205,
+    "autoExpand": 342,
+    "untilFull": 483,
+    "broadFull": 550,
+    "recall99": 691,
+    "fast15x": 797
+  },
+  "5": {
+    "notSilver": 0,
+    "costRise": 61,
+    "strict0p6": 217,
+    "canFill10": 361,
+    "wanderBlocks": 440,
+    "read24k": 535,
+    "slow19x": 606,
+    "narrow0p15": 747,
+    "explode43ms": 899,
+    "boom43": 989
+  },
+  "6": {
+    "partialName": 92,
+    "bizSlice": 208,
+    "partialSql": 310,
+    "writeCreateIdx": 442,
+    "miniGraph": 544,
+    "tinySize": 707,
+    "build18ms": 869,
+    "fast202x": 927,
+    "recall100": 1088
+  },
+  "7": {
+    "manyFilters": 4,
+    "preFilterRoute": 159,
+    "splitSchema": 281,
+    "ginIndex": 389,
+    "narrow30": 542,
+    "bitmap30": 634,
+    "exact30": 782,
+    "blocks298": 862,
+    "fast608x": 916,
+    "always100": 1096
+  },
+  "8": {
+    "verifyBack": 4,
+    "withFilter": 139,
+    "hitRow56": 284,
+    "openOriginal": 404,
+    "readManual": 476,
+    "blockLegacy": 634,
+    "tier1": 704,
+    "tier1Rule": 862,
+    "relaxedCmd": 947,
+    "tier2": 1049,
+    "tier3": 1225,
+    "tier3Cmd": 1313,
+    "pinnedSql": 1439,
+    "collectCta": 1572,
+    "debate": 1730,
+    "orBtree": 1820,
+    "commentCta": 1913
+  }
+}
