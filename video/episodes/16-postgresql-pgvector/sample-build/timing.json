@@ -1,0 +1,288 @@
+{
+  "fps": 30,
+  "durationInFrames": 3025,
+  "shots": [
+    {
+      "id": 9,
+      "length": 787,
+      "speechEnd": 787,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 0,
+          "text": "再看建表时最容易踩的坑：",
+          "to": 82
+        },
+        {
+          "from": 82,
+          "text": "维度要不要写死？",
+          "to": 148
+        },
+        {
+          "from": 148,
+          "text": "很多人建表会把列写成 `vector(1024)`。",
+          "to": 257
+        },
+        {
+          "from": 257,
+          "text": "我在临时表里实测过，",
+          "to": 320
+        },
+        {
+          "from": 320,
+          "text": "存入一千零二十四维很顺利；",
+          "to": 405
+        },
+        {
+          "from": 405,
+          "text": "模拟换模型、",
+          "to": 438
+        },
+        {
+          "from": 438,
+          "text": "往里插一条一千五百三十六维向量时，",
+          "to": 527
+        },
+        {
+          "from": 527,
+          "text": "数据库当场报错拦下。",
+          "to": 608
+        },
+        {
+          "from": 608,
+          "text": "这样写像一道安检门，",
+          "to": 668
+        },
+        {
+          "from": 668,
+          "text": "不会混进错维度，",
+          "to": 716
+        },
+        {
+          "from": 716,
+          "text": "但换模型就得改表。",
+          "to": 787
+        }
+      ],
+      "events": {
+        "fixed": 178,
+        "error": 550,
+        "tradeoff": 626
+      },
+      "sourceSha256": "84b053af4f3fe14a15f53a7e051276d971e3950b7ba762b669516d5749e3694c",
+      "voiceSettings": {
+        "anchors": {
+          "fixed": "把列写成",
+          "error": "当场报错拦下",
+          "tradeoff": "像一道安检门"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 0,
+      "to": 787
+    },
+    {
+      "id": 10,
+      "length": 673,
+      "speechEnd": 673,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 8,
+          "text": "WeKnora 要支持不同知识库选不同模型，",
+          "to": 120
+        },
+        {
+          "from": 120,
+          "text": "所以它在 `halfvec` 后面没写死维数，",
+          "to": 208
+        },
+        {
+          "from": 208,
+          "text": "而是单加一列 `dimension` 记录每行几维，",
+          "to": 308
+        },
+        {
+          "from": 308,
+          "text": "再按维度分别建条件索引。",
+          "to": 394
+        },
+        {
+          "from": 394,
+          "text": "我在临时表里照着这个结构，",
+          "to": 466
+        },
+        {
+          "from": 466,
+          "text": "存进六条一千零二十四维，",
+          "to": 533
+        },
+        {
+          "from": 533,
+          "text": "再插一条一千五百三十六维，",
+          "to": 611
+        },
+        {
+          "from": 611,
+          "text": "全部写入成功。",
+          "to": 673
+        }
+      ],
+      "events": {
+        "schema": 169,
+        "mixed": 611
+      },
+      "sourceSha256": "84b053af4f3fe14a15f53a7e051276d971e3950b7ba762b669516d5749e3694c",
+      "voiceSettings": {
+        "anchors": {
+          "schema": "没写死维数",
+          "mixed": "全部写入成功"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 787,
+      "to": 1460
+    },
+    {
+      "id": 11,
+      "length": 638,
+      "speechEnd": 518,
+      "pauseFrames": 120,
+      "cues": [
+        {
+          "from": 11,
+          "text": "先猜一下：",
+          "to": 47
+        },
+        {
+          "from": 47,
+          "text": "两类维度都存进同一张表了。",
+          "to": 149
+        },
+        {
+          "from": 149,
+          "text": "现在拿一条一千零二十四维的问题向量，",
+          "to": 244
+        },
+        {
+          "from": 244,
+          "text": "不加筛选条件直接全表算距离排序，",
+          "to": 352
+        },
+        {
+          "from": 352,
+          "text": "PostgreSQL 会自动跳过那条一千五百三十六维，",
+          "to": 473
+        },
+        {
+          "from": 473,
+          "text": "还是直接报错？",
+          "to": 638
+        }
+      ],
+      "events": {
+        "table": 47,
+        "guess": 473
+      },
+      "sourceSha256": "84b053af4f3fe14a15f53a7e051276d971e3950b7ba762b669516d5749e3694c",
+      "voiceSettings": {
+        "anchors": {
+          "table": "两类维度都存进同一张表了",
+          "guess": "还是直接报错"
+        },
+        "pauseFrames": 120,
+        "calibration": null
+      },
+      "from": 1460,
+      "to": 2098
+    },
+    {
+      "id": 12,
+      "length": 927,
+      "speechEnd": 927,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 14,
+          "text": "实测结果是当场报错，",
+          "to": 78
+        },
+        {
+          "from": 78,
+          "text": "提示两条 `halfvec` 维度分别是 1536 和 102",
+          "to": 214
+        },
+        {
+          "from": 214,
+          "text": "4，",
+          "to": 225
+        },
+        {
+          "from": 225,
+          "text": "无法比较。",
+          "to": 267
+        },
+        {
+          "from": 267,
+          "text": "只有先写 `WHERE dimension = 1024` 并限",
+          "to": 372
+        },
+        {
+          "from": 372,
+          "text": "定知识库编号，",
+          "to": 416
+        },
+        {
+          "from": 416,
+          "text": "查询才能跑通。",
+          "to": 480
+        },
+        {
+          "from": 480,
+          "text": "更方便的是，",
+          "to": 512
+        },
+        {
+          "from": 512,
+          "text": "在同一条 SQL 里顺着 `chunk_id` 连回 `chun",
+          "to": 610
+        },
+        {
+          "from": 610,
+          "text": "ks` 表，",
+          "to": 635
+        },
+        {
+          "from": 635,
+          "text": "就能直接取回《离线附件说明》第零到第六十二个字符，",
+          "to": 781
+        },
+        {
+          "from": 781,
+          "text": "再次核对出「断网前已经下载的附件才能离线打开」。",
+          "to": 927
+        }
+      ],
+      "events": {
+        "boom": 45,
+        "filter": 293,
+        "join": 589
+      },
+      "sourceSha256": "84b053af4f3fe14a15f53a7e051276d971e3950b7ba762b669516d5749e3694c",
+      "voiceSettings": {
+        "anchors": {
+          "boom": "当场报错",
+          "filter": "WHERE dimension = 1024",
+          "join": "连回"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 2098,
+      "to": 3025
+    }
+  ],
+  "audioSha256": "d246333608a44a54e46c98ef1547cd93fcebe8d3f3d63131d3d35ca30e276369"
+}

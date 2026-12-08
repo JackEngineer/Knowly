@@ -18,6 +18,7 @@ import {CleaningFullComposition} from '../episodes/12-data-cleaning-and-deduplic
 import {ChunkingSamples} from '../episodes/13-chunking-basics/Samples';
 import {ChunkingFullComposition} from '../episodes/13-chunking-basics/FullFilm';
 import {Lesson15Compositions} from '../episodes/15-vector-databases/compositions';
+import {Lesson16Compositions} from '../episodes/16-postgresql-pgvector/compositions';
 
 function VideoSeries() {
   return <>
@@ -39,6 +40,7 @@ function VideoSeries() {
     <ChunkingSamples/>
     <ChunkingFullComposition/>
     <Lesson15Compositions/>
+    <Lesson16Compositions/>
   </>;
 }
 

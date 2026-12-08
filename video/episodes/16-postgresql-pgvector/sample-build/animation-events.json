@@ -1,0 +1,22 @@
+{
+  "9": {
+    "okInsert": 320,
+    "errInsert": 438,
+    "tradeoff": 626
+  },
+  "10": {
+    "indexes": 332,
+    "insert6": 466,
+    "insert1536": 533
+  },
+  "11": {
+    "query": 149,
+    "guess": 386,
+    "countdownStart": 518
+  },
+  "12": {
+    "filter": 293,
+    "join": 589,
+    "highlight": 812
+  }
+}

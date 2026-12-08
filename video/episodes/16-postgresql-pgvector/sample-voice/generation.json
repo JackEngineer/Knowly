@@ -1,0 +1,30 @@
+{
+  "endpoint_id": "ep-20261207151738-hv652",
+  "model": "doubao-seed-audio-1-5-261128",
+  "speaker_requested": "zh_male_liufei_uranus_bigtts",
+  "task_type": "reference_generation",
+  "request_id": "021796654189820ff4e6631276eb0e4ed070b37c590bdcd8ff72b",
+  "created_unix": 1796654189,
+  "output_format": "wav",
+  "audio_config": {
+    "sample_rate": 24000
+  },
+  "audible_watermark_requested": false,
+  "prompt": "中文知识课程，录音棚近讲，干净人声。唯一的旁白全程绑定 @音频1 的音色。语气亲切，语速利落，数字说清。只朗读双引号内的台词。\n[0.00s:24.00s] 旁白（@音频1）说道：\"再看建表时最容易踩的坑：维度要不要写死？很多人建表会把列写成 vector(1024)。我在临时表里实测过，存入一千零二十四维很顺利；模拟换模型、往里插一条一千五百三十六维向量时，数据库当场报错拦下。这样写像一道安检门，不会混进错维度，但换模型就得改表。\"\n[24.00s:48.00s] 旁白（@音频1）说道：\"WeKnora 要支持不同知识库选不同模型，所以它在 halfvec 后面没写死维数，而是单加一列 dimension 记录每行几维，再按维度分别建条件索引。我在临时表里照着这个结构，存进六条一千零二十四维，再插一条一千五百三十六维，全部写入成功。\"\n[48.00s:65.00s] 旁白（@音频1）说道：\"先猜一下：两类维度都存进同一张表了。现在拿一条一千零二十四维的问题向量，不加筛选条件直接全表算距离排序，PostgreSQL 会自动跳过那条一千五百三十六维，还是直接报错？\"\n[65.00s:96.00s] 旁白（@音频1）说道：\"实测结果是当场报错，提示两条 halfvec 维度分别是 1536 和 1024，无法比较。只有先写 WHERE dimension = 1024 并限定知识库编号，查询才能跑通。更方便的是，在同一条 SQL 里顺着 chunk_id 连回 chunks 表，就能直接取回《离线附件说明》第零到第六十二个字符，再次核对出“断网前已经下载的附件才能离线打开”。\"",
+  "usage": {
+    "duration_ms": 96000,
+    "final_duration_ms": 95282
+  },
+  "narration": {
+    "file": "narration.wav",
+    "sha256": "84b053af4f3fe14a15f53a7e051276d971e3950b7ba762b669516d5749e3694c",
+    "bytes": 9168522
+  },
+  "subtitles": [
+    {
+      "file": "word-timings.jsonl",
+      "sha256": "bc72bf42aef9ebcd547ec8bebe4b114668edce4e42e26a52c8942b76d158cbed",
+      "bytes": 16797
+    }
+  ]
+}

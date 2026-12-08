@@ -1,0 +1,7 @@
+{
+  "design": "../story.json",
+  "audio": "voice-with-countdown.wav",
+  "timing": {
+    "file": "timing.json"
+  }
+}

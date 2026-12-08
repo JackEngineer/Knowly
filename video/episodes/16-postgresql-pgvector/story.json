@@ -1,0 +1,352 @@
+{
+  "lessonNumber": "16",
+  "fps": 30,
+  "gridOrigin": 9,
+  "script": "../../../lessons/16-postgresql-pgvector/口播稿.txt",
+  "shots": [
+    {
+      "id": 1,
+      "section": "开场问题",
+      "heading": "已有 PG，还要另搭向量库吗？",
+      "cards": [
+        {
+          "at": "pg",
+          "label": "已有数据库",
+          "text": "团队已经在用 PostgreSQL 存文档和权限。\n加语义搜索，必须另搭专门向量库吗？"
+        },
+        {
+          "at": "text",
+          "label": "怎么存小数",
+          "text": "把上千个小数存进表里，\n和存普通文字有什么区别？"
+        },
+        {
+          "at": "model",
+          "label": "换模型以后",
+          "text": "如果以后换了维数不同的模型，\n新向量还能直接塞进同一张表吗？"
+        }
+      ],
+      "anchors": {
+        "pg": "团队已经在用",
+        "text": "把上千个小数存进表里",
+        "model": "要是以后换了维数不同的模型"
+      }
+    },
+    {
+      "id": 2,
+      "section": "第 16 课",
+      "heading": "pgvector 怎样存向量？",
+      "cards": [
+        {
+          "at": "course",
+          "label": "知识库实战学习 · 第 16 课",
+          "text": "第 3 周：向量数据库与索引"
+        },
+        {
+          "at": "topic",
+          "label": "本课核心问题",
+          "text": "打开上一课用的 PostgreSQL，\n看 pgvector 扩展怎样把向量存进数据表。"
+        }
+      ],
+      "anchors": {
+        "course": "第十六课",
+        "topic": "看看它的 pgvector 扩展"
+      }
+    },
+    {
+      "id": 3,
+      "section": "核心概念",
+      "heading": "PG 和 pgvector 是什么？",
+      "cards": [
+        {
+          "at": "pgdef",
+          "label": "PostgreSQL（关系型数据库）",
+          "text": "按行、按列存账号、文档和权限的常用数据库。"
+        },
+        {
+          "at": "pgvdef",
+          "label": "pgvector（向量扩展插件）",
+          "text": "同一张表里既放业务字段和原文，\n也能加一列专门存向量并按语义排序。"
+        },
+        {
+          "at": "start",
+          "label": "起步阶段",
+          "text": "已有 PostgreSQL 时，不必另起一套独立向量库。"
+        }
+      ],
+      "anchors": {
+        "pgdef": "PostgreSQL 是常用的关系型数据库",
+        "pgvdef": "pgvector 是装在它里面的向量扩展插件",
+        "start": "起步阶段"
+      }
+    },
+    {
+      "id": 4,
+      "section": "真实表结构",
+      "heading": "打开真实 embeddings 表",
+      "cards": [
+        {
+          "at": "env",
+          "label": "实测环境",
+          "text": "PostgreSQL 17.11 + pgvector 0.8.4\nWeKnora 底层正在运行的真实数据库。"
+        },
+        {
+          "at": "rows",
+          "label": "上一课的 6 条记录",
+          "text": "embeddings 表里编号 51 到 56，\n正是上一课入库的 6 段说明书。"
+        },
+        {
+          "at": "cols",
+          "label": "同一行同时保存",
+          "text": "知识库编号 · 文档编号 · 片段编号 · dimension · embedding"
+        }
+      ],
+      "anchors": {
+        "env": "PostgreSQL 17.11",
+        "rows": "编号五十一到五十六",
+        "cols": "每一行同时存着"
+      }
+    },
+    {
+      "id": 5,
+      "section": "体积实测",
+      "heading": "为什么不存成普通文本？",
+      "cards": [
+        {
+          "at": "why",
+          "label": "对比方式",
+          "text": "实测上一课 6 条 1024 维记录的实际占用字节。"
+        },
+        {
+          "at": "astext",
+          "label": "普通文本列（text）",
+          "text": "约 12,743 ~ 12,790 字节 / 条；\n只当字符串存，无法直接算语义距离。"
+        },
+        {
+          "at": "asvec",
+          "label": "单精度向量（vector）",
+          "text": "每数 4 字节，实测 4,100 字节 / 条；\n体积缩小超过三分之二，且支持距离计算。"
+        }
+      ],
+      "anchors": {
+        "why": "我实测了这六条记录",
+        "astext": "一万两千七百多个字节",
+        "asvec": "四千一百字节"
+      }
+    },
+    {
+      "id": 6,
+      "section": "省一半空间",
+      "heading": "WeKnora 实存 halfvec",
+      "cards": [
+        {
+          "at": "halfvec",
+          "label": "半精度向量（halfvec）",
+          "text": "每个数只占 2 个字节，而非 4 个字节。"
+        },
+        {
+          "at": "bytes",
+          "label": "单条 1024 维实测体积",
+          "text": "实测 2,052 字节 / 条：\n比 vector（4,100 B）省一半，约纯文本的 1/6。"
+        }
+      ],
+      "anchors": {
+        "halfvec": "半精度向量",
+        "bytes": "两千零五十二字节"
+      }
+    },
+    {
+      "id": 7,
+      "section": "预测题 1",
+      "heading": "空间砍半，检索排名会变吗？",
+      "pauseFrames": 120,
+      "cards": [
+        {
+          "at": "setup",
+          "label": "已知条件",
+          "text": "存储空间从 4,100 B 砍到 2,052 B（省一半）；\n原问题：「附件没提前下载，飞机上没网还能打开吗？」"
+        },
+        {
+          "at": "guess",
+          "label": "你的预测",
+          "text": "改用半精度 halfvec 后，\n这 6 段资料的检索排名会发生变化吗？"
+        }
+      ],
+      "anchors": {
+        "setup": "空间砍掉一半",
+        "guess": "排名会变吗"
+      }
+    },
+    {
+      "id": 8,
+      "section": "精度实测",
+      "heading": "排名完全一致，差值不到十万分之二",
+      "cards": [
+        {
+          "at": "compare",
+          "label": "同模型实时对照",
+          "text": "qwen3-embedding:0.6b 原始 float32（临时表）\nvs 数据库实存 halfvec，6 条逐一比对。"
+        },
+        {
+          "at": "rank",
+          "label": "6 条排名完全一致",
+          "text": "第 1 名：《离线附件说明》（约 0.71）\n第 2 名：《知笺使用说明》第 4 块（约 0.44）"
+        },
+        {
+          "at": "diff",
+          "label": "最大相似度差值",
+          "text": "实测仅 0.000019（不到十万分之二）；\n空间省一半，排序几乎不受影响。"
+        }
+      ],
+      "anchors": {
+        "compare": "算出原始单精度向量",
+        "rank": "排第一的还是",
+        "diff": "零点零零零零一九"
+      }
+    },
+    {
+      "id": 9,
+      "section": "维度约束",
+      "heading": "写死 1024 维会怎样？",
+      "cards": [
+        {
+          "at": "fixed",
+          "label": "固定维度建表",
+          "text": "将列写成 vector(1024)：\n存入 1024 维记录顺利通过。"
+        },
+        {
+          "at": "error",
+          "label": "插入 1536 维当场报错",
+          "text": "ERROR: expected 1024 dimensions, not 1536"
+        },
+        {
+          "at": "tradeoff",
+          "label": "像安检门，但换模型需改表",
+          "text": "防止不同模型向量混写；\n但换维度模型时必须改表或建新表。"
+        }
+      ],
+      "anchors": {
+        "fixed": "把列写成",
+        "error": "当场报错拦下",
+        "tradeoff": "像一道安检门"
+      }
+    },
+    {
+      "id": 10,
+      "section": "多模型设计",
+      "heading": "不限维度配 dimension 列",
+      "cards": [
+        {
+          "at": "schema",
+          "label": "WeKnora 的表结构",
+          "text": "halfvec 不写死维度，单加 dimension 列记录维数，\n并按 1024 / 3584 维分别建条件索引。"
+        },
+        {
+          "at": "mixed",
+          "label": "临时表混存实测",
+          "text": "写入 6 条 1024 维 + 1 条 1536 维：\n两类维度全部成功写进同一张表。"
+        }
+      ],
+      "anchors": {
+        "schema": "没写死维数",
+        "mixed": "全部写入成功"
+      }
+    },
+    {
+      "id": 11,
+      "section": "预测题 2",
+      "heading": "混存表不筛选直接查，会怎样？",
+      "pauseFrames": 120,
+      "cards": [
+        {
+          "at": "table",
+          "label": "当前表内数据",
+          "text": "同一张表里同时有 6 条 1024 维和 1 条 1536 维向量。"
+        },
+        {
+          "at": "guess",
+          "label": "你的预测",
+          "text": "拿 1024 维问题向量不加筛选直接查全表：\nPostgreSQL 会自动跳过 1536 维，还是直接报错？"
+        }
+      ],
+      "anchors": {
+        "table": "两类维度都存进同一张表了",
+        "guess": "还是直接报错"
+      }
+    },
+    {
+      "id": 12,
+      "section": "报错与破局",
+      "heading": "先按维度筛选，再连表回原文",
+      "cards": [
+        {
+          "at": "boom",
+          "label": "不筛选直接查：当场报错",
+          "text": "ERROR: different halfvec dimensions 1536 and 1024"
+        },
+        {
+          "at": "filter",
+          "label": "加上 WHERE 筛选立刻跑通",
+          "text": "WHERE dimension = 1024 并限定知识库编号，\n再按 <=> 排序检索。"
+        },
+        {
+          "at": "join",
+          "label": "同条 SQL 连表核对原文",
+          "text": "顺 chunk_id 连回 chunks 表（0..62 字符）：\n「断网前已经下载的附件才能离线打开」。"
+        }
+      ],
+      "anchors": {
+        "boom": "当场报错",
+        "filter": "WHERE dimension = 1024",
+        "join": "连回"
+      }
+    },
+    {
+      "id": 13,
+      "section": "实战结论",
+      "heading": "回到开场三问的落地建议",
+      "cards": [
+        {
+          "at": "a1",
+          "label": "一、不必另起独立库",
+          "text": "已有 PostgreSQL 时，装上 pgvector 即可同表存业务与向量。"
+        },
+        {
+          "at": "a2",
+          "label": "二、选专用向量列",
+          "text": "别存普通文本；按需要选 vector 或省一半空间的 halfvec。"
+        },
+        {
+          "at": "a3",
+          "label": "三、明确维度策略",
+          "text": "单模型写死维度防误写；多模型配 dimension 列，查前必筛选并连表核对原文。"
+        }
+      ],
+      "anchors": {
+        "a1": "已有 PostgreSQL",
+        "a2": "别用普通文本存向量",
+        "a3": "固定单模型就写死维度"
+      }
+    },
+    {
+      "id": 14,
+      "section": "下一课预告",
+      "heading": "第 17 课：三种向量距离算法",
+      "cards": [
+        {
+          "at": "op",
+          "label": "刚才用到的运算符",
+          "text": "SQL 里用 <=> 计算两条向量的距离。"
+        },
+        {
+          "at": "next",
+          "label": "下一课 · 第 17 课",
+          "text": "对比余弦距离、点积和欧氏距离，\n看它们到底有什么区别。"
+        }
+      ],
+      "anchors": {
+        "op": "箭头符号",
+        "next": "下一课"
+      }
+    }
+  ]
+}

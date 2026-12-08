@@ -1,0 +1,980 @@
+{
+  "fps": 30,
+  "durationInFrames": 9534,
+  "shots": [
+    {
+      "id": 1,
+      "length": 578,
+      "speechEnd": 578,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 2,
+          "text": "团队已经在用 PostgreSQL 存文档和权限了，",
+          "to": 116
+        },
+        {
+          "from": 116,
+          "text": "要做知识库，",
+          "to": 150
+        },
+        {
+          "from": 150,
+          "text": "必须再搭一套专门的向量数据库吗？",
+          "to": 245
+        },
+        {
+          "from": 245,
+          "text": "把上千个小数存进表里，",
+          "to": 311
+        },
+        {
+          "from": 311,
+          "text": "跟存普通文字有什么区别？",
+          "to": 393
+        },
+        {
+          "from": 393,
+          "text": "要是以后换了维数不同的模型，",
+          "to": 471
+        },
+        {
+          "from": 471,
+          "text": "新向量还能直接塞进同一张表吗？",
+          "to": 578
+        }
+      ],
+      "events": {
+        "pg": 2,
+        "text": 245,
+        "model": 393
+      },
+      "sourceSha256": "de11dea8f19f614b312d01a070d97bb8658a024b9e9bc92da11522b94620ba47",
+      "voiceSettings": {
+        "anchors": {
+          "pg": "团队已经在用",
+          "text": "把上千个小数存进表里",
+          "model": "要是以后换了维数不同的模型"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 0,
+      "to": 578
+    },
+    {
+      "id": 2,
+      "length": 371,
+      "speechEnd": 371,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 9,
+          "text": "大家好，",
+          "to": 18
+        },
+        {
+          "from": 18,
+          "text": "我是吗喽小李。",
+          "to": 62
+        },
+        {
+          "from": 62,
+          "text": "今天是《知识库实战学习》第十六课。",
+          "to": 156
+        },
+        {
+          "from": 156,
+          "text": "我们打开上一课用的 PostgreSQL，",
+          "to": 227
+        },
+        {
+          "from": 227,
+          "text": "看看它的 pgvector 扩展，",
+          "to": 284
+        },
+        {
+          "from": 284,
+          "text": "是怎样把向量存进数据表的。",
+          "to": 371
+        }
+      ],
+      "events": {
+        "course": 116,
+        "topic": 227
+      },
+      "sourceSha256": "de11dea8f19f614b312d01a070d97bb8658a024b9e9bc92da11522b94620ba47",
+      "voiceSettings": {
+        "anchors": {
+          "course": "第十六课",
+          "topic": "看看它的 pgvector 扩展"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 578,
+      "to": 949
+    },
+    {
+      "id": 3,
+      "length": 734,
+      "speechEnd": 734,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 5,
+          "text": "先说明这两个名字是什么。",
+          "to": 67
+        },
+        {
+          "from": 67,
+          "text": "PostgreSQL 是常用的关系型数据库，",
+          "to": 156
+        },
+        {
+          "from": 156,
+          "text": "平时按行、",
+          "to": 185
+        },
+        {
+          "from": 185,
+          "text": "按列存账号、",
+          "to": 218
+        },
+        {
+          "from": 218,
+          "text": "文档和权限。",
+          "to": 254
+        },
+        {
+          "from": 254,
+          "text": "pgvector 是装在它里面的向量扩展插件。",
+          "to": 351
+        },
+        {
+          "from": 351,
+          "text": "开启它之后，",
+          "to": 378
+        },
+        {
+          "from": 378,
+          "text": "同一张表里既能放文档编号、",
+          "to": 441
+        },
+        {
+          "from": 441,
+          "text": "片段原文，",
+          "to": 473
+        },
+        {
+          "from": 473,
+          "text": "也能加一列专门存向量，",
+          "to": 536
+        },
+        {
+          "from": 536,
+          "text": "并直接按语义远近排序。",
+          "to": 607
+        },
+        {
+          "from": 607,
+          "text": "起步阶段，",
+          "to": 636
+        },
+        {
+          "from": 636,
+          "text": "团队不必另起一套独立的向量数据库。",
+          "to": 734
+        }
+      ],
+      "events": {
+        "pgdef": 67,
+        "pgvdef": 254,
+        "start": 607
+      },
+      "sourceSha256": "de11dea8f19f614b312d01a070d97bb8658a024b9e9bc92da11522b94620ba47",
+      "voiceSettings": {
+        "anchors": {
+          "pgdef": "PostgreSQL 是常用的关系型数据库",
+          "pgvdef": "pgvector 是装在它里面的向量扩展插件",
+          "start": "起步阶段"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 949,
+      "to": 1683
+    },
+    {
+      "id": 4,
+      "length": 693,
+      "speechEnd": 693,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 4,
+          "text": "我连上上一课 WeKnora 运行的 PostgreSQL 1",
+          "to": 107
+        },
+        {
+          "from": 107,
+          "text": "7.",
+          "to": 113
+        },
+        {
+          "from": 113,
+          "text": "11，",
+          "to": 130
+        },
+        {
+          "from": 130,
+          "text": "装的是 pgvector 0.",
+          "to": 186
+        },
+        {
+          "from": 186,
+          "text": "8.",
+          "to": 199
+        },
+        {
+          "from": 199,
+          "text": "4。",
+          "to": 213
+        },
+        {
+          "from": 213,
+          "text": "打开它存向量的 `embeddings` 表，",
+          "to": 284
+        },
+        {
+          "from": 284,
+          "text": "上一课的六段说明书就躺在这里，",
+          "to": 368
+        },
+        {
+          "from": 368,
+          "text": "编号五十一到五十六。",
+          "to": 438
+        },
+        {
+          "from": 438,
+          "text": "每一行同时存着知识库编号、",
+          "to": 510
+        },
+        {
+          "from": 510,
+          "text": "文档编号、",
+          "to": 537
+        },
+        {
+          "from": 537,
+          "text": "片段编号、",
+          "to": 572
+        },
+        {
+          "from": 572,
+          "text": "维度 `dimension`，",
+          "to": 616
+        },
+        {
+          "from": 616,
+          "text": "以及向量列 `embedding`。",
+          "to": 693
+        }
+      ],
+      "events": {
+        "env": 75,
+        "rows": 368,
+        "cols": 438
+      },
+      "sourceSha256": "de11dea8f19f614b312d01a070d97bb8658a024b9e9bc92da11522b94620ba47",
+      "voiceSettings": {
+        "anchors": {
+          "env": "PostgreSQL 17.11",
+          "rows": "编号五十一到五十六",
+          "cols": "每一行同时存着"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 1683,
+      "to": 2376
+    },
+    {
+      "id": 5,
+      "length": 776,
+      "speechEnd": 776,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 14,
+          "text": "为什么不把一千零二十四个小数拼成文字，",
+          "to": 112
+        },
+        {
+          "from": 112,
+          "text": "直接放进普通文本列？",
+          "to": 178
+        },
+        {
+          "from": 178,
+          "text": "我实测了这六条记录。",
+          "to": 245
+        },
+        {
+          "from": 245,
+          "text": "存成带括号和逗号的普通文本，",
+          "to": 330
+        },
+        {
+          "from": 330,
+          "text": "一条要占一万两千七百多个字节，",
+          "to": 418
+        },
+        {
+          "from": 418,
+          "text": "而且数据库只把它当字符串，",
+          "to": 489
+        },
+        {
+          "from": 489,
+          "text": "没法算语义距离。",
+          "to": 546
+        },
+        {
+          "from": 546,
+          "text": "换成 pgvector 的标准单精度向量 `vector`，",
+          "to": 648
+        },
+        {
+          "from": 648,
+          "text": "每个数占四个字节，",
+          "to": 699
+        },
+        {
+          "from": 699,
+          "text": "一条只要四千一百字节。",
+          "to": 776
+        }
+      ],
+      "events": {
+        "why": 178,
+        "astext": 356,
+        "asvec": 721
+      },
+      "sourceSha256": "de11dea8f19f614b312d01a070d97bb8658a024b9e9bc92da11522b94620ba47",
+      "voiceSettings": {
+        "anchors": {
+          "why": "我实测了这六条记录",
+          "astext": "一万两千七百多个字节",
+          "asvec": "四千一百字节"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 2376,
+      "to": 3152
+    },
+    {
+      "id": 6,
+      "length": 596,
+      "speechEnd": 596,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 11,
+          "text": "打开 WeKnora 真实的表结构一看，",
+          "to": 93
+        },
+        {
+          "from": 93,
+          "text": "它用的甚至不是 `vector`，",
+          "to": 150
+        },
+        {
+          "from": 150,
+          "text": "而是半精度向量 `halfvec`。",
+          "to": 227
+        },
+        {
+          "from": 227,
+          "text": "每个数只占两个字节，",
+          "to": 290
+        },
+        {
+          "from": 290,
+          "text": "一条一千零二十四维向量实测只要两千零五十二字节，",
+          "to": 435
+        },
+        {
+          "from": 435,
+          "text": "比标准 `vector` 省掉一半，",
+          "to": 506
+        },
+        {
+          "from": 506,
+          "text": "只有纯文本的六分之一左右。",
+          "to": 596
+        }
+      ],
+      "events": {
+        "halfvec": 162,
+        "bytes": 381
+      },
+      "sourceSha256": "de11dea8f19f614b312d01a070d97bb8658a024b9e9bc92da11522b94620ba47",
+      "voiceSettings": {
+        "anchors": {
+          "halfvec": "半精度向量",
+          "bytes": "两千零五十二字节"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 3152,
+      "to": 3748
+    },
+    {
+      "id": 7,
+      "length": 474,
+      "speechEnd": 354,
+      "pauseFrames": 120,
+      "cues": [
+        {
+          "from": 11,
+          "text": "先猜一下：",
+          "to": 45
+        },
+        {
+          "from": 45,
+          "text": "空间砍掉一半，",
+          "to": 93
+        },
+        {
+          "from": 93,
+          "text": "拿上一课那个「附件没提前下载，",
+          "to": 182
+        },
+        {
+          "from": 182,
+          "text": "飞机上没网还能打开吗？」",
+          "to": 246
+        },
+        {
+          "from": 246,
+          "text": "来搜，",
+          "to": 275
+        },
+        {
+          "from": 275,
+          "text": "这六段资料的排名会变吗？",
+          "to": 474
+        }
+      ],
+      "events": {
+        "setup": 45,
+        "guess": 308
+      },
+      "sourceSha256": "de11dea8f19f614b312d01a070d97bb8658a024b9e9bc92da11522b94620ba47",
+      "voiceSettings": {
+        "anchors": {
+          "setup": "空间砍掉一半",
+          "guess": "排名会变吗"
+        },
+        "pauseFrames": 120,
+        "calibration": null
+      },
+      "from": 3748,
+      "to": 4222
+    },
+    {
+      "id": 8,
+      "length": 1014,
+      "speechEnd": 1014,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 11,
+          "text": "我用本机 `qwen3-embedding:",
+          "to": 96
+        },
+        {
+          "from": 96,
+          "text": "0.",
+          "to": 104
+        },
+        {
+          "from": 104,
+          "text": "6b` 算出原始单精度向量，",
+          "to": 194
+        },
+        {
+          "from": 194,
+          "text": "在临时表里和实存的 `halfvec` 逐条对照。",
+          "to": 333
+        },
+        {
+          "from": 333,
+          "text": "结果六段资料排名完全一样。",
+          "to": 431
+        },
+        {
+          "from": 431,
+          "text": "排第一的还是《离线附件说明》，",
+          "to": 519
+        },
+        {
+          "from": 519,
+          "text": "相似度约零点七一；",
+          "to": 585
+        },
+        {
+          "from": 585,
+          "text": "排第二的还是回收站那块，",
+          "to": 656
+        },
+        {
+          "from": 656,
+          "text": "约零点四四。",
+          "to": 705
+        },
+        {
+          "from": 705,
+          "text": "六条里最大分数差只有零点零零零零一九，",
+          "to": 860
+        },
+        {
+          "from": 860,
+          "text": "不到十万分之二。",
+          "to": 912
+        },
+        {
+          "from": 912,
+          "text": "省一半空间，",
+          "to": 948
+        },
+        {
+          "from": 948,
+          "text": "排序几乎不受影响。",
+          "to": 1014
+        }
+      ],
+      "events": {
+        "compare": 128,
+        "rank": 431,
+        "diff": 780
+      },
+      "sourceSha256": "de11dea8f19f614b312d01a070d97bb8658a024b9e9bc92da11522b94620ba47",
+      "voiceSettings": {
+        "anchors": {
+          "compare": "算出原始单精度向量",
+          "rank": "排第一的还是",
+          "diff": "零点零零零零一九"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 4222,
+      "to": 5236
+    },
+    {
+      "id": 9,
+      "length": 787,
+      "speechEnd": 787,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 0,
+          "text": "再看建表时最容易踩的坑：",
+          "to": 82
+        },
+        {
+          "from": 82,
+          "text": "维度要不要写死？",
+          "to": 148
+        },
+        {
+          "from": 148,
+          "text": "很多人建表会把列写成 `vector(1024)`。",
+          "to": 257
+        },
+        {
+          "from": 257,
+          "text": "我在临时表里实测过，",
+          "to": 320
+        },
+        {
+          "from": 320,
+          "text": "存入一千零二十四维很顺利；",
+          "to": 405
+        },
+        {
+          "from": 405,
+          "text": "模拟换模型、",
+          "to": 438
+        },
+        {
+          "from": 438,
+          "text": "往里插一条一千五百三十六维向量时，",
+          "to": 527
+        },
+        {
+          "from": 527,
+          "text": "数据库当场报错拦下。",
+          "to": 608
+        },
+        {
+          "from": 608,
+          "text": "这样写像一道安检门，",
+          "to": 668
+        },
+        {
+          "from": 668,
+          "text": "不会混进错维度，",
+          "to": 716
+        },
+        {
+          "from": 716,
+          "text": "但换模型就得改表。",
+          "to": 787
+        }
+      ],
+      "events": {
+        "fixed": 178,
+        "error": 550,
+        "tradeoff": 626
+      },
+      "sourceSha256": "84b053af4f3fe14a15f53a7e051276d971e3950b7ba762b669516d5749e3694c",
+      "voiceSettings": {
+        "anchors": {
+          "fixed": "把列写成",
+          "error": "当场报错拦下",
+          "tradeoff": "像一道安检门"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 5236,
+      "to": 6023
+    },
+    {
+      "id": 10,
+      "length": 673,
+      "speechEnd": 673,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 8,
+          "text": "WeKnora 要支持不同知识库选不同模型，",
+          "to": 120
+        },
+        {
+          "from": 120,
+          "text": "所以它在 `halfvec` 后面没写死维数，",
+          "to": 208
+        },
+        {
+          "from": 208,
+          "text": "而是单加一列 `dimension` 记录每行几维，",
+          "to": 308
+        },
+        {
+          "from": 308,
+          "text": "再按维度分别建条件索引。",
+          "to": 394
+        },
+        {
+          "from": 394,
+          "text": "我在临时表里照着这个结构，",
+          "to": 466
+        },
+        {
+          "from": 466,
+          "text": "存进六条一千零二十四维，",
+          "to": 533
+        },
+        {
+          "from": 533,
+          "text": "再插一条一千五百三十六维，",
+          "to": 611
+        },
+        {
+          "from": 611,
+          "text": "全部写入成功。",
+          "to": 673
+        }
+      ],
+      "events": {
+        "schema": 169,
+        "mixed": 611
+      },
+      "sourceSha256": "84b053af4f3fe14a15f53a7e051276d971e3950b7ba762b669516d5749e3694c",
+      "voiceSettings": {
+        "anchors": {
+          "schema": "没写死维数",
+          "mixed": "全部写入成功"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 6023,
+      "to": 6696
+    },
+    {
+      "id": 11,
+      "length": 638,
+      "speechEnd": 518,
+      "pauseFrames": 120,
+      "cues": [
+        {
+          "from": 11,
+          "text": "先猜一下：",
+          "to": 47
+        },
+        {
+          "from": 47,
+          "text": "两类维度都存进同一张表了。",
+          "to": 149
+        },
+        {
+          "from": 149,
+          "text": "现在拿一条一千零二十四维的问题向量，",
+          "to": 244
+        },
+        {
+          "from": 244,
+          "text": "不加筛选条件直接全表算距离排序，",
+          "to": 352
+        },
+        {
+          "from": 352,
+          "text": "PostgreSQL 会自动跳过那条一千五百三十六维，",
+          "to": 473
+        },
+        {
+          "from": 473,
+          "text": "还是直接报错？",
+          "to": 638
+        }
+      ],
+      "events": {
+        "table": 47,
+        "guess": 473
+      },
+      "sourceSha256": "84b053af4f3fe14a15f53a7e051276d971e3950b7ba762b669516d5749e3694c",
+      "voiceSettings": {
+        "anchors": {
+          "table": "两类维度都存进同一张表了",
+          "guess": "还是直接报错"
+        },
+        "pauseFrames": 120,
+        "calibration": null
+      },
+      "from": 6696,
+      "to": 7334
+    },
+    {
+      "id": 12,
+      "length": 927,
+      "speechEnd": 927,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 14,
+          "text": "实测结果是当场报错，",
+          "to": 78
+        },
+        {
+          "from": 78,
+          "text": "提示两条 `halfvec` 维度分别是 1536 和 102",
+          "to": 214
+        },
+        {
+          "from": 214,
+          "text": "4，",
+          "to": 225
+        },
+        {
+          "from": 225,
+          "text": "无法比较。",
+          "to": 267
+        },
+        {
+          "from": 267,
+          "text": "只有先写 `WHERE dimension = 1024` 并限",
+          "to": 372
+        },
+        {
+          "from": 372,
+          "text": "定知识库编号，",
+          "to": 416
+        },
+        {
+          "from": 416,
+          "text": "查询才能跑通。",
+          "to": 480
+        },
+        {
+          "from": 480,
+          "text": "更方便的是，",
+          "to": 512
+        },
+        {
+          "from": 512,
+          "text": "在同一条 SQL 里顺着 `chunk_id` 连回 `chun",
+          "to": 610
+        },
+        {
+          "from": 610,
+          "text": "ks` 表，",
+          "to": 635
+        },
+        {
+          "from": 635,
+          "text": "就能直接取回《离线附件说明》第零到第六十二个字符，",
+          "to": 781
+        },
+        {
+          "from": 781,
+          "text": "再次核对出「断网前已经下载的附件才能离线打开」。",
+          "to": 927
+        }
+      ],
+      "events": {
+        "boom": 45,
+        "filter": 293,
+        "join": 589
+      },
+      "sourceSha256": "84b053af4f3fe14a15f53a7e051276d971e3950b7ba762b669516d5749e3694c",
+      "voiceSettings": {
+        "anchors": {
+          "boom": "当场报错",
+          "filter": "WHERE dimension = 1024",
+          "join": "连回"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 7334,
+      "to": 8261
+    },
+    {
+      "id": 13,
+      "length": 892,
+      "speechEnd": 892,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 2,
+          "text": "回到开头三个问题。",
+          "to": 66
+        },
+        {
+          "from": 66,
+          "text": "已有 PostgreSQL，",
+          "to": 120
+        },
+        {
+          "from": 120,
+          "text": "装上 pgvector 就能把业务字段和向量存在一起。",
+          "to": 282
+        },
+        {
+          "from": 282,
+          "text": "别用普通文本存向量，",
+          "to": 351
+        },
+        {
+          "from": 351,
+          "text": "按需要选 `vector` 或省一半空间的 `halfvec`。",
+          "to": 490
+        },
+        {
+          "from": 490,
+          "text": "固定单模型就写死维度防误写；",
+          "to": 609
+        },
+        {
+          "from": 609,
+          "text": "多模型混存就配 `dimension` 列，",
+          "to": 711
+        },
+        {
+          "from": 711,
+          "text": "查询时先按维度和知识库筛选，",
+          "to": 809
+        },
+        {
+          "from": 809,
+          "text": "再连表核对原文。",
+          "to": 892
+        }
+      ],
+      "events": {
+        "a1": 66,
+        "a2": 282,
+        "a3": 490
+      },
+      "sourceSha256": "83da2a584101a1142a8761a61da1d3fc13e506c69d54bfbd37077364daefae93",
+      "voiceSettings": {
+        "anchors": {
+          "a1": "已有 PostgreSQL",
+          "a2": "别用普通文本存向量",
+          "a3": "固定单模型就写死维度"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 8261,
+      "to": 9153
+    },
+    {
+      "id": 14,
+      "length": 381,
+      "speechEnd": 381,
+      "pauseFrames": 0,
+      "cues": [
+        {
+          "from": 17,
+          "text": "刚才 SQL 里我们用箭头符号 `<=>` 算向量距离。",
+          "to": 168
+        },
+        {
+          "from": 168,
+          "text": "下一课，",
+          "to": 188
+        },
+        {
+          "from": 188,
+          "text": "我们来对比余弦距离、",
+          "to": 247
+        },
+        {
+          "from": 247,
+          "text": "点积和欧氏距离，",
+          "to": 307
+        },
+        {
+          "from": 307,
+          "text": "看看它们到底有什么区别。",
+          "to": 381
+        }
+      ],
+      "events": {
+        "op": 66,
+        "next": 168
+      },
+      "sourceSha256": "83da2a584101a1142a8761a61da1d3fc13e506c69d54bfbd37077364daefae93",
+      "voiceSettings": {
+        "anchors": {
+          "op": "箭头符号",
+          "next": "下一课"
+        },
+        "pauseFrames": 0,
+        "calibration": null
+      },
+      "from": 9153,
+      "to": 9534
+    }
+  ],
+  "audioSha256": "bb69ea4199846320892c205318df5757040844885920f41fe859eb39e3bfb402"
+}
