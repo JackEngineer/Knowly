@@ -1,0 +1,30 @@
+{
+  "endpoint_id": "ep-20261207151738-hv652",
+  "model": "doubao-seed-audio-1-5-261128",
+  "speaker_requested": "zh_male_liufei_uranus_bigtts",
+  "task_type": "reference_generation",
+  "request_id": "021796713685553ed42e8978f7887761870c2af59029dd7c3c564",
+  "created_unix": 1796713685,
+  "output_format": "wav",
+  "audio_config": {
+    "sample_rate": 24000
+  },
+  "audible_watermark_requested": false,
+  "prompt": "中文知识课程，录音棚近讲，干净人声。唯一的旁白全程绑定 @音频1 的音色。语气亲切，语速利落，数字说清。只朗读双引号内的台词。\n[0.00s:36.00s] 旁白（@音频1）说道：\"回到最初的问题。前面用余弦距离给六段说明书排序，排第一的是五十六号。我们核对原文：打开离线模式后，只有断网前已下载的附件才能离线打开。这个附件没提前下载，就得等联网后再打开。如果想改用点积，又希望沿用余弦的排名，先核对候选向量的长度是否一致。如果还想用 HNSW 加速点积排序，就要配内积索引。\"\n[36.00s:52.00s] 旁白（@音频1）说道：\"这次只有六段文字，每段算一遍就能排出精确名次。知识库涨到几十万段时，怎样减少要比较的片段，又怎样知道漏掉了哪些？下一课，我们对比精确搜索和近似搜索。\"",
+  "usage": {
+    "duration_ms": 52000,
+    "final_duration_ms": 51009
+  },
+  "narration": {
+    "file": "narration.wav",
+    "sha256": "f58d2320595b544e183c1eb47f3656ba6aa5d945e9a544506aa5b213a87e565f",
+    "bytes": 4918298
+  },
+  "subtitles": [
+    {
+      "file": "word-timings.jsonl",
+      "sha256": "68709ae142569fe41ae9c671b81d1f78a5d24b437d09ed100ca784d3c446cc02",
+      "bytes": 8660
+    }
+  ]
+}

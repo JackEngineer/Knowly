@@ -1,0 +1,75 @@
+{
+  "1": {
+    "ops": 147,
+    "q1": 290,
+    "q2": 438
+  },
+  "2": {
+    "course": 138,
+    "topic": 269
+  },
+  "3": {
+    "arrow": 100,
+    "cosine": 173,
+    "angle": 422,
+    "stretch": 532
+  },
+  "4": {
+    "dot": 14,
+    "neg": 334,
+    "l2": 550
+  },
+  "5": {
+    "query": 13,
+    "ollama": 275,
+    "norm1": 563,
+    "half": 724
+  },
+  "6": {
+    "cond": 59,
+    "three": 187,
+    "guess": 364,
+    "countdownStart": 414
+  },
+  "7": {
+    "same": 14,
+    "why": 356,
+    "formula": 633,
+    "num56": 847
+  },
+  "8": {
+    "stretch": 117,
+    "keepRest": 304,
+    "baseScores": 402,
+    "guess": 605,
+    "countdownStart": 809
+  },
+  "9": {
+    "dotWin": 53,
+    "dotTriple": 183,
+    "cosStay": 294,
+    "l2Drop": 426,
+    "summary": 694
+  },
+  "10": {
+    "hnsw": 165,
+    "idxDef": 443,
+    "defaultPlan": 743,
+    "offMode": 1021,
+    "cosHit": 1197,
+    "mismatch": 1259,
+    "costNote": 1583
+  },
+  "11": {
+    "top56": 165,
+    "orig": 237,
+    "highlight": 336,
+    "dotCheck": 611,
+    "idxCheck": 837
+  },
+  "12": {
+    "six": 14,
+    "scale": 173,
+    "next": 404
+  }
+}
