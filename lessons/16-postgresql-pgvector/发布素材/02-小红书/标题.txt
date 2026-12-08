@@ -1,0 +1,1 @@
+已有 PostgreSQL 还要另搭向量库吗？第 16 课实测 pgvector 省一半空间

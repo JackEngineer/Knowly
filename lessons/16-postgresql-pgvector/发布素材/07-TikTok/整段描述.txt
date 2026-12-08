@@ -1,0 +1,5 @@
+知识库实战学习 · 第 16 课《PostgreSQL + pgvector》
+
+团队已经在用 PostgreSQL 存文档和权限，做知识库必须再搭一套独立向量数据库吗？这课直接打开 WeKnora 底层真实 embeddings 表，实测 1024 维向量存成文本、vector 与 halfvec 的字节差，以及混存 1024 维与 1536 维向量时的查询反转。两道预测题均留出 4 秒倒计时，一起看实测结果。
+
+#知识库 #PostgreSQL #pgvector #向量数据库 #学习笔记 #AI新手村 #vibecoding #RED精选作者评选

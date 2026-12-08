@@ -1,0 +1,5 @@
+知识库实战学习 · 第 16 课《PostgreSQL + pgvector》
+
+团队已经在用 PostgreSQL，做知识库必须再搭一套独立向量数据库吗？本课打开 WeKnora 底层 PostgreSQL 17.11 与 pgvector 0.8.4 真实数据表，实测普通文本、vector 与 halfvec 的存储字节差，并用临时表验证固定维度拦截与多维度混存查询时的真实报错。两道预测题均留出 4 秒思考倒计时，带你从 SQL 直接连表核对原文。
+
+#知识库 #PostgreSQL #pgvector #向量数据库 #学习笔记 #AI新手村 #vibecoding #RED精选作者评选

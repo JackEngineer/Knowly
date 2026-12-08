@@ -1,0 +1,25 @@
+知识库实战学习 · 第 16 课《PostgreSQL + pgvector》
+
+团队已有 PostgreSQL 时，不必一开始就维护独立的向量数据库。本课连接 WeKnora v0.9.1 底层 PostgreSQL 17.11 与 pgvector 0.8.4，围绕三组可复现实验拆解向量在关系型数据库中的真实存储方式：
+
+1. 存储体积实测：单条 1024 维向量存成 text 占 12,743~12,790 字节且不可算距离；vector(1024) 占 4,100 字节；WeKnora 实存的 halfvec 仅占 2,052 字节。
+2. 精度与排序预测：对比本机 qwen3-embedding:0.6b 原始 float32 与表内 halfvec，观察空间砍半后 6 段资料排名是否变化。
+3. 维度约束反转：在临时表对比固定 vector(1024) 写入拦截与不限维度 halfvec + dimension 列混存，观察不加 WHERE 直接查时的报错与加筛选后 JOIN chunks 连表核对原文。
+
+章节
+00:00 已有 PG 还要另搭向量库吗
+00:19 第 16 课 PostgreSQL + pgvector
+00:32 PostgreSQL 和 pgvector 是什么
+00:56 打开真实 embeddings 表
+01:19 为什么不把向量存成普通文本
+01:45 WeKnora 实存半精度 halfvec
+02:05 空间砍半排名会变吗（思考题）
+02:21 半精度与单精度实测对比
+02:55 写死 1024 维插入 1536 维报错
+03:21 不限维度配 dimension 列混存
+03:43 混存表不筛选直接查（思考题）
+04:04 实测报错、加筛选与连表回原文
+04:35 回到开场三问的落地建议
+05:05 下集预告：三种向量距离算法
+
+#知识库 #PostgreSQL #pgvector #向量数据库 #学习笔记 #AI新手村 #vibecoding #RED精选作者评选
