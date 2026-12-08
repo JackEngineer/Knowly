@@ -1,0 +1,5 @@
+知识库实战学习 · 第 18 课《精确搜索与近似搜索》
+
+Why doesn't a vector database scan every row once your knowledge base hits 20,000+ chunks? We benchmark Exact KNN vs HNSW ANN on PostgreSQL 17 + pgvector 0.8.4, testing ef_search tradeoffs and the 1% metadata post-filtering trap. Drop your prediction before the reveal!
+
+#知识库 #近似搜索 #HNSW #pgvector #PostgreSQL #学习笔记 #AI新手村 #vibecoding

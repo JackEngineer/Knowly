@@ -1,0 +1,334 @@
+{
+  "lessonNumber": "18",
+  "fps": 30,
+  "gridOrigin": 8,
+  "script": "../../../lessons/18-exact-vs-approximate-search/口播稿.txt",
+  "shots": [
+    {
+      "id": 1,
+      "section": "开场问题",
+      "heading": "为什么不总是遍历所有数据？",
+      "cards": [
+        {
+          "at": "six",
+          "label": "上一课：6 段说明书",
+          "text": "逐条算完余弦距离，\n就能排出 100% 精确的名次。"
+        },
+        {
+          "at": "scale",
+          "label": "知识库涨到两万、几十万条",
+          "text": "每次提问都把全部向量算一遍，\n延迟会怎样变化？"
+        },
+        {
+          "at": "why",
+          "label": "本课核心问题",
+          "text": "为什么向量数据库不总是遍历全部数据？"
+        }
+      ],
+      "anchors": {
+        "six": "上一课只有六段说明书",
+        "scale": "如果知识库涨到两万条",
+        "why": "为什么向量数据库不总是遍历全部数据"
+      }
+    },
+    {
+      "id": 2,
+      "section": "第 18 课",
+      "heading": "精确搜索与近似搜索同场对比",
+      "cards": [
+        {
+          "at": "course",
+          "label": "知识库实战学习 · 第 18 课",
+          "text": "第 3 周：向量数据库与索引"
+        },
+        {
+          "at": "topic",
+          "label": "本课实测",
+          "text": "在真实 PostgreSQL + pgvector 中，\n把精确搜索与近似搜索放到同场对比。"
+        }
+      ],
+      "anchors": {
+        "course": "第十八课",
+        "topic": "把精确搜索和近似搜索放到真实数据库里同场对比"
+      }
+    },
+    {
+      "id": 3,
+      "section": "概念一 · 精确搜索",
+      "heading": "Exact Search（KNN）：逐条算完，百分百准",
+      "cards": [
+        {
+          "at": "exact",
+          "label": "什么是精确搜索（Exact KNN）",
+          "text": "把问题向量和库里每一条向量都算一遍距离，\n再按分数排序。"
+        },
+        {
+          "at": "pro",
+          "label": "优势：100% 准确",
+          "text": "不会漏掉任何一条真正的近邻。"
+        },
+        {
+          "at": "cost",
+          "label": "代价：O(N) 线性增长",
+          "text": "每多一条数据，计算量就线性涨一分。"
+        }
+      ],
+      "anchors": {
+        "exact": "精确搜索，英文叫 Exact Search",
+        "pro": "它的好处是答案百分百准确",
+        "cost": "代价是每多一条数据"
+      }
+    },
+    {
+      "id": 4,
+      "section": "概念二 · 近似搜索",
+      "heading": "ANN 近似最近邻与 Recall@K 召回率",
+      "cards": [
+        {
+          "at": "ann",
+          "label": "什么是近似搜索（ANN）",
+          "text": "提前建好索引，查询时只沿索引跳着检查一小部分候选，\n跳过绝大部分无关向量。"
+        },
+        {
+          "at": "tradeoff",
+          "label": "速度与漏召回的权衡",
+          "text": "速度能快几十到几百倍，\n但可能漏掉一小部分真正的近邻。"
+        },
+        {
+          "at": "recall",
+          "label": "衡量标准：Recall@K（前 K 召回率）",
+          "text": "近似搜索返回的前 K 条里，\n命中了多少条精确搜索的真实前 K 名。"
+        }
+      ],
+      "anchors": {
+        "ann": "近似搜索，英文叫 ANN",
+        "tradeoff": "它的好处是速度能快几十倍甚至几百倍",
+        "recall": "Recall@K"
+      }
+    },
+    {
+      "id": 5,
+      "section": "规模实测",
+      "heading": "54 条到 20,000 条：全表扫描慢了 345 倍",
+      "cards": [
+        {
+          "at": "small",
+          "label": "真实表 54 条（1024 维）",
+          "text": "全表精确扫描中位耗时仅 0.080 ms，\n肉眼几乎无感。"
+        },
+        {
+          "at": "temp",
+          "label": "会话级临时表 20,000 条（不改原表）",
+          "text": "6 段真实说明书 + 19,994 条固定种子扩展测试向量，\n全部为 1024 维 halfvec。"
+        },
+        {
+          "at": "big",
+          "label": "20,000 条全表精确扫描",
+          "text": "30 次查询中位耗时涨至 27.63 ms，\n是 54 条时的 345 倍。"
+        }
+      ],
+      "anchors": {
+        "small": "先测真实表里那五十四条",
+        "temp": "我们在会话级临时表里",
+        "big": "中位耗时涨到了二十七点六三毫秒"
+      }
+    },
+    {
+      "id": 6,
+      "section": "预测题一",
+      "heading": "快了 200 多倍，Recall@10 还能保九成吗？",
+      "pauseFrames": 120,
+      "cards": [
+        {
+          "at": "build",
+          "label": "建 HNSW 索引（m=16, ef_construction=64）",
+          "text": "20,000 条 1024 维向量建索引耗时 6.57 秒。"
+        },
+        {
+          "at": "ef",
+          "label": "关键旋钮：ef_search = 10",
+          "text": "控制每次搜索在图里保留的候选数量，\n先拧小到 10 跑 30 次查询。"
+        },
+        {
+          "at": "guess",
+          "label": "4 秒猜一猜",
+          "text": "平均前 10 召回率还能保持在 90% 以上吗？\n会不会出现某次查询一条都没找着？"
+        }
+      ],
+      "anchors": {
+        "build": "建了和 WeKnora 同款的 HNSW 索引",
+        "ef": "关键旋钮叫 ef_search",
+        "guess": "先猜一下"
+      }
+    },
+    {
+      "id": 7,
+      "section": "实测揭晓",
+      "heading": "4 档 ef_search 的真实延迟与 Recall@10",
+      "cards": [
+        {
+          "at": "ef10",
+          "label": "ef_search = 10：快 244×，但 Recall 跌到 73.7%",
+          "text": "中位耗时 0.113 ms；30 题仅 4 题全中，最差单题 0% 全漏。"
+        },
+        {
+          "at": "ef20",
+          "label": "ef_search = 20：快 185×，Recall 89.0%",
+          "text": "中位耗时 0.149 ms；仍有 1 题掉到 0%。"
+        },
+        {
+          "at": "ef40",
+          "label": "ef_search = 40（默认）：快 161×，Recall 99.7%",
+          "text": "中位耗时 0.172 ms；29/30 题全中，仅漏 1 条。"
+        },
+        {
+          "at": "ef100",
+          "label": "ef_search = 100：快 96×，Recall 100%",
+          "text": "中位耗时 0.289 ms；30/30 题全部找齐。"
+        }
+      ],
+      "anchors": {
+        "ef10": "ef_search 设为十时",
+        "ef20": "把 ef_search 调到二十",
+        "ef40": "调到 pgvector 默认值四十",
+        "ef100": "再调到一百"
+      }
+    },
+    {
+      "id": 8,
+      "section": "第一层取舍",
+      "heading": "时间、空间与召回率之间的旋钮",
+      "cards": [
+        {
+          "at": "exactSide",
+          "label": "精确搜索 Exact KNN",
+          "text": "用查询时间，换 100% 准确与零索引维护成本。"
+        },
+        {
+          "at": "annSide",
+          "label": "近似搜索 HNSW ANN",
+          "text": "用索引空间、建库时间与可控漏召回，换几十到几百倍速度。"
+        },
+        {
+          "at": "knob",
+          "label": "ef_search 旋钮",
+          "text": "往小拧更快但易漏；往大拧更准但更慢。"
+        }
+      ],
+      "anchors": {
+        "exactSide": "精确搜索用时间换百分百准确",
+        "annSide": "近似搜索用索引空间",
+        "knob": "而 ef_search 就是你手里的旋钮"
+      }
+    },
+    {
+      "id": 9,
+      "section": "预测题二 · 过滤陷阱",
+      "heading": "1% 来源过滤 + HNSW 默认参数，能返回几条？",
+      "pauseFrames": 120,
+      "cards": [
+        {
+          "at": "tag",
+          "label": "20,000 条贴上来源标签",
+          "text": "kb_offline 仅 200 条（占 1%，含 6 段真实说明书），\nkb_archive 占 99%（19,800 条）。"
+        },
+        {
+          "at": "exactFilter",
+          "label": "精确搜索基准",
+          "text": "WHERE source_group = 'kb_offline' LIMIT 10：\n稳稳返回 10 条，第 1 名是 56 号。"
+        },
+        {
+          "at": "guess2",
+          "label": "4 秒猜一猜",
+          "text": "交给 HNSW（ef_search = 40，关闭迭代扫描）先搜索引再过滤，\n最后能返回几条？"
+        }
+      ],
+      "anchors": {
+        "tag": "我们在两万条向量里给每条数据贴了来源标签",
+        "exactFilter": "精确搜索稳稳返回了十条",
+        "guess2": "先猜一下"
+      }
+    },
+    {
+      "id": 10,
+      "section": "陷阱揭晓与修复",
+      "heading": "只剩 1 条！后过滤陷阱与迭代扫描修复",
+      "cards": [
+        {
+          "at": "only1",
+          "label": "只返回了 1 条（Recall 暴跌到 10%）",
+          "text": "表里有 200 条符合条件，却只拿回 56 号，另外 9 条全漏。"
+        },
+        {
+          "at": "reason",
+          "label": "原因：后过滤（Post-filtering）",
+          "text": "先在全库捞出 40 个近似候选再按来源筛，\n筛完只剩 1 条就直接结束。"
+        },
+        {
+          "at": "fix",
+          "label": "pgvector 0.8 修复：iterative_scan = strict_order",
+          "text": "不够 10 条时自动扩搜，立刻恢复满 10 条（100% 召回），\n耗时仅 0.868 ms。"
+        }
+      ],
+      "anchors": {
+        "only1": "答案是只返回了一条",
+        "reason": "原因很简单",
+        "fix": "解决方法是在 pgvector 0.8 里"
+      }
+    },
+    {
+      "id": 11,
+      "section": "核对原件与三条规则",
+      "heading": "回到原问句，记住三条工程决策规则",
+      "cards": [
+        {
+          "at": "orig",
+          "label": "核对 56 号《离线附件说明.txt》原文",
+          "text": "只有断网前已经下载的附件才能离线打开，\n未下载的附件要联网后再打开。"
+        },
+        {
+          "at": "r1",
+          "label": "规则一：小库直接精确扫",
+          "text": "几千条以内，精确搜索又快又 100% 准。"
+        },
+        {
+          "at": "r2",
+          "label": "规则二：大库用精确抽检算 Recall@K",
+          "text": "上万条用近似索引，定期拿精确结果当标尺调 ef_search。"
+        },
+        {
+          "at": "r3",
+          "label": "规则三：高选择性过滤防截断",
+          "text": "开启迭代扫描，或先过滤缩小范围再精确计算。"
+        }
+      ],
+      "anchors": {
+        "orig": "核对精确排第一的五十六号",
+        "r1": "第一，数据只有几千条以内",
+        "r2": "第二，数据上万后再用近似索引",
+        "r3": "第三，一旦加上高选择性的标签过滤"
+      }
+    },
+    {
+      "id": 12,
+      "section": "下节预告",
+      "heading": "第 19 课：拆开 HNSW 多层小世界图",
+      "cards": [
+        {
+          "at": "recap",
+          "label": "本课收获",
+          "text": "看清精确与近似搜索的边界、ef_search 旋钮与后过滤陷阱。"
+        },
+        {
+          "at": "next",
+          "label": "第 19 课预告",
+          "text": "HNSW 里面的多层小世界图到底长什么样？\n为什么它能跳着找而不是逐条扫？"
+        }
+      ],
+      "anchors": {
+        "recap": "今天我们用实测看懂了精确搜索和近似搜索的边界",
+        "next": "下一课"
+      }
+    }
+  ]
+}

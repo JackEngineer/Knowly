@@ -1,0 +1,806 @@
+{
+  "recorded_at": "2026-12-08T16:37:17+08:00",
+  "environment": {
+    "pg_version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg13+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "pgvector_version": "0.8.4",
+    "embed_model": "qwen3-embedding:0.6b",
+    "query_text": "附件没提前下载，飞机上没网还能打开吗？",
+    "seed": 20261208,
+    "source_sha256": {
+      "知笺使用说明.txt": "2192beec180f62b5e835a66f89e98e6aff6d5742dd5c707ae2c2083de0d9f8ab",
+      "离线附件说明.txt": "73f419aa2303407df604679089c66e8373f8e9e6089c52828897d70afbd7191c"
+    },
+    "persistent_table_rows_before": 54,
+    "persistent_table_rows_after": 54
+  },
+  "real_rows_meta": [
+    {
+      "id": 51,
+      "knowledge_title": "知笺使用说明.txt",
+      "chunk_index": 0,
+      "start_at": 0,
+      "end_at": 94,
+      "chunk_content": "第一章 创建笔记\n\n在首页点「新建笔记」。先写标题，再在正文里记下要保存的内容。标题可以稍后修改。\n\n在正文里点「添加图片」，从相册选择一张图。图片上传完成后，可以在图片下方继续写字。\n\n"
+    },
+    {
+      "id": 52,
+      "knowledge_title": "知笺使用说明.txt",
+      "chunk_index": 1,
+      "start_at": 94,
+      "end_at": 186,
+      "chunk_content": "写完后点「完成」。回到首页时，新笔记出现在列表顶部，点标题可以重新打开。\n\n第二章 整理笔记\n\n打开一篇笔记，点右上角的菜单，再选「移动到」。选一个已有的文件夹，或新建一个文件夹。\n\n"
+    },
+    {
+      "id": 53,
+      "knowledge_title": "知笺使用说明.txt",
+      "chunk_index": 2,
+      "start_at": 186,
+      "end_at": 285,
+      "chunk_content": "从首页打开文件夹，可以查看里面的笔记。长按一篇笔记，再点「置顶」，可以让它留在列表顶部。\n\n第三章 搜索笔记\n\n点首页顶部的搜索框，输入记得的标题或正文里的词。找到结果后，点标题就能打开原来的笔记。"
+    },
+    {
+      "id": 54,
+      "knowledge_title": "知笺使用说明.txt",
+      "chunk_index": 3,
+      "start_at": 285,
+      "end_at": 360,
+      "chunk_content": "\n\n如果结果太多，可以先进入文件夹，再点搜索。此时只查当前文件夹里的笔记。\n\n第四章 找回误删的笔记\n\n打开回收站，选中误删的笔记，再点「恢复」。\n\n"
+    },
+    {
+      "id": 55,
+      "knowledge_title": "知笺使用说明.txt",
+      "chunk_index": 4,
+      "start_at": 360,
+      "end_at": 391,
+      "chunk_content": "回收站只保留删除未满 30 天的笔记。到期后系统会自动清除。\n"
+    },
+    {
+      "id": 56,
+      "knowledge_title": "离线附件说明.txt",
+      "chunk_index": 0,
+      "start_at": 0,
+      "end_at": 62,
+      "chunk_content": "离线查看附件\n\n打开离线模式后，可以在没有网络时打开附件。\n\n这只适用于断网前已经下载的附件。未下载的附件要联网后再打开。\n"
+    }
+  ],
+  "benchmark": {
+    "small_table_54_exact": {
+      "rows": 54,
+      "median_ms": 0.08,
+      "times_ms": [
+        1.987,
+        0.08,
+        0.07,
+        0.089,
+        0.073
+      ]
+    },
+    "index_build": {
+      "total_vectors": 20000,
+      "dim": 1024,
+      "type": "halfvec(1024)",
+      "index_params": {
+        "m": 16,
+        "ef_construction": 64,
+        "ops": "halfvec_cosine_ops"
+      },
+      "build_seconds": 6.57
+    },
+    "real_query_20k": {
+      "exact": {
+        "top_k_rows": [
+          {
+            "id": 10391,
+            "dist": 0.28098931129664373,
+            "source_group": "kb_archive"
+          },
+          {
+            "id": 10241,
+            "dist": 0.28766587973186886,
+            "source_group": "kb_archive"
+          },
+          {
+            "id": 56,
+            "dist": 0.28946770870539473,
+            "source_group": "kb_offline"
+          },
+          {
+            "id": 10271,
+            "dist": 0.2957604172329643,
+            "source_group": "kb_archive"
+          },
+          {
+            "id": 10331,
+            "dist": 0.29939506282311623,
+            "source_group": "kb_archive"
+          },
+          {
+            "id": 10301,
+            "dist": 0.3019529467172456,
+            "source_group": "kb_archive"
+          },
+          {
+            "id": 10211,
+            "dist": 0.30790994295353113,
+            "source_group": "kb_archive"
+          },
+          {
+            "id": 10257,
+            "dist": 0.3115017185537553,
+            "source_group": "kb_archive"
+          },
+          {
+            "id": 10481,
+            "dist": 0.3127795119113923,
+            "source_group": "kb_archive"
+          },
+          {
+            "id": 10467,
+            "dist": 0.31370699018275006,
+            "source_group": "kb_archive"
+          }
+        ],
+        "top_k_ids": [
+          10391,
+          10241,
+          56,
+          10271,
+          10331,
+          10301,
+          10211,
+          10257,
+          10481,
+          10467
+        ],
+        "median_ms": 27.8,
+        "times_ms": [
+          30.239,
+          27.204,
+          31.771,
+          27.8,
+          26.597
+        ],
+        "plan_nodes": [
+          {
+            "Node Type": "Limit",
+            "Actual Rows": 10
+          },
+          {
+            "Node Type": "Sort",
+            "Actual Rows": 10
+          },
+          {
+            "Node Type": "Seq Scan",
+            "Relation Name": "bench_vectors",
+            "Actual Rows": 20000
+          }
+        ]
+      },
+      "hnsw": {
+        "10": {
+          "ef_search": 10,
+          "top_k_rows": [
+            {
+              "id": 10391,
+              "dist": 0.28098931129664373,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10241,
+              "dist": 0.28766587973186886,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 56,
+              "dist": 0.28946770870539473,
+              "source_group": "kb_offline"
+            },
+            {
+              "id": 10271,
+              "dist": 0.2957604172329643,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10331,
+              "dist": 0.29939506282311623,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10301,
+              "dist": 0.3019529467172456,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10211,
+              "dist": 0.30790994295353113,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10257,
+              "dist": 0.3115017185537553,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10481,
+              "dist": 0.3127795119113923,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10467,
+              "dist": 0.31370699018275006,
+              "source_group": "kb_archive"
+            }
+          ],
+          "top_k_ids": [
+            10391,
+            10241,
+            56,
+            10271,
+            10331,
+            10301,
+            10211,
+            10257,
+            10481,
+            10467
+          ],
+          "recall_at_10": 1.0,
+          "missed_ids": [],
+          "median_ms": 0.11,
+          "times_ms": [
+            0.11,
+            0.102,
+            0.108,
+            0.115,
+            0.12
+          ],
+          "plan_nodes": [
+            {
+              "Node Type": "Limit",
+              "Actual Rows": 10
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "bench_vectors",
+              "Index Name": "bench_hnsw_idx",
+              "Actual Rows": 10
+            }
+          ]
+        },
+        "20": {
+          "ef_search": 20,
+          "top_k_rows": [
+            {
+              "id": 10391,
+              "dist": 0.28098931129664373,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10241,
+              "dist": 0.28766587973186886,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 56,
+              "dist": 0.28946770870539473,
+              "source_group": "kb_offline"
+            },
+            {
+              "id": 10271,
+              "dist": 0.2957604172329643,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10331,
+              "dist": 0.29939506282311623,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10301,
+              "dist": 0.3019529467172456,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10211,
+              "dist": 0.30790994295353113,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10257,
+              "dist": 0.3115017185537553,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10481,
+              "dist": 0.3127795119113923,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10467,
+              "dist": 0.31370699018275006,
+              "source_group": "kb_archive"
+            }
+          ],
+          "top_k_ids": [
+            10391,
+            10241,
+            56,
+            10271,
+            10331,
+            10301,
+            10211,
+            10257,
+            10481,
+            10467
+          ],
+          "recall_at_10": 1.0,
+          "missed_ids": [],
+          "median_ms": 0.138,
+          "times_ms": [
+            0.187,
+            0.181,
+            0.138,
+            0.12,
+            0.119
+          ],
+          "plan_nodes": [
+            {
+              "Node Type": "Limit",
+              "Actual Rows": 10
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "bench_vectors",
+              "Index Name": "bench_hnsw_idx",
+              "Actual Rows": 10
+            }
+          ]
+        },
+        "40": {
+          "ef_search": 40,
+          "top_k_rows": [
+            {
+              "id": 10391,
+              "dist": 0.28098931129664373,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10241,
+              "dist": 0.28766587973186886,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 56,
+              "dist": 0.28946770870539473,
+              "source_group": "kb_offline"
+            },
+            {
+              "id": 10271,
+              "dist": 0.2957604172329643,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10331,
+              "dist": 0.29939506282311623,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10301,
+              "dist": 0.3019529467172456,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10211,
+              "dist": 0.30790994295353113,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10257,
+              "dist": 0.3115017185537553,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10481,
+              "dist": 0.3127795119113923,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10467,
+              "dist": 0.31370699018275006,
+              "source_group": "kb_archive"
+            }
+          ],
+          "top_k_ids": [
+            10391,
+            10241,
+            56,
+            10271,
+            10331,
+            10301,
+            10211,
+            10257,
+            10481,
+            10467
+          ],
+          "recall_at_10": 1.0,
+          "missed_ids": [],
+          "median_ms": 0.192,
+          "times_ms": [
+            0.226,
+            0.243,
+            0.166,
+            0.159,
+            0.192
+          ],
+          "plan_nodes": [
+            {
+              "Node Type": "Limit",
+              "Actual Rows": 10
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "bench_vectors",
+              "Index Name": "bench_hnsw_idx",
+              "Actual Rows": 10
+            }
+          ]
+        },
+        "100": {
+          "ef_search": 100,
+          "top_k_rows": [
+            {
+              "id": 10391,
+              "dist": 0.28098931129664373,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10241,
+              "dist": 0.28766587973186886,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 56,
+              "dist": 0.28946770870539473,
+              "source_group": "kb_offline"
+            },
+            {
+              "id": 10271,
+              "dist": 0.2957604172329643,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10331,
+              "dist": 0.29939506282311623,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10301,
+              "dist": 0.3019529467172456,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10211,
+              "dist": 0.30790994295353113,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10257,
+              "dist": 0.3115017185537553,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10481,
+              "dist": 0.3127795119113923,
+              "source_group": "kb_archive"
+            },
+            {
+              "id": 10467,
+              "dist": 0.31370699018275006,
+              "source_group": "kb_archive"
+            }
+          ],
+          "top_k_ids": [
+            10391,
+            10241,
+            56,
+            10271,
+            10331,
+            10301,
+            10211,
+            10257,
+            10481,
+            10467
+          ],
+          "recall_at_10": 1.0,
+          "missed_ids": [],
+          "median_ms": 0.324,
+          "times_ms": [
+            0.317,
+            0.371,
+            0.324,
+            0.354,
+            0.293
+          ],
+          "plan_nodes": [
+            {
+              "Node Type": "Limit",
+              "Actual Rows": 10
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "bench_vectors",
+              "Index Name": "bench_hnsw_idx",
+              "Actual Rows": 10
+            }
+          ]
+        }
+      }
+    },
+    "batch_30_queries_20k": {
+      "exact": {
+        "total_queries": 30,
+        "median_ms": 27.633,
+        "avg_ms": 27.921,
+        "recall_at_10": 1.0
+      },
+      "hnsw": {
+        "10": {
+          "ef_search": 10,
+          "avg_recall_at_10": 0.7367,
+          "min_recall_at_10": 0.0,
+          "perfect_queries": 4,
+          "total_queries": 30,
+          "median_ms": 0.113,
+          "speedup_vs_exact": 244.54,
+          "worst_case": {
+            "query_index": 4,
+            "recall_at_10": 0.0,
+            "exact_ids": [
+              25909,
+              25489,
+              10549,
+              14809,
+              15589,
+              13969,
+              18949,
+              11569,
+              11089,
+              20509
+            ],
+            "ann_ids": [
+              24274,
+              28954,
+              13774,
+              13894,
+              25894,
+              21214,
+              21094,
+              29554,
+              12454,
+              21454
+            ],
+            "missed_ids": [
+              25909,
+              25489,
+              10549,
+              14809,
+              15589,
+              13969,
+              18949,
+              11569,
+              11089,
+              20509
+            ]
+          }
+        },
+        "20": {
+          "ef_search": 20,
+          "avg_recall_at_10": 0.89,
+          "min_recall_at_10": 0.0,
+          "perfect_queries": 17,
+          "total_queries": 30,
+          "median_ms": 0.149,
+          "speedup_vs_exact": 184.83,
+          "worst_case": {
+            "query_index": 10,
+            "recall_at_10": 0.0,
+            "exact_ids": [
+              23581,
+              22081,
+              15781,
+              16201,
+              19861,
+              11761,
+              21301,
+              20461,
+              14341,
+              25501
+            ],
+            "ann_ids": [
+              16975,
+              14335,
+              11095,
+              28855,
+              29035,
+              29755,
+              16735,
+              12895,
+              15355,
+              19135
+            ],
+            "missed_ids": [
+              23581,
+              22081,
+              15781,
+              16201,
+              19861,
+              11761,
+              21301,
+              20461,
+              14341,
+              25501
+            ]
+          }
+        },
+        "40": {
+          "ef_search": 40,
+          "avg_recall_at_10": 0.9967,
+          "min_recall_at_10": 0.9,
+          "perfect_queries": 29,
+          "total_queries": 30,
+          "median_ms": 0.172,
+          "speedup_vs_exact": 160.65,
+          "worst_case": {
+            "query_index": 23,
+            "recall_at_10": 0.9,
+            "exact_ids": [
+              18327,
+              24027,
+              24567,
+              26667,
+              27507,
+              28947,
+              16467,
+              24987,
+              12567,
+              20247
+            ],
+            "ann_ids": [
+              18327,
+              24027,
+              24567,
+              26667,
+              27507,
+              16467,
+              24987,
+              12567,
+              20247,
+              11127
+            ],
+            "missed_ids": [
+              28947
+            ]
+          }
+        },
+        "100": {
+          "ef_search": 100,
+          "avg_recall_at_10": 1.0,
+          "min_recall_at_10": 1.0,
+          "perfect_queries": 30,
+          "total_queries": 30,
+          "median_ms": 0.289,
+          "speedup_vs_exact": 95.61,
+          "worst_case": {
+            "query_index": 0,
+            "recall_at_10": 1.0,
+            "exact_ids": [
+              24401,
+              28601,
+              27641,
+              27701,
+              26021,
+              22421,
+              24161,
+              25121,
+              21101,
+              10661
+            ],
+            "ann_ids": [
+              24401,
+              28601,
+              27641,
+              27701,
+              26021,
+              22421,
+              24161,
+              25121,
+              21101,
+              10661
+            ],
+            "missed_ids": []
+          }
+        }
+      }
+    },
+    "filtered_search_1pct": {
+      "filter_group": "kb_offline",
+      "group_rows": 200,
+      "total_rows": 20000,
+      "selectivity": 0.01,
+      "exact": {
+        "returned_count": 10,
+        "returned_ids": [
+          56,
+          54,
+          10132,
+          53,
+          52,
+          10012,
+          10042,
+          10102,
+          10192,
+          10162
+        ],
+        "contains_row_56": true,
+        "median_ms": 0.889
+      },
+      "hnsw_off_ef10": {
+        "returned_count": 1,
+        "returned_ids": [
+          56
+        ],
+        "contains_row_56": true,
+        "recall_at_10": 0.1,
+        "missed_ids": [
+          54,
+          10132,
+          53,
+          52,
+          10012,
+          10042,
+          10102,
+          10192,
+          10162
+        ],
+        "median_ms": 0.124
+      },
+      "hnsw_off_ef40": {
+        "returned_count": 1,
+        "returned_ids": [
+          56
+        ],
+        "contains_row_56": true,
+        "recall_at_10": 0.1,
+        "missed_ids": [
+          54,
+          10132,
+          53,
+          52,
+          10012,
+          10042,
+          10102,
+          10192,
+          10162
+        ]
+      },
+      "hnsw_iterative_strict_ef40": {
+        "returned_count": 10,
+        "returned_ids": [
+          56,
+          54,
+          10132,
+          53,
+          52,
+          10012,
+          10042,
+          10102,
+          10192,
+          10162
+        ],
+        "contains_row_56": true,
+        "recall_at_10": 1.0,
+        "missed_ids": [],
+        "median_ms": 0.868
+      }
+    }
+  }
+}

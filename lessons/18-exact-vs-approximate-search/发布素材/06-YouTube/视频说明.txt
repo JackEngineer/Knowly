@@ -1,0 +1,22 @@
+知识库实战学习 · 第 18 课《精确搜索与近似搜索》
+
+Why don't vector databases always scan every vector? In Lesson 18, we benchmark Exact Search (KNN) vs Approximate Nearest Neighbor (HNSW ANN) on PostgreSQL 17.11 + pgvector 0.8.4:
+1. Sequential exact scan scaling from 54 real embeddings to 20,000 1024-dim halfvec records in a session-local temp table;
+2. Latency vs Recall@10 tradeoff across four hnsw.ef_search settings (10, 20, 40, 100);
+3. The 1% metadata post-filtering trap and how pgvector 0.8 iterative scan restores full top-10 recall.
+
+Chapters:
+00:00 为什么不总是遍历所有数据
+00:25 第 18 课：精确搜索与近似搜索同场对比
+00:39 精确搜索（Exact KNN）：逐条算完百分百准
+01:12 近似搜索（ANN）与 Recall@K 召回率
+01:59 54 条到 20,000 条精确全表扫描耗时对比
+02:59 预测题 1：ef_search 拧到 10 还能保九成吗
+03:44 四档 ef_search 真实延迟与 Recall@10 揭晓
+04:49 第一层取舍：时间、空间与召回率旋钮
+05:16 预测题 2：1% 来源过滤 + HNSW 能返回几条
+06:20 后过滤陷阱揭晓与迭代扫描修复
+07:22 核对 56 号原文与三条工程决策规则
+08:23 下一课预告：拆开 HNSW 多层小世界图
+
+#知识库 #近似搜索 #HNSW #pgvector #PostgreSQL #学习笔记 #AI新手村 #vibecoding
