@@ -1,0 +1,25 @@
+{
+  "8": {
+    "stretch": 117,
+    "keepRest": 304,
+    "baseScores": 402,
+    "guess": 605,
+    "countdownStart": 809
+  },
+  "9": {
+    "dotWin": 53,
+    "dotTriple": 183,
+    "cosStay": 294,
+    "l2Drop": 426,
+    "summary": 694
+  },
+  "10": {
+    "hnsw": 165,
+    "idxDef": 443,
+    "defaultPlan": 743,
+    "offMode": 1021,
+    "cosHit": 1197,
+    "mismatch": 1259,
+    "costNote": 1583
+  }
+}

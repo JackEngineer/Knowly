@@ -1,0 +1,12 @@
+{
+  "design": "../story.json",
+  "shotIds": [
+    8,
+    9,
+    10
+  ],
+  "audio": "voice.wav",
+  "timing": {
+    "file": "timing.json"
+  }
+}
