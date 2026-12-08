@@ -5,6 +5,7 @@ import evidence from '../../../lessons/19-hnsw-index/实验/实验回读.json';
 import story from './story.json';
 import fullTiming from './full-build/timing.json';
 import fullAnimEvents from './full-build/animation-events.json';
+import HnswLayers3D from './HnswLayers3D';
 import {C, HighlightSpan, clamp, mono, springProgress} from './MotionWidgets';
 
 const BENCH = evidence.benchmark;
@@ -233,7 +234,7 @@ function Shot01Hook({frame, fps, events}) {
   );
 }
 
-/** 第 02 镜：HNSW 四层立体路网（等轴测多层小世界图 + 探针下钻） */
+/** 第 02 镜：HNSW 四层立体路网（Three.js 三维多层小世界图 + 电梯探针下钻） */
 function Shot02Layers({frame, fps, events}) {
   const pWhy = springProgress(frame, events.whyFast, fps);
   const pOne = springProgress(frame, events.oneSentence, fps);
@@ -246,27 +247,24 @@ function Shot02Layers({frame, fps, events}) {
   const pNarrow = springProgress(frame, events.narrowDown, fps);
   const pL0 = springProgress(frame, events.layer0, fps);
 
-  const layers = [
-    {id: 3, y: 70, label: 'Layer 3 · 高铁枢纽', nodes: '~5 节点', color: C.rust, active: pL3, count: 5},
-    {id: 2, y: 205, label: 'Layer 2 · 城际快线', nodes: '~78 节点', color: '#c47b19', active: pL21, count: 10},
-    {id: 1, y: 340, label: 'Layer 1 · 市内地铁', nodes: '~1,250 节点', color: C.teal, active: pNarrow, count: 16},
-    {id: 0, y: 475, label: 'Layer 0 · 街道步行', nodes: '20,000 全量', color: C.ink, active: pL0, count: 24},
-  ];
-
   return (
-    <div style={{display: 'grid', gridTemplateColumns: '1.25fr 0.75fr', gap: 26, height: '100%'}}>
-      {/* 左：等轴测四层立体小世界图 SVG */}
+    <div style={{display: 'grid', gridTemplateColumns: '1086px 1fr', gap: 24, height: '100%'}}>
+      {/* 左：Three.js 四层立体可导航小世界图舞台 */}
       <div
         style={{
+          boxSizing: 'border-box',
           borderRadius: 22,
           background: C.card,
           border: `2.5px solid ${C.rule}`,
-          padding: '18px 22px',
+          padding: '14px 15px',
           position: 'relative',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
           opacity: pWhy,
         }}
       >
-        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4}}>
+        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8}}>
           <span style={{fontFamily: mono, fontSize: 20, fontWeight: 900, color: C.teal}}>
             {pM16 > 0.2 ? 'm = 16 · 20,000 条向量分层模型 (mL = 1/ln16)' : 'HNSW 多层小世界图结构'}
           </span>
@@ -285,117 +283,7 @@ function Shot02Layers({frame, fps, events}) {
           </span>
         </div>
 
-        <svg viewBox="0 0 980 600" width="100%" height="585" style={{display: 'block'}}>
-          {/* 四层平行四边形平面 */}
-          {layers.map((ly, idx) => {
-            const op = idx === 0 ? Math.max(0.25, pTransit) : Math.max(0.25, pTransit);
-            const hl = ly.active;
-            const pts = Array.from({length: ly.count}, (_, i) => {
-              const col = i % Math.ceil(Math.sqrt(ly.count * 2));
-              const row = Math.floor(i / Math.ceil(Math.sqrt(ly.count * 2)));
-              const cols = Math.ceil(Math.sqrt(ly.count * 2));
-              const rows = Math.max(1, Math.ceil(ly.count / cols));
-              const rx = (col + 0.5) / cols;
-              const ry = (row + 0.5) / rows;
-              const x = 140 + rx * 560 - ry * 75;
-              const y = ly.y + 18 + ry * 62;
-              return {x, y};
-            });
-            return (
-              <g key={ly.id} opacity={op}>
-                <polygon
-                  points={`120,${ly.y} 740,${ly.y} 650,${ly.y + 92} 30,${ly.y + 92}`}
-                  fill={hl > 0.3 ? (ly.id === 3 ? '#fdeee8' : ly.id === 0 ? '#e3f0ea' : '#f7f4e8') : C.paperWarm}
-                  stroke={hl > 0.3 ? ly.color : C.rule}
-                  strokeWidth={hl > 0.3 ? 3 : 2}
-                />
-                {/* 层内边 */}
-                {pts.slice(0, -1).map((pt, i) => (
-                  <line
-                    key={i}
-                    x1={pt.x}
-                    y1={pt.y}
-                    x2={pts[i + 1].x}
-                    y2={pts[i + 1].y}
-                    stroke={ly.color}
-                    strokeOpacity={hl > 0.2 ? 0.35 : 0.14}
-                    strokeWidth={ly.id === 3 ? 2.5 : 1.5}
-                  />
-                ))}
-                {/* 层内节点 */}
-                {pts.map((pt, i) => (
-                  <circle
-                    key={i}
-                    cx={pt.x}
-                    cy={pt.y}
-                    r={ly.id === 3 ? 8 : ly.id === 2 ? 6 : 4.5}
-                    fill={hl > 0.2 ? ly.color : '#9eb1a7'}
-                    opacity={0.45 + 0.55 * hl}
-                  />
-                ))}
-                {/* 右侧标签 */}
-                <text x="760" y={ly.y + 40} fontSize="22" fontWeight="850" fill={hl > 0.2 ? ly.color : C.muted}>
-                  {ly.label}
-                </text>
-                <text x="760" y={ly.y + 70} fontSize="20" fontWeight="800" fontFamily={mono} fill={C.ink}>
-                  {ly.nodes}
-                </text>
-              </g>
-            );
-          })}
-
-          {/* 探针跨层跳跃轨迹 */}
-          {pJump > 0.05 && (
-            <path
-              d="M 185 112 L 545 112"
-              fill="none"
-              stroke={C.rust}
-              strokeWidth="5"
-              strokeDasharray="360"
-              strokeDashoffset={360 * (1 - pJump)}
-              strokeLinecap="round"
-            />
-          )}
-          {pL21 > 0.05 && (
-            <path
-              d="M 545 112 L 545 245 L 440 258"
-              fill="none"
-              stroke="#c47b19"
-              strokeWidth="4.5"
-              strokeDasharray="280"
-              strokeDashoffset={280 * (1 - pL21)}
-              strokeLinecap="round"
-            />
-          )}
-          {pNarrow > 0.05 && (
-            <path
-              d="M 440 258 L 440 385 L 485 396"
-              fill="none"
-              stroke={C.teal}
-              strokeWidth="4.5"
-              strokeDasharray="220"
-              strokeDashoffset={220 * (1 - pNarrow)}
-              strokeLinecap="round"
-            />
-          )}
-          {pL0 > 0.05 && (
-            <g>
-              <path
-                d="M 485 396 L 485 522 L 516 530"
-                fill="none"
-                stroke={C.teal}
-                strokeWidth="5"
-                strokeDasharray="180"
-                strokeDashoffset={180 * (1 - pL0)}
-                strokeLinecap="round"
-              />
-              <circle cx="516" cy="530" r={10 + 4 * pL0} fill={C.amber} stroke={C.ink} strokeWidth="3.5" />
-              <text x="536" y="538" fontSize="22" fontWeight="900" fill={C.rust}>
-                ★ 命中目标近邻
-              </text>
-            </g>
-          )}
-        </svg>
+        <HnswLayers3D frame={frame} fps={fps} events={events} width={1050} height={585} />
       </div>
 
       {/* 右：概念定义 + 核心要点 */}
@@ -437,15 +325,36 @@ function Shot02Layers({frame, fps, events}) {
           <div style={{fontSize: 23, fontWeight: 850, color: C.ink}}>三步跳表式下钻</div>
           <div style={{display: 'flex', flexDirection: 'column', gap: 14}}>
             <div style={{padding: '12px 16px', borderRadius: 12, background: pL3 > 0.2 ? C.rustSoft : C.paperWarm, borderLeft: `5px solid ${C.rust}`}}>
-              <div style={{fontSize: 20, fontWeight: 850, color: C.rust}}>1. 顶层高铁跨城大跳</div>
+              <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+                <span style={{fontSize: 20, fontWeight: 850, color: C.rust}}>1. 顶层高铁跨城大跳</span>
+                {pJump > 0.15 && (
+                  <span style={{fontFamily: mono, fontSize: 14, fontWeight: 850, color: '#fff', background: C.rust, padding: '2px 9px', borderRadius: 99, opacity: pJump}}>
+                    2 跳锁片区
+                  </span>
+                )}
+              </div>
               <div style={{fontSize: 18, color: C.ink, marginTop: 4}}>仅 5 个枢纽节点，一步跳过 99% 无关区域</div>
             </div>
             <div style={{padding: '12px 16px', borderRadius: 12, background: pL21 > 0.2 ? C.amberSoft : C.paperWarm, borderLeft: '5px solid #c47b19'}}>
-              <div style={{fontSize: 20, fontWeight: 850, color: '#9c5f0e'}}>2. 中层地铁逐层收圈</div>
+              <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+                <span style={{fontSize: 20, fontWeight: 850, color: '#9c5f0e'}}>2. 中层地铁逐层收圈</span>
+                {pNarrow > 0.15 && (
+                  <span style={{fontFamily: mono, fontSize: 14, fontWeight: 850, color: '#fff', background: '#c47b19', padding: '2px 9px', borderRadius: 99, opacity: pNarrow}}>
+                    半径收敛
+                  </span>
+                )}
+              </div>
               <div style={{fontSize: 18, color: C.ink, marginTop: 4}}>78 → 1,250 个节点，迅速逼近目标簇</div>
             </div>
             <div style={{padding: '12px 16px', borderRadius: 12, background: pL0 > 0.2 ? C.tealSoft : C.paperWarm, borderLeft: `5px solid ${C.teal}`}}>
-              <div style={{fontSize: 20, fontWeight: 850, color: C.teal}}>3. 底层步行精搜近邻</div>
+              <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+                <span style={{fontSize: 20, fontWeight: 850, color: C.teal}}>3. 底层步行精搜近邻</span>
+                {pL0 > 0.3 && (
+                  <span style={{fontFamily: mono, fontSize: 14, fontWeight: 850, color: '#fff', background: C.teal, padding: '2px 9px', borderRadius: 99, opacity: pL0}}>
+                    ★ 已命中
+                  </span>
+                )}
+              </div>
               <div style={{fontSize: 18, color: C.ink, marginTop: 4}}>只在目标小片区内算距离，无需扫全表</div>
             </div>
           </div>

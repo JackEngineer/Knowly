@@ -96,7 +96,7 @@ async function main() {
           frameRange: [start, end],
           codec: 'h264',
           crf: 17,
-          concurrency: 4,
+          concurrency: shot.id === 2 ? 3 : 6,
           pixelFormat: 'yuv420p',
           muted: true,
         });
