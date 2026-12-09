@@ -123,7 +123,7 @@ def check_chapter_gaps(body: str, min_gap: int = 10) -> list[str]:
 def validate_materials(read_bytes: Callable[[str], bytes], first_line=None, topics=None,
                        omit_text=(), legacy_linked_xhs_topics=False, include_covers=True,
                        check_cover_specs=False, check_chapter_min_gap: int | None = None,
-                       legacy_long_xhs_title=False):
+                       legacy_long_xhs_title=False, require_lesson_number: int | None = None):
     """读取器接收 material_paths() 同格式路径，返回全部可定位错误。
 
     first_line/topics 省略时可用于课程日常检查；提供时核对确认稿。
@@ -173,6 +173,13 @@ def validate_materials(read_bytes: Callable[[str], bytes], first_line=None, topi
             lines = body.splitlines()
             if first_line is not None and (lines[:1] != [first_line] or lines.count(first_line) != 1):
                 errors.append(f'{body_path}：正文首行与确认稿不符，或该行重复出现')
+            if require_lesson_number is not None:
+                expected_re = re.compile(rf'^知识库实战学习 · 第 {require_lesson_number:02d} 课《.+》$')
+                actual_first = lines[0] if lines else ''
+                if not expected_re.match(actual_first):
+                    errors.append(
+                        f'{body_path}：正文首行须为「知识库实战学习 · 第 {require_lesson_number:02d} 课《课名》」，实际为「{actual_first}」'
+                    )
             if not has_body_content(lines[1:], topics or tag_topics):
                 errors.append(f'{body_path}：正文除首行和话题外须有实际内容')
             for phrase in omit_text:

@@ -1,3 +1,5 @@
+知识库实战学习 · 第 20 课《Metadata 元数据》
+
 实测避坑：给 pgvector 加一句 WHERE 过滤，LIMIT 10 居然直接返回 0 条！
 
 做 RAG 知识库，给向量搜索加一句常见的 WHERE 元数据过滤，以为稳了？本机 PostgreSQL 17.11 + pgvector 0.8.4 两万条 1024 维 halfvec 向量实测直接翻车：

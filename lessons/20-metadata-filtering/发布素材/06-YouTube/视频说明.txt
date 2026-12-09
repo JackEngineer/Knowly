@@ -1,3 +1,5 @@
+知识库实战学习 · 第 20 课《Metadata 元数据》
+
 实测避坑：给 pgvector 加一句 WHERE 过滤，LIMIT 10 居然直接返回 0 条！
 
 Benchmarked on local PostgreSQL 17.11 + pgvector 0.8.4 with 20,000 × 1024-dim halfvec vectors (Ollama qwen3-embedding:0.6b). Adding a standard WHERE metadata filter to default HNSW (hnsw.iterative_scan = off) causes severe post-filter starvation: 30/30 queries return 0 rows on 0.6% strict filters, and even 20% broad filters drop to 23.7% Recall@10.

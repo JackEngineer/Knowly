@@ -21,9 +21,11 @@ def build(lesson, first_line, topics):
             sources[name] = read_source(name)
         except OSError as error:
             raise ValueError(f'{name}：无法读取文件（{error}）') from error
+    lesson_number = int(match[1])
     errors = validate_materials(
         sources.__getitem__, first_line, topics,
         check_cover_specs=True, check_chapter_min_gap=10,
+        require_lesson_number=lesson_number if lesson_number >= 9 else None,
     )
     if errors:
         raise ValueError('\n'.join(errors))

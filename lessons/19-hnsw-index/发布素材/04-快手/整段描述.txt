@@ -1,3 +1,5 @@
+知识库实战学习 · 第 19 课《HNSW 索引》
+
 实测打脸：pgvector HNSW 参数翻倍反变慢 62%！
 
 pgvector 建 HNSW 索引别盲目拉满参数。本机 PostgreSQL 17 + pgvector 0.8.4 两万条 1024 维向量实测：m=32 建索引慢 2.87 倍、查询反慢 62%，召回仅多 0.3%；maintenance_work_mem 给太小还会触发真实溢写警告暴慢 5.47 倍。

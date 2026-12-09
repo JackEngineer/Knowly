@@ -1,3 +1,5 @@
+知识库实战学习 · 第 20 课《Metadata 元数据》
+
 实测避坑：给 pgvector 加一句 WHERE 过滤，LIMIT 10 居然直接返回 0 条！
 
 本机 PostgreSQL 17.11 + pgvector 0.8.4 两万条 1024 维向量实测拆解 Metadata 元数据筛选：为什么默认后过滤会饿死返回 0 条？什么时候用 hnsw.iterative_scan 迭代扫描，什么时候切 Partial HNSW 部分索引（快 202 倍）或 B-Tree + JSONB GIN 前置精确排序（快 608 倍）？完整三套抄作业 SQL 已放置顶评论，欢迎评论区聊聊你的表结构。

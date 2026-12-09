@@ -1,3 +1,5 @@
+知识库实战学习 · 第 19 课《HNSW 索引》
+
 实测打脸：pgvector HNSW 参数翻倍反变慢 62%！
 
 本机 PostgreSQL 17.11 + pgvector 0.8.4 两万条 1024 维向量实测：盲目把 m 和 ef_construction 翻倍，建索引慢 2.87 倍、查询反慢 62%，Recall@10 只多 0.3%。

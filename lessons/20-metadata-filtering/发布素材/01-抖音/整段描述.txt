@@ -1,3 +1,5 @@
+知识库实战学习 · 第 20 课《Metadata 元数据》
+
 实测避坑：给 pgvector 加一句 WHERE 过滤，LIMIT 10 居然直接返回 0 条！
 
 库里明明有 120 条现行有效文档，给 HNSW 向量搜索加一句 WHERE 过滤却交白卷，不加过滤又全是历史废稿。本机 PostgreSQL 17.11 + pgvector 0.8.4 两万条 1024 维 halfvec 实测：默认后过滤（iterative_scan = off）连 20% 宽松条件都凑不齐 10 条（Recall@10 仅 23.7%）。

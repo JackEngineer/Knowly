@@ -1,3 +1,5 @@
+知识库实战学习 · 第 20 课《Metadata 元数据》
+
 实测避坑：给 pgvector 加一句 WHERE 过滤，LIMIT 10 居然直接返回 0 条！
 
 本机 PostgreSQL 17.11 + pgvector 0.8.4 两万条 1024 维 halfvec 向量实测：不加 Metadata 元数据过滤时 Top-10 全被历史归档废稿占满；加 WHERE 后默认后过滤（iterative_scan = off）连 20% 宽松条件都凑不齐 10 条（Recall@10 仅 23.7%），0.6% 严格过滤直接 30 次全返回 0 条。

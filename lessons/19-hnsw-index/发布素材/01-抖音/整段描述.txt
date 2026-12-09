@@ -1,3 +1,5 @@
+知识库实战学习 · 第 19 课《HNSW 索引》
+
 实测打脸：pgvector HNSW 参数翻倍反变慢 62%！
 
 把 pgvector 的 HNSW 索引参数 m 和 ef_construction 翻倍，本机 PostgreSQL 17.11 + pgvector 0.8.4 两万条 1024 维 halfvec 实测：m=32 建图暴慢 2.87 倍（6.21s → 17.81s）、查询反慢 62%（0.180ms → 0.292ms），Recall@10 只多 0.3%！

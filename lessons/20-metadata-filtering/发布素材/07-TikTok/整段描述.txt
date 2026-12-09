@@ -1,3 +1,5 @@
+知识库实战学习 · 第 20 课《Metadata 元数据》
+
 实测避坑：给 pgvector 加一句 WHERE 过滤，LIMIT 10 居然直接返回 0 条！
 
 Added a simple WHERE metadata filter to pgvector HNSW and got 0 rows out of 120 valid docs! Benchmarked 20,000 × 1024d halfvec vectors on local PostgreSQL 17.11 + pgvector 0.8.4: default post-filtering starves to 0/10 on strict filters; iterative_scan rescues 20% broad filters (99.0% recall, 0.384ms) but explodes to 43.16ms on 0.15% narrow JSONB filters; Partial HNSW runs 202× faster (0.072ms) and B-Tree + JSONB GIN pre-filtering runs 608× faster (0.071ms, 100% recall). Full SQL in pinned comment!

@@ -1,3 +1,5 @@
+知识库实战学习 · 第 19 课《HNSW 索引》
+
 实测打脸：pgvector HNSW 参数翻倍反变慢 62%！
 
 把 pgvector 的 HNSW 参数 m 和 ef_construction 翻倍，20,000 条 1024 维向量实测：建索引慢 2.87 倍、查询反慢 62%，召回仅多 0.3%。《知识库实战学习》第 19 课《HNSW 索引》，拆解四层小世界图与 maintenance_work_mem 爆内存暴慢 5.47 倍实测，完整抄作业 SQL 放评论区。
