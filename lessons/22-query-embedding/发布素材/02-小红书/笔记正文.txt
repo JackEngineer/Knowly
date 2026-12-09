@@ -10,4 +10,6 @@
 
 片尾附切散文档反例、双原件核对和三条工程铁律，置顶评论附官方模板与对照 SQL。
 
+评论区站个队：你现在的 RAG 是 A. 裸问直接查，还是 B. 按模型卡拼了 Query 指令？顺手说说你用的 Embedding 模型。
+
 #知识库实战学习 #QueryEmbedding #RAG #AI知识库 #向量检索 #PostgreSQL #pgvector

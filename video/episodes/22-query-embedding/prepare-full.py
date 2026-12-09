@@ -22,8 +22,9 @@ LEAD_IN_SEC = 0.14
 TAIL_OUT_SEC = 0.24
 
 BATCH_DEFS = [
-    {"name": "part1", "dir": HERE / "full-voice/part1", "shot_ids": [1, 2, 3, 4]},
-    {"name": "part2", "dir": HERE / "full-voice/part2", "shot_ids": [5, 6, 7, 8]},
+    {"name": "part1", "dir": HERE / "full-voice/part1", "shot_ids": [1, 2, 3, 4], "allow_tail": False},
+    {"name": "part2", "dir": HERE / "full-voice/part2", "shot_ids": [5, 6, 7], "allow_tail": True},
+    {"name": "part3", "dir": HERE / "full-voice/part3", "shot_ids": [8], "allow_tail": False},
 ]
 
 
@@ -70,7 +71,7 @@ def make_woodblock_pause_pcm(pause_frames: int, fps: int) -> bytes:
     return struct.pack(f"<{total_samples}h", *buf)
 
 
-def split_items_by_shot(items, shots_with_text):
+def split_items_by_shot(items, shots_with_text, allow_tail=False):
     grouped = []
     cursor = 0
     for shot, narration in shots_with_text:
@@ -92,7 +93,7 @@ def split_items_by_shot(items, shots_with_text):
         if collected != need:
             raise ValueError(f"第 {shot['id']:02d} 镜正文与原稿不符：{collected!r} != {need!r}")
         grouped.append((shot, narration, chunk))
-    if cursor != len(items):
+    if not allow_tail and cursor != len(items):
         raise ValueError(f"字级时标尾部存在多余字符：{''.join(i['char'] for i in items[cursor:])!r}")
     return grouped
 
@@ -196,7 +197,7 @@ def main() -> None:
                 prev_end = item["end"]
 
             shots_with_text = [by_id[sid] for sid in batch["shot_ids"]]
-            grouped = split_items_by_shot(items, shots_with_text)
+            grouped = split_items_by_shot(items, shots_with_text, allow_tail=batch.get("allow_tail", False))
             pcm_all = decode_pcm_48k_fast(audio_path)
             total_samples = len(pcm_all) // 2
 

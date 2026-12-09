@@ -6,6 +6,7 @@ import story from './story.json';
 import timing from './full-build/timing.json';
 import motionEvents from './full-build/animation-events.json';
 import {Bench, C, Chip, CountdownRing, Panel, Reveal, ScoreBar, mono, move, number} from './MotionWidgets';
+import {VectorSpace3D} from './VectorSpace3D';
 
 const simOf = (resKey, docId) => evidence.results[resKey].ranking.find(r => r.id === docId).similarity;
 const topGap = resKey => {
@@ -177,20 +178,25 @@ function Shot02({frame, events}) {
         </div>
 
         <Reveal p={sim} x={24}>
-          <Panel tone="rust" style={{height: '100%', display: 'flex', flexDirection: 'column', gap: 12}}>
+          <Panel tone="teal" style={{height: '100%', padding: '12px 16px', display: 'flex', flexDirection: 'column', gap: 10}}>
             <div style={{...row, justifyContent: 'space-between'}}>
-              <h2 style={{...h2, margin: 0}}>正交旋转模拟跨空间对照</h2>
-              <Chip tone="amber" style={{fontSize: 18}}>模拟不同模型 1024d</Chip>
+              <h2 style={{...h2, margin: 0, fontSize: 24}}>3D 向量空间：正交旋转模拟跨空间对照</h2>
+              <div style={row}>
+                <Reveal p={s773}><Chip tone="teal" style={{fontSize: 16, padding: '3px 8px'}}>同空间 0.773</Chip></Reveal>
+                <Reveal p={d021}><Chip tone="rust" style={{fontSize: 16, padding: '3px 8px'}}>错位 0.021</Chip></Reveal>
+                <Reveal p={noise}><Chip tone="amber" style={{fontSize: 16, padding: '3px 8px'}}>模拟 1024d</Chip></Reveal>
+                <Reveal p={b773}><Chip tone="blue" style={{fontSize: 16, padding: '3px 8px'}}>回正 0.773</Chip></Reveal>
+              </div>
             </div>
-            <ScoreBar p={s773} label="同空间 · #53 余弦相似度" value={PIN_INST_53} tone="teal" />
-            <ScoreBar p={d021} label="查询错位到另一空间 · #53" value={CROSS_53} tone="rust" />
-            <Reveal p={noise}><Chip tone="rust" style={{fontSize: 18}}>暴跌 -0.752 · 近乎随机噪声</Chip></Reveal>
-            <ScoreBar p={b773} label="两端同步回到同一空间 · #53" value={BOTH_53} tone="blue" />
-            <Reveal p={b773} style={{marginTop: 'auto'}}>
-              <Panel tone="teal" style={{padding: '10px 16px', fontSize: 20}}>
-                结论：维度数字相同毫无意义，必须两端处在同一个向量空间
-              </Panel>
-            </Reveal>
+            <div style={{flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+              <VectorSpace3D
+                frame={frame}
+                width={820}
+                height={515}
+                events={events}
+                scores={{same: PIN_INST_53, cross: CROSS_53, both: BOTH_53}}
+              />
+            </div>
           </Panel>
         </Reveal>
       </div>
@@ -547,33 +553,35 @@ function Shot08({frame, events}) {
   const m30 = move(frame, events.miss30);
   const hmk = move(frame, events.howManyK);
   const nl = move(frame, events.nextLesson);
+  const dp = move(frame, events.debatePick);
+  const ca = move(frame, events.commentAsk);
 
   return (
-    <Bench>
+    <Bench style={{gap: 12}}>
       <Reveal p={tr}>
         <div style={threeCols}>
           <Reveal p={r1}>
-            <Panel tone="teal" style={{minHeight: 205}}>
+            <Panel tone="teal" style={{minHeight: 180}}>
               <Chip tone="teal">铁律 01 · 空间锁死</Chip>
-              <div style={{fontSize: 20, marginTop: 10, lineHeight: 1.5}}>
+              <div style={{fontSize: 19, marginTop: 8, lineHeight: 1.45}}>
                 查询端与入库端死绑同一模型、版本与维度，
                 <Reveal p={ncm} style={{display: 'inline', color: C.rust, fontWeight: 800}}>拒绝跨空间混排。</Reveal>
               </div>
             </Panel>
           </Reveal>
           <Reveal p={r2}>
-            <Panel tone="blue" style={{minHeight: 205}}>
+            <Panel tone="blue" style={{minHeight: 180}}>
               <Chip tone="blue">铁律 02 · 指令不污染</Chip>
-              <div style={{fontSize: 20, marginTop: 10, lineHeight: 1.5}}>
+              <div style={{fontSize: 19, marginTop: 8, lineHeight: 1.45}}>
                 接新模型先查模型卡与源码；
                 <Reveal p={ndp} style={{display: 'inline', color: C.rust, fontWeight: 800}}>指令只加查询侧，绝不混入资料侧。</Reveal>
               </div>
             </Panel>
           </Reveal>
           <Reveal p={r3}>
-            <Panel tone="amber" style={{minHeight: 205}}>
+            <Panel tone="amber" style={{minHeight: 180}}>
               <Chip tone="amber">铁律 03 · 看排位与分差</Chip>
-              <div style={{fontSize: 20, marginTop: 10, lineHeight: 1.5}}>
+              <div style={{fontSize: 19, marginTop: 8, lineHeight: 1.45}}>
                 <Reveal p={sv} style={{display: 'inline'}}>固定库内向量做单变量对照，</Reveal>
                 <Reveal p={nsa} style={{display: 'inline', color: C.amber, fontWeight: 800}}>不迷信单条绝对分。</Reveal>
               </div>
@@ -583,25 +591,25 @@ function Shot08({frame, events}) {
       </Reveal>
 
       <Reveal p={ps}>
-        <Panel tone="amber" style={{padding: '12px 22px'}}>
+        <Panel tone="amber" style={{padding: '10px 20px'}}>
           <div style={row}>
             <Chip tone="amber">置顶评论抄作业</Chip>
-            <span>Qwen3-Embedding 查询侧官方模板</span>
-            <Reveal p={pgs}><span>+ PostgreSQL 精确对照 SQL</span></Reveal>
-            <Reveal p={sc}><Chip tone="teal" style={{fontSize: 18}}>随时收藏</Chip></Reveal>
+            <span style={{fontSize: 21}}>Qwen3-Embedding 查询侧官方模板</span>
+            <Reveal p={pgs}><span style={{fontSize: 21}}>+ PostgreSQL 精确对照 SQL</span></Reveal>
+            <Reveal p={sc}><Chip tone="teal" style={{fontSize: 17}}>随时收藏</Chip></Reveal>
           </div>
         </Panel>
       </Reveal>
 
       <div style={{...columns, flex: 1}}>
         <Reveal p={co}>
-          <Panel tone="rust" style={{height: '100%', display: 'flex', flexDirection: 'column', gap: 10}}>
+          <Panel tone="rust" style={{height: '100%', display: 'flex', flexDirection: 'column', gap: 8}}>
             <div style={row}>
-              <Chip tone="teal">Top-1 · #54</Chip>
-              <span>恢复步骤</span>
-              <Reveal p={c55}><Chip tone="amber">Top-2 · #55 未满 30 天</Chip></Reveal>
+              <Chip tone="teal" style={{fontSize: 18}}>Top-1 · #54</Chip>
+              <span style={{fontSize: 20}}>恢复步骤</span>
+              <Reveal p={c55}><Chip tone="amber" style={{fontSize: 18}}>Top-2 · #55 未满 30 天</Chip></Reveal>
             </div>
-            <Reveal p={m30} style={{borderTop: `3px dashed ${C.rust}`, paddingTop: 8, color: C.rust, fontSize: 20}}>
+            <Reveal p={m30} style={{borderTop: `3px dashed ${C.rust}`, paddingTop: 8, color: C.rust, fontSize: 19}}>
               ✂ 只取 Top-1 给大模型 → 直接漏掉 #55 关键期限！
             </Reveal>
           </Panel>
@@ -609,13 +617,25 @@ function Shot08({frame, events}) {
 
         <Reveal p={hmk}>
           <Panel tone="blue" style={{height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 6}}>
-            <div style={{fontSize: 20, color: C.blue}}>排完序到底该取前几条？取多取少有什么代价？</div>
+            <div style={{fontSize: 19, color: C.blue}}>排完序到底该取前几条？取多取少有什么代价？</div>
             <Reveal p={nl}>
-              <div style={{fontSize: 34, fontWeight: 900, color: C.ink}}>下一课 · 第 23 课《Top-K 检索》</div>
+              <div style={{fontSize: 30, fontWeight: 900, color: C.ink}}>下一课 · 第 23 课《Top-K 检索》</div>
             </Reveal>
           </Panel>
         </Reveal>
       </div>
+
+      <Reveal p={dp}>
+        <Panel tone="teal" style={{padding: '10px 20px'}}>
+          <div style={{...row, justifyContent: 'space-between'}}>
+            <div style={row}>
+              <Chip tone="rust">A. 裸问直接查</Chip>
+              <Chip tone="teal">B. 按模型卡加检索指令</Chip>
+            </div>
+            <Reveal p={ca}><span style={{fontSize: 21, fontWeight: 800, color: C.teal}}>你的知识库怎么做的？评论区聊聊踩过的坑</span></Reveal>
+          </div>
+        </Panel>
+      </Reveal>
     </Bench>
   );
 }

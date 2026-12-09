@@ -1,6 +1,6 @@
 {
   "fps": 30,
-  "durationInFrames": 12482,
+  "durationInFrames": 12680,
   "shots": [
     {
       "id": 1,
@@ -952,178 +952,195 @@
     },
     {
       "id": 8,
-      "length": 1786,
-      "speechEnd": 1786,
+      "length": 1984,
+      "speechEnd": 1984,
       "pauseFrames": 0,
       "cues": [
         {
-          "from": 5,
+          "from": 0,
           "text": "自己搭知识库时，",
-          "to": 46
+          "to": 38
         },
         {
-          "from": 46,
+          "from": 38,
           "text": "Query Embedding 抄作业记住三条铁律：",
-          "to": 143
+          "to": 133
         },
         {
-          "from": 143,
+          "from": 133,
           "text": "第一，",
-          "to": 157
+          "to": 144
         },
         {
-          "from": 157,
+          "from": 144,
           "text": "空间锁死，",
-          "to": 192
+          "to": 179
         },
         {
-          "from": 192,
+          "from": 179,
           "text": "查询端和入库端死绑同一模型、",
-          "to": 271
+          "to": 264
         },
         {
-          "from": 271,
+          "from": 264,
           "text": "版本和维度，",
-          "to": 308
+          "to": 303
         },
         {
-          "from": 308,
+          "from": 303,
           "text": "拒绝跨空间混排；",
-          "to": 370
+          "to": 366
         },
         {
-          "from": 370,
+          "from": 366,
           "text": "第二，",
-          "to": 388
+          "to": 381
         },
         {
-          "from": 388,
+          "from": 381,
           "text": "查清指令不污染，",
-          "to": 439
+          "to": 432
         },
         {
-          "from": 439,
+          "from": 432,
           "text": "接新模型先查模型卡和客户端源码，",
-          "to": 529
+          "to": 528
         },
         {
-          "from": 529,
+          "from": 528,
           "text": "需要指令只加查询侧，",
-          "to": 585
+          "to": 583
         },
         {
-          "from": 585,
+          "from": 583,
           "text": "绝不混入资料侧；",
-          "to": 641
+          "to": 640
         },
         {
-          "from": 641,
+          "from": 640,
           "text": "第三，",
-          "to": 657
+          "to": 654
         },
         {
-          "from": 657,
+          "from": 654,
           "text": "看排位与相对分差验收，",
-          "to": 732
+          "to": 729
         },
         {
-          "from": 732,
+          "from": 729,
           "text": "固定库内向量拿真实问题做单变量对照，",
-          "to": 829
+          "to": 827
         },
         {
-          "from": 829,
+          "from": 827,
           "text": "不迷信单条绝对分数。",
-          "to": 900
+          "to": 897
         },
         {
-          "from": 900,
+          "from": 897,
           "text": "完整的 Qwen3-Embedding 查询侧模板和 Postg",
-          "to": 1001
+          "to": 989
         },
         {
-          "from": 1001,
+          "from": 989,
           "text": "reSQL 精确对照 SQL 我已经放到置顶评论，",
-          "to": 1108
+          "to": 1090
         },
         {
-          "from": 1108,
+          "from": 1090,
           "text": "随时收藏抄作业。",
-          "to": 1168
+          "to": 1144
         },
         {
-          "from": 1168,
+          "from": 1144,
           "text": "顺着反例往下看：",
-          "to": 1221
+          "to": 1192
         },
         {
-          "from": 1221,
+          "from": 1192,
           "text": "讲恢复步骤的五十四号排第一，",
-          "to": 1298
+          "to": 1271
         },
         {
-          "from": 1298,
+          "from": 1271,
           "text": "写着“未满三十天”的五十五号排第二，",
-          "to": 1388
+          "to": 1371
         },
         {
-          "from": 1388,
+          "from": 1371,
           "text": "如果只把第一条交给大模型，",
-          "to": 1445
+          "to": 1431
         },
         {
-          "from": 1445,
+          "from": 1431,
           "text": "关键期限就直接漏掉了。",
-          "to": 1509
+          "to": 1503
         },
         {
-          "from": 1509,
+          "from": 1503,
           "text": "排完序到底该取前几条，",
-          "to": 1569
+          "to": 1567
         },
         {
-          "from": 1569,
+          "from": 1567,
           "text": "取多取少又有什么代价？",
-          "to": 1643
+          "to": 1633
         },
         {
-          "from": 1643,
+          "from": 1633,
           "text": "下一课，",
-          "to": 1669
+          "to": 1656
         },
         {
-          "from": 1669,
+          "from": 1656,
           "text": "第二十三课《Top-K 检索》，",
-          "to": 1735
+          "to": 1718
         },
         {
-          "from": 1735,
+          "from": 1718,
           "text": "继续在真实库里验证。",
-          "to": 1786
+          "to": 1774
+        },
+        {
+          "from": 1774,
+          "text": "你的知识库现在是裸问直接查，",
+          "to": 1848
+        },
+        {
+          "from": 1848,
+          "text": "还是按模型卡加了检索指令？",
+          "to": 1924
+        },
+        {
+          "from": 1924,
+          "text": "评论区聊聊你踩过的坑。",
+          "to": 1984
         }
       ],
       "events": {
-        "threeRules": 5,
-        "rule1": 143,
-        "noCrossMix": 308,
-        "rule2": 370,
-        "noDocPollute": 529,
-        "rule3": 641,
-        "singleVar": 732,
-        "noSingleAbs": 829,
-        "pinnedSql": 900,
-        "pgSql": 977,
-        "saveCopy": 1108,
-        "carryOver": 1168,
-        "chunk55Sec": 1298,
-        "miss30": 1388,
-        "howManyK": 1509,
-        "nextLesson": 1643
+        "threeRules": 0,
+        "rule1": 133,
+        "noCrossMix": 303,
+        "rule2": 366,
+        "noDocPollute": 528,
+        "rule3": 640,
+        "singleVar": 729,
+        "noSingleAbs": 827,
+        "pinnedSql": 897,
+        "pgSql": 967,
+        "saveCopy": 1090,
+        "carryOver": 1144,
+        "chunk55Sec": 1271,
+        "miss30": 1371,
+        "howManyK": 1503,
+        "nextLesson": 1633,
+        "debatePick": 1774,
+        "commentAsk": 1924
       },
-      "sourceSha256": "43fe7550e01cf1252d56ac513de610a15565af62e8addb12a28b54e1906a598c",
+      "sourceSha256": "38c8ca41f1a2e56cb3e0d5063991ad45cc3eaf330795e7f29dad21530b1d98c4",
       "from": 10696,
-      "to": 12482
+      "to": 12680
     }
   ],
-  "audioSha256": "fa1465e46bce540e7c9404b7da16bb2938efbd503b937138df289c2c3376eadb"
+  "audioSha256": "6d620db927b283e53ee92ffab0621fb44e92716f1b411b29daba6ccf77bf4099"
 }
