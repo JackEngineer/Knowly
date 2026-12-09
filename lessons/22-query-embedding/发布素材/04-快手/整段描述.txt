@@ -1,0 +1,12 @@
+知识库实战学习 · 第 22 课《Query Embedding》
+
+资料一行没改，向量索引也没重算，只在用户问题前加一句模型卡里的检索指令，真实知识库排第一的资料直接换了人。
+
+这期带你在本机 PostgreSQL 17 + pgvector 0.8.4 真实库里做单变量对照：
+- 讲透 Query Embedding（查询嵌入）管的是问题如何进入同一张语义地图
+- 拆解 WeKnora 源码里的 IsEmbedQuery 标记与本机 OllamaEmbedder 裸发差异
+- 现场抛出预测题，用主例与切散文档反例把查询指令的作用和边界讲清楚
+
+置顶评论可直接复制查询侧指令模板和精确对照 SQL。
+
+#知识库实战学习 #QueryEmbedding #RAG #AI知识库 #向量检索 #PostgreSQL #pgvector

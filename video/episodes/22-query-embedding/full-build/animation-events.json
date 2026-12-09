@@ -1,0 +1,115 @@
+{
+  "1": {
+    "docsLocked": 0,
+    "insertInstr": 87,
+    "rankChanged": 184,
+    "counterIntuitive": 276,
+    "scoreDrop": 369,
+    "rankRise": 497
+  },
+  "2": {
+    "greet": 5,
+    "titleEn": 144,
+    "titleZh": 187
+  },
+  "3": {
+    "encodeQuery": 5,
+    "calcDist": 170,
+    "sameMap": 284,
+    "twoSpaces": 403,
+    "weknoraCode": 569,
+    "readBoundModel": 682,
+    "checkDim": 777,
+    "multiKbCheck": 816,
+    "preventMix": 947
+  },
+  "4": {
+    "asymIntro": 5,
+    "shortVsDoc": 125,
+    "flagMark": 248,
+    "remoteSplit": 352,
+    "ollamaDirect": 454,
+    "noAutoPrefix": 575,
+    "localQwen": 650,
+    "bareQuery": 787
+  },
+  "5": {
+    "pgSetup": 67,
+    "readOnlyCtrl": 230,
+    "sixChunks": 327,
+    "halfvec": 483,
+    "fixSix": 580,
+    "pgExact": 747,
+    "cosineSort": 885,
+    "isolateOff": 953,
+    "onlyObserve": 1115
+  },
+  "6": {
+    "mainQuestion": 43,
+    "chunk53": 152,
+    "stayTop": 283,
+    "sec3Search": 338,
+    "chunk54": 424,
+    "bareRun": 601,
+    "chunk53Second": 742,
+    "ironyCallout": 851
+  },
+  "7": {
+    "keepFrozen": 5,
+    "prependInstr": 137,
+    "retrieveRelevant": 260,
+    "queryColon": 338,
+    "guessTwo": 425,
+    "countdownStart": 597
+  },
+  "8": {
+    "revealWin": 5,
+    "drop54": 118,
+    "dropDelta": 194,
+    "dist54Drop": 321,
+    "marginFlip": 410,
+    "notAccuracy": 540,
+    "lookRankGap": 663,
+    "notSingleScore": 745,
+    "thresholdCalib": 822
+  },
+  "9": {
+    "notSilver": 1,
+    "split5455": 150,
+    "keep30Days": 257,
+    "adjacentSplit": 346,
+    "bare5455": 399,
+    "instr5455": 547,
+    "stillSecond": 685,
+    "retest56": 798,
+    "sameChunk56": 931,
+    "scores56": 1049,
+    "boundaryWrap": 1200,
+    "alignIntent": 1272,
+    "cannotFix": 1389
+  },
+  "10": {
+    "backOrigin": 5,
+    "orig53": 65,
+    "longPressPin": 214,
+    "pinTop": 253,
+    "orig55": 339,
+    "autoClear": 479
+  },
+  "11": {
+    "threeIntro": 5,
+    "rule1Bind": 94,
+    "rule2Card": 259,
+    "rule2DocClean": 420,
+    "rule3Eval": 535,
+    "singleVarTest": 682,
+    "rule3Metric": 717
+  },
+  "12": {
+    "carryOver": 5,
+    "chunk55Second": 112,
+    "top1Miss": 194,
+    "howManyTopK": 292,
+    "nextLesson": 405
+  }
+}

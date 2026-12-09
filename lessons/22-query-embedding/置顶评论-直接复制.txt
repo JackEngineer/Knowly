@@ -1,0 +1,19 @@
+【第 22 课抄作业模板 · Query Embedding 查询侧指令与单变量验收】
+
+1. Qwen3-Embedding 查询侧官方示例格式（仅用于 Query，资料侧不要混入）：
+Instruct: Given a web search query, retrieve relevant passages that answer the query
+Query:怎样不用搜索就直接找到重要笔记？
+
+2. 工程落地三原则：
+- 同源绑定：查询端与入库端严格绑定同一模型、版本与维度；多库联合检索前核对模型名、服务地址和维度一致。
+- 查清客户端源码：看框架有没有区分 Query 与 Document（例如本地 OllamaEmbedder 默认直传原文，不会自动拼指令）。
+- 单变量对照验收：固定库内已存向量，用一组标注目标切片的真实问题做单变量对照，看目标排位与相对分差；线上阈值须用真实业务样本单独校准。
+
+3. PostgreSQL + pgvector 固定库向量精确对照 SQL（1024 维余弦距离）：
+SELECT
+  id AS embedding_id,
+  1 - (embedding::vector(1024) <=> $1::vector(1024)) AS cosine_similarity,
+  embedding::vector(1024) <=> $1::vector(1024) AS cosine_distance
+FROM embeddings
+WHERE knowledge_base_id = $2
+ORDER BY cosine_distance ASC;

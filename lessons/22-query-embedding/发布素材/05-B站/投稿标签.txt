@@ -1,0 +1,7 @@
+知识库实战学习
+QueryEmbedding
+RAG
+AI知识库
+向量检索
+PostgreSQL
+pgvector
