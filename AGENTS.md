@@ -6,3 +6,4 @@
 - 视频制作与口播审查：[Knowly 视频制作技能](.agents/skills/knowly-video-production/SKILL.md) · [制作判断指南](docs/production.md)
 - 封面设计与发布判断：[Knowly 封面制作技能](.agents/skills/knowly-cover-production/SKILL.md) · [发布判断指南](docs/publishing.md)
 - 知识库搭建与实验：[实验指南](docs/knowledge-base.md) · [共享视频工程](video/README.md) · [第一课网页](lessons/01-embedding/web/AGENTS.md)
+- 多智能体协作分工：由 Codex 担任总调度与工程主程（实验代码、配音动画、封面生图、验收打包与提交），通过 Orca 将全部文案任务派发给 Antigravity；细则见 [智能体分工规范](.agents/rules/knowly-agent-roles.md)。
