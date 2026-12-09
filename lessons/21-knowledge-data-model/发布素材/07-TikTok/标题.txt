@@ -1,0 +1,1 @@
+4-Layer pgvector Schema: 2,128x Faster Updates & Only 4us JOIN Overhead | Lesson 21 Knowledge Data Model

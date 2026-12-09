@@ -1,0 +1,7 @@
+知识库实战学习 · 第 21 课《知识数据模型》
+
+Updating 50 doc titles & ACLs took 748.92ms on a flat vector table vs 0.352ms on a 4-layer schema, 2,128x faster!
+
+Benchmarked 500 docs × 40 chunks (20,000 × 1024d halfvec vectors) on local PostgreSQL 17.11 + pgvector 0.8.4: splitting into knowledge_bases, documents, chunks, and embeddings saves 29.07MB redundant metadata, kills ghost vectors via ON DELETE CASCADE, enables zero-rewrite Embedding model upgrades via (chunk_id, model_name), and adds only 0.004ms (4 microseconds) to Top-10 HNSW + PK JOIN queries (0.332ms vs 0.328ms). Full 4-layer DDL in pinned comment!
+
+#RAG #数据模型 #pgvector #PostgreSQL #向量数据库 #AI知识库 #大模型开发

@@ -1,0 +1,168 @@
+{
+  "lessonNumber": "21",
+  "fps": 30,
+  "script": "../../../lessons/21-knowledge-data-model/口播稿.txt",
+  "shots": [
+    {
+      "id": 1,
+      "section": "更新写放大",
+      "heading": "改 50 份文档，为什么大宽表要写 2,000 行？",
+      "anchors": {
+        "edit50": "只是给五十份文档改了个标题和权限标签",
+        "flatExplode": "单表大宽表居然硬改了两千行",
+        "flat748": "花了七百四十八点九毫秒",
+        "split035": "拆成四张表之后，只改五十行",
+        "hookRatio": "整整快了两千一百二十八倍",
+        "joinFear": "很多人不敢拆表，怕查一次要跨表 JOIN 会变慢",
+        "hookEnvironment": "我们在本地 PostgreSQL",
+        "hookScale": "两万条 1024 维向量上跑完三十次实测",
+        "only4us": "四层分表回表 JOIN 的中位耗时只要零点三三二毫秒"
+      }
+    },
+    {
+      "id": 2,
+      "section": "四层数据蓝图",
+      "heading": "一份知识，四层存储",
+      "anchors": {
+        "defineModel": "先把知识数据模型用一句话说清楚",
+        "englishModel": "英文叫 Knowledge Data Model",
+        "fourParts": "知识库配置、原始文档、文本切片、语义向量",
+        "hospitalMetaphor": "你可以把它想象成医院的档案系统",
+        "rejectStack": "绝不会把科室目录",
+        "caseLink": "靠病历号串联",
+        "weknoraReal": "打开我们本机跑着的真实知识库 WeKnora",
+        "layerKbDoc": "knowledge_bases 存知识库配置，knowledges 存文档原件信息",
+        "layerDoc": "knowledges 存文档原件信息",
+        "layerChunkEmb": "chunks 存切片正文和原文起止偏移，embeddings 专门存 1024 维向量",
+        "layerEmb": "embeddings 专门存 1024 维向量",
+        "blueprint": "怎么彼此关联的数据库蓝图"
+      }
+    },
+    {
+      "id": 3,
+      "section": "存储与写入",
+      "heading": "重复的字段，重复的写入",
+      "anchors": {
+        "threeRisks": "那图省事把所有字段塞进一张大宽表",
+        "setup20k": "我们用五百份文档、每份四十个切片",
+        "total20k": "总共两万条",
+        "firstRisk": "第一颗雷是存储冗余加更新写放大",
+        "redundant40x": "大宽表把每份文档的标题、摘要、来源和权限复制了整整四十份",
+        "repeatTags": "标题、摘要、来源和权限",
+        "save29mb": "比四层模型白白多占二十九点零七兆",
+        "updateStorm": "当业务只改五十份文档的标题和权限时，大宽表被迫把对应的两千条含向量宽行全量重写",
+        "indexWork": "还要联动维护 HNSW 索引",
+        "blocks154w": "实测访问一百五十四万六千七百页，耗时七百四十八点九二毫秒",
+        "split50Rows": "而四层模型只改文档表里的五十行，压根不碰切片和向量",
+        "win2128x": "只访问三百九十四页，耗时零点三五二毫秒，直接快了两千一百二十八倍",
+        "splitTime": "耗时零点三五二毫秒",
+        "updateTrigger": "更要命的是更新",
+        "wideRows": "两千条含向量宽行全量重写"
+      }
+    },
+    {
+      "id": 4,
+      "section": "字段分拣",
+      "heading": "哪些字段该放进向量表？",
+      "anchors": {
+        "honestNote": "这里顺手讲一句大实话",
+        "filterCopy": "为了做过滤",
+        "syncStatus": "我们也实测了同步修改五十份文档状态并写回向量表的代价",
+        "syncDocTime": "文档表只要零点六四毫秒",
+        "syncEmbTime": "但同步改向量表两千行",
+        "ironRule": "所以字段摆放有一条铁律",
+        "toEmbBin": "只把高频过滤、低频改动的键放进向量表",
+        "armScan": "高频过滤、低频改动",
+        "toDocBin": "标题、作者、摘要、权限列表这类爱改的元数据，必须死守在文档表",
+        "shield": "绝不污染向量层"
+      }
+    },
+    {
+      "id": 5,
+      "section": "删除一致性",
+      "heading": "文档删掉了，向量还在？",
+      "anchors": {
+        "ghostIntro": "第二颗雷更隐蔽，叫幽灵向量",
+        "weknoraFk": "它的 embeddings 表默认并没有数据库级外键约束",
+        "ghostQuestion": "我们拿真实问句",
+        "testPair": "往库里放入一条明确标注为模拟废弃旧版的记录",
+        "oldClaim": "任何附件离线都能直接打开",
+        "currentLoaded": "再放进本机真实的五十六号现行原件",
+        "deleteUnsafe": "在无外键对照组里，删掉旧版文档却漏删向量表",
+        "ghostRemains": "结果向量表残留了一颗幽灵向量",
+        "ghostTop1": "再次搜索它依然以零点零八二八的距离霸占第一名",
+        "brokenJoin": "拿它的文档 ID 回表一查",
+        "cascadeSql": "而四层模型给切片表和向量表挂上 ON DELETE CASCADE 外键后",
+        "cascadeClean": "删掉旧版文档一行，数据库自动把关联切片和向量同步清零",
+        "real56Win": "真正的五十六号原件瞬间回到第一名"
+      }
+    },
+    {
+      "id": 6,
+      "section": "模型迭代",
+      "heading": "同一个切片，两套模型向量",
+      "anchors": {
+        "upgradePain": "第三颗雷发生在半年后：你要升级 Embedding 模型了",
+        "tiedColumn": "大宽表里向量列和原文、切片死绑在一起",
+        "flatBloat": "想加一列新模型向量回填两万行，实测整张表直接从一百四十九点三五兆暴涨到二百一十七点三二兆",
+        "flatGrows": "实测整张表直接从",
+        "rewrite20k": "还要重写两万条宽行",
+        "compositePk": "embeddings 表用切片 ID 加模型名做联合主键，天生支持一份切片同时挂两套向量",
+        "startSecond": "我们实测并行写入两万条模拟二代模型向量",
+        "compareHash": "对比写入前后的表指纹",
+        "zeroRewrite": "文档表五百行和切片表两万行，重写行数全部为零",
+        "hotSwitch": "查询时只需切一下 WHERE 模型名条件就能无缝灰度，出问题一秒切回旧模型",
+        "rollbackModel": "出问题一秒切回旧模型",
+        "sameTop10": "前十名结果零误差回滚",
+        "afterSize": "暴涨到二百一十七点三二兆",
+        "twoWings": "天生支持一份切片同时挂两套向量"
+      }
+    },
+    {
+      "id": 7,
+      "section": "检索实测",
+      "heading": "拆表之后，JOIN 要多花多久？",
+      "anchors": {
+        "joinDoubt": "拆成四张表，每次搜索还要把 embeddings、chunks、documents 连起来 JOIN",
+        "fixed30": "三十次固定查询",
+        "exact16ms": "精确全表扫描中位耗时十六点七零三毫秒",
+        "exactPages": "访问三万三千八百四十一页",
+        "flat0328": "大宽表 HNSW 直查中位耗时零点三二八毫秒",
+        "flatPages": "访问六百九十五页",
+        "pipelineTwoStep": "四层模型先在瘦小的向量表里走 HNSW 捞出前十个切片 ID，再按主键点查回表 JOIN",
+        "primaryLookup": "再按主键点查回表 JOIN",
+        "split0332": "中位耗时零点三三二毫秒，访问七百五十四页，召回率和大宽表完全一样",
+        "splitRecall": "召回率和大宽表完全一样",
+        "worthIt": "只多花了零点零零四毫秒，也就是四微秒，换来两千多倍的更新提速",
+        "lookupGains": "零幽灵向量和模型热切换",
+        "tenWithSource": "返回前十条且带回完整正文和文档出处",
+        "joinQuestion": "会不会把查询拖慢"
+      }
+    },
+    {
+      "id": 8,
+      "section": "原件核对",
+      "heading": "找回第 56 号原件，给出答案",
+      "anchors": {
+        "backToQ": "最后回到开场问句",
+        "clearOld": "靠四层模型的外键级联清掉废弃旧版",
+        "offsetTrace": "再通过切片表的 start_at 零到 end_at 六十二精准回溯本机五十六号原件",
+        "downloaded": "只有断网前已经下载的附件能离线打开",
+        "notDownloaded": "未下载的要联网后再打开",
+        "week3Wrap": "到这里，第三周《向量数据库与索引》七节课也正式收官",
+        "fourRules": "工程表结构抄作业记住四条原则",
+        "rule12": "第一，知识库、文档、切片、向量严格四表分离；第二，只把高频过滤低频改的键冗余进向量表",
+        "rule2": "第二，只把高频过滤低频改的键冗余进向量表",
+        "rule34": "第三，切片表和向量表挂 ON DELETE CASCADE 外键加内容哈希",
+        "rule4": "第四，向量表按切片 ID 加模型名做联合主键",
+        "pinnedDdl": "完整四层建表 DDL 和先取前十再回表 JOIN 的查询 SQL 我已经放到置顶评论",
+        "bookmark": "随时收藏抄作业",
+        "debateEnd": "你的库现在是一张大宽表全塞一起，还是已经把文档、切片和向量拆开了",
+        "comments": "评论区聊聊你踩过最痛的表结构坑",
+        "find56": "精准回溯本机五十六号原件",
+        "hashLock": "外键加内容哈希",
+        "keyPair": "做联合主键"
+      }
+    }
+  ]
+}

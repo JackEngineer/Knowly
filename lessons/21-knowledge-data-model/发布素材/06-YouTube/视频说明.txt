@@ -1,0 +1,23 @@
+知识库实战学习 · 第 21 课《知识数据模型》
+
+实测避坑：只改 50 份文档的标题和权限标签，单表大宽表耗时 748.92ms，四层拆表仅 0.352ms，整整快 2,128 倍！
+
+Benchmarked on local PostgreSQL 17.11 + pgvector 0.8.4 with 500 documents × 40 chunks (20,000 × 1024-dim halfvec vectors, Ollama qwen3-embedding:0.6b), audited against a real local WeKnora 4-layer production schema (knowledge_bases, knowledges, chunks, embeddings).
+
+In Lesson 21 (Knowledge Data Model, Week 3 finale), we benchmark flat tables vs a normalized 4-layer schema across five real-world tests:
+- Storage & write amplification: Flat table duplicates doc metadata 40x (+29.07MB) and takes 748.92ms (1,546,700 blocks) to update titles & ACLs on 50 docs; 4-layer updates 50 rows in documents in 0.352ms (2,128x faster). Updating a denormalized doc_status synced to embeddings still takes 761.28ms, proving only high-filter, low-churn keys belong in embeddings.
+- Ghost vectors & referential integrity: Deleting a simulated retired v1 doc without foreign keys leaves an orphan vector at Top-1 (dist 0.0828, JOIN -> NULL); ON DELETE CASCADE zeroes orphans so real source #56 returns to Top-1 (offsets 0..62).
+- Zero-rewrite model upgrades: Composite PK (chunk_id, model_name) writes 20,000 simulated model_v2 vectors with 0 rows rewritten in documents/chunks and instant rollback, while adding a column to the flat table bloats it by +67.97MB.
+- The JOIN myth busted: Across 30 fixed queries (ef_search=40, LIMIT 10), HNSW Top-10 + PK JOIN runs in 0.332ms vs 0.328ms flat (only 4 microseconds difference, same 99.3% Recall@10).
+
+Chapters:
+00:00 Hook: 2,128x Faster Updates & Only 4us JOIN Overhead
+00:34 What Is a Knowledge Data Model & Real WeKnora 4-Layer Schema
+01:12 Pitfall 1: 40x Redundancy & 2,128x Update Write Amplification
+01:59 Honest Tradeoff: Which Columns Belong in Embeddings vs Documents
+02:26 Pitfall 2: Ghost Vectors & ON DELETE CASCADE Referential Safety
+03:17 Pitfall 3: Zero-Rewrite Embedding Model Upgrades & Rollback
+04:00 Reversal: 30-Query JOIN Benchmark (0.332ms vs 0.328ms)
+04:49 Source Verification, Week 3 Takeaways & 4-Layer DDL Cheat Sheet
+
+#RAG #数据模型 #pgvector #PostgreSQL #向量数据库 #AI知识库 #大模型开发

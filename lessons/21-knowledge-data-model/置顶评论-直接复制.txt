@@ -1,0 +1,60 @@
+【第 21 课抄作业 SQL · PostgreSQL + pgvector 四层知识数据模型】
+
+-- 1. 知识库层：切分策略与默认模型配置
+CREATE TABLE knowledge_bases (
+  id BIGSERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  embedding_model TEXT NOT NULL,
+  chunk_size INT NOT NULL DEFAULT 500
+);
+
+-- 2. 文档层：标题、来源、权限等高频变动元数据全放这里（绝不污染向量层）
+CREATE TABLE documents (
+  id BIGSERIAL PRIMARY KEY,
+  kb_id BIGINT NOT NULL REFERENCES knowledge_bases(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  source_url TEXT,
+  file_hash CHAR(64) NOT NULL,
+  acl_roles TEXT[] NOT NULL DEFAULT '{}',
+  doc_status TEXT NOT NULL DEFAULT 'active',
+  doc_version INT NOT NULL DEFAULT 1,
+  UNIQUE (kb_id, file_hash, doc_version)
+);
+
+-- 3. 切片层：正文 + 原文偏移（start_at / end_at），支撑精准溯源
+CREATE TABLE chunks (
+  id BIGSERIAL PRIMARY KEY,
+  document_id BIGINT NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
+  chunk_index INT NOT NULL,
+  start_at INT NOT NULL,
+  end_at INT NOT NULL,
+  content TEXT NOT NULL,
+  content_hash CHAR(64) NOT NULL
+);
+
+-- 4. 向量层：ON DELETE CASCADE 防幽灵向量 + (chunk_id, model_name) 支持模型热切换
+--    仅适度冗余高频过滤、低频变更的键（kb_id / doc_status）
+CREATE TABLE embeddings (
+  chunk_id BIGINT NOT NULL REFERENCES chunks(id) ON DELETE CASCADE,
+  model_name TEXT NOT NULL,
+  kb_id BIGINT NOT NULL,
+  doc_status TEXT NOT NULL DEFAULT 'active',
+  embedding halfvec(1024) NOT NULL,
+  PRIMARY KEY (chunk_id, model_name)
+);
+
+CREATE INDEX idx_embeddings_hnsw ON embeddings
+USING hnsw (embedding halfvec_cosine_ops) WITH (m = 16, ef_construction = 64);
+
+-- 5. 高性能检索模板：先在瘦向量表取 Top-10，再按主键点查回表 JOIN（实测仅慢 4 微秒）
+WITH top_hits AS (
+  SELECT chunk_id, embedding <=> $1::halfvec(1024) AS dist
+  FROM embeddings
+  WHERE kb_id = $2 AND doc_status = 'active' AND model_name = 'qwen3-embedding:0.6b'
+  ORDER BY dist LIMIT 10
+)
+SELECT d.title, d.source_url, c.start_at, c.end_at, c.content, t.dist
+FROM top_hits t
+JOIN chunks c ON c.id = t.chunk_id
+JOIN documents d ON d.id = c.document_id
+ORDER BY t.dist;
