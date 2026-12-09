@@ -113,7 +113,7 @@ async function main() {
           frameRange: [start, end],
           codec: 'h264',
           crf: 17,
-          concurrency: shot.id === 2 ? 2 : 6,
+          concurrency: [1, 2].includes(shot.id) ? 2 : 6,
           pixelFormat: 'yuv420p',
           muted: true,
           onProgress: ({renderedFrames}) => {

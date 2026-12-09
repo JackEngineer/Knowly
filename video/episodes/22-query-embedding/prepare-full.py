@@ -238,6 +238,41 @@ def main() -> None:
                 )
 
     timeline["audioSha256"] = sha256_file(voice_out)
+    # 在全片关键镜头重击点叠加克制机械/低频 SFX（窗口外旁白逐样本不变）
+    sfx_defs = [
+        (1, "addInstr", 0, 520, 320, 0.08, 3200),
+        (1, "rankWin", 6, 180, 62, 0.24, 4800),
+        (1, "collapse021", 4, 145, 42, 0.40, 5800),
+        (2, "drop021", 4, 145, 42, 0.40, 5600),
+        (3, "rank54", 4, 175, 58, 0.22, 4400),
+        (4, "prependInstr", 0, 520, 320, 0.08, 3200),
+        (5, "revealWin", 4, 190, 68, 0.22, 4600),
+        (5, "docDrop", 4, 150, 46, 0.34, 5200),
+    ]
+    with wave.open(str(voice_out), "rb") as r:
+        raw_audio = r.readframes(r.getnframes())
+    samples = list(struct.unpack(f"<{len(raw_audio) // 2}h", raw_audio))
+    shot_from = {s["id"]: s["from"] for s in timeline["shots"]}
+    for sid, key, offset_f, f0, f1, dur, amp in sfx_defs:
+        ev_map = anim_map.get(str(sid), {})
+        if key not in ev_map:
+            continue
+        sec = (shot_from[sid] + ev_map[key] + offset_f) / fps
+        start = int(sec * SAMPLE_RATE)
+        count = int(dur * SAMPLE_RATE)
+        for i in range(count):
+            idx = start + i
+            if idx >= len(samples):
+                break
+            t = i / SAMPLE_RATE
+            freq = f0 + (f1 - f0) * (t / dur)
+            env = math.exp(-t * (6.0 / dur)) * (1.0 - math.exp(-t * 600.0))
+            val = int(math.sin(2.0 * math.pi * freq * t) * env * amp)
+            samples[idx] = max(-32767, min(32767, samples[idx] + val))
+    with wave.open(str(voice_out), "wb") as w:
+        w.setparams((1, 2, SAMPLE_RATE, 0, "NONE", "not compressed"))
+        w.writeframes(struct.pack(f"<{len(samples)}h", *samples))
+    timeline["audioSha256"] = sha256_file(voice_out)
     write_json(build_dir / "timing.json", timeline)
     write_json(build_dir / "animation-events.json", anim_map)
     srt_path = ROOT / "lessons/22-query-embedding/中文字幕-完整审片.srt"
