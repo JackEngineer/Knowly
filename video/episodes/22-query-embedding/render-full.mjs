@@ -49,24 +49,40 @@ async function main() {
     if (stillsOnly) {
       const stillDir = path.join(repoRoot, 'lessons/22-query-embedding/分镜');
       await mkdir(stillDir, {recursive: true});
+      const events = JSON.parse(await readFile(path.join(here, 'full-build/animation-events.json'), 'utf8'));
       const composition = await selectComposition({
         serveUrl,
         id: 'Lesson22FullSilent',
         ...browser,
         port: await freePort(usedPorts),
       });
+      // 按多幕关键状态抽帧（不再只看每镜末帧）
+      const actOffsets = {
+        1: [events['1'].rankWin + 30, events['1'].collapse021 + 30, timing.shots[0].length - 1],
+        2: [events['2'].wrongNav + 20, events['2'].drop021 + 45, timing.shots[1].length - 1],
+        3: [events['3'].ollamaEnc + 15, events['3'].ch4Del + 20, timing.shots[2].length - 1],
+        4: [events['4'].queryColon + 25, timing.shots[3].length - 35],
+        5: [events['5'].full54Jump + 20, timing.shots[4].length - 1],
+        6: [events['6'].notAbsolute + 20, timing.shots[5].length - 1],
+        7: [events['7'].cantPatch + 15, timing.shots[6].length - 1],
+        8: [events['8'].noSingleAbs + 15, events['8'].saveCopy + 15, timing.shots[7].length - 1],
+      };
       for (const shot of timing.shots) {
-        const frame = shot.to - 1;
-        const out = path.join(stillDir, `${String(shot.id).padStart(2, '0')}.png`);
-        await renderStill({
-          serveUrl,
-          composition,
-          ...browser,
-          port: await freePort(usedPorts),
-          output: out,
-          frame,
-        });
-        console.log(`已渲染末帧分镜图：${String(shot.id).padStart(2, '0')}.png (frame ${frame})`);
+        const list = actOffsets[shot.id] || [shot.length - 1];
+        for (let idx = 0; idx < list.length; idx++) {
+          const localFrame = Math.min(shot.length - 1, Math.max(0, list[idx]));
+          const globalFrame = shot.from + localFrame;
+          const out = path.join(stillDir, `${String(shot.id).padStart(2, '0')}-act${idx + 1}.png`);
+          await renderStill({
+            serveUrl,
+            composition,
+            ...browser,
+            port: await freePort(usedPorts),
+            output: out,
+            frame: globalFrame,
+          });
+          console.log(`已渲染多幕关键帧：${path.basename(out)} (frame ${globalFrame})`);
+        }
       }
       return;
     }
