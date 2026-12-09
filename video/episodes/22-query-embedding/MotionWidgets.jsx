@@ -37,8 +37,8 @@ export function Bench({children, style}) {
       height: '100%',
       display: 'flex',
       flexDirection: 'column',
-      gap: 16,
-      fontSize: 25,
+      gap: 14,
+      fontSize: 24,
       fontWeight: 650,
       ...style,
     }}>
@@ -54,7 +54,7 @@ export function Panel({children, tone = 'teal', style}) {
       border: `2px solid ${C[tone]}55`,
       borderRadius: 18,
       color: C.ink,
-      padding: '18px 24px',
+      padding: '16px 22px',
       minWidth: 0,
       ...style,
     }}>
@@ -67,9 +67,9 @@ export function Chip({children, tone = 'teal', style}) {
   return (
     <span style={{
       display: 'inline-block',
-      padding: '6px 14px',
+      padding: '5px 13px',
       fontFamily: mono,
-      fontSize: 22,
+      fontSize: 21,
       color: C[tone],
       border: `1.5px solid ${C[tone]}70`,
       background: C.paper,
@@ -85,8 +85,8 @@ export function Chip({children, tone = 'teal', style}) {
 export function ScoreBar({p, label, value, max = 1, tone = 'teal', badge}) {
   const ratio = Math.max(0, Math.min(1, value / max));
   return (
-    <div style={{opacity: p, minWidth: 0, marginTop: 10}}>
-      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, fontSize: 23}}>
+    <div style={{opacity: p, minWidth: 0, marginTop: 9}}>
+      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, fontSize: 22}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 10, minWidth: 0}}>
           {badge}
           <strong style={{whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{label}</strong>
@@ -95,31 +95,9 @@ export function ScoreBar({p, label, value, max = 1, tone = 'teal', badge}) {
           {number(value, 3)}
         </span>
       </div>
-      <div style={{height: 15, marginTop: 7, borderRadius: 6, background: '#203c341f', overflow: 'hidden'}}>
+      <div style={{height: 14, marginTop: 6, borderRadius: 6, background: '#203c341f', overflow: 'hidden'}}>
         <div style={{height: '100%', width: `${p * ratio * 100}%`, borderRadius: 6, background: C[tone]}} />
       </div>
-    </div>
-  );
-}
-
-export function VectorStrip({p, count = 16, tone = 'teal', offset = 0}) {
-  return (
-    <div style={{display: 'grid', gridTemplateColumns: `repeat(${count}, 1fr)`, gap: 5, opacity: p}}>
-      {Array.from({length: count}, (_, i) => {
-        const wave = 0.25 + 0.75 * Math.abs(Math.sin((i + 1 + offset) * 1.13 + p * 2.2));
-        return (
-          <div
-            key={i}
-            style={{
-              height: 22,
-              borderRadius: 4,
-              background: C[tone],
-              opacity: 0.16 + wave * 0.78,
-              transform: `scaleY(${0.35 + 0.65 * wave})`,
-            }}
-          />
-        );
-      })}
     </div>
   );
 }

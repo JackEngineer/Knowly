@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""构建第 22 课全 12 镜 48 kHz 音轨（1.25x 紧致节奏 + 第 7 镜 3 秒克制木击倒计时）、时间线、动画锚点与中文字幕 SRT。"""
+"""构建第 22 课全 8 镜 48 kHz 音轨（1.25x 紧致节奏 + 第 4 镜 3 秒克制木击倒计时）、时间线、动画锚点与中文字幕 SRT。"""
 from __future__ import annotations
 
 import hashlib
@@ -24,7 +24,6 @@ TAIL_OUT_SEC = 0.24
 BATCH_DEFS = [
     {"name": "part1", "dir": HERE / "full-voice/part1", "shot_ids": [1, 2, 3, 4]},
     {"name": "part2", "dir": HERE / "full-voice/part2", "shot_ids": [5, 6, 7, 8]},
-    {"name": "part3", "dir": HERE / "full-voice/part3", "shot_ids": [9, 10, 11, 12]},
 ]
 
 
@@ -166,7 +165,7 @@ def main() -> None:
     build_dir.mkdir(parents=True, exist_ok=True)
     voice_out = build_dir / "voice-full.wav"
 
-    fps, all_shots_with_text = load_story(HERE / "story.json", list(range(1, 13)))
+    fps, all_shots_with_text = load_story(HERE / "story.json", list(range(1, 9)))
     by_id = {shot["id"]: (shot, narration) for shot, narration in all_shots_with_text}
     frame_samples = SAMPLE_RATE // fps
 
