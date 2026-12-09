@@ -1,1 +1,1 @@
-给 pgvector 加 WHERE 过滤搜出 0 条？3 套实测方案快 608 倍｜第 20 课 Metadata 元数据
+加WHERE搜出0条？向量过滤快608倍

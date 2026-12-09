@@ -19,7 +19,7 @@ class Platform:
 
 PLATFORMS = (
     Platform('01-抖音', '标题.txt', '整段描述.txt', ('封面.jpg', '横版封面-4比3.jpg')),
-    Platform('02-小红书', '标题.txt', '笔记正文.txt'),
+    Platform('02-小红书', '标题.txt', '笔记正文.txt', max_title_len=20),
     Platform('03-微信视频号', '短标题.txt', '视频描述.txt', max_title_len=16),
     Platform('04-快手', '标题.txt', '整段描述.txt'),
     Platform('05-B站', '标题.txt', '投稿简介.txt', tags='投稿标签.txt'),
@@ -122,7 +122,8 @@ def check_chapter_gaps(body: str, min_gap: int = 10) -> list[str]:
 
 def validate_materials(read_bytes: Callable[[str], bytes], first_line=None, topics=None,
                        omit_text=(), legacy_linked_xhs_topics=False, include_covers=True,
-                       check_cover_specs=False, check_chapter_min_gap: int | None = None):
+                       check_cover_specs=False, check_chapter_min_gap: int | None = None,
+                       legacy_long_xhs_title=False):
     """读取器接收 material_paths() 同格式路径，返回全部可定位错误。
 
     first_line/topics 省略时可用于课程日常检查；提供时核对确认稿。
@@ -150,9 +151,11 @@ def validate_materials(read_bytes: Callable[[str], bytes], first_line=None, topi
             stripped = title.strip()
             if not stripped or len(stripped.splitlines()) != 1:
                 errors.append(f'{title_path}：标题须为单行非空文本')
-            elif platform.max_title_len is not None and len(stripped) > platform.max_title_len:
+            elif (platform.max_title_len is not None
+                  and not (legacy_long_xhs_title and platform.directory == '02-小红书')
+                  and len(stripped) > platform.max_title_len):
                 errors.append(
-                    f'{title_path}：短标题长度 {len(stripped)} 超过上限 {platform.max_title_len} 字'
+                    f'{title_path}：标题长度 {len(stripped)} 超过上限 {platform.max_title_len} 字符'
                 )
         tag_topics = []
         if platform.tags:

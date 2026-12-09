@@ -35,6 +35,9 @@ def complete_lesson_numbers(paths):
     return sorted(numbers)
 
 
+LEGACY_LONG_XHS_TITLE_LESSONS = frozenset({15, 16, 17, 19})
+
+
 def publication_errors(root, paths):
     errors = []
     for number in complete_lesson_numbers(paths):
@@ -47,6 +50,7 @@ def publication_errors(root, paths):
             lambda name: (lesson / name).read_bytes(),
             include_covers=False,
             legacy_linked_xhs_topics=number == 9,
+            legacy_long_xhs_title=number in LEGACY_LONG_XHS_TITLE_LESSONS,
         )
         errors.extend(f"{lesson.name}: {message}" for message in problems)
     return errors
@@ -75,7 +79,12 @@ def archive_errors(root, paths):
                 if damaged := package.testzip():
                     errors.append(f"{archive.name}：ZIP 校验失败 {damaged}")
                 errors.extend(f"{archive.name}: {message}" for message in
-                              validate_materials(package.read, check_cover_specs=True, check_chapter_min_gap=10))
+                              validate_materials(
+                                  package.read,
+                                  check_cover_specs=True,
+                                  check_chapter_min_gap=10,
+                                  legacy_long_xhs_title=number in LEGACY_LONG_XHS_TITLE_LESSONS,
+                              ))
                 for name in sorted(expected.intersection(names)):
                     if package.read(name) != (lessons[0] / name).read_bytes():
                         errors.append(f"{archive.name}: {name}：包内文件与源文件不一致")
@@ -242,6 +251,16 @@ class ReleaseMaterialsTests(unittest.TestCase):
         self.assertEqual(publication_errors(self.root, [
             "dist/Knowly-第09课-PDF与Word解析-完整审片-v1.mp4",
         ]), [])
+
+    def test_xiaohongshu_title_exceeding_20_chars_is_rejected(self):
+        platform = PLATFORMS[1]
+        title = self.lesson / "发布素材" / platform.directory / platform.title
+        title.write_text("一二三四五六七八九十一二三四五六七八九十", encoding="utf-8")
+        self.assertEqual(publication_errors(self.root, self.paths), [])
+        title.write_text("一二三四五六七八九十一二三四五六七八九十一", encoding="utf-8")
+        errors = "\n".join(publication_errors(self.root, self.paths))
+        self.assertIn("02-小红书/标题.txt", errors)
+        self.assertIn("20", errors)
 
     def test_repository_complete_reviews_have_current_material_archives(self):
         paths = repository_review_paths()
