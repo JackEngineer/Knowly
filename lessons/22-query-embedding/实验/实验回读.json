@@ -1,0 +1,190 @@
+{
+  "ollama_version": "0.40.21",
+  "model": {
+    "tag": "qwen3-embedding:0.6b",
+    "digest": "8b752ab34efb5f17a84567801ec213e5d2c2da504b5501775cec3588258cc13d",
+    "quantization": "Q8_0",
+    "dimensions": 1024
+  },
+  "instruction": "Given a user question about using an app, retrieve passages from the app manual that answer it.",
+  "documents": [
+    {
+      "id": "offline_open",
+      "source": "lessons/13-chunking-basics/实验/原件/离线附件说明.txt",
+      "source_sha256": "73f419aa2303407df604679089c66e8373f8e9e6089c52828897d70afbd7191c",
+      "start": 8,
+      "end": 29,
+      "input": "打开离线模式后，可以在没有网络时打开附件。"
+    },
+    {
+      "id": "offline_condition",
+      "source": "lessons/13-chunking-basics/实验/原件/离线附件说明.txt",
+      "source_sha256": "73f419aa2303407df604679089c66e8373f8e9e6089c52828897d70afbd7191c",
+      "start": 31,
+      "end": 61,
+      "input": "这只适用于断网前已经下载的附件。未下载的附件要联网后再打开。"
+    },
+    {
+      "id": "create",
+      "source": "lessons/13-chunking-basics/实验/原件/知笺使用说明.txt",
+      "source_sha256": "2192beec180f62b5e835a66f89e98e6aff6d5742dd5c707ae2c2083de0d9f8ab",
+      "start": 0,
+      "end": 130,
+      "input": "第一章 创建笔记\n\n在首页点「新建笔记」。先写标题，再在正文里记下要保存的内容。标题可以稍后修改。\n\n在正文里点「添加图片」，从相册选择一张图。图片上传完成后，可以在图片下方继续写字。\n\n写完后点「完成」。回到首页时，新笔记出现在列表顶部，点标题可以重新打开。"
+    },
+    {
+      "id": "organize",
+      "source": "lessons/13-chunking-basics/实验/原件/知笺使用说明.txt",
+      "source_sha256": "2192beec180f62b5e835a66f89e98e6aff6d5742dd5c707ae2c2083de0d9f8ab",
+      "start": 132,
+      "end": 230,
+      "input": "第二章 整理笔记\n\n打开一篇笔记，点右上角的菜单，再选「移动到」。选一个已有的文件夹，或新建一个文件夹。\n\n从首页打开文件夹，可以查看里面的笔记。长按一篇笔记，再点「置顶」，可以让它留在列表顶部。"
+    },
+    {
+      "id": "search",
+      "source": "lessons/13-chunking-basics/实验/原件/知笺使用说明.txt",
+      "source_sha256": "2192beec180f62b5e835a66f89e98e6aff6d5742dd5c707ae2c2083de0d9f8ab",
+      "start": 232,
+      "end": 322,
+      "input": "第三章 搜索笔记\n\n点首页顶部的搜索框，输入记得的标题或正文里的词。找到结果后，点标题就能打开原来的笔记。\n\n如果结果太多，可以先进入文件夹，再点搜索。此时只查当前文件夹里的笔记。"
+    },
+    {
+      "id": "restore",
+      "source": "lessons/13-chunking-basics/实验/原件/知笺使用说明.txt",
+      "source_sha256": "2192beec180f62b5e835a66f89e98e6aff6d5742dd5c707ae2c2083de0d9f8ab",
+      "start": 324,
+      "end": 390,
+      "input": "第四章 找回误删的笔记\n\n打开回收站，选中误删的笔记，再点「恢复」。\n\n回收站只保留删除未满 30 天的笔记。到期后系统会自动清除。"
+    }
+  ],
+  "queries": [
+    {
+      "id": "original",
+      "question": "附件没提前下载，飞机上没网还能打开吗？",
+      "input": "附件没提前下载，飞机上没网还能打开吗？",
+      "with_instruction": false,
+      "ranking": [
+        {
+          "id": "offline_open",
+          "cosine_similarity": 0.7718201912804764
+        },
+        {
+          "id": "offline_condition",
+          "cosine_similarity": 0.7570360884953958
+        },
+        {
+          "id": "search",
+          "cosine_similarity": 0.4279638024077113
+        },
+        {
+          "id": "restore",
+          "cosine_similarity": 0.4008232361559826
+        },
+        {
+          "id": "organize",
+          "cosine_similarity": 0.37849460825440784
+        },
+        {
+          "id": "create",
+          "cosine_similarity": 0.3379836755291253
+        }
+      ]
+    },
+    {
+      "id": "original_instructed",
+      "question": "附件没提前下载，飞机上没网还能打开吗？",
+      "input": "Instruct: Given a user question about using an app, retrieve passages from the app manual that answer it.\nQuery:附件没提前下载，飞机上没网还能打开吗？",
+      "with_instruction": true,
+      "ranking": [
+        {
+          "id": "offline_open",
+          "cosine_similarity": 0.7814114279922563
+        },
+        {
+          "id": "offline_condition",
+          "cosine_similarity": 0.7674160514499632
+        },
+        {
+          "id": "search",
+          "cosine_similarity": 0.411969839892373
+        },
+        {
+          "id": "restore",
+          "cosine_similarity": 0.3863200976497294
+        },
+        {
+          "id": "organize",
+          "cosine_similarity": 0.3734423214556741
+        },
+        {
+          "id": "create",
+          "cosine_similarity": 0.3193542631175851
+        }
+      ]
+    },
+    {
+      "id": "rephrased",
+      "question": "飞行途中断网，本地没存的文件能查看吗？",
+      "input": "飞行途中断网，本地没存的文件能查看吗？",
+      "with_instruction": false,
+      "ranking": [
+        {
+          "id": "offline_open",
+          "cosine_similarity": 0.724298716963096
+        },
+        {
+          "id": "offline_condition",
+          "cosine_similarity": 0.6993443765794848
+        },
+        {
+          "id": "search",
+          "cosine_similarity": 0.4971453555738347
+        },
+        {
+          "id": "restore",
+          "cosine_similarity": 0.4898835169487228
+        },
+        {
+          "id": "organize",
+          "cosine_similarity": 0.44049336982939225
+        },
+        {
+          "id": "create",
+          "cosine_similarity": 0.3257766071246952
+        }
+      ]
+    },
+    {
+      "id": "rephrased_instructed",
+      "question": "飞行途中断网，本地没存的文件能查看吗？",
+      "input": "Instruct: Given a user question about using an app, retrieve passages from the app manual that answer it.\nQuery:飞行途中断网，本地没存的文件能查看吗？",
+      "with_instruction": true,
+      "ranking": [
+        {
+          "id": "offline_open",
+          "cosine_similarity": 0.7125922269534132
+        },
+        {
+          "id": "offline_condition",
+          "cosine_similarity": 0.6735353501743788
+        },
+        {
+          "id": "search",
+          "cosine_similarity": 0.5003235804894641
+        },
+        {
+          "id": "restore",
+          "cosine_similarity": 0.47084743271329915
+        },
+        {
+          "id": "organize",
+          "cosine_similarity": 0.45936874072317263
+        },
+        {
+          "id": "create",
+          "cosine_similarity": 0.3519422269593189
+        }
+      ]
+    }
+  ]
+}
