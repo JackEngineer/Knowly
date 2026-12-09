@@ -52,4 +52,13 @@ arkcli +gen --modality audio \
   --watermark=false --timeout 5m --format json "<prompt>"
 ```
 
-- `prepare-full.py` 切镜时，按 `word-timings.jsonl` 中每镜首尾字级时标向外保留短呼吸边界（建议 `LEAD_IN_SEC = 0.14`、`TAIL_OUT_SEC = 0.24`），裁掉时间轴预估段落间多余的空白静音，保证节奏紧致。
+- `prepare-full.py` 切镜时，按 `word-timings.jsonl` 中每镜首尾字级时标向外保留短呼吸边界（建议 `LEAD_IN_SEC = 0.10~0.14`、`TAIL_OUT_SEC = 0.18~0.24`），裁掉时间轴预估段落间多余的空白静音；若启用紧致语速（如 `SPEED_FACTOR = 1.25`），解码时传 `-af atempo=1.25` 并将全部字级 `start/end` 同步除以 `SPEED_FACTOR`。
+
+## 4. Three.js 真 3D 镜头确定性渲染契约（多层图 / 向量空间）
+
+在 `video`（React 19 + Remotion 4）中制作多层结构或三维空间镜头时（参考 `video/episodes/19-hnsw-index/HnswLayers3D.jsx`）：
+
+- **零包装层依赖**：直接使用 `video/package.json` 中的原生 `three`，不引入 `@react-three/fiber`，避免 React 19 peer 冲突与并发上下文丢失。
+- **表驱动拓扑不变量**：先将层级规格（`LAYER_SPECS`）、固定种子节点集（如跨层共享同一 `(x, z)` 坐标的升降立柱）和锚点驱动分段轨迹（`SEARCH_SEGMENTS`）定义为静态表结构，摄像机位姿写为 `frame` 的纯确定性环绕/推近函数。
+- **同步刷写与零闪烁**：复用模块级持久化 `THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true })`（`pixelRatio = 2`），在 `useLayoutEffect` 内用 `delayRender` / `continueRender` 包裹场景更新与 `renderer.render(scene, camera)`；`render-full.mjs` 中对含 WebGL 的镜头设 `concurrency <= 3`。
+- **高清 2D 投影铭牌**：所有三维层标签与命中浮标每帧通过 `THREE.Vector3.project(camera)` 换算为像素坐标，用顶层 HTML/SVG 矢量渲染，禁止依赖易发糊的 WebGL 贴图文字。
