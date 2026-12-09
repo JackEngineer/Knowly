@@ -5,7 +5,7 @@
   "shots": [
     {
       "id": 1,
-      "section": "反常识开场",
+      "section": "真实排序变化",
       "heading": "加一句指令排第一变了，跨空间直接雪崩？",
       "anchors": {
         "docsLocked": "资料一行没改，向量索引也没重算",
@@ -83,7 +83,7 @@
     },
     {
       "id": 5,
-      "section": "反转与避坑",
+      "section": "加指令实测",
       "heading": "#53 微跌反超第 1，资料侧绝不能混入指令",
       "anchors": {
         "revealWin": "实测结果揭晓：五十三号以零点七七三逆袭升到第一",
@@ -146,7 +146,7 @@
     },
     {
       "id": 8,
-      "section": "铁律与下课",
+      "section": "工程落地原则",
       "heading": "Query Embedding 三条铁律 + 下课 Top-K 检索",
       "anchors": {
         "threeRules": "自己搭知识库时，Query Embedding 抄作业记住三条铁律",

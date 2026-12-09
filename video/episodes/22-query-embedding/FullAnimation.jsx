@@ -71,7 +71,7 @@ function Shot01({frame, events}) {
         <Panel tone="teal" style={{padding: '32px 38px'}}>
           <div style={{...row, justifyContent: 'space-between', marginBottom: 18}}>
             <h2 style={{...h2, margin: 0}}>真实知识库 Top-2 实时排位翻转</h2>
-            <Reveal p={anti}><Chip tone="amber" style={{fontSize: 23}}>反直觉：分数微跌，名次反升第 1</Chip></Reveal>
+            <Reveal p={anti}><Chip tone="amber" style={{fontSize: 23}}>分数微降，名次升至第 1</Chip></Reveal>
           </div>
 
           <div style={{position: 'relative', height: 268}}>
@@ -214,7 +214,7 @@ function Shot02({frame, events}) {
       <ActStage frame={frame} start={events.simRotate - 6} exitAt={events.weknoraSrc - 12} style={{gap: 10}}>
         <div style={{...row, justifyContent: 'space-between'}}>
           <div style={row}>
-            <Chip tone="teal" style={{fontSize: 22}}>Three.js 3D 向量空间</Chip>
+            <Chip tone="teal" style={{fontSize: 22}}>向量空间对照</Chip>
             <Chip tone="amber" style={{fontSize: 22}}>正交旋转模拟不同 1024 维模型空间</Chip>
           </div>
           <div style={row}>
@@ -493,7 +493,7 @@ function Shot05({frame, events}) {
       <ActStage frame={frame} start={events.pitfallQ - 6}>
         <Panel tone="rust" style={{padding: '42px 50px', display: 'flex', flexDirection: 'column', gap: 22}}>
           <div style={row}>
-            <Chip tone="rust" style={{fontSize: 24}}>高频大坑避雷</Chip>
+            <Chip tone="rust" style={{fontSize: 24}}>文档侧对照</Chip>
             <Reveal p={askDoc}><h2 style={{...h2, margin: 0, color: C.rust}}>资料入库时也拼上这句指令行不行？</h2></Reveal>
           </div>
           <ScoreBar p={pol} label="正确做法：仅查询侧加指令（#53）" value={PIN_INST_53} tone="teal" barHeight={26} />
@@ -548,7 +548,7 @@ function Shot06({frame, events}) {
           <Panel tone="amber" style={{padding: '30px 38px'}}>
             <div style={{...row, justifyContent: 'space-between'}}>
               <h2 style={{...h2, margin: 0}}>
-                <Reveal p={ed} style={{display: 'inline'}}>反常识实测：</Reveal>废话越多，裸问绝对分反而暴涨！
+                <Reveal p={ed} style={{display: 'inline'}}>实测现象：</Reveal>带客套废话，裸问绝对分反而更高
               </h2>
               <Reveal p={na}><Chip tone="rust" style={{fontSize: 23}}>别拿单条绝对分判好坏</Chip></Reveal>
             </div>
