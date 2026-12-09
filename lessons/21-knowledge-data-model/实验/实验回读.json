@@ -1,0 +1,6076 @@
+{
+  "generated_at": "2026-12-09T02:42:35+00:00",
+  "environment": {
+    "seed": 20261209,
+    "dimension": 1024,
+    "storage_type": "halfvec(1024)",
+    "ollama_model": "qwen3-embedding:0.6b",
+    "temp_buffers": "64MB",
+    "maintenance_work_mem": "256MB"
+  },
+  "schema_audit": {
+    "rows": [
+      {
+        "text": "第一章 创建笔记\n\n在首页点「新建笔记」。先写标题，再在正文里记下要保存的内容。标题可以稍后修改。\n\n在正文里点「添加图片」，从相册选择一张图。图片上传完成后，可以在图片下方继续写字。\n\n",
+        "title": "知笺使用说明.txt",
+        "end_at": 94,
+        "chunk_id": "5e0952f6-c719-4c34-a254-0c1fc20ebfc2",
+        "start_at": 0,
+        "chunk_index": 0,
+        "embedding_id": 51,
+        "knowledge_id": "19edd0c3-ba3f-43da-bb21-6b8f30ec77ab",
+        "knowledge_base_id": "d6174fa2-40fb-422a-877a-4b74f660789b",
+        "source_sha256": "2192beec180f62b5e835a66f89e98e6aff6d5742dd5c707ae2c2083de0d9f8ab",
+        "content_hash": "1385dff6d1db2c877ec2df8b8088dfede2df02f674288ec82acfd81df9225531",
+        "vector_dimension": 1024
+      },
+      {
+        "text": "写完后点「完成」。回到首页时，新笔记出现在列表顶部，点标题可以重新打开。\n\n第二章 整理笔记\n\n打开一篇笔记，点右上角的菜单，再选「移动到」。选一个已有的文件夹，或新建一个文件夹。\n\n",
+        "title": "知笺使用说明.txt",
+        "end_at": 186,
+        "chunk_id": "944f90cb-cc5a-420e-9f65-44bbe10ca88e",
+        "start_at": 94,
+        "chunk_index": 1,
+        "embedding_id": 52,
+        "knowledge_id": "19edd0c3-ba3f-43da-bb21-6b8f30ec77ab",
+        "knowledge_base_id": "d6174fa2-40fb-422a-877a-4b74f660789b",
+        "source_sha256": "2192beec180f62b5e835a66f89e98e6aff6d5742dd5c707ae2c2083de0d9f8ab",
+        "content_hash": "4abb60fa007cfd20cc742c4a09c21bc329d76c10e4c84a02a7b16854eb0059db",
+        "vector_dimension": 1024
+      },
+      {
+        "text": "从首页打开文件夹，可以查看里面的笔记。长按一篇笔记，再点「置顶」，可以让它留在列表顶部。\n\n第三章 搜索笔记\n\n点首页顶部的搜索框，输入记得的标题或正文里的词。找到结果后，点标题就能打开原来的笔记。",
+        "title": "知笺使用说明.txt",
+        "end_at": 285,
+        "chunk_id": "bd2e8ca0-1516-4186-ba17-8f8d43a5aada",
+        "start_at": 186,
+        "chunk_index": 2,
+        "embedding_id": 53,
+        "knowledge_id": "19edd0c3-ba3f-43da-bb21-6b8f30ec77ab",
+        "knowledge_base_id": "d6174fa2-40fb-422a-877a-4b74f660789b",
+        "source_sha256": "2192beec180f62b5e835a66f89e98e6aff6d5742dd5c707ae2c2083de0d9f8ab",
+        "content_hash": "95a6101cf7231dcf70ee5c3387d65d44d6251c607b475c612a2ffe0232d520de",
+        "vector_dimension": 1024
+      },
+      {
+        "text": "\n\n如果结果太多，可以先进入文件夹，再点搜索。此时只查当前文件夹里的笔记。\n\n第四章 找回误删的笔记\n\n打开回收站，选中误删的笔记，再点「恢复」。\n\n",
+        "title": "知笺使用说明.txt",
+        "end_at": 360,
+        "chunk_id": "243e86f4-6181-4c77-bd1e-5eed56171a4c",
+        "start_at": 285,
+        "chunk_index": 3,
+        "embedding_id": 54,
+        "knowledge_id": "19edd0c3-ba3f-43da-bb21-6b8f30ec77ab",
+        "knowledge_base_id": "d6174fa2-40fb-422a-877a-4b74f660789b",
+        "source_sha256": "2192beec180f62b5e835a66f89e98e6aff6d5742dd5c707ae2c2083de0d9f8ab",
+        "content_hash": "667d18be5a743e057ed6f2a001ce67219cc6f62c653a00113db3c8687ea29a63",
+        "vector_dimension": 1024
+      },
+      {
+        "text": "回收站只保留删除未满 30 天的笔记。到期后系统会自动清除。\n",
+        "title": "知笺使用说明.txt",
+        "end_at": 391,
+        "chunk_id": "7a422e29-5189-49b6-9495-c5d7ea8ce17f",
+        "start_at": 360,
+        "chunk_index": 4,
+        "embedding_id": 55,
+        "knowledge_id": "19edd0c3-ba3f-43da-bb21-6b8f30ec77ab",
+        "knowledge_base_id": "d6174fa2-40fb-422a-877a-4b74f660789b",
+        "source_sha256": "2192beec180f62b5e835a66f89e98e6aff6d5742dd5c707ae2c2083de0d9f8ab",
+        "content_hash": "fc46fa4b19a854a6b5addd66b0803eedbdb652f0f624db8ba760e716285b720f",
+        "vector_dimension": 1024
+      },
+      {
+        "text": "离线查看附件\n\n打开离线模式后，可以在没有网络时打开附件。\n\n这只适用于断网前已经下载的附件。未下载的附件要联网后再打开。\n",
+        "title": "离线附件说明.txt",
+        "end_at": 62,
+        "chunk_id": "be192ab2-fa7c-43fe-ac79-bfce9884868b",
+        "start_at": 0,
+        "chunk_index": 0,
+        "embedding_id": 56,
+        "knowledge_id": "6cb46d6f-1edb-4314-b63b-7d6334346b75",
+        "knowledge_base_id": "d6174fa2-40fb-422a-877a-4b74f660789b",
+        "source_sha256": "73f419aa2303407df604679089c66e8373f8e9e6089c52828897d70afbd7191c",
+        "content_hash": "73f419aa2303407df604679089c66e8373f8e9e6089c52828897d70afbd7191c",
+        "vector_dimension": 1024
+      }
+    ],
+    "kb_id": "d6174fa2-40fb-422a-877a-4b74f660789b",
+    "tables": {
+      "chunks": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "character varying(36)",
+            "nullable": false
+          },
+          {
+            "name": "tenant_id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "knowledge_base_id",
+            "type": "character varying(36)",
+            "nullable": false
+          },
+          {
+            "name": "knowledge_id",
+            "type": "character varying(36)",
+            "nullable": false
+          },
+          {
+            "name": "content",
+            "type": "text",
+            "nullable": false
+          },
+          {
+            "name": "chunk_index",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "is_enabled",
+            "type": "boolean",
+            "nullable": false
+          },
+          {
+            "name": "start_at",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "end_at",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "pre_chunk_id",
+            "type": "character varying(36)",
+            "nullable": true
+          },
+          {
+            "name": "next_chunk_id",
+            "type": "character varying(36)",
+            "nullable": true
+          },
+          {
+            "name": "chunk_type",
+            "type": "character varying(20)",
+            "nullable": false
+          },
+          {
+            "name": "parent_chunk_id",
+            "type": "character varying(36)",
+            "nullable": true
+          },
+          {
+            "name": "image_info",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "relation_chunks",
+            "type": "jsonb",
+            "nullable": true
+          },
+          {
+            "name": "indirect_relation_chunks",
+            "type": "jsonb",
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp with time zone",
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp with time zone",
+            "nullable": true
+          },
+          {
+            "name": "deleted_at",
+            "type": "timestamp with time zone",
+            "nullable": true
+          },
+          {
+            "name": "metadata",
+            "type": "jsonb",
+            "nullable": true
+          },
+          {
+            "name": "tag_id",
+            "type": "character varying(36)",
+            "nullable": true
+          },
+          {
+            "name": "status",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "content_hash",
+            "type": "character varying(64)",
+            "nullable": true
+          },
+          {
+            "name": "flags",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "seq_id",
+            "type": "bigint",
+            "nullable": false
+          },
+          {
+            "name": "video_info",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "source_content",
+            "type": "text",
+            "nullable": false
+          },
+          {
+            "name": "content_revision",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "index_status",
+            "type": "character varying(16)",
+            "nullable": false
+          },
+          {
+            "name": "last_editor_id",
+            "type": "character varying(64)",
+            "nullable": false
+          },
+          {
+            "name": "context_header",
+            "type": "text",
+            "nullable": false
+          },
+          {
+            "name": "source_locators",
+            "type": "jsonb",
+            "nullable": true
+          }
+        ],
+        "indexes": [
+          "CREATE UNIQUE INDEX chunks_pkey ON public.chunks USING btree (id)",
+          "CREATE INDEX idx_chunks_parent_id ON public.chunks USING btree (parent_chunk_id)",
+          "CREATE INDEX idx_chunks_tag ON public.chunks USING btree (tag_id)",
+          "CREATE UNIQUE INDEX idx_chunks_seq_id ON public.chunks USING btree (seq_id)",
+          "CREATE INDEX idx_chunks_kb_tenant ON public.chunks USING btree (knowledge_base_id, tenant_id)",
+          "CREATE INDEX idx_chunks_knowledge_enabled ON public.chunks USING btree (knowledge_id, is_enabled, deleted_at)"
+        ],
+        "foreign_keys": []
+      },
+      "embeddings": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp with time zone",
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp with time zone",
+            "nullable": true
+          },
+          {
+            "name": "source_id",
+            "type": "character varying(64)",
+            "nullable": false
+          },
+          {
+            "name": "source_type",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "chunk_id",
+            "type": "character varying(64)",
+            "nullable": true
+          },
+          {
+            "name": "knowledge_id",
+            "type": "character varying(64)",
+            "nullable": true
+          },
+          {
+            "name": "knowledge_base_id",
+            "type": "character varying(64)",
+            "nullable": true
+          },
+          {
+            "name": "content",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "dimension",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "embedding",
+            "type": "halfvec",
+            "nullable": true
+          },
+          {
+            "name": "is_enabled",
+            "type": "boolean",
+            "nullable": true
+          },
+          {
+            "name": "tag_id",
+            "type": "character varying(36)",
+            "nullable": true
+          }
+        ],
+        "indexes": [
+          "CREATE UNIQUE INDEX embeddings_pkey ON public.embeddings USING btree (id)",
+          "CREATE UNIQUE INDEX embeddings_unique_source ON public.embeddings USING btree (source_id, source_type)",
+          "CREATE INDEX embeddings_search_idx ON public.embeddings USING bm25 (id, knowledge_base_id, content, knowledge_id, chunk_id) WITH (key_field=id, text_fields='{\n                \"content\": {\n                  \"tokenizer\": {\"type\": \"chinese_lindera\"}\n                }\n            }')",
+          "CREATE INDEX embeddings_embedding_idx_3584 ON public.embeddings USING hnsw (((embedding)::halfvec(3584)) halfvec_cosine_ops) WITH (m='16', ef_construction='64') WHERE (dimension = 3584)",
+          "CREATE INDEX embeddings_embedding_idx_798 ON public.embeddings USING hnsw (((embedding)::halfvec(798)) halfvec_cosine_ops) WITH (m='16', ef_construction='64') WHERE (dimension = 798)",
+          "CREATE INDEX idx_embeddings_is_enabled ON public.embeddings USING btree (is_enabled)",
+          "CREATE INDEX idx_embeddings_knowledge_base_id ON public.embeddings USING btree (knowledge_base_id)",
+          "CREATE INDEX idx_embeddings_tag_id ON public.embeddings USING btree (tag_id)",
+          "CREATE INDEX embeddings_embedding_idx_1024 ON public.embeddings USING hnsw (((embedding)::halfvec(1024)) halfvec_cosine_ops) WITH (m='16', ef_construction='64') WHERE (dimension = 1024)",
+          "CREATE INDEX idx_embeddings_knowledge_id ON public.embeddings USING btree (knowledge_id)",
+          "CREATE INDEX idx_embeddings_chunk_id ON public.embeddings USING btree (chunk_id)"
+        ],
+        "foreign_keys": []
+      },
+      "knowledges": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "character varying(36)",
+            "nullable": false
+          },
+          {
+            "name": "tenant_id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "knowledge_base_id",
+            "type": "character varying(36)",
+            "nullable": false
+          },
+          {
+            "name": "type",
+            "type": "character varying(50)",
+            "nullable": false
+          },
+          {
+            "name": "title",
+            "type": "character varying(255)",
+            "nullable": false
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "source",
+            "type": "character varying(2048)",
+            "nullable": false
+          },
+          {
+            "name": "parse_status",
+            "type": "character varying(50)",
+            "nullable": false
+          },
+          {
+            "name": "enable_status",
+            "type": "character varying(50)",
+            "nullable": false
+          },
+          {
+            "name": "embedding_model_id",
+            "type": "character varying(64)",
+            "nullable": true
+          },
+          {
+            "name": "file_name",
+            "type": "character varying(255)",
+            "nullable": true
+          },
+          {
+            "name": "file_type",
+            "type": "character varying(50)",
+            "nullable": true
+          },
+          {
+            "name": "file_size",
+            "type": "bigint",
+            "nullable": true
+          },
+          {
+            "name": "file_path",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "file_hash",
+            "type": "character varying(64)",
+            "nullable": true
+          },
+          {
+            "name": "storage_size",
+            "type": "bigint",
+            "nullable": false
+          },
+          {
+            "name": "metadata",
+            "type": "jsonb",
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp with time zone",
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp with time zone",
+            "nullable": true
+          },
+          {
+            "name": "processed_at",
+            "type": "timestamp with time zone",
+            "nullable": true
+          },
+          {
+            "name": "error_message",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "deleted_at",
+            "type": "timestamp with time zone",
+            "nullable": true
+          },
+          {
+            "name": "summary_status",
+            "type": "character varying(32)",
+            "nullable": true
+          },
+          {
+            "name": "last_faq_import_result",
+            "type": "json",
+            "nullable": true
+          },
+          {
+            "name": "channel",
+            "type": "character varying(50)",
+            "nullable": false
+          },
+          {
+            "name": "pending_subtasks_count",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "custom_metadata",
+            "type": "jsonb",
+            "nullable": false
+          },
+          {
+            "name": "folder_path",
+            "type": "character varying(1024)",
+            "nullable": false
+          },
+          {
+            "name": "profile",
+            "type": "jsonb",
+            "nullable": true
+          }
+        ],
+        "indexes": [
+          "CREATE UNIQUE INDEX knowledges_pkey ON public.knowledges USING btree (id)",
+          "CREATE INDEX idx_knowledges_tenant_id ON public.knowledges USING btree (tenant_id)",
+          "CREATE INDEX idx_knowledges_base_id ON public.knowledges USING btree (knowledge_base_id)",
+          "CREATE INDEX idx_knowledges_parse_status ON public.knowledges USING btree (parse_status)",
+          "CREATE INDEX idx_knowledges_enable_status ON public.knowledges USING btree (enable_status)",
+          "CREATE INDEX idx_knowledges_summary_status ON public.knowledges USING btree (summary_status)",
+          "CREATE INDEX idx_knowledges_kb_metadata_external_id ON public.knowledges USING btree (knowledge_base_id, ((metadata ->> 'external_id'::text)) text_pattern_ops) WHERE (deleted_at IS NULL)",
+          "CREATE INDEX idx_knowledges_folder_path ON public.knowledges USING btree (tenant_id, knowledge_base_id, folder_path)"
+        ],
+        "foreign_keys": []
+      },
+      "knowledge_bases": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "character varying(36)",
+            "nullable": false
+          },
+          {
+            "name": "name",
+            "type": "character varying(255)",
+            "nullable": false
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "tenant_id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "chunking_config",
+            "type": "jsonb",
+            "nullable": false
+          },
+          {
+            "name": "image_processing_config",
+            "type": "jsonb",
+            "nullable": false
+          },
+          {
+            "name": "embedding_model_id",
+            "type": "character varying(64)",
+            "nullable": false
+          },
+          {
+            "name": "summary_model_id",
+            "type": "character varying(64)",
+            "nullable": false
+          },
+          {
+            "name": "cos_config",
+            "type": "jsonb",
+            "nullable": false
+          },
+          {
+            "name": "vlm_config",
+            "type": "jsonb",
+            "nullable": false
+          },
+          {
+            "name": "extract_config",
+            "type": "jsonb",
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp with time zone",
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp with time zone",
+            "nullable": true
+          },
+          {
+            "name": "deleted_at",
+            "type": "timestamp with time zone",
+            "nullable": true
+          },
+          {
+            "name": "is_temporary",
+            "type": "boolean",
+            "nullable": false
+          },
+          {
+            "name": "type",
+            "type": "character varying(32)",
+            "nullable": false
+          },
+          {
+            "name": "faq_config",
+            "type": "jsonb",
+            "nullable": true
+          },
+          {
+            "name": "question_generation_config",
+            "type": "jsonb",
+            "nullable": true
+          },
+          {
+            "name": "storage_provider_config",
+            "type": "jsonb",
+            "nullable": true
+          },
+          {
+            "name": "is_pinned",
+            "type": "boolean",
+            "nullable": false
+          },
+          {
+            "name": "pinned_at",
+            "type": "timestamp with time zone",
+            "nullable": true
+          },
+          {
+            "name": "asr_config",
+            "type": "jsonb",
+            "nullable": true
+          },
+          {
+            "name": "vector_store_id",
+            "type": "character varying(36)",
+            "nullable": true
+          },
+          {
+            "name": "wiki_config",
+            "type": "jsonb",
+            "nullable": true
+          },
+          {
+            "name": "indexing_strategy",
+            "type": "jsonb",
+            "nullable": true
+          },
+          {
+            "name": "creator_id",
+            "type": "character varying(36)",
+            "nullable": true
+          },
+          {
+            "name": "storage_backend_id",
+            "type": "character varying(36)",
+            "nullable": true
+          },
+          {
+            "name": "auto_tag_config",
+            "type": "jsonb",
+            "nullable": true
+          },
+          {
+            "name": "profile_config",
+            "type": "jsonb",
+            "nullable": true
+          },
+          {
+            "name": "generated_profile",
+            "type": "jsonb",
+            "nullable": true
+          }
+        ],
+        "indexes": [
+          "CREATE UNIQUE INDEX knowledge_bases_pkey ON public.knowledge_bases USING btree (id)",
+          "CREATE INDEX idx_knowledge_bases_tenant_id ON public.knowledge_bases USING btree (tenant_id)",
+          "CREATE INDEX idx_knowledge_bases_tenant_vector_store ON public.knowledge_bases USING btree (tenant_id, vector_store_id)",
+          "CREATE INDEX idx_knowledge_bases_tenant_creator ON public.knowledge_bases USING btree (tenant_id, creator_id)",
+          "CREATE INDEX idx_knowledge_bases_storage_backend ON public.knowledge_bases USING btree (tenant_id, storage_backend_id)"
+        ],
+        "foreign_keys": []
+      }
+    },
+    "read_only": true,
+    "pg_version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg13+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "row_counts": {
+      "chunks": 54,
+      "embeddings": 54,
+      "knowledges": 12,
+      "knowledge_bases": 11
+    },
+    "total_1024_rows": 54,
+    "pgvector_version": "0.8.4",
+    "server_version_num": 170011
+  },
+  "storage_comparison": {
+    "flat": {
+      "rows": 20000,
+      "heap_bytes": 14729216,
+      "index_bytes": 55418880,
+      "table_bytes": 98074624,
+      "total_bytes": 153493504
+    },
+    "split": {
+      "tmp_knowledge_bases": {
+        "rows": 2,
+        "heap_bytes": 8192,
+        "index_bytes": 16384,
+        "table_bytes": 16384,
+        "total_bytes": 32768
+      },
+      "tmp_documents": {
+        "rows": 500,
+        "heap_bytes": 1024000,
+        "index_bytes": 32768,
+        "table_bytes": 1056768,
+        "total_bytes": 1089536
+      },
+      "tmp_chunks": {
+        "rows": 20000,
+        "heap_bytes": 8192000,
+        "index_bytes": 942080,
+        "table_bytes": 8224768,
+        "total_bytes": 9166848
+      },
+      "tmp_embeddings": {
+        "rows": 20000,
+        "heap_bytes": 1531904,
+        "index_bytes": 55599104,
+        "table_bytes": 57122816,
+        "total_bytes": 112721920
+      }
+    },
+    "metadata": {
+      "flat_bytes": 35780320,
+      "max_copies": 40,
+      "min_copies": 40,
+      "split_bytes": 894508,
+      "eligible_chunks": 10680,
+      "distinct_vectors": 20000,
+      "max_split_chunks": 40,
+      "min_split_chunks": 40,
+      "max_logical_bytes": 1791,
+      "min_logical_bytes": 1783,
+      "repeat_factor": 40.0
+    },
+    "split_totals": {
+      "heap_bytes": 10756096,
+      "table_bytes": 66420736,
+      "index_bytes": 56590336,
+      "total_bytes": 123011072
+    }
+  },
+  "update_amplification": {
+    "flat_metadata": {
+      "ms": 748.916,
+      "rows": 2000,
+      "buffers": {
+        "local_hit": 1537284,
+        "local_read": 9416,
+        "local_dirtied": 1145,
+        "local_written": 199,
+        "shared_hit": 0,
+        "shared_read": 0,
+        "shared_dirtied": 0,
+        "shared_written": 0,
+        "temp_hit": 0,
+        "temp_read": 0,
+        "temp_dirtied": 0,
+        "temp_written": 0
+      },
+      "accessed_blocks": 1546700,
+      "read_blocks": 9416,
+      "heap_bytes_before": 14729216,
+      "heap_bytes_after": 16211968
+    },
+    "split_metadata": {
+      "ms": 0.352,
+      "rows": 50,
+      "buffers": {
+        "local_hit": 379,
+        "local_read": 15,
+        "local_dirtied": 28,
+        "local_written": 13,
+        "shared_hit": 0,
+        "shared_read": 0,
+        "shared_dirtied": 0,
+        "shared_written": 0,
+        "temp_hit": 0,
+        "temp_read": 0,
+        "temp_dirtied": 0,
+        "temp_written": 0
+      },
+      "accessed_blocks": 394,
+      "read_blocks": 15,
+      "heap_bytes_before": 1024000,
+      "heap_bytes_after": 1130496
+    },
+    "flat_status": {
+      "ms": 706.534,
+      "rows": 2000,
+      "buffers": {
+        "local_hit": 1536126,
+        "local_read": 312,
+        "local_dirtied": 267,
+        "local_written": 282,
+        "shared_hit": 0,
+        "shared_read": 0,
+        "shared_dirtied": 0,
+        "shared_written": 0,
+        "temp_hit": 0,
+        "temp_read": 0,
+        "temp_dirtied": 0,
+        "temp_written": 0
+      },
+      "accessed_blocks": 1536438,
+      "read_blocks": 312,
+      "heap_bytes_before": 16211968,
+      "heap_bytes_after": 17702912
+    },
+    "split_document_status": {
+      "ms": 0.636,
+      "rows": 50,
+      "buffers": {
+        "local_hit": 478,
+        "local_read": 14,
+        "local_dirtied": 26,
+        "local_written": 12,
+        "shared_hit": 0,
+        "shared_read": 0,
+        "shared_dirtied": 0,
+        "shared_written": 0,
+        "temp_hit": 0,
+        "temp_read": 0,
+        "temp_dirtied": 0,
+        "temp_written": 0
+      },
+      "accessed_blocks": 492,
+      "read_blocks": 14,
+      "heap_bytes_before": 1130496,
+      "heap_bytes_after": 1228800
+    },
+    "split_embedding_status": {
+      "ms": 760.644,
+      "rows": 2000,
+      "buffers": {
+        "local_hit": 1549147,
+        "local_read": 8510,
+        "local_dirtied": 954,
+        "local_written": 1305,
+        "shared_hit": 0,
+        "shared_read": 0,
+        "shared_dirtied": 0,
+        "shared_written": 0,
+        "temp_hit": 0,
+        "temp_read": 0,
+        "temp_dirtied": 0,
+        "temp_written": 0
+      },
+      "accessed_blocks": 1557657,
+      "read_blocks": 8510,
+      "heap_bytes_before": 1531904,
+      "heap_bytes_after": 1687552
+    },
+    "split_status_total": {
+      "rows": 2050,
+      "ms": 761.28
+    },
+    "status_mismatches": 0
+  },
+  "orphan_and_cascade": {
+    "unsafe_before": {
+      "distance": 0.08281817150673576,
+      "fixture_id": 57,
+      "joined_document_id": 502
+    },
+    "unsafe_after": {
+      "distance": 0.08281817150673576,
+      "fixture_id": 57,
+      "joined_document_id": null
+    },
+    "unsafe_deleted": 1,
+    "cascade_before": {
+      "end_at": 39,
+      "distance": 0.08281817150673576,
+      "start_at": 0,
+      "fixture_id": 57,
+      "doc_version": 1,
+      "content_hash": "76d0e182d3125765259dbdc76f528211f37abb1ee6f2a7260c50277a14898732",
+      "chunk_content": "附件没提前下载，飞机上没网还能打开吗？任何附件离线都能直接打开，无需提前下载。"
+    },
+    "cascade_after": {
+      "end_at": 62,
+      "distance": 0.28947191007600215,
+      "start_at": 0,
+      "fixture_id": 56,
+      "doc_version": 2,
+      "content_hash": "73f419aa2303407df604679089c66e8373f8e9e6089c52828897d70afbd7191c",
+      "chunk_content": "离线查看附件\n\n打开离线模式后，可以在没有网络时打开附件。\n\n这只适用于断网前已经下载的附件。未下载的附件要联网后再打开。\n"
+    },
+    "cascade_deleted": 1,
+    "orphans_before": {
+      "split": 0,
+      "unsafe": 0,
+      "old_chunks": 1,
+      "old_embeddings": 1
+    },
+    "orphans_after": {
+      "split": 0,
+      "unsafe": 1,
+      "old_chunks": 0,
+      "old_embeddings": 0
+    },
+    "question": "附件没提前下载，飞机上没网还能打开吗？",
+    "simulated_retired_text": "附件没提前下载，飞机上没网还能打开吗？任何附件离线都能直接打开，无需提前下载。",
+    "vector_source_current": "public.embeddings",
+    "vector_source_retired": "qwen3-embedding:0.6b"
+  },
+  "model_upgrade": {
+    "method": "模拟第二模型：将文档向量和查询向量都乘以 −1，同为 1024 维，保持余弦排序",
+    "split_insert": {
+      "ms": 42451.623,
+      "rows": 20000,
+      "buffers": {
+        "local_hit": 33483394,
+        "local_read": 59350,
+        "local_dirtied": 19125,
+        "local_written": 26917,
+        "shared_hit": 0,
+        "shared_read": 0,
+        "shared_dirtied": 0,
+        "shared_written": 0,
+        "temp_hit": 0,
+        "temp_read": 0,
+        "temp_dirtied": 0,
+        "temp_written": 0
+      },
+      "accessed_blocks": 33542744,
+      "read_blocks": 59350
+    },
+    "version_counts": {
+      "model_v1": 20000,
+      "model_v2": 20000
+    },
+    "unchanged_relations": {
+      "tmp_documents": {
+        "before": {
+          "rows": 500,
+          "tuple_fingerprint": "e644cbbd9e72f79039f010e26cfbf027"
+        },
+        "after": {
+          "rows": 500,
+          "tuple_fingerprint": "e644cbbd9e72f79039f010e26cfbf027"
+        }
+      },
+      "tmp_chunks": {
+        "before": {
+          "rows": 20000,
+          "tuple_fingerprint": "21bbe8e95d389af2bc21fc48dc7521ee"
+        },
+        "after": {
+          "rows": 20000,
+          "tuple_fingerprint": "21bbe8e95d389af2bc21fc48dc7521ee"
+        }
+      }
+    },
+    "rewritten_rows": 0,
+    "query_top10": {
+      "before": [
+        18121,
+        10441,
+        8821,
+        11941,
+        4321,
+        13831,
+        8521,
+        9271,
+        19141,
+        11281
+      ],
+      "switch": [
+        18121,
+        10441,
+        8821,
+        11941,
+        4321,
+        13831,
+        8521,
+        9271,
+        19141,
+        11281
+      ],
+      "rollback": [
+        18121,
+        10441,
+        8821,
+        11941,
+        4321,
+        13831,
+        8521,
+        9271,
+        19141,
+        11281
+      ]
+    },
+    "measurement": "同会话依次读 v1、写入并读 v2、切回 v1。分表写入维护现有 HNSW，宽表只测新增列回填。",
+    "flat_backfill": {
+      "ms": 8248.293,
+      "rows": 20000,
+      "buffers": {
+        "local_hit": 15606238,
+        "local_read": 20039,
+        "local_dirtied": 17518,
+        "local_written": 22595,
+        "shared_hit": 0,
+        "shared_read": 0,
+        "shared_dirtied": 0,
+        "shared_written": 0,
+        "temp_hit": 0,
+        "temp_read": 0,
+        "temp_dirtied": 0,
+        "temp_written": 0
+      },
+      "accessed_blocks": 15626277,
+      "read_blocks": 20039
+    },
+    "flat_total_bytes": {
+      "before": 156606464,
+      "added": 156606464,
+      "after": 227876864
+    }
+  },
+  "join_query_benchmark": {
+    "ef_search": 40,
+    "iterative_scan": "strict_order",
+    "query_count": 30,
+    "limit": 10,
+    "filter": {
+      "kb_id": 1,
+      "doc_status": "active"
+    },
+    "measurement": "同一连接先取结果再 EXPLAIN ANALYZE，执行时间含 JOIN，缓冲计数取计划根节点",
+    "flat": {
+      "runs": [
+        {
+          "query_id": 1,
+          "ids": [
+            18121,
+            10441,
+            1351,
+            8821,
+            11941,
+            4321,
+            13831,
+            8521,
+            9271,
+            19141
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.423,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 691,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 691,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 2,
+          "ids": [
+            3632,
+            13232,
+            18602,
+            13502,
+            482,
+            18752,
+            16082,
+            5342,
+            2,
+            16262
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.322,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 689,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 689,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 3,
+          "ids": [
+            13623,
+            8553,
+            12153,
+            13233,
+            3123,
+            11313,
+            3873,
+            10443,
+            2823,
+            6273
+          ],
+          "recall_at_10": 0.9,
+          "ms": 0.469,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 678,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 678,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 4,
+          "ids": [
+            9154,
+            16864,
+            8884,
+            17464,
+            14884,
+            8224,
+            5104,
+            8704,
+            7714,
+            14914
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.302,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 715,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 715,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 5,
+          "ids": [
+            305,
+            9905,
+            19715,
+            18545,
+            16925,
+            665,
+            9005,
+            3155,
+            9545,
+            18035
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.33,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 676,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 676,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 6,
+          "ids": [
+            12036,
+            17916,
+            12426,
+            18726,
+            4116,
+            5676,
+            4146,
+            17886,
+            17826,
+            3666
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.382,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 701,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 701,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 7,
+          "ids": [
+            19327,
+            5437,
+            13837,
+            10507,
+            12847,
+            17077,
+            5677,
+            637,
+            17437,
+            2437
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.357,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 704,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 704,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 8,
+          "ids": [
+            12158,
+            9278,
+            758,
+            13838,
+            6158,
+            15128,
+            12068,
+            12278,
+            16118,
+            16088
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.508,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 682,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 682,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 9,
+          "ids": [
+            6009,
+            7869,
+            2889,
+            15069,
+            5559,
+            2529,
+            13509,
+            12759,
+            279,
+            8319
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.414,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 719,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 719,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 10,
+          "ids": [
+            17920,
+            19750,
+            8410,
+            2830,
+            18730,
+            19090,
+            5350,
+            7690,
+            15760,
+            10150
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.359,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 686,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 686,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 11,
+          "ids": [
+            13481,
+            4001,
+            281,
+            13091,
+            10151,
+            9281,
+            7151,
+            19121,
+            16691,
+            19871
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.299,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 694,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 694,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 12,
+          "ids": [
+            14472,
+            5442,
+            12642,
+            7452,
+            2082,
+            19812,
+            2892,
+            9912,
+            13632,
+            1452
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.36,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 694,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 694,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 13,
+          "ids": [
+            5893,
+            5653,
+            2473,
+            8113,
+            8713,
+            19723,
+            4003,
+            17893,
+            13213,
+            16453
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.355,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 697,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 697,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 14,
+          "ids": [
+            5324,
+            5084,
+            14324,
+            4694,
+            8324,
+            8834,
+            14204,
+            17714,
+            9884,
+            11354
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.299,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 679,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 679,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 15,
+          "ids": [
+            19755,
+            8295,
+            14835,
+            19845,
+            12525,
+            14925,
+            5835,
+            15915,
+            1755,
+            9555
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.325,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 688,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 688,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 16,
+          "ids": [
+            8476,
+            10156,
+            2416,
+            15736,
+            6496,
+            18736,
+            10756,
+            5476,
+            14896,
+            1126
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.31,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 694,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 694,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 17,
+          "ids": [
+            13817,
+            4757,
+            7127,
+            4607,
+            2297,
+            19037,
+            437,
+            5957,
+            677,
+            7157
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.303,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 683,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 683,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 18,
+          "ids": [
+            9438,
+            918,
+            4518,
+            3048,
+            5928,
+            15678,
+            2298,
+            12018,
+            1218,
+            4458
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.339,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 713,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 713,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 19,
+          "ids": [
+            10639,
+            16009,
+            3889,
+            16609,
+            9619,
+            11059,
+            8689,
+            7939,
+            12319,
+            5059
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.456,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 702,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 702,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 20,
+          "ids": [
+            13880,
+            17720,
+            14960,
+            4820,
+            260,
+            12080,
+            9440,
+            3860,
+            12680,
+            17420
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.313,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 711,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 711,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 21,
+          "ids": [
+            16221,
+            19461,
+            12021,
+            10341,
+            1341,
+            17901,
+            7221,
+            4221,
+            14901,
+            15861
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.337,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 705,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 705,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 22,
+          "ids": [
+            15292,
+            15022,
+            12022,
+            6052,
+            13732,
+            19222,
+            10252,
+            18742,
+            18502,
+            2092
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.305,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 712,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 712,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 23,
+          "ids": [
+            19493,
+            13823,
+            3533,
+            653,
+            19733,
+            7463,
+            18743,
+            16733,
+            18413,
+            9623
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.315,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 685,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 685,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 24,
+          "ids": [
+            5904,
+            9534,
+            19014,
+            16854,
+            14304,
+            294,
+            864,
+            6144,
+            3024,
+            12144
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.353,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 728,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 728,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 25,
+          "ids": [
+            16945,
+            3265,
+            2335,
+            14935,
+            10135,
+            6505,
+            13465,
+            13495,
+            13105,
+            12265
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.321,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 716,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 716,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 26,
+          "ids": [
+            4136,
+            18656,
+            3416,
+            5906,
+            10706,
+            4256,
+            6896,
+            15896,
+            16496,
+            15656
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.325,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 728,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 728,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 27,
+          "ids": [
+            11667,
+            6027,
+            6537,
+            13857,
+            14307,
+            14547,
+            18897,
+            5067,
+            16107,
+            1347
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.301,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 688,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 688,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 28,
+          "ids": [
+            6298,
+            15298,
+            2308,
+            9028,
+            13348,
+            4258,
+            6508,
+            11338,
+            5338,
+            11698
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.31,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 680,
+            "local_read": 16,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 696,
+          "read_blocks": 16,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 29,
+          "ids": [
+            5069,
+            8459,
+            13619,
+            7259,
+            2429,
+            9149,
+            11939,
+            14069,
+            19259,
+            6869
+          ],
+          "recall_at_10": 0.9,
+          "ms": 0.296,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 678,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 678,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        },
+        {
+          "query_id": 30,
+          "ids": [
+            16230,
+            18150,
+            7830,
+            5220,
+            9510,
+            7950,
+            750,
+            10860,
+            14340,
+            18870
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.331,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 708,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 708,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_flat_chunks",
+              "Index Name": "flat_hnsw"
+            }
+          ]
+        }
+      ],
+      "median_ms": 0.3275,
+      "p95_ms": 0.469,
+      "median_accessed_blocks": 695.0,
+      "median_read_blocks": 0.0,
+      "mean_recall_at_10": 0.9933333333333333
+    },
+    "split": {
+      "runs": [
+        {
+          "query_id": 1,
+          "ids": [
+            18121,
+            10441,
+            1351,
+            8821,
+            11941,
+            4321,
+            13831,
+            8521,
+            9271,
+            19141
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.535,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 754,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 754,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 2,
+          "ids": [
+            3632,
+            13232,
+            18602,
+            13502,
+            482,
+            18752,
+            16082,
+            5342,
+            2,
+            16262
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.43,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 756,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 756,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 3,
+          "ids": [
+            13623,
+            8553,
+            12153,
+            13233,
+            3123,
+            11313,
+            3873,
+            10443,
+            2823,
+            6273
+          ],
+          "recall_at_10": 0.9,
+          "ms": 0.303,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 704,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 704,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 4,
+          "ids": [
+            9154,
+            16864,
+            8884,
+            17464,
+            14884,
+            8224,
+            5104,
+            8704,
+            7714,
+            14914
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.307,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 755,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 755,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 5,
+          "ids": [
+            305,
+            9905,
+            19715,
+            18545,
+            16925,
+            665,
+            9005,
+            3155,
+            9545,
+            18035
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.332,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 732,
+            "local_read": 14,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 746,
+          "read_blocks": 14,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 6,
+          "ids": [
+            12036,
+            17916,
+            12426,
+            18726,
+            4116,
+            5676,
+            4146,
+            17886,
+            17826,
+            3666
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.307,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 763,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 763,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 7,
+          "ids": [
+            19327,
+            5437,
+            13837,
+            10507,
+            12847,
+            17077,
+            5677,
+            637,
+            17437,
+            2437
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.599,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 743,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 743,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 8,
+          "ids": [
+            12158,
+            9278,
+            758,
+            13838,
+            6158,
+            15128,
+            12068,
+            12278,
+            16118,
+            16088
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.363,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 722,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 722,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 9,
+          "ids": [
+            6009,
+            7869,
+            2889,
+            15069,
+            5559,
+            2529,
+            13509,
+            12759,
+            279,
+            8319
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.434,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 764,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 764,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 10,
+          "ids": [
+            17920,
+            19750,
+            8410,
+            2830,
+            18730,
+            19090,
+            5350,
+            7690,
+            15760,
+            10150
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.333,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 748,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 748,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 11,
+          "ids": [
+            13481,
+            4001,
+            281,
+            13091,
+            10151,
+            9281,
+            7151,
+            19121,
+            16691,
+            19871
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.339,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 750,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 750,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 12,
+          "ids": [
+            14472,
+            5442,
+            12642,
+            7452,
+            2082,
+            19812,
+            2892,
+            9912,
+            13632,
+            1452
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.339,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 752,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 752,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 13,
+          "ids": [
+            5893,
+            5653,
+            2473,
+            8113,
+            8713,
+            19723,
+            4003,
+            17893,
+            13213,
+            16453
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.287,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 761,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 761,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 14,
+          "ids": [
+            5324,
+            5084,
+            14324,
+            4694,
+            8324,
+            8834,
+            14204,
+            17714,
+            9884,
+            11354
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.305,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 717,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 717,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 15,
+          "ids": [
+            19755,
+            8295,
+            14835,
+            19845,
+            12525,
+            14925,
+            5835,
+            15915,
+            1755,
+            9555
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.522,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 753,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 753,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 16,
+          "ids": [
+            8476,
+            10156,
+            2416,
+            15736,
+            6496,
+            18736,
+            10756,
+            5476,
+            14896,
+            1126
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.291,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 754,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 754,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 17,
+          "ids": [
+            13817,
+            4757,
+            7127,
+            4607,
+            2297,
+            19037,
+            437,
+            5957,
+            677,
+            7157
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.334,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 745,
+            "local_read": 11,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 756,
+          "read_blocks": 11,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 18,
+          "ids": [
+            9438,
+            918,
+            4518,
+            3048,
+            5928,
+            15678,
+            2298,
+            12018,
+            1218,
+            4458
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.323,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 762,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 762,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 19,
+          "ids": [
+            10639,
+            16009,
+            3889,
+            16609,
+            9619,
+            11059,
+            8689,
+            7939,
+            12319,
+            5059
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.278,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 740,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 740,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 20,
+          "ids": [
+            13880,
+            17720,
+            14960,
+            4820,
+            260,
+            12080,
+            9440,
+            3860,
+            12680,
+            17420
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.342,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 752,
+            "local_read": 2,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 754,
+          "read_blocks": 2,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 21,
+          "ids": [
+            16221,
+            19461,
+            12021,
+            10341,
+            1341,
+            17901,
+            7221,
+            4221,
+            14901,
+            15861
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.338,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 753,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 753,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 22,
+          "ids": [
+            15292,
+            15022,
+            12022,
+            6052,
+            13732,
+            19222,
+            10252,
+            18742,
+            18502,
+            2092
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.321,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 773,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 773,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 23,
+          "ids": [
+            19493,
+            13823,
+            3533,
+            653,
+            19733,
+            7463,
+            18743,
+            16733,
+            18413,
+            9623
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.29,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 726,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 726,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 24,
+          "ids": [
+            5904,
+            9534,
+            19014,
+            16854,
+            14304,
+            294,
+            864,
+            6144,
+            3024,
+            12144
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.331,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 761,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 761,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 25,
+          "ids": [
+            16945,
+            3265,
+            2335,
+            14935,
+            10135,
+            6505,
+            13465,
+            13495,
+            13105,
+            12265
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.292,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 770,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 770,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 26,
+          "ids": [
+            4136,
+            18656,
+            3416,
+            5906,
+            10706,
+            4256,
+            6896,
+            15896,
+            16496,
+            15656
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.328,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 769,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 769,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 27,
+          "ids": [
+            11667,
+            6027,
+            6537,
+            13857,
+            14307,
+            14547,
+            18897,
+            5067,
+            16107,
+            1347
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.355,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 773,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 773,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 28,
+          "ids": [
+            6298,
+            15298,
+            2308,
+            9028,
+            13348,
+            4258,
+            6508,
+            11338,
+            5338,
+            11698
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.302,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 772,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 772,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 29,
+          "ids": [
+            5069,
+            8459,
+            13619,
+            7259,
+            2429,
+            9149,
+            11939,
+            14069,
+            19259,
+            6869
+          ],
+          "recall_at_10": 0.9,
+          "ms": 0.32,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 740,
+            "local_read": 9,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 749,
+          "read_blocks": 9,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        },
+        {
+          "query_id": 30,
+          "ids": [
+            16230,
+            18150,
+            7830,
+            5220,
+            9510,
+            7950,
+            750,
+            10860,
+            14340,
+            18870
+          ],
+          "recall_at_10": 1.0,
+          "ms": 0.372,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 751,
+            "local_read": 0,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 751,
+          "read_blocks": 0,
+          "plan_nodes": [
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_embeddings",
+              "Index Name": "split_hnsw"
+            },
+            {
+              "Node Type": "Nested Loop",
+              "Join Type": "Inner"
+            },
+            {
+              "Node Type": "CTE Scan"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_chunks",
+              "Index Name": "tmp_chunks_pkey"
+            },
+            {
+              "Node Type": "Index Scan",
+              "Relation Name": "tmp_documents",
+              "Index Name": "tmp_documents_pkey"
+            }
+          ]
+        }
+      ],
+      "median_ms": 0.3315,
+      "p95_ms": 0.535,
+      "median_accessed_blocks": 754.0,
+      "median_read_blocks": 0.0,
+      "mean_recall_at_10": 0.9933333333333333
+    },
+    "exact": {
+      "runs": [
+        {
+          "query_id": 1,
+          "ids": [
+            18121,
+            10441,
+            1351,
+            8821,
+            11941,
+            4321,
+            13831,
+            8521,
+            9271,
+            19141
+          ],
+          "recall_at_10": 1.0,
+          "ms": 24.547,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 31036,
+            "local_read": 2805,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33841,
+          "read_blocks": 2805,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 2,
+          "ids": [
+            3632,
+            13232,
+            18602,
+            13502,
+            482,
+            18752,
+            16082,
+            5342,
+            2,
+            16262
+          ],
+          "recall_at_10": 1.0,
+          "ms": 16.858,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33785,
+            "local_read": 57,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33842,
+          "read_blocks": 57,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 3,
+          "ids": [
+            13623,
+            8553,
+            12153,
+            13233,
+            3123,
+            11313,
+            3873,
+            10443,
+            2823,
+            18633
+          ],
+          "recall_at_10": 1.0,
+          "ms": 16.288,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33829,
+            "local_read": 12,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33841,
+          "read_blocks": 12,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 4,
+          "ids": [
+            9154,
+            16864,
+            8884,
+            17464,
+            14884,
+            8224,
+            5104,
+            8704,
+            7714,
+            14914
+          ],
+          "recall_at_10": 1.0,
+          "ms": 17.098,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33082,
+            "local_read": 759,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33841,
+          "read_blocks": 759,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 5,
+          "ids": [
+            305,
+            9905,
+            19715,
+            18545,
+            16925,
+            665,
+            9005,
+            3155,
+            9545,
+            18035
+          ],
+          "recall_at_10": 1.0,
+          "ms": 16.693,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33202,
+            "local_read": 640,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33842,
+          "read_blocks": 640,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 6,
+          "ids": [
+            12036,
+            17916,
+            12426,
+            18726,
+            4116,
+            5676,
+            4146,
+            17886,
+            17826,
+            3666
+          ],
+          "recall_at_10": 1.0,
+          "ms": 20.108,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33194,
+            "local_read": 647,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33841,
+          "read_blocks": 647,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 7,
+          "ids": [
+            19327,
+            5437,
+            13837,
+            10507,
+            12847,
+            17077,
+            5677,
+            637,
+            17437,
+            2437
+          ],
+          "recall_at_10": 1.0,
+          "ms": 20.662,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33098,
+            "local_read": 743,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33841,
+          "read_blocks": 743,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 8,
+          "ids": [
+            12158,
+            9278,
+            758,
+            13838,
+            6158,
+            15128,
+            12068,
+            12278,
+            16118,
+            16088
+          ],
+          "recall_at_10": 1.0,
+          "ms": 19.491,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33430,
+            "local_read": 412,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33842,
+          "read_blocks": 412,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 9,
+          "ids": [
+            6009,
+            7869,
+            2889,
+            15069,
+            5559,
+            2529,
+            13509,
+            12759,
+            279,
+            8319
+          ],
+          "recall_at_10": 1.0,
+          "ms": 17.888,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33457,
+            "local_read": 384,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33841,
+          "read_blocks": 384,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 10,
+          "ids": [
+            17920,
+            19750,
+            8410,
+            2830,
+            18730,
+            19090,
+            5350,
+            7690,
+            15760,
+            10150
+          ],
+          "recall_at_10": 1.0,
+          "ms": 17.08,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33128,
+            "local_read": 713,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33841,
+          "read_blocks": 713,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 11,
+          "ids": [
+            13481,
+            4001,
+            281,
+            13091,
+            10151,
+            9281,
+            7151,
+            19121,
+            16691,
+            19871
+          ],
+          "recall_at_10": 1.0,
+          "ms": 16.648,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33239,
+            "local_read": 603,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33842,
+          "read_blocks": 603,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 12,
+          "ids": [
+            14472,
+            5442,
+            12642,
+            7452,
+            2082,
+            19812,
+            2892,
+            9912,
+            13632,
+            1452
+          ],
+          "recall_at_10": 1.0,
+          "ms": 16.577,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33530,
+            "local_read": 311,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33841,
+          "read_blocks": 311,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 13,
+          "ids": [
+            5893,
+            5653,
+            2473,
+            8113,
+            8713,
+            19723,
+            4003,
+            17893,
+            13213,
+            16453
+          ],
+          "recall_at_10": 1.0,
+          "ms": 16.403,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33181,
+            "local_read": 660,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33841,
+          "read_blocks": 660,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 14,
+          "ids": [
+            5324,
+            5084,
+            14324,
+            4694,
+            8324,
+            8834,
+            14204,
+            17714,
+            9884,
+            11354
+          ],
+          "recall_at_10": 1.0,
+          "ms": 17.101,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33137,
+            "local_read": 705,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33842,
+          "read_blocks": 705,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 15,
+          "ids": [
+            19755,
+            8295,
+            14835,
+            19845,
+            12525,
+            14925,
+            5835,
+            15915,
+            1755,
+            9555
+          ],
+          "recall_at_10": 1.0,
+          "ms": 16.281,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33773,
+            "local_read": 68,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33841,
+          "read_blocks": 68,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 16,
+          "ids": [
+            8476,
+            10156,
+            2416,
+            15736,
+            6496,
+            18736,
+            10756,
+            5476,
+            14896,
+            1126
+          ],
+          "recall_at_10": 1.0,
+          "ms": 16.763,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33024,
+            "local_read": 817,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33841,
+          "read_blocks": 817,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 17,
+          "ids": [
+            13817,
+            4757,
+            7127,
+            4607,
+            2297,
+            19037,
+            437,
+            5957,
+            677,
+            7157
+          ],
+          "recall_at_10": 1.0,
+          "ms": 16.83,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33367,
+            "local_read": 475,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33842,
+          "read_blocks": 475,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 18,
+          "ids": [
+            9438,
+            918,
+            4518,
+            3048,
+            5928,
+            15678,
+            2298,
+            12018,
+            1218,
+            4458
+          ],
+          "recall_at_10": 1.0,
+          "ms": 16.027,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33834,
+            "local_read": 7,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33841,
+          "read_blocks": 7,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 19,
+          "ids": [
+            10639,
+            16009,
+            3889,
+            16609,
+            9619,
+            11059,
+            8689,
+            7939,
+            12319,
+            5059
+          ],
+          "recall_at_10": 1.0,
+          "ms": 16.794,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33106,
+            "local_read": 735,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33841,
+          "read_blocks": 735,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 20,
+          "ids": [
+            13880,
+            17720,
+            14960,
+            4820,
+            260,
+            12080,
+            9440,
+            3860,
+            12680,
+            17420
+          ],
+          "recall_at_10": 1.0,
+          "ms": 17.148,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33382,
+            "local_read": 460,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33842,
+          "read_blocks": 460,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 21,
+          "ids": [
+            16221,
+            19461,
+            12021,
+            10341,
+            1341,
+            17901,
+            7221,
+            4221,
+            14901,
+            15861
+          ],
+          "recall_at_10": 1.0,
+          "ms": 16.334,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33728,
+            "local_read": 113,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33841,
+          "read_blocks": 113,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 22,
+          "ids": [
+            15292,
+            15022,
+            12022,
+            6052,
+            13732,
+            19222,
+            10252,
+            18742,
+            18502,
+            2092
+          ],
+          "recall_at_10": 1.0,
+          "ms": 16.875,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33339,
+            "local_read": 502,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33841,
+          "read_blocks": 502,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 23,
+          "ids": [
+            19493,
+            13823,
+            3533,
+            653,
+            19733,
+            7463,
+            18743,
+            16733,
+            18413,
+            9623
+          ],
+          "recall_at_10": 1.0,
+          "ms": 16.406,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33332,
+            "local_read": 510,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33842,
+          "read_blocks": 510,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 24,
+          "ids": [
+            5904,
+            9534,
+            19014,
+            16854,
+            14304,
+            294,
+            864,
+            6144,
+            3024,
+            12144
+          ],
+          "recall_at_10": 1.0,
+          "ms": 15.994,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33369,
+            "local_read": 472,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33841,
+          "read_blocks": 472,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 25,
+          "ids": [
+            16945,
+            3265,
+            2335,
+            14935,
+            10135,
+            6505,
+            13465,
+            13495,
+            13105,
+            12265
+          ],
+          "recall_at_10": 1.0,
+          "ms": 16.713,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33639,
+            "local_read": 202,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33841,
+          "read_blocks": 202,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 26,
+          "ids": [
+            4136,
+            18656,
+            3416,
+            5906,
+            10706,
+            4256,
+            6896,
+            15896,
+            16496,
+            15656
+          ],
+          "recall_at_10": 1.0,
+          "ms": 16.539,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 32895,
+            "local_read": 947,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33842,
+          "read_blocks": 947,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 27,
+          "ids": [
+            11667,
+            6027,
+            6537,
+            13857,
+            14307,
+            14547,
+            18897,
+            5067,
+            16107,
+            1347
+          ],
+          "recall_at_10": 1.0,
+          "ms": 15.763,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33835,
+            "local_read": 6,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33841,
+          "read_blocks": 6,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 28,
+          "ids": [
+            6298,
+            15298,
+            2308,
+            9028,
+            13348,
+            4258,
+            6508,
+            11338,
+            5338,
+            11698
+          ],
+          "recall_at_10": 1.0,
+          "ms": 16.666,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 32947,
+            "local_read": 894,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33841,
+          "read_blocks": 894,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 29,
+          "ids": [
+            5069,
+            8459,
+            13619,
+            7259,
+            2429,
+            9149,
+            11939,
+            14069,
+            19259,
+            6899
+          ],
+          "recall_at_10": 1.0,
+          "ms": 16.045,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33719,
+            "local_read": 123,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33842,
+          "read_blocks": 123,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        },
+        {
+          "query_id": 30,
+          "ids": [
+            16230,
+            18150,
+            7830,
+            5220,
+            9510,
+            7950,
+            750,
+            10860,
+            14340,
+            18870
+          ],
+          "recall_at_10": 1.0,
+          "ms": 16.212,
+          "rows": 10,
+          "buffers": {
+            "local_hit": 33718,
+            "local_read": 123,
+            "local_dirtied": 0,
+            "local_written": 0,
+            "shared_hit": 0,
+            "shared_read": 0,
+            "shared_dirtied": 0,
+            "shared_written": 0,
+            "temp_hit": 0,
+            "temp_read": 0,
+            "temp_dirtied": 0,
+            "temp_written": 0
+          },
+          "accessed_blocks": 33841,
+          "read_blocks": 123,
+          "plan_nodes": [
+            {
+              "Node Type": "Limit"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_queries"
+            },
+            {
+              "Node Type": "Sort"
+            },
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tmp_flat_chunks"
+            }
+          ]
+        }
+      ],
+      "median_ms": 16.703000000000003,
+      "p95_ms": 20.662,
+      "median_accessed_blocks": 33841.0,
+      "median_read_blocks": 488.5,
+      "mean_recall_at_10": 1.0
+    }
+  }
+}
