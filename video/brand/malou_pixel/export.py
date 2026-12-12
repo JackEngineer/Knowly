@@ -42,6 +42,7 @@ def include_source(root):
         shutil.copyfile(ASSETS / name, folder / name)
     for name in (
         "artwork.py",
+        "typing-avatar.gif",
         "sound.py",
         "export.py",
         "verify_pack.py",

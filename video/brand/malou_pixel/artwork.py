@@ -161,17 +161,25 @@ def sprite(action, index, side):
     return src
 
 
+WAVES = {"intro": ((24, 44),), "outro": ((24, 46), (180, 213))}
+TEA = (57, 100)
+
+
 def action_at(kind, f):
     if kind == "sting":
         return "wave", [0, 0, 1, 2, 3, 2, 3, 1, 0][min(8, f // 5)]
-    if kind == "outro" and 57 <= f < 100:
+    if kind == "outro" and TEA[0] <= f < TEA[1]:
         return "tea", [0, 0, 1, 2, 3, 3, 2, 1, 0][(f - 57) // 5]
     if kind == "outro" and 108 <= f < 178:
         return "blink", 0
-    if 24 <= f < 48:
-        return "wave", [0, 1, 2, 3, 2, 3, 1, 0][(f - 24) // 3]
-    if 180 <= f < 213:
-        return "wave", [0, 1, 2, 3, 2, 3, 1, 0, 1, 2, 0][(f - 180) // 3]
+    for start, stop in WAVES[kind]:
+        if start <= f < stop:
+            poses = (
+                (0, 1, 2, 3, 2, 3, 1, 0, 1, 2, 0)
+                if start == 180
+                else (0, 1, 2, 3, 2, 3, 1, 0)
+            )
+            return "wave", poses[(f - start) * len(poses) // (stop - start)]
     return "blink", [0, 1, 2, 3, 0][min(4, (f % 68) // 2)]
 
 
@@ -401,99 +409,422 @@ def foliage(im, x, y):
 
 
 def terminal(d, f):
-    # 带厚机壳、荧光屏和磁盘槽的家用电脑。
-    panel(d, 13, 94, 83, 81, INK, 5)
-    panel(d, 15, 96, 79, 77, "#80536a", 4)
-    panel(d, 15, 96, 68, 75, "#df956b", 4)
-    panel(d, 16, 96, 66, 73, "#fff0be", 4)
-    panel(d, 17, 99, 64, 69, "#eec887", 3)
-    panel(d, 21, 102, 56, 52, "#88585a", 3)
-    panel(d, 22, 103, 54, 49, INK, 3)
-    panel(d, 25, 106, 48, 43, "#0c393e", 3)
-    for j in range(0, 44, 3):
-        d.line((27, 106 + j, 70, 106 + j), fill="#153541")
+    # 侧看 CRT。右端厚边框朝向人物，显像管的尾部在左侧收窄。
+    def poly(c, *pts):
+        d.polygon(pts, c)
+
+    def edge(c, *pts, width=1):
+        d.line(pts, c, width)
+
+    # 电源线绕到底座后方，显示器仰角由底座支承。
+    cord = [(19, 152), (9, 154), (5, 161), (5, 176), (11, 182), (24, 182)]
+    edge(INK, *cord, width=4)
+    edge("#825472", *cord)
+    panel(d, 15, 176, 58, 11, INK, 3)
+    panel(d, 17, 177, 53, 7, "#814557", 2)
+    edge("#ee9c72", (18, 178), (64, 178), (68, 180), width=2)
+    panel(d, 25, 164, 36, 14, INK, 2)
+    d.rectangle((28, 164, 57, 176), fill="#ac6859")
+    d.rectangle((33, 166, 51, 175), fill="#64394a")
+    # 外壳轮廓、暖色顶光和底部反射。
+    poly(
+        INK,
+        (11, 114),
+        (17, 108),
+        (48, 100),
+        (54, 93),
+        (69, 93),
+        (77, 98),
+        (80, 159),
+        (77, 167),
+        (71, 173),
+        (54, 173),
+        (48, 169),
+        (15, 166),
+        (11, 161),
+    )
+    poly(
+        "#a9655c",
+        (13, 115),
+        (18, 110),
+        (53, 102),
+        (56, 96),
+        (69, 96),
+        (72, 170),
+        (54, 170),
+        (49, 166),
+        (16, 164),
+        (13, 160),
+    )
+    poly("#e9ab78", (16, 115), (54, 103), (55, 166), (16, 160))
+    poly("#ffce8c", (15, 115), (20, 111), (55, 102), (55, 153), (16, 155))
+    poly(
+        "#fff0bd",
+        (14, 115),
+        (19, 110),
+        (54, 101),
+        (54, 104),
+        (21, 113),
+        (16, 118),
+        (16, 151),
+        (14, 151),
+    )
+    edge("#87414b", (23, 114), (23, 156), (25, 160))
+    edge("#ffdb9c", (24, 115), (24, 155))
     for i in range(6):
-        d.line((85, 112 + i * 3, 92, 112 + i * 3), fill=INK)
-    for i in range(6):
-        d.line((24 + i * 3, 158, 24 + i * 3, 163), fill="#623647")
-    d.rectangle((48, 158, 74, 162), INK)
-    d.line((49, 159, 72, 159), "#583545")
-    d.rectangle((70, 165, 74, 166), MINT if f % 32 < 26 else "#447e68")
-    panel(d, 18, 172, 72, 13, INK)
-    d.rectangle((21, 174, 87, 182), fill="#a26359")
-    d.rectangle((21, 174, 77, 181), fill="#f6c17e")
-    d.rectangle((58, 176, 73, 179), fill=INK)
-    if f < 11:
-        d.line((30, 127, 66, 127), MINT)
-        return
-    for j in range(4):
-        start = 29 + (j % 3) * 3
-        y = 111 + 4 * j
-        length = round((13 + j % 3 * 5) * min(1, max(0, (f - 10 - j * 6) / 6)))
-        if length:
-            d.line(
-                (start, y, start + length, y), fill=[MINT, SUN, "#82bdfc", "#de80b2"][j]
+        x = 28 + 4 * i
+        y = 113 - (i // 2)
+        edge("#fff0b2", (x + 1, y), (x + 1, y + 12), width=2)
+        edge("#6d3843", (x, y), (x, y + 11), width=2)
+    for i in range(4):
+        d.rectangle((16, 127 + 4 * i, 20, 128 + 4 * i), fill="#793b46")
+    # 深色方形贴纸，呼应右侧的程序员字标。
+    panel(d, 29, 132, 19, 15, "#af6653", 2)
+    panel(d, 29, 131, 19, 14, CREAM, 2)
+    panel(d, 30, 132, 17, 12, "#402947", 1)
+    edge("#ffc477", (35, 135), (32, 138), (35, 141), width=2)
+    edge("#ffc477", (42, 135), (45, 138), (42, 141), width=2)
+    edge(CREAM, (40, 134), (37, 142), width=2)
+    for x in (29, 46):
+        d.rectangle((x, 155, x + 1, 156), "#9e5450")
+    # 正面只露弧形玻璃边缘的反光，看不到屏幕内容。
+    poly(
+        "#8a4e55",
+        (51, 103),
+        (55, 95),
+        (67, 95),
+        (73, 100),
+        (76, 164),
+        (70, 171),
+        (55, 171),
+        (51, 164),
+    )
+    poly(
+        "#ffe5a4",
+        (52, 102),
+        (56, 96),
+        (67, 96),
+        (71, 99),
+        (73, 163),
+        (68, 169),
+        (56, 169),
+        (53, 165),
+    )
+    poly(
+        "#fff7cc",
+        (52, 101),
+        (56, 95),
+        (68, 95),
+        (73, 99),
+        (70, 102),
+        (65, 99),
+        (57, 99),
+        (52, 106),
+    )
+    poly("#f3b677", (55, 106), (59, 101), (66, 101), (69, 166), (58, 166), (55, 162))
+    edge("#a25a54", (64, 100), (66, 164), (68, 167))
+    edge("#fff2c0", (65, 101), (67, 164))
+    poly("#ffdc97", (69, 97), (75, 100), (78, 158), (75, 165), (71, 168))
+    poly(INK, (70, 104), (75, 102), (79, 111), (80, 143), (77, 153), (72, 155))
+    poly("#356174", (74, 107), (76, 105), (77, 115), (78, 143), (76, 151), (75, 152))
+    light = "#9fffe3" if f >= 8 else "#3b6b73"
+    edge(light, (76, 111), (77, 143), (76, 147), width=2)
+    d.rectangle((72, 159, 74, 161), fill=light)
+    d.rectangle((57, 158, 61, 160), fill="#8b4b4b")
+    edge("#ffd69a", (57, 161), (61, 161))
+
+
+def wrist_lift(kind, f):
+    """在挥手和端茶前后各留四帧收腕和回键。"""
+    for start, stop in WAVES.get(kind, ()) + ((TEA,) if kind == "outro" else ()):
+        gap = min(abs(start - f), abs(f - stop + 1))
+        if 0 < gap <= 4:
+            return (0, 1, 0.65, 0.32, 0.1)[gap]
+    return 0
+
+
+# 对齐原声键帽落点，抬手时由远侧的手继续打字。
+def keystroke(kind, f):
+    beats = {
+        "intro": (15, 19, 21, 25, 28, 32, 36, 40, 43, 46, 48, 55, 62, 69, 85),
+        "sting": (4, 10, 16, 22, 30),
+        "outro": (136, 149, 158),
+    }[kind]
+    for j in reversed(range(len(beats))):
+        beat = beats[j]
+        age = f - beat
+        if -1 <= age <= 2:
+            near = (
+                action_at(kind, beat)[0] == "blink"
+                and not wrist_lift(kind, beat)
+                and (j % 2 == 0 or beat == 85)
             )
-            d.line((start + length + 3, y, start + length + 7, y), fill=CREAM)
-    d.line([(31, 131), (37, 136), (31, 141)], fill=MINT, width=3)
-    if f % 20 < 14:
-        d.rectangle((42, 139, 51, 141), fill=MINT)
+            poses = (3, 4, 8, 1) if near else (2, 5, 6, 0)
+            if j % 4 in (2, 3):
+                poses = (8, 9, 7, 14) if near else (11, 10, 12, 13)
+            return poses[age + 1], (7 if near else 2) if age == 0 else None
+    return 0, None
+
+
+@lru_cache(32)
+def hands(index, near):
+    """保留原 GIF 的手指、手腕和前臂。原场景的键盘、显示器和桌面由新机位绘制。"""
+    import numpy as np
+
+    with Image.open(HERE / "typing-avatar.gif") as gif:
+        gif.seek(index)
+        frame = gif.convert("RGB")
+    # 原画 500 × 456。远臂从下颌下方伸出，近臂在胸前折向键盘。
+    area = Image.new("L", frame.size)
+    d = ImageDraw.Draw(area)
+    if near:
+        d.polygon(
+            [
+                (194, 322),
+                (230, 281),
+                (283, 287),
+                (305, 297),
+                (353, 297),
+                (353, 341),
+                (310, 341),
+                (265, 331),
+                (253, 348),
+                (196, 336),
+            ],
+            255,
+        )
+    else:
+        d.polygon(
+            [
+                (138, 273),
+                (151, 245),
+                (253, 245),
+                (267, 238),
+                (290, 238),
+                (289, 283),
+                (226, 284),
+                (201, 298),
+                (192, 315),
+                (145, 309),
+            ],
+            255,
+        )
+    r, g, b = np.asarray(frame, dtype=int).transpose(2, 0, 1)
+    warm = (r > g + 32) & (r > b + 22) & (g < 210) & (r > 65)
+    # 机位改变后，剔除原桌沿在指缝和腕下的赭色反光。
+    y, x = np.ogrid[:456, :500]
+    warm &= ~((x < 150) & (y > 277) & (r < 215))
+    warm &= ~((x >= 249) & (x < 308) & (y >= 319 + (x - 257) * 0.32) & (g < 121))
+    mask = Image.fromarray((warm * np.asarray(area)).astype("uint8"))
+    mask = mask.filter(ImageFilter.MedianFilter(3))
+    # 手指之间的阴影和轮廓留在原位。
+    rim = mask.filter(ImageFilter.MaxFilter(9))
+    layer = Image.new("RGBA", frame.size)
+    layer.paste("#251529", (0, 0, *frame.size), rim)
+    layer.paste(frame, (0, 0), mask)
+    result = layer.resize((188, 171), NEAR)
+    if near:
+        # 肘部延伸到前景，由同一块毛色收口。
+        result.paste((0, 0, 0, 0), (132, 0, 188, 171))
+    return result
+
+
+def keyboard(d, key):
+    # 近端低于远端，指腹正下方的键帽独立下沉。
+    d.polygon(
+        [(56, 167), (87, 156), (155, 178), (155, 184), (124, 198), (56, 174)], INK
+    )
+    d.polygon([(58, 168), (88, 158), (153, 179), (124, 194)], "#56405a")
+    d.line([(58, 171), (123, 195), (153, 181)], "#96617a", 2)
+    for row in range(4):
+        for col in range(11):
+            x = 87 + 6 * col - 6 * row
+            y = 159 + round(2.1 * col + 2.6 * row)
+            pressed = col == key and row == 2
+            c = "#f88152" if (row, col) in ((0, 0), (2, 10)) else "#726785"
+            d.polygon(
+                [
+                    (x - 5, y),
+                    (x, y - 2),
+                    (x + 5, y),
+                    (x + 5, y + 2),
+                    (x, y + 4),
+                    (x - 5, y + 2),
+                ],
+                INK,
+            )
+            y += 2 if pressed else 0
+            d.polygon(
+                [(x - 4, y), (x, y - 1), (x + 4, y), (x, y + 2)], MINT if pressed else c
+            )
+            d.line((x - 3, y, x + 1, y + 1), fill=CREAM if pressed else "#afa1b0")
+    d.line((132, 192, 136, 190), MINT, 2)
+
+
+@lru_cache(1)
+def glass():
+    cup = sprite("tea", 0, 128).crop((56, 98, 80, 124))
+    alpha = Image.new("L", cup.size)
+    panel(ImageDraw.Draw(alpha), 0, 0, 24, 26, 255, 4)
+    cup.putalpha(alpha)
+    return cup
 
 
 def workstation(f, kind):
-    obj = Image.new("RGBA", (208, 224))
+    obj = Image.new("RGBA", (212, 224))
     d = ImageDraw.Draw(obj)
-    panel(d, 121, 123, 72, 57, INK, 10)
-    panel(d, 125, 125, 66, 54, "#5f283e", 10)
-    panel(d, 127, 126, 59, 52, "#a74141", 8)
+    panel(d, 130, 119, 72, 63, INK, 10)
+    panel(d, 133, 121, 66, 59, "#5f283e", 9)
+    panel(d, 135, 122, 60, 54, "#b25646", 8)
     for j in range(3):
-        d.line((179 + j * 3, 139, 179 + j * 3, 175), fill="#72293e")
-    d.ellipse((7, 179, 189, 196), fill="#77364a")
+        d.line((187 + j * 3, 139, 187 + j * 3, 178), fill="#72293e")
+    d.ellipse((7, 179, 196, 193), fill="#77364a")
     action, index = action_at(kind, f)
     offset = round(math.sin(f * 0.15))
-    obj.alpha_composite(sprite(action, index, 120), (76, 72 + offset))
-    obj.paste((0, 0, 0, 0), (95, 178, 208, 224))
+    x, y, size = {"blink": (94, 62, 122), "wave": (94, 59, 128), "tea": (87, 63, 128)}[
+        action
+    ]
+    pose, key = keystroke(kind, f)
+    actor = sprite(action, index, size)
+    # 躯干在键盘后，远臂从肩后伸出，脸和杯子始终在它前面。
+    d.polygon([(132, 160), (167, 145), (188, 177), (180, 181), (125, 181)], "#542434")
+    body = actor.crop((0, 0, size, 180 - y - offset))
+    if action == "blink":
+        body.paste((0, 0, 0, 0), (92, 150 - y - offset, size, body.height))
+    obj.alpha_composite(body, (x, y + offset))
     terminal(d, f if kind == "intro" else f + 52)
-    # 键帽逐行压下，两只手在敲字时交替触键。
-    d.polygon([(78, 177), (146, 177), (160, 194), (70, 194)], fill=INK)
-    for j in range(3):
-        for i in range(12):
-            x = 80 + 6 * i - j * 2
-            y = 179 + j * 5
-            on = (i + j * 4) == ((f // 2) % 14)
-            d.rectangle(
-                (x, y + on, x + 4, y + 2),
-                fill=(MINT if on else "#e8b780" if i < 10 else CORAL),
+    keyboard(d, key)
+    obj.alpha_composite(hands(pose, False), (29, 53))
+    visible = actor.crop((0, 0, size, 151 - y - offset))
+    obj.alpha_composite(visible, (x, y + offset))
+    if action == "tea":
+        # 按照杯子的轨迹处理遮挡，桌沿会挡住腹部，但不会切掉杯底。
+        # 仅叠加托杯手和杯子，不把腹部画到键帽上。
+        left = (143, 138, 120, 109)[index]
+        bottom = (190, 179, 168, 168)[index]
+        cup = actor.crop((left - x, 151 - y - offset, size, bottom - y - offset))
+        if index == 0:
+            cup.paste((0, 0, 0, 0), (49, 31, cup.width, cup.height))
+            cup.paste((0, 0, 0, 0), (37, 36, cup.width, cup.height))
+        elif index == 1:
+            ImageDraw.Draw(cup).polygon([(0, 20), (0, 28), (6, 28)], fill=(0, 0, 0, 0))
+        obj.alpha_composite(cup, (left, 151))
+    if action == "blink":
+        # 打字时手肘落在桌沿。挥手时先收腕再抬起，回落必须在第一个字之前完成。
+        lift = wrist_lift(kind, f)
+        if lift:
+            dx = round(38 * lift)
+            dy = round(
+                5 * lift
+                if kind == "outro" and 52 <= f <= 104
+                else 14 * math.sin(math.pi * lift / 2)
             )
-    if action != "tea":
-        for j in range(2 if action == "blink" else 1):
-            y = 173 + (3 if (f // 2) % 2 == j else 0)
-            x = 97 + j * 24
+            # 前臂顶边跟随腕部，另一端锁在肩下。
+            wrist = 138 + dx
             d.polygon(
                 [
-                    (x, y + 7),
-                    (x + 3, y - 2),
-                    (x + 17, y - 12),
-                    (x + 31, y - 6),
-                    (x + 22, y + 8),
+                    (wrist, 161 - dy),
+                    (171, 157),
+                    (186, 151),
+                    (192, 158),
+                    (194, 173),
+                    (189, 181),
+                    (180, 183),
+                    (wrist, 181 - dy),
                 ],
-                fill="#88302d",
-                outline=INK,
+                "#2e1828",
             )
-            panel(d, x - 2, y, 22, 11, INK, 3)
-            panel(d, x, y + 1, 18, 8, "#ffba81", 2)
-            for k in [4, 9, 14]:
-                d.line((x + k, y + 6, x + k, y + 9), fill="#a34a38")
+            d.polygon(
+                [
+                    (wrist, 163 - dy),
+                    (173, 161),
+                    (182, 150),
+                    (189, 156),
+                    (192, 172),
+                    (187, 179),
+                    (181, 181),
+                    (wrist, 179 - dy),
+                ],
+                "#652a33",
+            )
+            d.polygon(
+                [
+                    (wrist, 164 - dy),
+                    (169, 162),
+                    (173, 150),
+                    (180, 148),
+                    (187, 157),
+                    (185, 170),
+                    (181, 174),
+                    (wrist, 173 - dy),
+                ],
+                "#a5472d",
+            )
+            hand = hands(2, True).crop((70, 99, 118, 132))
+            obj.alpha_composite(hand, (96 + dx, 152 - dy))
+        else:
+            d.polygon(
+                [
+                    (143, 164),
+                    (164, 164),
+                    (177, 150),
+                    (188, 155),
+                    (194, 171),
+                    (191, 179),
+                    (185, 183),
+                    (146, 183),
+                ],
+                "#26172b",
+            )
+            d.polygon(
+                [
+                    (144, 166),
+                    (166, 165),
+                    (177, 151),
+                    (187, 155),
+                    (192, 170),
+                    (189, 178),
+                    (184, 181),
+                    (145, 181),
+                ],
+                "#652a33",
+            )
+            d.polygon(
+                [
+                    (145, 167),
+                    (168, 165),
+                    (170, 153),
+                    (176, 148),
+                    (183, 152),
+                    (182, 163),
+                    (178, 175),
+                    (146, 174),
+                ],
+                "#a5472d",
+            )
+            obj.alpha_composite(hands(pose, True), (26, 53))
+            d.polygon(
+                [
+                    (156, 165),
+                    (165, 165),
+                    (170, 160),
+                    (173, 167),
+                    (166, 173),
+                    (156, 173),
+                ],
+                "#a5472d",
+            )
+            d.line([(149, 164), (164, 164), (168, 161)], "#482033", 2)
+            d.line([(156, 180), (181, 180), (188, 175)], "#5b2630", 3)
     if action != "tea":
-        panel(d, 174, 169, 16, 20, INK)
-        panel(d, 176, 171, 12, 16, "#f2ca9c", 1)
-        d.rectangle((177, 174, 186, 185), fill="#c14b29")
-        d.line((178, 177, 178, 183), fill="#ff925c")
-        d.rectangle((177, 174, 185, 176), fill=SUN)
-        d.rectangle((189, 173, 193, 182), outline=CREAM, width=2)
-        for j in range(6):
-            a = 181 + round(1.5 * math.sin(f * 0.2 + j * 0.8))
-            d.line((a, 166 - j * 2, a, 165 - j * 2), fill="#f8cda7")
+        # 沿同一条桌沿拿起、放下原画中的杯子。
+        reach = step(min((f - 54) / 3, (102 - f) / 3)) if kind == "outro" else 0
+        u = 176 - round(33 * reach)
+        d.ellipse((u - 2, 186, u + 25, 192), fill="#713545")
+        panel(d, u + 19, 169, 12, 16, INK, 2)
+        panel(d, u + 20, 171, 9, 12, CREAM, 1)
+        d.rectangle((u + 22, 173, u + 26, 180), fill="#592338")
+        obj.alpha_composite(glass(), (u, 164))
     return obj
 
 

@@ -17,7 +17,7 @@ from bisect import bisect_right
 from malou_pixel.artwork import CUES, DURATIONS
 from malou_pixel.sound import pcm as brand_pcm
 
-target = root / "dist/Knowly-第23课-TopK检索-像素品牌版.mp4"
+target = root / "dist/Knowly-第23课-TopK检索-像素品牌版-v2.mp4"
 cut = starts[4]
 intro, outro = DURATIONS["intro"], DURATIONS["outro"]
 rig = Rig()

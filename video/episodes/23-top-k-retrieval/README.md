@@ -17,7 +17,7 @@ python3 -B .agents/skills/knowly-video-production/scripts/check-motion-sync.py "
 python3 -B "$ep/assemble.py" --preview
 python3 -B "$ep/assemble.py"
 python3 -B "$ep/verify.py"
-node .agents/skills/knowly-video-production/scripts/check-single-frame-glitches.mjs dist/*23*像素品牌版.mp4
+node .agents/skills/knowly-video-production/scripts/check-single-frame-glitches.mjs dist/*23*像素品牌版-v2.mp4
 ```
 
 检查 .knowly/press/preview.jpg、intro.jpg、outro.jpg 后再出整片。新录音会改变时长，复核分句、动效和章节后将 .knowly/press/署名版.srt 同步至课程目录的中文字幕-完整审片.srt，再做终验。脚本仅以句首对齐，未生成逐字时标。只更换某些句子时，可向 voice.py 传入从 1 开始的句号。

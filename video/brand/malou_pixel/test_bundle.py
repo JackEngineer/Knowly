@@ -33,4 +33,5 @@ class BundleTest(unittest.TestCase):
                         z.getinfo("品牌包/source/assets/" + asset).file_size, 0
                     )
                 self.assertIn("品牌包/source/export.py", z.namelist())
+                self.assertIn("品牌包/source/typing-avatar.gif", z.namelist())
                 self.assertIn("品牌包/README.md", z.namelist())
