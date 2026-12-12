@@ -1,0 +1,10 @@
+把这段 Python 3 复制运行，就能看见取前几条才有期限。输入是本课已排好的六段，三列分别是编号、正文字符数、是否写明期限。最后一轮模拟漏收，不操作数据库。
+
+rows = [(54,75,False),(55,31,True),(52,92,False),
+        (53,99,False),(51,94,False),(56,62,False)]
+for k, skip in [(1,None),(2,None),(6,None),(6,55)]:
+    found = [r for r in rows if r[0] != skip][:k]
+    print(k, [i for i,n,h in found], sum(n for i,n,h in found),
+          "有期限" if any(h for i,n,h in found) else "缺期限")
+
+你们检索取几条，最后给模型读几条？
