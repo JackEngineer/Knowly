@@ -1,12 +1,16 @@
 """逐帧检查总时长、品牌切点、机械动作、字幕和实际封装音轨。"""
 
 import json
+import sys
 import subprocess as sp
 import cv2
 import numpy as np
 from PIL import Image
 from assemble import (
-    target,
+    master,
+    target as rendered,
+    audio as mix_audio,
+    brand_pcm,
     starts,
     end,
     cut,
@@ -19,12 +23,14 @@ from assemble import (
     root,
     fps,
 )
-from audio import lines, liufei
+from audio import lines
+from dub import fit_track, load_recording, STEP
 from signature import tag, number, caption, caption_y, caption_height
 from proof import absent, order, sizes, hits, offline
 
 assert hits(1) == 1 and hits(2) == 2 and sum(sizes[2:]) == 342
 assert offline == [56, 54, 53, 52, 55, 51] and absent == order[:1] + order[2:]
+target = rendered if "--rendered" in sys.argv else master
 count = end + intro + outro
 probe = json.loads(
     sp.check_output(["ffprobe", "-v", "error", "-show_streams", "-of", "json", target])
@@ -42,48 +48,45 @@ assert len(lines) == len(starts) == 46
 sp.run(
     ["ffmpeg", "-v", "error", "-xerror", "-i", target, "-f", "null", "-"], check=True
 )
+mix_audio()
 pcm = np.fromfile(out / "master.pcm", "<i2")
 decoded = np.frombuffer(
     sp.check_output(["ffmpeg", "-v", "error", "-i", target, "-vn", "-f", "s16le", "-"]),
     "<i2",
 )
 assert len(pcm) == count * 4000
-if liufei:
-    from assemble import brand_pcm
-    from dub import fit_track, load_recording, STEP
+# 比对实际解码的每句和原始干声，避免仅验证了缓存中的混音。
+reference = fit_track(*load_recording(lines))
+mono = decoded[::2]
+body = np.concatenate(
+    [mono[: cut * STEP], mono[(cut + intro) * STEP : (end + intro) * STEP]]
+)
+assert len(body) == len(reference)
+correlations = []
+for a, b in zip(starts, starts[1:] + [end]):
+    window = slice(a * STEP, b * STEP)
+    correlations.append(np.corrcoef(body[window], reference[window])[0, 1])
+    assert correlations[-1] > 0.95, (a, b, correlations[-1])
+print("逐句干声最低相关系数", round(min(correlations), 6))
+# 单测与导出均核对第 7 课归档的刘飞问候，防止只替换了正文。
+import soundfile as sf
 
-    # 比对实际解码的每句和原始干声，避免仅验证了缓存中的混音。
-    reference = fit_track(*load_recording(lines))
-    mono = decoded[::2]
-    body = np.concatenate(
-        [mono[: cut * STEP], mono[(cut + intro) * STEP : (end + intro) * STEP]]
-    )
-    assert len(body) == len(reference)
-    correlations = []
-    for a, b in zip(starts, starts[1:] + [end]):
-        window = slice(a * STEP, b * STEP)
-        correlations.append(np.corrcoef(body[window], reference[window])[0, 1])
-        assert correlations[-1] > 0.95, (a, b, correlations[-1])
-    print("逐句干声最低相关系数", round(min(correlations), 6))
-    # 单测与导出均核对第 7 课归档的刘飞问候，防止只替换了正文。
-    import soundfile as sf
-
-    approved, sr = sf.read(
-        root
-        / "video/episodes/07-rag-basics/assets/full-voice/source/intro-approved.wav",
-        dtype="int16",
-    )
-    assert sr == 48000
-    greeting = (cut + 30) * STEP
-    correlation = np.corrcoef(mono[greeting : greeting + len(approved)], approved)[0, 1]
-    print("成片个人介绍与刘飞问候相关系数", round(correlation, 6))
-    assert correlation > 0.99
-    # 片头第 119 帧起另叠纸带声，片尾保留完整原声。
-    assert (
-        pcm[cut * 4000 : (cut + 119) * 4000].tobytes()
-        == brand_pcm("intro")[: 119 * 8000]
-    )
-    assert pcm[-outro * 4000 :].tobytes() == brand_pcm("outro")
+approved, sr = sf.read(
+    root
+    / "video/episodes/07-rag-basics/assets/full-voice/source/intro-approved.wav",
+    dtype="int16",
+)
+assert sr == 48000
+greeting = (cut + 30) * STEP
+correlation = np.corrcoef(mono[greeting : greeting + len(approved)], approved)[0, 1]
+print("成片个人介绍与刘飞问候相关系数", round(correlation, 6))
+assert correlation > 0.99
+# 片头第 119 帧起另叠纸带声，片尾保留完整原声。
+assert (
+    pcm[cut * 4000 : (cut + 119) * 4000].tobytes()
+    == brand_pcm("intro")[: 119 * 8000]
+)
+assert pcm[-outro * 4000 :].tobytes() == brand_pcm("outro")
 for left, right in [
     (0, cut),
     (cut, cut + intro),
@@ -170,5 +173,5 @@ for f in range(count):
     idx += 1
 stream.release()
 print("角标与字幕的最大全帧平均像素差", np.round(worst, 2))
-sheet.save(target.with_suffix(".jpg"), quality=92)
+sheet.save(out / "审片对照.jpg", quality=92)
 print(count, "帧，", count / fps, "秒，", idx, "帧与原始画面比对通过")

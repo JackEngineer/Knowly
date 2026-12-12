@@ -1,71 +1,37 @@
-# 第 23 课 · 像素品牌与机械翻牌
+# 第 23 课《Top-K 检索》
 
-主版本由自由创作版《被剪掉的 30 个字》v3（953afdb5a）移入，配合[品牌工程](../../brand/malou_pixel/README.md)和本课实测。原镜头保留机械动作和跟拍，新加 42–44 句模拟漏收。前四句后插入 6 秒品牌片头，正文结束接 10 秒片尾。分句锚点只计正文，assemble.py 负责将字幕映射到含品牌片的总时间轴。
+[观看定稿](../../../dist/Knowly-第23课-TopK检索-刘飞2.0-完整版.mp4) · [中文字幕](../../../lessons/23-top-k-retrieval/中文字幕-完整审片.srt) · [审片记录](../../../lessons/23-top-k-retrieval/专业审片记录.md)
 
-由 [品牌画面](../../brand/malou_pixel/artwork.py) 和 [品牌声音](../../brand/malou_pixel/sound.py) 直接生成首尾与动水印，沿用《野心编程》原始头像序列。个人介绍和片尾使用刘飞 2.0，婷婷配音只供重导旧版。课程侧负责纸带转场、机械翻牌、课号和字幕。独立品牌包不含这些课程元素。[审片记录](../../../lessons/23-top-k-retrieval/专业审片记录.md) 列出回看点与终检范围。
+本课保留机械纸带、弱动黑色网格、翻牌课名和[像素品牌](../../brand/malou_pixel/README.md)。个人介绍、正文和片尾均使用刘飞 2.0。定稿仅改名为「完整版」，画面和音频保持原样。
 
-## 刘飞 2.0 配音版
+## 从干净目录复验
 
-使用 macOS、Python 3.12、Pillow、NumPy、OpenCV、SoundFile、FFmpeg 及系统字体苹方简体、Avenir Next 和 Avenir Next Condensed。从仓库根目录运行。已有本课 v3 原片时，给 `assemble.py --liufei` 追加 `--reuse-v3`，校验画面母版和字幕后直接复制视频流。
+在 macOS 上使用 Python 3.12、Pillow、NumPy、OpenCV、SoundFile、FFmpeg、ffprobe、Node.js 及苹方简体、Avenir Next、Avenir Next Condensed。从仓库根目录运行，无需在线配音或旧版缓存。
 
 ```sh
 ep=video/episodes/23-top-k-retrieval/press
-python3 -B "$ep/audio.py" --liufei
-python3 -B -m unittest discover -s "$ep" -p test_dub.py
-python3 -B .agents/skills/knowly-video-production/scripts/check-motion-sync.py "$ep" --build-dir ../../../../.knowly/press-liufei --component film.py
-python3 -B "$ep/assemble.py" --liufei
-python3 -B "$ep/verify.py" --liufei
-node .agents/skills/knowly-video-production/scripts/check-single-frame-glitches.mjs dist/*23*刘飞2.0-含个人介绍.mp4
+tools=.agents/skills/knowly-video-production/scripts
+python3 -B "$ep/proof.py"
+python3 -B "$ep/audio.py"
+python3 -B -m unittest discover -s "$ep"
+python3 -B -m unittest discover -s video/brand/malou_pixel
+python3 -B "$tools/check-motion-sync.py" "$ep" --build-dir ../../../../.knowly/press-liufei --component film.py
+python3 -B "$ep/verify.py"
+node "$tools/check-single-frame-glitches.mjs" "dist/Knowly-第23课-TopK检索-刘飞2.0-完整版.mp4"
 ```
 
-开场问候和片尾三句都读取 `video/brand/malou_pixel/liufei/`。开场来自第 7 课归档的刘飞 2.0 问候。成片从 15.583 秒开始与该录音核对。
+## 重导与修改
 
-正文原始干声存放在 `press/liufei/source.flac`，解码后与服务返回的 24 kHz 单声道 PCM 一致。重导只读本地文件，不消耗配音额度。`word-timings.jsonl` 保留服务端时标，句首有偏移，剪辑以波形复核后的 `cuts.json` 为准。每行依次为正文起始帧、原声起止毫秒和字幕。换稿或重录后复核剪辑表、字间停顿及干声校验值。
-
-`.knowly/press-liufei/narration.wav` 是未加拟音的 46 句正文，48 kHz 单声道，时长 168.75 秒。放进全片时从第 344 帧切开，在两段之间插入 144 帧片头，末尾接 240 帧片尾。课号、字幕及正文时间轴沿用 v3。
-
-## 重导 v3 临时配音版
-
-此路径使用 macOS Tingting，缓存保存在 `.knowly/press`。
+完成上述音频准备后，按需运行下列命令。候选视频、审片对照图、时间轴和混音均写入 `.knowly/press-liufei/`，不会覆盖 `dist/` 里的定稿。
 
 ```sh
-ep=video/episodes/23-top-k-retrieval/press
-python3 -B -m unittest discover -s video/brand/malou_pixel
-python3 -B "$ep/proof.py"
-python3 -B "$ep/voice.py"
-python3 -B "$ep/audio.py"
-python3 -B .agents/skills/knowly-video-production/scripts/check-motion-sync.py "$ep" --build-dir ../../../../.knowly/press --component film.py
-(cd "$ep" && python3 -B -m unittest test_grid test_signature)
 python3 -B "$ep/assemble.py" --preview
 python3 -B "$ep/assemble.py"
-python3 -B "$ep/verify.py"
-node .agents/skills/knowly-video-production/scripts/check-single-frame-glitches.mjs dist/*23*像素品牌版-v3.mp4
+python3 -B "$ep/verify.py" --rendered
 ```
 
-检查 .knowly/press/preview.jpg、intro.jpg、outro.jpg 后再出整片。新录音会改变时长，复核分句、动效和章节后将 .knowly/press/署名版.srt 同步至课程目录的中文字幕-完整审片.srt，再做终验。脚本仅以句首对齐，未生成逐字时标。只更换某些句子时，可向 voice.py 传入从 1 开始的句号。
-
-### 字体与排版复查
-
-- 在 `press/film.py` 按字族和字重匹配苹方简体。正文在浅色纸带上用中黑或中粗，避免叠加描边。编号用常宽数字，票面保留三位小数。个人署名使用独立绘制的像素字标。
-- `press/signature.py` 统一控制 50 条字幕。1080p 字号 63，色带高 112 像素。修改后先跑 `test_signature`，再用 `verify.py` 检查全片角标和字幕区。
-- 将导出帧缩至 480 和 640 像素宽，检查相似度小数点、54 至 56 号原文、字符尺标签和双行结果。连看 00:24、00:57、02:36 附近的画面，确认票面和指针经过时没有挡字。
-
-## 保留的 39 句浅色初版
-
-独立横屏版。原文与向量取自第 13、22 课。复算使用 Python 3.12，配音使用 macOS 的 Tingting、NumPy 和 FFmpeg。渲染使用 video 锁文件对应的依赖与 Google Chrome，可用 KNOWLY_CHROME 指定浏览器。
-
-从仓库根目录运行以下命令。录音以去除首尾静音后的每句音频为单位，时间轴和字幕按 30 fps 取整。没有字级时间戳。修改讲稿或语速后需复核片内动作、倒计时及发布文案中的章节时间。
-
-```sh
-lesson=lessons/23-top-k-retrieval
-episode=video/episodes/23-top-k-retrieval
-python3 "$lesson/实验/replay.py"
-python3 -B -m unittest discover -s "$lesson/实验"
-python3 "$episode/prepare.py"
-python3 -B "$episode/verify.py"
-python3 .agents/skills/knowly-video-production/scripts/check-motion-sync.py "$episode"
-node "$episode/render-full.mjs" --stills
-node "$episode/render-full.mjs"
-```
-
-分句录音、整轨及画面缓存位于 .knowly，抽帧写入 .knowly/frames。审片写入 dist。渲染完成后检查闪烁。平台发布包独立生成，不包含视频。
+- 正文干声见 `press/liufei/source.flac`。保留服务时标 `word-timings.jsonl`，按波形校准后的 `cuts.json` 列出起始帧、原声起止毫秒和台词。重录后须复核剪辑表、气口和干声校验值。
+- 正文 46 句。第 344 帧插入 144 帧片头，第 4,194 帧切入 240 帧片尾。问候用第 7 课归档录音。片尾原始录音与字级时标见 `video/brand/malou_pixel/liufei/source/`，已对齐的首尾人声为上一级的两份 WAV。
+- 仅在重做片尾人声时用原始录音。按 0–2370、2380–4410、4410 毫秒至结尾切三句，用 FFmpeg 的 `atempo` 分别取 0.83、0.91、0.89，转至 48 kHz。每句开头 10 毫秒、结尾 20 毫秒用正弦平方淡入淡出。以片尾画面为零点，三句依次在 1.16、4.83、7.41 秒进入，`outro.wav` 自片尾第 1 秒起播放。
+- 画面见 `press/film.py`，角标、课名和字幕见 `press/signature.py`。复核 00:16 与 02:56 附近的手臂、鼠标和遮挡。缩小检查票面小数点、原文与否定词。
+- 定稿沿用已审画面流。重导会重新编码，以字幕、动作、画面与音轨检查为准。改动时长后同步更新课程字幕、章节和发布包。

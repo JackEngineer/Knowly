@@ -5,7 +5,7 @@ import sys
 import cv2
 import numpy as np
 from PIL import Image
-from audio import stamp, root, lines, out, fps, liufei
+from audio import stamp, root, lines, out, fps
 from film import starts, end, render
 from motion import Rig, sound
 from opening import frame
@@ -17,12 +17,8 @@ from bisect import bisect_right
 from malou_pixel.artwork import CUES, DURATIONS
 from malou_pixel.sound import pcm as brand_pcm
 
-picture = root / "dist/Knowly-第23课-TopK检索-像素品牌版-v3.mp4"
-target = (
-    picture.with_name("Knowly-第23课-TopK检索-刘飞2.0-含个人介绍.mp4")
-    if liufei
-    else picture
-)
+master = root / "dist/Knowly-第23课-TopK检索-刘飞2.0-完整版.mp4"
+target = out / master.name
 cut = starts[4]
 intro, outro = DURATIONS["intro"], DURATIONS["outro"]
 rig = Rig()
@@ -101,12 +97,11 @@ def audio():
         return data[: count * 8000]
 
     body = pcm(out / "mix2.wav", end)
-    speaker = "liufei" if liufei else "tingting"
     pcm_bytes = (
         body[: cut * 8000]
-        + brand_pcm("intro", speaker=speaker)
+        + brand_pcm("intro")
         + body[cut * 8000 :]
-        + brand_pcm("outro", speaker=speaker)
+        + brand_pcm("outro")
     )
 
     (out / "master.pcm").write_bytes(signature_mix(pcm_bytes, cut, cut + intro))
@@ -145,61 +140,10 @@ def preview():
         Image.fromarray(final_frame(n)).resize((800, 450)).save(out / (name + ".jpg"))
 
 
-def dub_picture():
-    """限定为逐帧审片过的 v3，剪辑表改变时走完整渲染。"""
-    from hashlib import sha256
-
-    if (
-        not liufei
-        or sha256(picture.read_bytes()).hexdigest()
-        != "3327a806d787fe737598e0fe86de8cdbab1198ed230f081ba6573a4aa24c26bf"
-    ):
-        raise ValueError("仅支持在原始 v3 画面上替换刘飞配音")
-    if sha256((out / "署名版.srt").read_bytes()).hexdigest() != (
-        "7c0bc89619c81a4ab4a0bd52e4beb7b5840255e81bf8ab1e5a503134ce7b004e"
-    ):
-        raise ValueError("时间轴或字幕已变更，需要重绘画面")
-    audio()
-    sp.run(
-        [
-            "ffmpeg",
-            "-v",
-            "error",
-            "-y",
-            "-i",
-            picture,
-            "-f",
-            "s16le",
-            "-ar",
-            "48000",
-            "-ac",
-            "2",
-            "-i",
-            out / "master.pcm",
-            "-map",
-            "0:v:0",
-            "-map",
-            "1:a:0",
-            "-c:v",
-            "copy",
-            "-c:a",
-            "aac",
-            "-b:a",
-            "192k",
-            "-movflags",
-            "+faststart",
-            target,
-        ],
-        check=True,
-    )
-
-
 if __name__ == "__main__":
     captions()
     if "--preview" in sys.argv:
         preview()
-    elif "--reuse-v3" in sys.argv:
-        dub_picture()
     else:
         audio()
         target.parent.mkdir(exist_ok=True)

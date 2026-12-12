@@ -7,6 +7,17 @@ from dub import load_recording, fit_track, RATE, STEP
 
 
 class DubTest(unittest.TestCase):
+    def test_default_narration_needs_no_trial_audio(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        import audio
+
+        with TemporaryDirectory() as tmp, patch.object(audio, "out", Path(tmp)):
+            clips = [clip for _, clip in audio.recordings()]
+            self.assertEqual(audio.rate, RATE)
+            self.assertTrue(np.array_equal(np.concatenate(clips), self.audio))
+
     def test_greeting_uses_approved_liufei_recording(self):
         import sys
         import soundfile as sf

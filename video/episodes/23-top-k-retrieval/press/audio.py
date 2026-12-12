@@ -1,15 +1,13 @@
 import json
-import sys
 from pathlib import Path
 import soundfile as sf
 import numpy as np
+from dub import load_recording, fit_track, STEP, RATE as rate
 
 here = Path(__file__).resolve().parent
 root = here.parents[3]
-liufei = "--liufei" in sys.argv
-out = root / ".knowly" / ("press-liufei" if liufei else "press")
+out = root / ".knowly" / "press-liufei"
 fps = 24
-rate = 48000 if liufei else 22050
 lines = (root / "lessons" / here.parent.name / "口播稿.txt").read_text().splitlines()
 
 
@@ -19,30 +17,11 @@ def stamp(f):
 
 
 def recordings():
-    if liufei:
-        from dub import load_recording, fit_track, STEP
-
-        source, cuts, frames = load_recording(lines)
-        dry = fit_track(source, cuts, frames)
-        sf.write(out / "narration.wav", dry, rate, subtype="PCM_24")
-        for (frame, *_), end in zip(cuts, [r[0] for r in cuts[1:]] + [frames]):
-            yield end - frame, dry[frame * STEP : end * STEP].copy()
-        return
-
-    frame = 0
-    for i, s in enumerate(lines, 1):
-        a, sr = sf.read(out / f"{i-1}.aiff")
-        assert sr == rate
-        idx = np.flatnonzero(abs(a) > 0.003)
-        a = a[max(0, idx[0] - 500) : idx[-1] + 900]
-        n = int(np.ceil(len(a) * fps / rate)) + (18 if i in (3, 15, 24, 45, 46) else 6)
-        if i == 16:
-            # 留出找不到期限后的停顿，后续运镜与原录音时间轴一致。
-            n = max(n, 86)
-        b = np.zeros(round((frame + n) * rate / fps) - round(frame * rate / fps))
-        b[: len(a)] = a * 0.76 / max(abs(a))
-        yield n, b
-        frame += n
+    source, cuts, frames = load_recording(lines)
+    dry = fit_track(source, cuts, frames)
+    sf.write(out / "narration.wav", dry, rate, subtype="PCM_24")
+    for (frame, *_), end in zip(cuts, [r[0] for r in cuts[1:]] + [frames]):
+        yield end - frame, dry[frame * STEP : end * STEP].copy()
 
 
 if __name__ == "__main__":
