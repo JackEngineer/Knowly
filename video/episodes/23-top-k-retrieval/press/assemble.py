@@ -19,7 +19,7 @@ from malou_pixel.sound import pcm as brand_pcm
 
 picture = root / "dist/Knowly-第23课-TopK检索-像素品牌版-v3.mp4"
 target = (
-    picture.with_name("Knowly-第23课-TopK检索-刘飞2.0-像素品牌版.mp4")
+    picture.with_name("Knowly-第23课-TopK检索-刘飞2.0-含个人介绍.mp4")
     if liufei
     else picture
 )
@@ -101,11 +101,12 @@ def audio():
         return data[: count * 8000]
 
     body = pcm(out / "mix2.wav", end)
+    speaker = "liufei" if liufei else "tingting"
     pcm_bytes = (
         body[: cut * 8000]
-        + brand_pcm("intro")
+        + brand_pcm("intro", speaker=speaker)
         + body[cut * 8000 :]
-        + brand_pcm("outro")
+        + brand_pcm("outro", speaker=speaker)
     )
 
     (out / "master.pcm").write_bytes(signature_mix(pcm_bytes, cut, cut + intro))

@@ -6,7 +6,7 @@
 
 | 用途 | 文件 | 用法 |
 | --- | --- | --- |
-| 开场问候 | `intro-16x9.mp4` 或 `intro-9x16.mp4` | 6 秒，适合在开场悬念之后接入。原声从 1.25 秒进入 |
+| 开场问候 | `intro-16x9.mp4` 或 `intro-9x16.mp4` | 6 秒，适合在开场悬念之后接入。刘飞 2.0 从 1.25 秒开始问候 |
 | 片尾互动 | `outro-16x9.mp4` 或 `outro-9x16.mp4` | 10 秒，收藏、关注、赞随口播依次点亮 |
 | 短视频署名 | `sting-16x9.mp4` 或 `sting-9x16.mp4` | 2 秒，保留敲键和芯片音，无口播 |
 | 在实拍、录屏上署名 | `sting.mov` | 透明带声，1312 × 384，放在原视频上方 |
@@ -17,11 +17,11 @@ MP4 为横版 1920 × 1080、竖版 1080 × 1920，均为 24 fps。MOV 使用 Pr
 
 - 视频无内嵌字幕、课号和栏目名。需要字幕时，把同名 `intro.srt` 或 `outro.srt` 的时间零点对到片段开头。
 - `audio/` 内为 48 kHz、16 位双声道 WAV。`voice` 为人声，`fx` 为音效，`mix` 为合成。换口播时静音原视频，将对应的 `fx` 与视频左端对齐，再添加新录音。
-- 头像与原声来自本人的《野心编程》。敲键动作取自 16 帧原画 `typing-avatar.gif`，原始机位和背景不会进入视频。字标按 24 格绘制，片尾按钮字形使用 Fusion Pixel Font，许可见源码中的 `FusionPixel-OFL.txt`。素材包包含个人原声及原始头像，交给他人剪辑时可按需单独发送成品。
+- 头像来自《野心编程》。片头和片尾均用刘飞 2.0。片头复用第 7 课归档的问候，片尾三句按鼠标点击和挥手重新对齐。敲键动作取自 16 帧原画 `typing-avatar.gif`，原始机位和背景不会进入视频。字标按 24 格绘制，片尾按钮字形使用 Fusion Pixel Font，许可见源码中的 `FusionPixel-OFL.txt`。素材包包含配音和原始头像，交给他人剪辑时可按需单独发送成品。
 
 ## 换项目或重新制作
 
-解压后打开 `source/`。里面包含头像序列、原声和生成脚本，单独拷走整个目录即可。仓库中使用 `video/brand/malou_pixel/`，直接读取相邻 B2 目录内的原始素材。运行前需 Python 3.10 及以上、Pillow、NumPy、FFmpeg 和 ffprobe。无需启动课程工程。
+解压后打开 `source/`。里面包含头像序列、配音和生成脚本，单独拷走整个目录即可。仓库中使用 `video/brand/malou_pixel/`，配音位于同目录的 `liufei/`，头像读取相邻 B2 目录内的原始素材。运行前需 Python 3.10 及以上、Pillow、NumPy、FFmpeg 和 ffprobe。无需启动课程工程。
 
 ```sh
 python3 -B -m unittest discover -s .
@@ -29,4 +29,4 @@ python3 -B export.py --output ../pixel-export --bundle
 python3 -B verify_pack.py --output ../pixel-export
 ```
 
-导出到新目录可保留上一版。省略 `--bundle` 只更新 17 个媒体文件。加入该选项会先检查媒体，再附上字幕、源码和说明，生成同名 ZIP。改画面、动作与字幕时间看 `artwork.py` 的 `scene`、`action_at` 与 `CUES`，声音在 `sound.py`。两个片段的默认原声分别从第 30、24 帧开始，重录时核对字幕与按钮落点。水印可用 `watermark(帧序号)` 直接返回 RGBA 图层。
+导出到新目录可保留上一版。省略 `--bundle` 只更新 17 个媒体文件。加入该选项会先检查媒体，再附上字幕、源码和说明，生成同名 ZIP。改画面、动作与字幕时间看 `artwork.py` 的 `scene`、`action_at` 与 `CUES`，声音在 `sound.py`。两个片段的默认配音轨分别从第 30、24 帧开始，重录时核对字幕与按钮落点。水印可用 `watermark(帧序号)` 直接返回 RGBA 图层。

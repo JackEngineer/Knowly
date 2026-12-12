@@ -1,4 +1,4 @@
-"""吗喽小李像素片头片尾。只需 NumPy 和原声 WAV，输出 48 kHz 双声道 s16le。"""
+"""吗喽小李像素片头片尾。默认采用刘飞 2.0，输出 48 kHz 双声道 s16le。"""
 
 from pathlib import Path
 import wave
@@ -12,20 +12,25 @@ HERE = Path(__file__).resolve().parent
 TAU = 2 * np.pi
 
 
-def asset(kind):
-    """独立版放在 assets/，仓内也可直接复用相邻的 B2 原始录音。"""
-    path = HERE / "assets" / (kind + ".wav")
-    return path if path.is_file() else HERE.parent / "malou-b2" / "assets" / path.name
+def asset(kind, speaker="liufei"):
+    """导出的独立包只带刘飞配音。旧课重导时显式选用 B2 的婷婷。"""
+    if speaker == "tingting":
+        folder = HERE.parent / "malou-b2" / "assets"
+    elif speaker == "liufei":
+        folder = HERE / ("assets" if (HERE / "assets").is_dir() else "liufei")
+    else:
+        raise ValueError("未知配音")
+    return folder / (kind + ".wav")
 
 
-def _voice(kind):
+def _voice(kind, speaker):
     stem = np.zeros((FRAMES[kind] * STEP, 2), dtype="<i2")
     if kind == "sting":
         return stem
     start = (30 if kind == "intro" else 24) * STEP
-    with wave.open(str(asset(kind)), "rb") as wav:
+    with wave.open(str(asset(kind, speaker)), "rb") as wav:
         if (wav.getnchannels(), wav.getsampwidth(), wav.getframerate()) != (2, 2, RATE):
-            raise ValueError("原声需要 48 kHz、16 位双声道 PCM WAV")
+            raise ValueError("配音需要 48 kHz、16 位双声道 PCM WAV")
         data = np.frombuffer(wav.readframes(wav.getnframes()), dtype="<i2")
     stem[start : start + len(data) // 2] = data.reshape(-1, 2)
     return stem
@@ -69,7 +74,7 @@ def _effects(kind):
             )
 
     if kind == "outro":
-        # 开场复用通电动机，三次点击对齐本人语音中的“收、关、赞”。
+        # 开场复用通电动机，三次点击对齐“收、关、赞”。
         tap(1, 0.11, weight=1.6)
         chip(2, 52, 0.43, 0.087)
         chip(10, 59, 0.46, 0.068)
@@ -124,16 +129,16 @@ def _effects(kind):
     return np.rint(stage * 32768).astype("<i2")
 
 
-def pcm(kind, layer="mix"):
+def pcm(kind, layer="mix", *, speaker="liufei"):
     """kind 为 intro、outro 或 sting，layer 为 mix、voice 或 fx。"""
     if kind not in FRAMES or layer not in ("mix", "voice", "fx"):
         raise ValueError("片段或音轨名称无效")
     if layer == "voice":
-        return _voice(kind).tobytes()
+        return _voice(kind, speaker).tobytes()
     effects = _effects(kind)
     if layer == "fx":
         return effects.tobytes()
-    mixed = _voice(kind).astype(np.int32) + effects
+    mixed = _voice(kind, speaker).astype(np.int32) + effects
     if np.max(np.abs(mixed)) > 32767:
         raise ValueError("音轨超出满幅，请检查输入电平")
     return mixed.astype("<i2").tobytes()

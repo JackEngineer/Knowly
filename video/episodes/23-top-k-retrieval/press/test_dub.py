@@ -2,11 +2,33 @@
 
 import unittest
 import numpy as np
-from audio import lines
+from audio import lines, root
 from dub import load_recording, fit_track, RATE, STEP
 
 
 class DubTest(unittest.TestCase):
+    def test_greeting_uses_approved_liufei_recording(self):
+        import sys
+        import soundfile as sf
+        from unittest.mock import patch
+
+        with patch.object(sys, "path", [str(root / "video/brand"), *sys.path]):
+            from malou_pixel.sound import pcm as brand_pcm
+
+        src = (
+            root
+            / "video/episodes/07-rag-basics/assets/full-voice/source/intro-approved.wav"
+        )
+        approved, sr = sf.read(src, dtype="int16")
+        self.assertEqual(sr, RATE)
+        expected = np.rint(approved.astype(float) * 10 ** (-2 / 20)).astype("<i2")
+        voice = np.frombuffer(brand_pcm("intro", "voice"), "<i2").reshape(-1, 2)
+        for channel in voice.T:
+            self.assertTrue(
+                np.array_equal(channel[30 * STEP : 30 * STEP + len(expected)], expected)
+            )
+            self.assertFalse(channel[30 * STEP + len(expected) :].any())
+
     @classmethod
     def setUpClass(cls):
         cls.source, cls.cuts, cls.frames = load_recording(lines)

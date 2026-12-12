@@ -10,6 +10,7 @@ import wave
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from artwork import ASSETS, CUES, DURATIONS
+from sound import asset, pcm
 
 FRAMES = {**DURATIONS, "watermark": 48}
 HERE = Path(__file__).resolve().parent
@@ -32,9 +33,9 @@ def include_source(root):
     src = root / "source"
     folder = src / "assets"
     (folder / "avatar-loops").mkdir(parents=True)
+    for kind in ("intro", "outro"):
+        shutil.copyfile(asset(kind), folder / f"{kind}.wav")
     for name in (
-        "intro.wav",
-        "outro.wav",
         "avatar-loops/blink.png",
         "avatar-loops/wave.png",
         "avatar-loops/tea.png",
@@ -70,8 +71,6 @@ def archive(output, files):
 
 
 def audio_files(folder):
-    from sound import pcm
-
     folder.mkdir()
     for kind in ("intro", "outro", "sting"):
         for layer in ("fx",) if kind == "sting" else ("mix", "voice", "fx"):

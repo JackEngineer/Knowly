@@ -65,6 +65,19 @@ if liufei:
         correlations.append(np.corrcoef(body[window], reference[window])[0, 1])
         assert correlations[-1] > 0.95, (a, b, correlations[-1])
     print("逐句干声最低相关系数", round(min(correlations), 6))
+    # 单测与导出均核对第 7 课归档的刘飞问候，防止只替换了正文。
+    import soundfile as sf
+
+    approved, sr = sf.read(
+        root
+        / "video/episodes/07-rag-basics/assets/full-voice/source/intro-approved.wav",
+        dtype="int16",
+    )
+    assert sr == 48000
+    greeting = (cut + 30) * STEP
+    correlation = np.corrcoef(mono[greeting : greeting + len(approved)], approved)[0, 1]
+    print("成片个人介绍与刘飞问候相关系数", round(correlation, 6))
+    assert correlation > 0.99
     # 片头第 119 帧起另叠纸带声，片尾保留完整原声。
     assert (
         pcm[cut * 4000 : (cut + 119) * 4000].tobytes()

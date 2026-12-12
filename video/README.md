@@ -4,7 +4,7 @@
 
 ## 复用吗喽小李的个人品牌
 
-[复古像素品牌包](brand/malou_pixel/README.md)提供横竖版片头、片尾、两秒短标、透明动水印和分轨。用 `python3 -B video/brand/malou_pixel/export.py --output dist/吗喽小李-复古像素品牌包-v3 --bundle` 导出含原始素材与源码的独立包。课号和课程字幕在各课单独叠加。
+[复古像素品牌包](brand/malou_pixel/README.md)提供刘飞 2.0 配音的横竖版片头、片尾、两秒短标、透明动水印和分轨。用 `python3 -B video/brand/malou_pixel/export.py --output dist/吗喽小李-复古像素品牌包-刘飞2.0 --bundle` 导出含原始素材与源码的独立包。课号和课程字幕在各课单独叠加。
 
 ## 添加新课规范
 
