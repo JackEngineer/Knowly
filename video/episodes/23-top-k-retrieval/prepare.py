@@ -21,7 +21,7 @@ def stamp(frame):
     return f'00:{ms//60000:02}:{ms//1000%60:02},{ms%1000:03}'
 
 
-for sid, paragraph in enumerate((lesson / '口播稿.txt').read_text().strip().split('\n\n'), 1):
+for sid, paragraph in enumerate((lesson / '初版/口播稿.txt').read_text().strip().split('\n\n'), 1):
     cues = {}
     lines = paragraph.splitlines()
     offset = 0
@@ -59,6 +59,6 @@ with wave.open(str(root / '.knowly/23.wav'), 'wb') as out:
     out.writeframes((np.concatenate(audio)*32767).astype('<i2').tobytes())
 for name, obj in [('timing',dict(fps=fps,durationInFrames=start,shots=shots)),('animation-events', events)]:
     (build / (name+'.json')).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n')
-(lesson / '中文字幕-完整审片.srt').write_text('\n'.join(
+(lesson / '初版/中文字幕-完整审片.srt').write_text('\n'.join(
     f'{i}\n{stamp(f)} --> {stamp(f+l)}\n{s}\n' for i,(f,(s,l)) in enumerate(subtitles.items(),1)))
 print(start, start/fps)

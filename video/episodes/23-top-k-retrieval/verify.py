@@ -15,8 +15,8 @@ assert [r['chars'] for r in data] == [75, 106, 453, 422]
 assert round(data[2]['chars']/data[1]['chars'], 2) == 4.27
 fps = timing['fps']
 duration = timing['durationInFrames']
-script = (lesson / '口播稿.txt').read_text().strip().split('\n\n')
-srt = (lesson / '中文字幕-完整审片.srt').read_text().strip().split('\n\n')
+script = (lesson / '初版/口播稿.txt').read_text().strip().split('\n\n')
+srt = (lesson / '初版/中文字幕-完整审片.srt').read_text().strip().split('\n\n')
 
 
 def millis(stamp):

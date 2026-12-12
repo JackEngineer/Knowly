@@ -1,10 +1,12 @@
-把这段 Python 3 复制运行，就能看见取前几条才有期限。输入是本课已排好的六段，三列分别是编号、正文字符数、是否写明期限。最后一轮模拟漏收，不操作数据库。
+用 Python 3 复算两题，最后模拟漏收 55 号。每段去掉首尾空白，内部标点和换行计入长度。
 
-rows = [(54,75,False),(55,31,True),(52,92,False),
-        (53,99,False),(51,94,False),(56,62,False)]
-for k, skip in [(1,None),(2,None),(6,None),(6,55)]:
-    found = [r for r in rows if r[0] != skip][:k]
-    print(k, [i for i,n,h in found], sum(n for i,n,h in found),
-          "有期限" if any(h for i,n,h in found) else "缺期限")
+sizes = {54:71, 55:30, 52:90, 53:99, 51:92, 56:61}
+recover = [54,55,52,53,51,56]
+offline = [56,54,53,52,55,51]
+for k in (1,2,6):
+    hits = int(55 in recover[:k]) + int(56 in offline[:k])
+    print(k, "恢复题字符数", sum(sizes[i] for i in recover[:k]), "证据齐全题数", hits)
+found = [i for i in recover if i != 55][:6]
+print("模拟漏收", found, "有期限" if 55 in found else "缺期限")
 
-你们检索取几条，最后给模型读几条？
+你的知识库里，检索取几条，最后交给模型读几条？
