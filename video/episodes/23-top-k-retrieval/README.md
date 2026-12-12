@@ -4,7 +4,27 @@
 
 由 [品牌画面](../../brand/malou_pixel/artwork.py) 和 [品牌声音](../../brand/malou_pixel/sound.py) 直接生成首尾与动水印，读取《野心编程》原始头像序列和人声。课程侧负责纸带转场、机械翻牌、课号和字幕。独立品牌包不含这些课程元素。[审片记录](../../../lessons/23-top-k-retrieval/专业审片记录.md) 列出回看点与终检范围。
 
-使用 macOS、Tingting、Python 3.12、Pillow、NumPy、OpenCV、SoundFile、FFmpeg 及系统字体苹方简体、Avenir Next 和 Avenir Next Condensed。无需渲染旧版三维终端或预先导出品牌 MP4。从仓库根目录运行以下命令。
+## 刘飞 2.0 配音版
+
+使用 macOS、Python 3.12、Pillow、NumPy、OpenCV、SoundFile、FFmpeg 及系统字体苹方简体、Avenir Next 和 Avenir Next Condensed。从仓库根目录运行。已有本课 v3 原片时，给 `assemble.py --liufei` 追加 `--reuse-v3`，校验画面母版和字幕后直接复制视频流。
+
+```sh
+ep=video/episodes/23-top-k-retrieval/press
+python3 -B "$ep/audio.py" --liufei
+python3 -B -m unittest discover -s "$ep" -p test_dub.py
+python3 -B .agents/skills/knowly-video-production/scripts/check-motion-sync.py "$ep" --build-dir ../../../../.knowly/press-liufei --component film.py
+python3 -B "$ep/assemble.py" --liufei
+python3 -B "$ep/verify.py" --liufei
+node .agents/skills/knowly-video-production/scripts/check-single-frame-glitches.mjs dist/*23*刘飞2.0-像素品牌版.mp4
+```
+
+原始干声存放在 `press/liufei/source.flac`，解码后与服务返回的 24 kHz 单声道 PCM 一致。重导只读本地文件，不消耗配音额度。`word-timings.jsonl` 保留服务端时标，句首有偏移，剪辑以波形复核后的 `cuts.json` 为准。每行依次为正文起始帧、原声起止毫秒和字幕。换稿或重录后复核剪辑表、字间停顿及干声校验值。
+
+`.knowly/press-liufei/narration.wav` 是未加拟音的 46 句正文，48 kHz 单声道，时长 168.75 秒。放进全片时从第 344 帧切开，在两段之间插入 144 帧片头，末尾接 240 帧片尾。课号、字幕及正文时间轴沿用 v3。
+
+## 重导 v3 临时配音版
+
+此路径使用 macOS Tingting，缓存保存在 `.knowly/press`。
 
 ```sh
 ep=video/episodes/23-top-k-retrieval/press

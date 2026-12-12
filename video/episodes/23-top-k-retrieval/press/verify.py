@@ -19,7 +19,7 @@ from assemble import (
     root,
     fps,
 )
-from audio import lines
+from audio import lines, liufei
 from signature import tag, number, caption, caption_y, caption_height
 from proof import absent, order, sizes, hits, offline
 
@@ -48,6 +48,29 @@ decoded = np.frombuffer(
     "<i2",
 )
 assert len(pcm) == count * 4000
+if liufei:
+    from assemble import brand_pcm
+    from dub import fit_track, load_recording, STEP
+
+    # 比对实际解码的每句和原始干声，避免仅验证了缓存中的混音。
+    reference = fit_track(*load_recording(lines))
+    mono = decoded[::2]
+    body = np.concatenate(
+        [mono[: cut * STEP], mono[(cut + intro) * STEP : (end + intro) * STEP]]
+    )
+    assert len(body) == len(reference)
+    correlations = []
+    for a, b in zip(starts, starts[1:] + [end]):
+        window = slice(a * STEP, b * STEP)
+        correlations.append(np.corrcoef(body[window], reference[window])[0, 1])
+        assert correlations[-1] > 0.95, (a, b, correlations[-1])
+    print("逐句干声最低相关系数", round(min(correlations), 6))
+    # 片头第 119 帧起另叠纸带声，片尾保留完整原声。
+    assert (
+        pcm[cut * 4000 : (cut + 119) * 4000].tobytes()
+        == brand_pcm("intro")[: 119 * 8000]
+    )
+    assert pcm[-outro * 4000 :].tobytes() == brand_pcm("outro")
 for left, right in [
     (0, cut),
     (cut, cut + intro),

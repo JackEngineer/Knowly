@@ -1,13 +1,15 @@
 import json
+import sys
 from pathlib import Path
 import soundfile as sf
 import numpy as np
 
 here = Path(__file__).resolve().parent
 root = here.parents[3]
-out = root / ".knowly/press"
+liufei = "--liufei" in sys.argv
+out = root / ".knowly" / ("press-liufei" if liufei else "press")
 fps = 24
-rate = 22050
+rate = 48000 if liufei else 22050
 lines = (root / "lessons" / here.parent.name / "口播稿.txt").read_text().splitlines()
 
 
@@ -16,10 +18,17 @@ def stamp(f):
     return f"00:{n//60000:02}:{n//1000%60:02},{n%1000:03}"
 
 
-if __name__ == "__main__":
-    chunks = []
-    events = {}
-    subs = ""
+def recordings():
+    if liufei:
+        from dub import load_recording, fit_track, STEP
+
+        source, cuts, frames = load_recording(lines)
+        dry = fit_track(source, cuts, frames)
+        sf.write(out / "narration.wav", dry, rate, subtype="PCM_24")
+        for (frame, *_), end in zip(cuts, [r[0] for r in cuts[1:]] + [frames]):
+            yield end - frame, dry[frame * STEP : end * STEP].copy()
+        return
+
     frame = 0
     for i, s in enumerate(lines, 1):
         a, sr = sf.read(out / f"{i-1}.aiff")
@@ -30,9 +39,20 @@ if __name__ == "__main__":
         if i == 16:
             # 留出找不到期限后的停顿，后续运镜与原录音时间轴一致。
             n = max(n, 86)
-        events[f"beat{i}"] = frame
         b = np.zeros(round((frame + n) * rate / fps) - round(frame * rate / fps))
         b[: len(a)] = a * 0.76 / max(abs(a))
+        yield n, b
+        frame += n
+
+
+if __name__ == "__main__":
+    out.mkdir(parents=True, exist_ok=True)
+    chunks = []
+    events = {}
+    subs = ""
+    frame = 0
+    for i, (s, (n, b)) in enumerate(zip(lines, recordings(), strict=True), 1):
+        events[f"beat{i}"] = frame
         t = np.arange(len(b)) / rate
         if i in [
             1,
@@ -66,6 +86,8 @@ if __name__ == "__main__":
                 * (0.12 if i == 12 else 0.04)
                 * np.exp(-38 * t)
             )
+        if np.max(np.abs(b)) >= 1:
+            raise ValueError(f"第 {i} 句混音超过满幅")
         chunks.append(b)
         subs += f"{i}\n{stamp(frame)} --> {stamp(frame+n-2)}\n{s}\n\n"
         frame += n
