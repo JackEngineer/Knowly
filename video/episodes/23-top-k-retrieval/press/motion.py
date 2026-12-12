@@ -4,7 +4,7 @@ import math
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw
-from film import render, starts, end, fps, out, base, B, G, P, D, R, M, ease
+from film import render, starts, end, fps, out, base, B, G, P, D, R, M, PRINT_RED, ease
 
 cv2.setNumThreads(2)
 
@@ -95,14 +95,11 @@ class Rig:
         i, t, p = self.i, self.t, self.p
         if i == 2 and n == 450:
             y += int(12 * math.sin(100 * p) * (1 - smooth(p * 1.5)))
-        if 11 <= i <= 21 and n == 64:
-            x = 1590
-            y -= 45
         if i in (1, 2, 3, 4, 5, 22, 24, 31) and n >= 180:
             y += int((1 - spring(t * 1.25)) * (-56 if i in (22, 24, 31) else -165))
             n = int(n * (1 + 0.12 * (1 - spring(t))))
         if i in (13, 14, 15, 16) and n == 99:
-            x += int(470 * (1 - spring(t)))
+            x += int(220 * (1 - spring(t)))
         if i in (25, 26, 27, 28, 29, 30) and n == 300:
             y -= 100 * (1 - spring(t))
         return x, y, n
@@ -115,7 +112,7 @@ class Rig:
             or (i == 33 and y > 508 and m.width > 500)
             or (i == 34 and y > 600 and m.width > 500)
         ):
-            u = min(1, max(0, p / (0.46 if i == 21 else 0.70)))
+            u = min(1, max(0, p / (0.46 if i == 21 else 0.56)))
             if u < 1:
                 m = m.copy()
                 x = int(u * m.width)
@@ -125,10 +122,10 @@ class Rig:
     def ticket(self, j):
         i, t = self.i, self.t
         if i in (6, 8):
-            return 317 + int(
-                (1 - spring((t - 0.235 * j) * 0.83))
-                * (710 if i == 8 or j % 2 else -800)
-            )
+            # 中间四张不能从上方穿过标题，落稳前的回弹也留出字距。
+            from_top = i == 6 and j in (0, 5)
+            travel = 1 - spring((t - 0.235 * j) * 0.83)
+            return 317 + int(-800 * travel if from_top else max(-76, 710 * travel))
         if i == 10:
             return 317 - 54 * math.exp(-(((self.p - 0.13 - 0.138 * j) / 0.087) ** 2))
         return 317
@@ -246,9 +243,11 @@ class Rig:
         elif i in (11, 18):
             self.carriage(184 + 1560 * smooth(p * 1.45), cut)
         elif i == 15:
-            x = 501 + 1040 * smooth(p)
-            d.line((x, 230, x, 458), fill=R, width=5)
-            d.polygon([(x - 16, 224), (x + 16, 224), (x, 243)], fill=R)
+            # 扫读指针沿文字上下边缘走，不给汉字额外添一竖。
+            x = 559 + 819 * smooth(p)
+            d.polygon([(x - 16, 205), (x + 16, 205), (x, 227)], fill=PRINT_RED)
+            d.line((x - 34, 328, x + 34, 328), fill=PRINT_RED, width=7)
+            d.polygon([(x - 16, 482), (x + 16, 482), (x, 460)], fill=PRINT_RED)
         elif i == 20:
             d.rectangle((895, 663, 895 + 420 * smooth((p - 0.38) * 3), 671), fill=R)
 
@@ -351,10 +350,9 @@ class Rig:
             np.asarray(self.im),
             cv2.getPerspectiveTransform(src, dst),
             (1920, 1080),
+            flags=cv2.INTER_CUBIC,
             borderValue=(16, 24, 27),
         )
-        if i in entry and t < 0.34:
-            arr = cv2.GaussianBlur(arr, (0, 0), max(0.3, 1.2 * (1 - t / 0.34)))
         return Image.fromarray(arr)
 
     def rollers(self):

@@ -20,7 +20,7 @@ from assemble import (
     fps,
 )
 from audio import lines
-from signature import tag, number, caption
+from signature import tag, number, caption, caption_y, caption_height
 from proof import absent, order, sizes, hits, offline
 
 assert hits(1) == 1 and hits(2) == 2 and sum(sizes[2:]) == 342
@@ -85,7 +85,7 @@ subtitles = {}
 for a, b, line in cues:
     stripe = bgr(caption(line))
     x = round(960 - stripe.shape[1] / 2) + 20
-    band = stripe[13:86, 20:-20]
+    band = stripe[12:-12, 20:-20]
     for frame in range(a, b):
         subtitles[frame] = (x, band)
 worst = [0.0, 0.0, 0.0]
@@ -98,9 +98,20 @@ for f in range(count):
     ]
     if f in subtitles:
         x, band = subtitles[f]
-        crops.append((actual[945:1018, x : x + band.shape[1]], band))
+        crops.append(
+            (
+                actual[
+                    caption_y + 12 : caption_y + caption_height - 12,
+                    x : x + band.shape[1],
+                ],
+                band,
+            )
+        )
     else:
-        assert actual[945:1018, 865:1055].mean() < 42, f
+        assert (
+            actual[caption_y + 12 : caption_y + caption_height - 12, 865:1055].mean()
+            < 42
+        ), f
     for j, (region, reference) in enumerate(crops):
         delta = cv2.absdiff(region, reference).mean()
         worst[j] = max(worst[j], delta)

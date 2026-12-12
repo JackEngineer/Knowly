@@ -2,6 +2,7 @@ from audio import out, fps, json
 from proof import absent, order, offline, sizes, hits, data
 from PIL import Image, ImageDraw, ImageFont
 from functools import lru_cache
+from pathlib import Path
 import math, bisect
 from types import SimpleNamespace
 
@@ -60,21 +61,37 @@ P = "#f8f1d9"
 R = "#ff5536"
 G = "#66e3ba"
 D = "#354449"
-M = "#95a5a1"
+M = "#b6cbc7"
+PRINT_RED = "#a42c1c"
 base = Image.new("RGB", (1920, 1080), B)
+
+
+# 苹方在不同 macOS 版本中的文件位置与字重序号不同，按字族名称选简体。
+@lru_cache(2)
+def pingfang(style):
+    files = [Path("/System/Library/Fonts/PingFang.ttc")]
+    files.extend(
+        Path("/System/Library/AssetsV2").glob("*Font*/*/AssetData/PingFang.ttc")
+    )
+    for path in files:
+        if path.is_file():
+            for index in range(32):
+                try:
+                    font = ImageFont.truetype(str(path), 64, index=index)
+                except OSError:
+                    break
+                if font.getname() == ("PingFang SC", style):
+                    return font
+    raise RuntimeError(f"未找到苹方简体 {style}，请检查 macOS 字体册。")
 
 
 @lru_cache(120)
 def font(n, a):
-    return ImageFont.truetype(
-        "/System/Library/Fonts/"
-        + [
-            "STHeiti Medium.ttc",
-            "Supplemental/DIN Condensed Bold.ttf",
-            "Supplemental/Songti.ttc",
-        ][a],
-        n,
-    )
+    if a in (0, 2):
+        return pingfang("Semibold" if a == 0 else "Medium").font_variant(size=n)
+    # 窄票保留三位小数，编号和其他独立数字使用常规宽度。
+    name = {1: "Avenir Next Condensed", 3: "Avenir Next"}[a]
+    return ImageFont.truetype(f"/System/Library/Fonts/{name}.ttc", n, index=0)
 
 
 @lru_cache(400)
@@ -122,9 +139,10 @@ def render(frame, rig=None):
     def paper(x, y, w, h, c=P):
         box(x + 13, y + 20, w, h, "#080e10")
         box(x, y, w, h, c)
+        inset, r = (13, 5) if w < 300 else (22, 7)
         for j in range(22, h, 40):
-            for xx in [x + 22, x + w - 22]:
-                d.ellipse((xx - 7, y + j - 7, xx + 7, y + j + 7), fill=B)
+            for xx in [x + inset, x + w - inset]:
+                d.ellipse((xx - r, y + j - r, xx + r, y + j + r), fill=B)
 
     def blade(x, y, h):
         if rig:
@@ -134,33 +152,36 @@ def render(frame, rig=None):
         d.polygon([(x - 29, y + h + 34), (x + 29, y + h + 34), (x, y + h - 6)], fill=R)
 
     def title(s):
-        txt(960, 144 + 30 * (1 - q), s, 67, P, 0, 2)
+        txt(960, 144 + 30 * (1 - q), s, 77, P)
 
-    names = ["恢复步骤", "保留期限", "移动笔记", "置顶笔记", "创建笔记", "离线附件"]
+    names = ["恢复", "期限", "移动", "置顶", "创建", "附件"]
     if 42 <= cue <= 44:
         title(
             [
-                "模拟漏收   /   抽走 #55",
+                "模拟漏收 #55",
                 "K = 6     /     实际返回 5 条",
                 "先查导入，再查过滤条件",
             ][cue - 42]
         )
+        if cue > 42:
+            blade(150 + 1640 * (ease(p * 1.2) if cue == 43 else 1), 300, 420)
         for j, number in enumerate(order):
             if j == 1 and cue > 42:
                 continue
             x = 133 + 280 * j
             y = 310
             if j == 1:
-                y -= 815 * ease((p - 0.32) * 1.6)
+                slide = ease((p - 0.32) * 1.6)
+                y -= 815 * slide
             if j > 1 and cue > 42:
                 x -= 280 * (ease(p * 2.2) if cue == 43 else 1)
             paper(x, y, 230, 392, G if j == 1 else P)
-            txt(x + 115, y + 148, str(number), 136, B, 1)
+            txt(x + 115, y + 148, str(number), 123, B, 3)
             txt(
                 x + 115,
                 y + 298,
-                ["恢复", "期限", "移动", "置顶", "创建", "附件"][j],
-                54,
+                names[j],
+                66,
                 B,
             )
         if cue > 42:
@@ -169,12 +190,11 @@ def render(frame, rig=None):
                     for x in (1540, 1755):
                         box(x, top, 4, 16, M)
                 txt(1648, 506, "空", 65, R)
-            blade(150 + 1640 * (ease(p * 1.2) if cue == 43 else 1), 300, 420)
             txt(
                 960,
                 826,
                 "找不到期限" if cue == 43 else "置顶评论   /   复算代码",
-                56,
+                68,
                 G,
             )
     elif i <= 4 or i >= 42:
@@ -208,16 +228,16 @@ def render(frame, rig=None):
                 if rig and i == 2
                 else "30" if i != 3 else "?"
             )
-            txt(960, y + 230, numeral, 450, D if last else B, 1)
+            txt(960, y + 230, numeral, 450, "#9ab1ae" if last else B, 1)
         (
             txt(
-                1350,
+                1368,
                 y + 318,
                 "个字" if i == 1 or last else "天" if i != 3 else "",
                 82 if i != 3 else 1,
-                R,
+                PRINT_RED,
                 0,
-                2,
+                1,
             )
             if i != 3
             else None
@@ -237,7 +257,7 @@ def render(frame, rig=None):
                     "只看检索交来的片段",
                 ][i]
             ),
-            60,
+            76,
             G,
             1 if last or i == 1 else 0,
         )
@@ -258,8 +278,10 @@ def render(frame, rig=None):
                 }[i]
             )
             k = round(1 + 4 * p) if i == 7 else 6
+            if i == 7:
+                blade(112 + k * 280, 310, 460)
             for j, r in enumerate(data["results"]["recovery_instructed"]["ranking"]):
-                x = 128 + j * 280
+                x = 122 + j * 280
                 y = (
                     317
                     + drift
@@ -274,27 +296,26 @@ def render(frame, rig=None):
                 )
                 if rig:
                     y = rig.ticket(j)
-                paper(x, y, 246, 438, P if j < k else D)
-                txt(x + 123, y + 84, f"0{j+1}", 115, B if j < k else "#c8d9d4", 1)
+                paper(x, y, 260, 438, P if j < k else D)
+                txt(x + 130, y + 84, f"0{j+1}", 118, B if j < k else "#dae6e2", 3)
                 txt(
-                    x + 123,
+                    x + 130,
                     y + 225,
                     "#" + str(r["id"]),
-                    69,
-                    B if j < k else "#c8d9d4",
-                    1,
+                    84,
+                    B if j < k else "#dae6e2",
+                    3,
                 )
                 txt(
-                    x + 123,
+                    x + 130,
                     y + 347,
                     f"{r['similarity']:.3f}",
-                    63,
-                    "#c5361e" if j < k else "#c8d9d4",
+                    80,
+                    PRINT_RED if j < k else "#dae6e2",
                     1,
                 )
             if i == 7:
-                blade(112 + k * 280, 310, 460)
-                txt(960, 865, f"K = {k}", 80, R, 1)
+                txt(960, 855, f"K = {k}", 86, P, 3)
     elif i <= 21:
         y = 184 + drift
         split = (
@@ -307,18 +328,18 @@ def render(frame, rig=None):
             )
         )
         paper(210, y, 1500, 315)
-        txt(366, y + 132, "54", 158, B, 1)
-        txt(366, y + 255, "节选", 40, B)
-        txt(1050, y + 104, "打开回收站，选中误删的笔记，", 62, B, 2)
+        txt(360, y + 122, "54", 145, B, 3)
+        txt(360, y + 248, "节选", 57, B)
+        txt(1070, y + 94, "打开回收站，选中误删的笔记，", 70, B)
         if i >= 14:
-            box(847, y + 192, 406 * (q if i == 14 else 1), 71, G)
-        txt(1050, y + 221, "再点「恢复」。", 65, B, 2)
+            box(796, y + 172, 488 * (q if i == 14 else 1), 97, G)
+        txt(1050, y + 221, "再点「恢复」。", 74, B)
         if rig:
             split = 0
         yy = y + 332 + split
         if yy < 1080:
             paper(210, yy, 1500, 334, G if i >= 18 else D)
-            txt(366, yy + 160, "55", 158, B if i >= 18 else "#c8d9d4", 1)
+            txt(360, yy + 160, "55", 145, B if i >= 18 else "#dae6e2", 3)
             if i < 20:
                 txt(
                     1050,
@@ -328,22 +349,18 @@ def render(frame, rig=None):
                     B if i >= 18 else "#c8d9d4",
                 )
             else:
-                txt(1050, yy + 100, "回收站只保留删除未满 30 天的笔记。", 60, B, 2)
+                txt(1070, yy + 96, "回收站只保留删除未满 30 天的笔记。", 65, B)
                 if i == 21:
-                    txt(1050, yy + 224, "到期后系统会自动清除。", 63, B, 2)
+                    txt(985, yy + 222, "到期后系统会自动清除。", 69, B)
         if rig:
             rig.tail()
         cut = y + 323 + (345 * (q if i == 18 else 1) if i >= 18 else 0)
         for x in range(190, 1730, 35):
             box(x, cut, 20, 4, R)
-        txt(
-            1815,
-            cut,
-            "K=2" if i >= 18 else "K=1",
-            64,
-            "#982e1d",
-            1,
-        )
+        # 取值跟随选中的纸段，始终位于第二行右侧的留白处。
+        ky = (yy if i >= 18 else y) + 223
+        d.rounded_rectangle((1417, ky - 46, 1639, ky + 46), 17, fill=B)
+        txt(1528, ky, "K=2" if i >= 18 else "K=1", 69, P, 3)
         if rig:
             rig.scissors(cut)
         if i == 12 and not rig:
@@ -360,8 +377,6 @@ def render(frame, rig=None):
                 ][i - 13],
                 99,
                 G if i < 15 else R,
-                0,
-                3,
             )
     elif i <= 24:
         title("回收站只保留删除未满 30 天的笔记")
@@ -372,7 +387,7 @@ def render(frame, rig=None):
             182,
             G if i < 24 else R,
             0,
-            6,
+            1,
         )
         box(0, 670, 1400, 9, G)
         box(1400, 670, 520, 9, D)
@@ -384,7 +399,7 @@ def render(frame, rig=None):
             560,
             66,
         )
-        txt(1400, 805, "满 30 天", 62, P)
+        txt(1400, 805, "满 30 天", 73, P)
     elif i <= 30:
         title(
             [
@@ -398,20 +413,17 @@ def render(frame, rig=None):
         )
         n = [6, 6, 2, 2 + min(4, int(p * 5)), 6, 6][i - 25]
         total = sum(sizes[:n])
-        txt(
-            855,
-            405 + (1 - q) * 92,
-            (
-                f"+{sum(sizes[2:])}"
-                if i == 30
-                else "?" if i == 26 else str(n) if i in (25, 28) else str(total)
-            ),
-            300,
-            R if i == 30 else P,
-            1,
+        count = (
+            f"+{sum(sizes[2:])}"
+            if i == 30
+            else "?" if i == 26 else str(n) if i in (25, 28) else str(total)
         )
-        txt(1265, 464, "段" if i in (25, 28) else "字符", 72, M)
+        unit = "段" if i in (25, 28) else "字符"
+        middle = 960 - (mask(unit, 81, 0, 0).width + 38) / 2
+        txt(middle, 405 + (1 - q) * 92, count, 300, R if i == 30 else P, 1)
+        txt(960 + (mask(count, 300, 1, 0).width + 38) / 2, 464, unit, 81, P)
         x = 144
+        blade(144 + total * 3.68 - 3, 596 + drift, 166)
         for j, l in enumerate(sizes):
             w = l * 3.68
             c = D if j >= n else G if j < 2 else R if i == 30 else P
@@ -421,32 +433,31 @@ def render(frame, rig=None):
                     continue
                 drift = rig.segment(j)
             box(x, 602 + drift, w - 6, 146, c)
-            txt(x + w / 2, 675 + drift, l, 68, B if j < n else "#c8d9d4", 1)
+            txt(x + w / 2, 675 + drift, l, 80, B if j < n else "#dae6e2", 1)
             if j < n:
-                txt(x + w / 2, 804 + drift, names[j] if j != 1 else "期限", 38, P)
+                txt(x + w / 2, 818 + drift, names[j], 61, P)
             x += w
-        if rig:
-            drift = 0
-        blade(144 + total * 3.68 - 3, 596 + drift, 166)
     elif i <= 34:
         if i == 31:
+            blade(365 + 1230 * q, 223, 550)
             txt(960, 510, "K = 2 ?", 417, P, 1)
-            blade(480 + 1080 * q, 223, 550)
         else:
             title("附件没提前下载，飞机上没网还能打开吗？")
             y = 281 + drift + (1 - q) * (550 if i == 32 else 68)
             if rig:
                 y = 281 + rig.attachment()
-            paper(216, y, 1488, 516)
-            txt(460, y + 234, "56", 252, B, 1)
-            txt(460, y + 416, "第 1 名", 48, B)
-            txt(1130, y + 85, "离线查看附件", 62, B, 0, 2)
-            txt(1130, y + 196, "打开离线模式后，可以在没有网络时打开附件。", 45, B, 2)
+            paper(192, y, 1536, 540)
+            # 编号移入标题行，让原文使用整张纸宽，不挤进右半栏。
+            txt(610, y + 87, "#56", 79, B, 3)
+            txt(960, y + 87, "离线查看附件", 72, B)
+            d.rounded_rectangle((1198, y + 39, 1434, y + 135), 18, fill=B)
+            txt(1316, y + 87, "第 1 名", 59, P)
+            txt(960, y + 203, "打开离线模式后，可以在没有网络时打开附件。", 64, B, 2)
             if i >= 33:
-                txt(1130, y + 291, "这只适用于断网前已经下载的附件。", 51, B, 2)
+                txt(960, y + 311, "这只适用于断网前已经下载的附件。", 66, B)
             if i == 34:
-                box(722, y + 356, 816 * q, 78, G)
-                txt(1130, y + 396, "未下载的附件要联网后再打开。", 54, B, 2)
+                box(435, y + 378, 1050 * q, 105, G)
+                txt(960, y + 430, "未下载的附件要联网后再打开。", 70, B)
     elif i <= 41:
         k = {
             35: 0,
@@ -470,13 +481,14 @@ def render(frame, rig=None):
         )
         if rig and i == 41:
             k = 6 - min(4, int(p * 5))
+        blade(500 + 211 * k, 265 + drift, 447)
         for j, row in enumerate([order, offline]):
             y = 274 + 248 * j + drift
             txt(
                 285,
                 y + 92,
                 (["恢复期限", "下载条件"] if i > 35 else ["恢复", "离线"])[j],
-                58,
+                70,
                 P,
             )
             for h, v in enumerate(row):
@@ -487,19 +499,18 @@ def render(frame, rig=None):
                     y = rig.slot(j, h)
                 yes = v == [55, 56][j] and i >= 36
                 box(x, y, 191, 186, (G if yes else P) if h < k else D)
-                txt(x + 95, y + 94, v, 104, B if h < k else G if yes else "#c8d9d4", 1)
+                txt(x + 95, y + 94, v, 105, B if h < k else G if yes else "#dae6e2", 3)
                 if yes:
                     box(x, y + 178, 191, 8, G)
-        blade(500 + 211 * k, 265 + drift, 447)
         txt(
             960,
-            852,
+            832,
             (
                 f"K = {k}      /      {hits(k)} 道找齐，共 2 道"
                 if k
                 else "绿色标出必需证据" if i == 36 else "知笺    /    两次检索"
             ),
-            52,
+            66,
             G,
         )
     if rig and not 42 <= cue <= 44:

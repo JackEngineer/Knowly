@@ -23,7 +23,7 @@ def paste(img, layer, x, y):
     img.paste(layer, (round(x), round(y)), layer)
 
 
-def type_on(img, x, y, text, size, color=P, face=0, stroke=1):
+def type_on(img, x, y, text, size, color=P, face=0, stroke=0):
     m = mask(str(text), size, face, stroke)
     box = (round(x - m.width / 2), round(y - m.height / 2))
     img.paste(color, box + (box[0] + m.width, box[1] + m.height), m)
@@ -43,8 +43,7 @@ def tag(index):
     circle = Image.new("L", sprite.size)
     ImageDraw.Draw(circle).ellipse((3, 0, 68, 65), fill=255)
     mark.paste(sprite, (6, 9), circle)
-    font = ImageFont.truetype(typeface, 43)
-    d.text((172, 39), "吗喽小李", font=font, anchor="mm", fill=P)
+    type_on(mark, 173, 41, "吗喽小李", 44)
     return mark
 
 
@@ -55,22 +54,37 @@ def number():
     d.rounded_rectangle(
         (1, 1, 199, 70), 34, fill=(5, 22, 27, 228), outline="#486866", width=2
     )
-    type_on(mark, 45, 35, "第", 33)
-    type_on(mark, 100, 36, str(lesson).zfill(2), 57, gold, 1, 0)
-    type_on(mark, 155, 35, "课", 33)
+    type_on(mark, 41, 35, "第", 39)
+    type_on(mark, 100, 36, str(lesson).zfill(2), 52, gold, 3, 0)
+    type_on(mark, 159, 35, "课", 39)
     return mark
+
+
+caption_y = 919
+caption_height = 112
 
 
 @lru_cache(64)
 def caption(text):
-    m = mask(text.rstrip("。，"), 51, 0, 1)
-    im = Image.new("RGBA", (m.width + 88, 99))
+    m = mask(text.rstrip("。，"), 63, 0, 0)
+    im = Image.new("RGBA", (m.width + 88, caption_height))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle(
-        (0, 0, im.width - 1, 98), 21, fill="#194955", outline="#3a7379", width=2
+        (0, 0, im.width - 1, caption_height - 1),
+        21,
+        fill="#194955",
+        outline="#3a7379",
+        width=2,
     )
     im.paste(
-        P, (44, (99 - m.height) // 2, 44 + m.width, (99 - m.height) // 2 + m.height), m
+        P,
+        (
+            44,
+            (caption_height - m.height) // 2,
+            44 + m.width,
+            (caption_height - m.height) // 2 + m.height,
+        ),
+        m,
     )
     return im
 
@@ -80,7 +94,7 @@ def overlay(im, frame, line):
     paste(im, number(), 1666, 34)
     if line:
         stripe = caption(line)
-        paste(im, stripe, 960 - stripe.width / 2, 932)
+        paste(im, stripe, 960 - stripe.width / 2, caption_y)
     return im
 
 
@@ -352,7 +366,7 @@ def plate(ch):
     enamel(layer, (0, 0, 214, 324), 14, ("#b6c7be", "#7f8d84", "#0b1419"))
     enamel(layer, (2, 3, 210, 317), 12, metal, 2)
     if ch.strip():
-        glyph = mask(ch, 218 if green else 320, 0 if green else 1, 5 if green else 2)
+        glyph = mask(ch, 218 if green else 320, 0 if green else 1, 1 if green else 2)
         glyph = glyph.crop(glyph.getbbox()).resize(
             (174, 178) if green else (112, 28) if ch == "-" else (135, 231),
             Image.Resampling.LANCZOS,
@@ -368,8 +382,11 @@ def plate(ch):
                 color, (x, y + dy, x + glyph.width, y + dy + glyph.height), glyph
             )
     d = ImageDraw.Draw(layer)
-    d.rectangle((0, 159, 213, 162), fill="#172d31" if ch == "-" else "#03080a")
-    d.line((6, 164, 207, 164), fill=metal[0], width=2)
+    d.rectangle(
+        (0, 160, 213, 161),
+        fill=metal[2] if green else "#172d31" if ch == "-" else "#03080a",
+    )
+    d.line((6, 162, 207, 162), fill=metal[0], width=1)
     for x in (0, 202):
         d.rounded_rectangle((x, 139, x + 11, 182), 4, "#071214")
         enamel(
@@ -431,7 +448,7 @@ def paper_label():
     for x in [30, 890]:
         for y in range(18, 157, 35):
             d.ellipse((x - 8, y - 8, x + 8, y + 8), fill="#061011")
-    type_on(label, 460, 89, "按排名，最多取 K 条", 65, ink, 0, 2)
+    type_on(label, 460, 89, "按排名，最多取 K 条", 71, ink, 0, 0)
     return label
 
 
@@ -440,7 +457,7 @@ def title_scene(f):
     d = ImageDraw.Draw(im)
     y = 191 + round(26 * (1 - spring(f / 22)))
     for j, ch in enumerate("知识库实战学习"):
-        type_on(im, 960 + 84 * (j - 3), y, ch, 52, P)
+        type_on(im, 960 + 84 * (j - 3), y, ch, 60, P)
     for sign in [-1, 1]:
         x = 960 + sign * 340
         d.line(

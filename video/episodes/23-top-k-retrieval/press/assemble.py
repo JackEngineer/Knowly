@@ -15,7 +15,7 @@ from signature_audio import signature_mix
 from bisect import bisect_right
 
 brand = root / "video/brand/malou-b2"
-target = root / "dist/Knowly-第23课-TopK检索-机械翻牌-署名版.mp4"
+target = root / "dist/Knowly-第23课-TopK检索-机械翻牌-字体清晰版.mp4"
 cut = starts[4]
 intro, outro = 144, 240
 rig = Rig()
@@ -26,15 +26,15 @@ def draw(f, n):
         return title_scene(f - cut)
     raw = frame(f) if f < cut else render(f, rig)
     # 保留裁纸刀、进纸方向的动作空间。角标和字幕单独排版，不跟随镜头。
-    scaled = cv2.resize(np.asarray(raw), (1632, 918), interpolation=cv2.INTER_AREA)[
-        :805
+    scaled = cv2.resize(np.asarray(raw), (1760, 990), interpolation=cv2.INTER_LANCZOS4)[
+        :818
     ]
     background = field(n)
     mask = cv2.inRange(scaled, (16, 24, 27), (16, 24, 27))
-    cv2.copyTo(scaled, cv2.bitwise_not(mask), background[114:919, 144:1776])
+    cv2.copyTo(scaled, cv2.bitwise_not(mask), background[89:907, 80:1840])
     im = Image.fromarray(background)
     if starts[10] <= f < starts[21]:
-        type_on(im, 960, 152, "知笺使用说明  ·  第四章  找回误删的笔记", 41)
+        type_on(im, 960, 150, "知笺使用说明  ·  第四章  找回误删的笔记", 54)
     return im
 
 
@@ -176,7 +176,7 @@ if __name__ == "__main__":
             "-preset",
             "veryfast",
             "-crf",
-            "16",
+            "15",
             "-pix_fmt",
             "yuv420p",
             "-c:a",

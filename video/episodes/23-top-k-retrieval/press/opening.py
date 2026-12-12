@@ -2,7 +2,7 @@
 
 import math
 from PIL import Image, ImageDraw
-from film import mask, events
+from film import mask, events, PRINT_RED
 from motion import base, B, P, R, G, D, M, smooth, ease, spring, fps
 
 
@@ -36,7 +36,7 @@ def key(im, x, y, press=0, scale=1):
     y0 = 155 + round(44 * press)
     d.arc((143, y0 - 66, 275, y0 + 66), 181, 493, fill=B, width=16)
     d.polygon([(124, y0 - 22), (158, y0 + 12), (185, y0 - 29)], fill=B)
-    label(obj, 495, y0, "恢复", 142, B, 0, 5)
+    label(obj, 495, y0, "恢复", 146, B, 0, 1)
     place(im, obj, x, y, scale=scale)
 
 
@@ -64,8 +64,8 @@ def tear(im, f):
         [(x, y - 218) for x, y in edge] + [(x, 732 - y) for x, y in reversed(edge)],
         fill=P,
     )
-    label(panel, 841, 256, "30", 467, B, 1)
-    label(panel, 1192, 324, "个字", 112, R, 0, 4)
+    label(panel, 810, 256, "30", 467, B, 1)
+    label(panel, 1228, 324, "个字", 112, PRINT_RED, 0, 1)
     for x in range(0, 1920, 44):
         a.rectangle((x, 37, x + 23, 42), fill=D)
     lift = round(p * 126)
@@ -78,8 +78,8 @@ def tear(im, f):
             dx = (j * 47 + f * 21) % 196
             y = 226 + dx * dx / 220 + math.sin(j * 17) * 36
             d.line((x - dx, y, x - dx + 9, y + 6), fill=P, width=5)
-    if f > 66:
-        label(im, 960, 775, "还找得到吗？", 54, P, 0, 1)
+    if f > 75:
+        label(im, 960, 752, "还找得到吗？", 65, P)
 
 
 def calendar(im, f):
@@ -89,19 +89,19 @@ def calendar(im, f):
     card = Image.new("RGBA", (470, 539))
     a = ImageDraw.Draw(card)
     a.rounded_rectangle((1, 1, 468, 536), 24, P)
-    label(card, 235, 96, "我的笔记", 68, B, 0, 2)
+    label(card, 235, 96, "我的笔记", 72, B)
     for j in range(5):
         a.rectangle((58, 187 + 54 * j, 391 - (j % 3) * 43, 198 + 54 * j), fill=M)
     if f >= 16:
-        a.rounded_rectangle((33, 197, 437, 352), 13, fill=P, outline=R, width=10)
-        label(card, 235, 274, "已删除", 90, R, 0, 4)
-    place(im, card, 403 - 26 * p, 488 + 150 * (1 - ease(f / 14)), 9 - 6 * p, 0.86)
-    label(im, 389, 825, "假设情境", 48, M)
+        a.rounded_rectangle((33, 197, 437, 352), 13, fill=P, outline=PRINT_RED, width=9)
+        label(card, 235, 274, "已删除", 94, PRINT_RED)
+    place(im, card, 403 - 26 * p, 478 - 50 * (1 - ease(f / 14)), 9 - 6 * p, 0.86)
+    label(im, 389, 832, "假设情境", 62, P)
     for y, c in [(32, "#060e11"), (20, D), (10, M), (0, P)]:
         d.rounded_rectangle((cx - 422, 124 + y, cx + 422, 823 + y), 28, c)
-    d.rounded_rectangle((cx - 422, 124, cx + 422, 285), 26, R)
-    d.rectangle((cx - 422, 205, cx + 422, 285), fill=R)
-    label(im, cx, 218, "删除后", 64, P, 0, 2)
+    d.rounded_rectangle((cx - 422, 124, cx + 422, 285), 26, PRINT_RED)
+    d.rectangle((cx - 422, 205, cx + 422, 285), fill=PRINT_RED)
+    label(im, cx, 222, "删除后", 72, P)
     for x in range(cx - 306, cx + 307, 102):
         d.rounded_rectangle((x - 13, 75, x + 13, 168), 13, B, outline=M, width=5)
     # 绕横轴翻页，前半周露出旧页正面，后半周露出纸背。
@@ -113,7 +113,7 @@ def calendar(im, f):
     def page(day):
         tile = Image.new("RGB", (824, 518), P)
         label(tile, 365, 251, day, 418, B, 1)
-        label(tile, 663, 356, "天", 88, R, 0, 3)
+        label(tile, 668, 356, "天", 91, PRINT_RED)
         return tile
 
     im.paste(page(days[min(6, n + 1)]), (cx - 412, 286))
@@ -132,9 +132,8 @@ def calendar(im, f):
 
 def click(im, f):
     d = ImageDraw.Draw(im)
-    label(im, 960, 139, "假设  ·  删除刚满 30 天", 59, P)
     p = smooth(f / 31)
-    x = 1705 - 564 * p
+    x = 1705 - 417 * p
     y = 812 - 327 * p - 119 * math.sin(math.pi * p)
     q = smooth((f - 30) / 4) - smooth((f - 35) / 7)
     if f >= 33:
@@ -142,10 +141,12 @@ def click(im, f):
             r = round(1060 * ease((f - 33 - j * 5) / 46))
             if r > 0:
                 d.ellipse(
-                    (1141 - r, 485 - r, 1141 + r, 485 + r),
+                    (1288 - r, 485 - r, 1288 + r, 485 + r),
                     outline=D if j else G,
                     width=4,
                 )
+    d.rectangle((460, 84, 1460, 193), fill=B)
+    label(im, 960, 139, "假设  ·  删除刚满 30 天", 71, P)
     key(im, 960, 510, q, 1.29 - 0.24 * p)
     cur = [
         (0, 0),
@@ -161,14 +162,14 @@ def click(im, f):
     d.polygon(pts, fill=P)
     d.line(pts, fill=B, width=10, joint="curve")
     if f >= 38:
-        label(
-            im, 960, 797 + 120 * (1 - spring((f - 38) / 18)), "还有用吗？", 82, R, 0, 3
-        )
+        y = 775 + 50 * (1 - spring((f - 38) / 18))
+        d.rectangle((680, y - 50, 1240, y + 50), fill=B)
+        label(im, 960, y, "还有用吗？", 82, R)
 
 
 def reader(im, f):
     d = ImageDraw.Draw(im)
-    label(im, 960, 122, "模型能读到哪儿？", 76, P, 0, 2)
+    label(im, 960, 122, "模型能读到哪儿？", 80, P)
     y = 291 + round(760 * (1 - ease((f - 4) / 37)))
     for j in range(2):
         top = y + 337 * j

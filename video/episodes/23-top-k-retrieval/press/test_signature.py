@@ -12,7 +12,7 @@ class SignatureTest(unittest.TestCase):
         for line in lines:
             strip = caption(line)
             self.assertLessEqual(strip.width, 1690)
-            self.assertLessEqual(strip.height, 101)
+            self.assertLessEqual(strip.height, 112)
 
         def lum(rgb):
             return (((np.array(rgb) / 255 + 0.055) / 1.055) ** 2.4) @ [
@@ -62,3 +62,35 @@ class SignatureTest(unittest.TestCase):
         self.assertEqual(np.abs(track).max(axis=(1, 2)).argmax(), cut + intro + 39)
         self.assertTrue(track[-outro:].any())
         self.assertFalse(track[-outro - 1].any())
+
+    def test_readable_type(self):
+        from film import mask, font
+        from assemble import cues
+
+        self.assertEqual(font(65, 0).getname(), ("PingFang SC", "Semibold"))
+        self.assertEqual(font(65, 2).getname(), ("PingFang SC", "Medium"))
+        for a, b, line in cues:
+            stripe = np.asarray(caption(line))
+            rows = np.flatnonzero((stripe[:, :, 0] > 200).any(axis=1))
+            self.assertGreaterEqual(len(rows), 54, line)
+            self.assertGreaterEqual(rows[0], 14, line)
+            self.assertGreaterEqual(len(stripe) - rows[-1], 14, line)
+            self.assertLessEqual(stripe.shape[1], 1690, line)
+        for label, size, face, available in [
+            ("0.711", 80, 1, 208),
+            ("回收站只保留删除未满 30 天的笔记。", 65, 0, 1130),
+            ("打开离线模式后，可以在没有网络时打开附件。", 64, 2, 1370),
+            ("未下载的附件要联网后再打开。", 70, 0, 1100),
+        ]:
+            self.assertLessEqual(mask(label, size, face, 0).width, available, label)
+
+    def test_rank_tickets_clear_heading(self):
+        from motion import Rig
+        from film import starts, fps
+
+        rig = Rig()
+        for cue in (6, 8):
+            for step in range(starts[cue] - starts[cue - 1]):
+                rig.begin(cue, step / fps, 0, None, None)
+                for j in range(1, 5):
+                    self.assertGreaterEqual(rig.ticket(j), 230, (cue, step, j))
