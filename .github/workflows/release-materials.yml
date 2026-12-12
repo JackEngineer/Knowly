@@ -45,10 +45,13 @@ jobs:
             /docs/*.md
             /scripts/*.py
             /video/README.md
+            /video/brand/malou_pixel/README.md
             /video/lesson/README.md
             /video/src/**
             /video/lesson/test_release_materials.py
+            /.agents/rules/knowly-agent-roles.md
             /.agents/skills/knowly-video-production/SKILL.md
+            /.agents/skills/knowly-video-production/references/*.md
             /.agents/skills/knowly-cover-production/SKILL.md
             /.agents/skills/knowly-video-production/scripts/*.py
             /lessons/01-embedding/web/AGENTS.md
