@@ -2,6 +2,10 @@
 
 全系列共用一个 Remotion Studio（首次运行 `npm --prefix video ci`，预览运行 `npm --prefix video run studio`）。
 
+## 复用吗喽小李的个人品牌
+
+[复古像素品牌包](brand/malou_pixel/README.md)提供横竖版片头、片尾、两秒短标、透明动水印和分轨。用 `python3 -B video/brand/malou_pixel/export.py --output dist/吗喽小李-复古像素品牌包 --bundle` 导出含原始素材与源码的独立包。课号和课程字幕在各课单独叠加。
+
 ## 添加新课规范
 
 1. 在 `video/episodes/<课程目录>/` 放置该课镜头、音频及 `compositions.jsx` 导出合成组件。
