@@ -64,9 +64,9 @@ for a, b in zip(starts, starts[1:] + [end]):
     n = a + round((b - a) * 0.71)
     check.add(n + (intro if n >= cut else 0))
 for offset, marks in [
-    (cut, [0, 10, 30, 45, 52, 66, 80, 86, 104, 124, 134, 141, 143]),
+    (cut, [0, 10, 30, 40, 45, 52, 66, 80, 86, 104, 124, 134, 141, 143]),
     (cut + intro, [0, 8, 13, 22, 30, 38, 39, 45, 55, 64, 80]),
-    (end + intro, [0, 24, 112, 136, 149, 158, 178, 210, 239]),
+    (end + intro, [0, 24, 30, 112, 136, 149, 158, 178, 210, 239]),
 ]:
     check.update(offset + mark for mark in marks)
 sheet = Image.new("RGB", (1600, 180 * ((len(check) + 4) // 5)))

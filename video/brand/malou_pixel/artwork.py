@@ -360,30 +360,30 @@ def table(im, y):
     w, h = im.size
     for dy, height, c in [
         (0, 2, INK),
-        (2, 19, "#af5252"),
-        (3, 15, "#d97652"),
+        (2, 29, "#af5252"),
+        (3, 25, "#d97652"),
         (7, 2, "#e98b57"),
-        (18, 2, "#ffbc71"),
-        (21, 3, INK),
-        (24, h, "#241531"),
-        (24, 6, "#6d354a"),
-        (26, 1, "#a04748"),
-        (32, 1, INK),
+        (28, 2, "#ffbc71"),
+        (31, 3, INK),
+        (34, h, "#241531"),
+        (34, 6, "#6d354a"),
+        (36, 1, "#a04748"),
+        (42, 1, INK),
     ]:
         d.rectangle((0, y + dy, w, y + dy + height - 1), fill=c)
     rng = random.Random(34)
     for i in range(60):
         x = rng.randrange(w)
-        a = y + rng.randint(4, 16)
+        a = y + rng.randint(4, 26)
         d.line(
             (x, a, x + rng.randrange(3, 27), a), fill=rng.choice(["#f79559", "#b9604a"])
         )
     for x in range(17, w, 39):
-        d.line((x, y + 34, x, y + 90), fill=INK)
-        d.line((x + 1, y + 34, x + 1, y + 90), fill="#44213a")
-    for i in range(4, h - y - 32):
+        d.line((x, y + 44, x, y + 90), fill=INK)
+        d.line((x + 1, y + 44, x + 1, y + 90), fill="#44213a")
+    for i in range(4, h - y - 42):
         d.line(
-            (0, y + 32 + i, w, y + 32 + i),
+            (0, y + 42 + i, w, y + 42 + i),
             fill=(max(13, 36 - i), max(10, 20 - i // 3), max(31, 49 - i // 2), 255),
         )
 
@@ -548,7 +548,7 @@ def keystroke(kind, f):
     beats = {
         "intro": (15, 19, 21, 25, 28, 32, 36, 40, 43, 46, 48, 55, 62, 69, 85),
         "sting": (4, 10, 16, 22, 30),
-        "outro": (136, 149, 158),
+        "outro": (),
     }[kind]
     for j in reversed(range(len(beats))):
         beat = beats[j]
@@ -632,16 +632,16 @@ def hands(index, near):
 def keyboard(d, key):
     # 近端低于远端，指腹正下方的键帽独立下沉。
     d.polygon(
-        [(56, 167), (87, 156), (155, 178), (155, 184), (124, 198), (56, 174)], INK
+        [(56, 167), (87, 156), (149, 176), (149, 182), (118, 196), (56, 174)], INK
     )
-    d.polygon([(58, 168), (88, 158), (153, 179), (124, 194)], "#56405a")
-    d.line([(58, 171), (123, 195), (153, 181)], "#96617a", 2)
+    d.polygon([(58, 168), (88, 158), (147, 177), (118, 192)], "#56405a")
+    d.line([(58, 171), (117, 193), (147, 179)], "#96617a", 2)
     for row in range(4):
-        for col in range(11):
+        for col in range(10):
             x = 87 + 6 * col - 6 * row
             y = 159 + round(2.1 * col + 2.6 * row)
             pressed = col == key and row == 2
-            c = "#f88152" if (row, col) in ((0, 0), (2, 10)) else "#726785"
+            c = "#f88152" if (row, col) in ((0, 0), (2, 9)) else "#726785"
             d.polygon(
                 [
                     (x - 5, y),
@@ -658,7 +658,7 @@ def keyboard(d, key):
                 [(x - 4, y), (x, y - 1), (x + 4, y), (x, y + 2)], MINT if pressed else c
             )
             d.line((x - 3, y, x + 1, y + 1), fill=CREAM if pressed else "#afa1b0")
-    d.line((132, 192, 136, 190), MINT, 2)
+    d.line((125, 191, 129, 189), MINT, 2)
 
 
 @lru_cache(1)
@@ -668,6 +668,221 @@ def glass():
     panel(ImageDraw.Draw(alpha), 0, 0, 24, 26, 255, 4)
     cup.putalpha(alpha)
     return cup
+
+
+def far_arm(d):
+    # 肩膀在下颌后方，肘尖略低于手腕。让前臂接入躯干的外轮廓。
+    d.polygon(
+        [
+            (103, 155),
+            (116, 155),
+            (122, 156),
+            (130, 151),
+            (135, 150),
+            (141, 151),
+            (138, 159),
+            (137, 173),
+            (129, 174),
+            (118, 171),
+            (108, 166),
+            (103, 165),
+        ],
+        "#2a1423",
+    )
+    d.polygon(
+        [
+            (105, 156),
+            (118, 157),
+            (124, 157),
+            (131, 152),
+            (136, 151),
+            (139, 151),
+            (136, 159),
+            (135, 171),
+            (129, 172),
+            (118, 169),
+            (107, 164),
+        ],
+        "#672a31",
+    )
+    d.polygon(
+        [
+            (108, 156),
+            (122, 158),
+            (131, 152),
+            (137, 151),
+            (133, 159),
+            (129, 165),
+            (122, 166),
+            (107, 162),
+        ],
+        "#a6492d",
+    )
+    d.line([(108, 156), (121, 158), (126, 156)], "#c45a32", 2)
+    d.line([(123, 166), (130, 165), (134, 159)], "#843529", 2)
+
+
+CLICKS = (136, 149, 158)
+
+
+def pointer_motion(f):
+    across = step((f - 137) / 9) + step((f - 150) / 7)
+    down = 60 * (1 - step((f - 108) / 21)) + 52 * step((f - 163) / 14)
+    return across, down
+
+
+def mouse_offset(f):
+    across, down = pointer_motion(f)
+    return round((across - 1) * 4), round(down / 18) - 3
+
+
+def mouse(obj, kind, f):
+    # 米白双键鼠标和深色鼠标垫。滚轮与键缝朝向显示器。
+    d = ImageDraw.Draw(obj)
+    d.polygon(
+        [(130, 196), (149, 181), (181, 189), (183, 199), (169, 206), (141, 206)], INK
+    )
+    d.polygon(
+        [(133, 196), (150, 183), (179, 191), (180, 198), (168, 204), (142, 204)],
+        "#314051",
+    )
+    d.line([(143, 203), (168, 203), (180, 198)], "#538584")
+    dx, dy = mouse_offset(f) if kind == "outro" else (0, 0)
+    x = 142 + dx
+    y = 185 + dy
+    pressed = kind == "outro" and f in CLICKS
+    # 桌面前缘留一段松弛的弧形线缆。
+    cord = [
+        (x + 3, y + 7),
+        (x - 5, y + 7),
+        (125, 201),
+        (114, 202),
+        (104, 201),
+        (95, 197),
+        (79, 188),
+        (67, 183),
+    ]
+    d.line(cord, INK, 3)
+    d.line(cord, "#845364")
+
+    shell = Image.new("RGBA", (33, 21))
+    pen = ImageDraw.Draw(shell)
+    pen.polygon(
+        [
+            (0, 8),
+            (4, 4),
+            (10, 1),
+            (21, 1),
+            (28, 5),
+            (31, 10),
+            (31, 15),
+            (26, 18),
+            (17, 20),
+            (8, 19),
+            (0, 15),
+        ],
+        INK,
+    )
+    pen.polygon(
+        [
+            (2, 9),
+            (6, 6),
+            (23, 4),
+            (29, 10),
+            (29, 14),
+            (25, 16),
+            (16, 18),
+            (9, 17),
+            (2, 14),
+        ],
+        "#b57863",
+    )
+    pen.polygon(
+        [
+            (2, 8),
+            (11, 3),
+            (20, 3),
+            (26, 6),
+            (29, 11),
+            (24, 14),
+            (14, 16),
+            (9, 15),
+            (2, 12),
+        ],
+        "#eab781",
+    )
+    pen.polygon(
+        [(2, 8), (11, 3), (21, 3), (25, 6), (26, 9), (16, 13), (8, 12), (2, 10)], CREAM
+    )
+    pen.line([(10, 4), (14, 11), (18, 15)], "#8d5149", 2)
+    pen.line([(3, 9), (9, 8), (12, 8)], "#714049", 2)
+    pen.rectangle((8, 6, 13, 8), fill=INK)
+    pen.line((9, 7, 11, 7), MINT)
+    pen.line(
+        [(3, 10 + pressed), (9, 13 + pressed), (14, 13 + pressed)],
+        SUN if pressed else "#fff0b7",
+        2,
+    )
+    pen.line([(15, 16), (23, 15), (28, 12)], MINT if pressed else "#965552", 1)
+    obj.alpha_composite(shell, (x, y))
+
+
+def mouse_arm(obj, f):
+    # 放下杯子直接握鼠标，点击结束后抬腕挥手。
+    d = ImageDraw.Draw(obj)
+    enter = step((f - 100) / 8)
+    leave = step((f - 172) / 7)
+    sx, sy = mouse_offset(f)
+    dx = round(39 + sx + 12 * (1 - enter) + 6 * leave)
+    dy = round((15 + sy) * enter - 7 * math.sin(math.pi * enter) - 31 * leave)
+    top = 163 + dy
+    wrist = 133 + dx
+    d.polygon(
+        [
+            (wrist - 4, top),
+            (166, 157),
+            (173, 148),
+            (183, 149),
+            (192, 159),
+            (194, 174),
+            (188, 183),
+            (wrist + 5, top + 16),
+            (wrist - 4, top + 15),
+        ],
+        "#2f1929",
+    )
+    d.polygon(
+        [
+            (wrist - 2, top + 1),
+            (167, 159),
+            (174, 149),
+            (183, 151),
+            (190, 159),
+            (192, 172),
+            (187, 181),
+            (wrist + 5, top + 14),
+            (wrist - 2, top + 13),
+        ],
+        "#692731",
+    )
+    d.polygon(
+        [
+            (wrist - 3, top + 1),
+            (167, 161),
+            (174, 149),
+            (181, 149),
+            (185, 155),
+            (183, 166),
+            (wrist + 3, top + 10),
+            (wrist - 3, top + 10),
+        ],
+        "#a5492c",
+    )
+    press = f in CLICKS
+    finger = (
+        hands(4 if press else 3, True).crop((70, 99, 116, 132)).resize((40, 29), NEAR)
+    )
+    obj.alpha_composite(finger, (96 + dx, 155 + dy + int(press)))
 
 
 def workstation(f, kind):
@@ -691,10 +906,15 @@ def workstation(f, kind):
     body = actor.crop((0, 0, size, 180 - y - offset))
     if action == "blink":
         body.paste((0, 0, 0, 0), (92, 150 - y - offset, size, body.height))
+    # 先画躯干和弯肘，再覆上头部与杯子。
     obj.alpha_composite(body, (x, y + offset))
+    far_arm(d)
     terminal(d, f if kind == "intro" else f + 52)
     keyboard(d, key)
-    obj.alpha_composite(hands(pose, False), (29, 53))
+    # 手背高度随姿势变化，腕口始终接在前臂上。
+    palm = hands(pose, False).crop((48, 92, 86, 120)).resize((34, 25), NEAR)
+    obj.alpha_composite(palm, (79, 149))
+
     visible = actor.crop((0, 0, size, 151 - y - offset))
     obj.alpha_composite(visible, (x, y + offset))
     if action == "tea":
@@ -709,7 +929,10 @@ def workstation(f, kind):
         elif index == 1:
             ImageDraw.Draw(cup).polygon([(0, 20), (0, 28), (6, 28)], fill=(0, 0, 0, 0))
         obj.alpha_composite(cup, (left, 151))
-    if action == "blink":
+    mouse(obj, kind, f)
+    if kind == "outro" and TEA[1] <= f < WAVES["outro"][-1][0]:
+        mouse_arm(obj, f)
+    elif action == "blink":
         # 打字时手肘落在桌沿。挥手时先收腕再抬起，回落必须在第一个字之前完成。
         lift = wrist_lift(kind, f)
         if lift:
@@ -819,7 +1042,7 @@ def workstation(f, kind):
     if action != "tea":
         # 沿同一条桌沿拿起、放下原画中的杯子。
         reach = step(min((f - 54) / 3, (102 - f) / 3)) if kind == "outro" else 0
-        u = 176 - round(33 * reach)
+        u = 179 - round(36 * reach)
         d.ellipse((u - 2, 186, u + 25, 192), fill="#713545")
         panel(d, u + 19, 169, 12, 16, INK, 2)
         panel(d, u + 20, 171, 9, 12, CREAM, 1)
@@ -874,7 +1097,7 @@ CAPTIONS = {
 
 def commands(im, x, y, f):
     d = ImageDraw.Draw(im)
-    for j, (label, at) in enumerate(zip(CAPTIONS, [136, 149, 158])):
+    for j, (label, at) in enumerate(zip(CAPTIONS, CLICKS)):
         if f < 10 * j:
             continue
         a = x + 73 * j
@@ -905,8 +1128,9 @@ def commands(im, x, y, f):
         if 0 <= f - at <= 9:
             star(d, a + 30, b - 3 - (f - at), 3, CREAM)
     if 108 <= f < 178:
-        a = x + 31 + 73 * step((f - 137) / 9) + 73 * step((f - 150) / 7)
-        b = y + 27 + 60 * (1 - step((f - 108) / 21)) + 52 * step((f - 163) / 14)
+        across, down = pointer_motion(f)
+        a = x + 31 + 73 * across
+        b = y + 27 + down
         a, b = round(a), round(b)
         d.polygon(
             [

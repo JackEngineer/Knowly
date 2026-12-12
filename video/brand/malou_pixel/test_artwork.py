@@ -26,6 +26,25 @@ class ArtworkTest(unittest.TestCase):
         self.assertGreaterEqual(len({hands(i, True).tobytes() for i in range(16)}), 12)
         self.assertIsNone(keystroke("outro", 75)[1])
 
+    def test_greeting_arm_and_mouse(self):
+        from artwork import workstation
+
+        # 正片 00:16 和 02:56。肘下不能露出断层，桌面要有独立的浅色鼠标。
+        for kind, f in [("intro", 40), ("outro", 30), ("sting", 16)]:
+            im = np.asarray(workstation(f, kind))
+            self.assertTrue(im[158:165, 111:132, 3].all(), kind)
+            self.assertGreater((im[182:203, 141:174, 1] > 170).sum(), 48, kind)
+
+    def test_physical_clicks(self):
+        from artwork import workstation, keystroke
+
+        for f in (136, 149, 158):
+            self.assertIsNone(keystroke("outro", f)[1])
+            a, b, c = [np.asarray(workstation(n, "outro")) for n in (f - 1, f, f + 2)]
+            self.assertTrue(np.array_equal(a[145:178, 82:123], b[145:178, 82:123]))
+            self.assertFalse(np.array_equal(a[171:198, 130:175], b[171:198, 130:175]))
+            self.assertFalse(np.array_equal(b[171:198, 130:175], c[171:198, 130:175]))
+
     def test_monitor_faces_actor(self):
         from artwork import workstation
 
