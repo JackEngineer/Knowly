@@ -2,7 +2,7 @@
 
 import math
 from PIL import Image, ImageDraw
-from film import mask, lines, events
+from film import mask, events
 from motion import base, B, P, R, G, D, M, smooth, ease, spring, fps
 
 
@@ -217,8 +217,4 @@ def frame(f):
         if f < [events.beat2, events.beat3, events.beat4, events.beat5][j]:
             fn(im, f - a)
             break
-    s = lines[j].rstrip("。，")
-    w = mask(s, 50, 0, 1).width
-    ImageDraw.Draw(im).rectangle((930 - w / 2, 938, 990 + w / 2, 1038), fill="#060a0b")
-    label(im, 960, 985, s, 50, P, 0, 1)
     return im

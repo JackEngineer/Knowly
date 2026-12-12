@@ -9,32 +9,36 @@ from audio import stamp, root, lines, out, fps
 from film import starts, end, render
 from motion import Rig, sound
 from opening import frame
-from grid import composite
+from grid import field
+from signature import overlay, computer_scene, title_scene, type_on
+from signature_audio import signature_mix
+from bisect import bisect_right
 
 brand = root / "video/brand/malou-b2"
-target = root / "dist/Knowly-第23课-TopK检索-黑色网格-B2-弱动版.mp4"
+target = root / "dist/Knowly-第23课-TopK检索-机械翻牌-署名版.mp4"
 cut = starts[4]
 intro, outro = 144, 240
 rig = Rig()
 
 
-def draw(f):
-    return composite(frame(f) if f < cut else render(f, rig), f)
+def draw(f, n):
+    if cut <= f < starts[5]:
+        return title_scene(f - cut)
+    raw = frame(f) if f < cut else render(f, rig)
+    # 保留裁纸刀、进纸方向的动作空间。角标和字幕单独排版，不跟随镜头。
+    scaled = cv2.resize(np.asarray(raw), (1632, 918), interpolation=cv2.INTER_AREA)[
+        :805
+    ]
+    background = field(n)
+    mask = cv2.inRange(scaled, (16, 24, 27), (16, 24, 27))
+    cv2.copyTo(scaled, cv2.bitwise_not(mask), background[114:919, 144:1776])
+    im = Image.fromarray(background)
+    if starts[10] <= f < starts[21]:
+        type_on(im, 960, 152, "知笺使用说明  ·  第四章  找回误删的笔记", 41)
+    return im
 
 
-def branded(name, count):
-    cap = cv2.VideoCapture(str(brand / (name + ".mp4")))
-    assert (
-        cap.get(cv2.CAP_PROP_FPS) == fps and cap.get(cv2.CAP_PROP_FRAME_COUNT) == count
-    )
-    for _ in range(count):
-        ok, im = cap.read()
-        assert ok and im.shape == (1080, 1920, 3)
-        yield cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
-    cap.release()
-
-
-def captions():
+def timeline():
     cues = []
     for i, (s, e, line) in enumerate(
         zip(starts, starts[1:] + [end], lines, strict=True)
@@ -53,7 +57,15 @@ def captions():
         a < b <= c
         for (a, b, _), c in zip(cues, [q[0] for q in cues[1:]] + [end + intro + outro])
     )
-    (out / "网格版.srt").write_text(
+    return cues
+
+
+cues = timeline()
+cue_starts = [a for a, b, line in cues]
+
+
+def captions():
+    (out / "署名版.srt").write_text(
         "\n".join(
             f"{i}\n{stamp(a)} --> {stamp(b)}\n{line}\n"
             for i, (a, b, line) in enumerate(cues, 1)
@@ -86,39 +98,47 @@ def audio():
         return data[: count * 8000]
 
     body = pcm(out / "mix2.wav", end)
-    (out / "master.pcm").write_bytes(
+    pcm_bytes = (
         body[: cut * 8000]
         + pcm(brand / "intro.mp4", intro)
         + body[cut * 8000 :]
         + pcm(brand / "outro.mp4", outro)
     )
 
+    (out / "master.pcm").write_bytes(signature_mix(pcm_bytes, cut, cut + intro))
+
+
+def final_frame(n):
+    if cut <= n < cut + intro:
+        im = computer_scene(n - cut)
+    elif n >= end + intro:
+        im = computer_scene(n - end - intro, closing=True)
+    else:
+        im = draw(n if n < cut else n - intro, n)
+    j = bisect_right(cue_starts, n) - 1
+    caption = cues[j][2] if j >= 0 and n < cues[j][1] else ""
+    return np.asarray(overlay(im, n, caption))
+
 
 def frames():
-    for f in range(end):
-        if f == cut:
-            yield from branded("intro", intro)
-        yield draw(f)
-        if f % 480 == 0:
-            print(f, flush=True)
-    yield from branded("outro", outro)
+    for n in range(end + intro + outro):
+        if n % 480 == 0:
+            print(n, flush=True)
+        yield final_frame(n)
 
 
 def preview():
-    samples = [a + int(0.72 * (b - a)) for a, b in zip(starts, starts[1:] + [end])]
-    samples += [58, 959, 967, 978, 1362, 1384]
-    sheet = Image.new("RGB", (1280, 2340))
-    for i, f in enumerate(samples):
-        im = Image.fromarray(draw(f))
+    samples = [a + int(0.72 * (b - a)) for a, b, _ in cues] + [
+        cut + 104,
+        cut + intro + 64,
+    ]
+    sheet = Image.new("RGB", (1280, 180 * ((len(samples) + 3) // 4)))
+    for i, n in enumerate(samples):
+        im = Image.fromarray(final_frame(n))
         sheet.paste(im.resize((320, 180)), (320 * (i % 4), 180 * (i // 4)))
     sheet.save(out / "preview.jpg", quality=92)
-    for name, f in [("intro", 100), ("outro", 210)]:
-        cap = cv2.VideoCapture(str(brand / (name + ".mp4")))
-        cap.set(cv2.CAP_PROP_POS_FRAMES, f)
-        Image.fromarray(cv2.cvtColor(cap.read()[1], cv2.COLOR_BGR2RGB)).resize(
-            (800, 450)
-        ).save(out / (name + ".jpg"))
-        cap.release()
+    for name, n in [("intro", cut + 100), ("outro", end + intro + 210)]:
+        Image.fromarray(final_frame(n)).resize((800, 450)).save(out / (name + ".jpg"))
 
 
 if __name__ == "__main__":

@@ -95,13 +95,11 @@ class Rig:
         i, t, p = self.i, self.t, self.p
         if i == 2 and n == 450:
             y += int(12 * math.sin(100 * p) * (1 - smooth(p * 1.5)))
-        if 11 <= i <= 21 and n == 46:
-            y = -300
         if 11 <= i <= 21 and n == 64:
             x = 1590
             y -= 45
         if i in (1, 2, 3, 4, 5, 22, 24, 31) and n >= 180:
-            y += int((1 - spring(t * 1.25)) * -165)
+            y += int((1 - spring(t * 1.25)) * (-56 if i in (22, 24, 31) else -165))
             n = int(n * (1 + 0.12 * (1 - spring(t))))
         if i in (13, 14, 15, 16) and n == 99:
             x += int(470 * (1 - spring(t)))
@@ -112,18 +110,12 @@ class Rig:
     def printing(self, m, y):
         i, p = self.i, self.p
         if (
-            (i == 13 and y < 490 and m.width > 260)
-            or (i == 20 and y > 550 and m.width > 500)
+            (i == 20 and y > 550 and m.width > 500)
             or (i == 21 and y > 680 and m.width > 500)
-            or (i == 33 and y > 460 and m.width > 500)
-            or (i == 34 and y > 565 and m.width > 500)
+            or (i == 33 and y > 508 and m.width > 500)
+            or (i == 34 and y > 600 and m.width > 500)
         ):
-            a, b = (
-                (0, 0.54)
-                if i == 13 and y < 340
-                else (0.54, 0.86) if i == 13 else (0, 0.77)
-            )
-            u = min(1, max(0, (p - a) / (b - a)))
+            u = min(1, max(0, p / (0.46 if i == 21 else 0.70)))
             if u < 1:
                 m = m.copy()
                 x = int(u * m.width)
@@ -143,9 +135,9 @@ class Rig:
 
     def segment(self, j):
         if self.i == 25:
-            return 430 * (1 - spring(self.t - j * 0.23))
+            return 55 * (1 - spring(self.t - j * 0.23))
         if self.i == 28 and j >= 2:
-            return 385 * (1 - spring((self.p * 5 - (j - 1)) * 1.5))
+            return 55 * (1 - spring((self.p * 5 - (j - 1)) * 1.5))
         if self.i == 30 and j >= 2:
             return -43 * math.exp(-(((self.p - 0.14 * j) / 0.1) ** 2))
         return 0
@@ -156,7 +148,7 @@ class Rig:
     def slot(self, j, h):
         y = 274 + 248 * j
         if self.i == 35:
-            y += 830 * (1 - spring((self.t - 0.28 * h - 0.45 * j) * 0.86))
+            y += 45 * (1 - spring((self.t - 0.28 * h - 0.45 * j) * 0.86))
         if self.i == 36 and h == 1 - j:
             y -= 45 * math.exp(-(((self.p - 0.21 - 0.48 * j) / 0.11) ** 2))
         return y
@@ -313,6 +305,12 @@ class Rig:
             z = min(z, 1.16)
         if i == 43:
             x += 270 * pulse * (p - 0.33)
+        # 跟拍时保持首尾两列、行名和 K 标记在投影范围内。
+        if 6 <= i <= 43:
+            x = 960 + (x - 960) * 0.21
+            y = 480 + (y - 480) * 0.19
+            z = max(0.93, min(1, z))
+            roll *= 0.35
         if i in (
             1,
             2,
@@ -356,7 +354,7 @@ class Rig:
             borderValue=(16, 24, 27),
         )
         if i in entry and t < 0.34:
-            arr = cv2.GaussianBlur(arr, (0, 0), max(0.3, 4 * (1 - t / 0.34)))
+            arr = cv2.GaussianBlur(arr, (0, 0), max(0.3, 1.2 * (1 - t / 0.34)))
         return Image.fromarray(arr)
 
     def rollers(self):

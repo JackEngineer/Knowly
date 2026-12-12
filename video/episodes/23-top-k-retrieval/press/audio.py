@@ -27,6 +27,9 @@ if __name__ == "__main__":
         idx = np.flatnonzero(abs(a) > 0.003)
         a = a[max(0, idx[0] - 500) : idx[-1] + 900]
         n = int(np.ceil(len(a) * fps / rate)) + (18 if i in (3, 15, 24, 45, 46) else 6)
+        if i == 16:
+            # 留出找不到期限后的停顿，后续运镜与原录音时间轴一致。
+            n = max(n, 86)
         events[f"beat{i}"] = frame
         b = np.zeros(round((frame + n) * rate / fps) - round(frame * rate / fps))
         b[: len(a)] = a * 0.76 / max(abs(a))

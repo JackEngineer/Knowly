@@ -12,14 +12,15 @@ from assemble import (
     cut,
     intro,
     outro,
-    draw,
+    final_frame,
     out,
-    brand,
     captions,
+    cues,
     root,
     fps,
 )
 from audio import lines
+from signature import tag, number, caption
 from proof import absent, order, sizes, hits, offline
 
 assert hits(1) == 1 and hits(2) == 2 and sum(sizes[2:]) == 342
@@ -34,7 +35,7 @@ assert int(video["nb_frames"]) == count
 assert audio["channels"] == 2 and int(audio["sample_rate"]) == 48000
 assert abs(float(audio["duration"]) - count / fps) < 1 / fps
 captions()
-assert (out / "网格版.srt").read_bytes() == (
+assert (out / "署名版.srt").read_bytes() == (
     root / "lessons/23-top-k-retrieval/中文字幕-完整审片.srt"
 ).read_bytes()
 assert len(lines) == len(starts) == 46
@@ -58,35 +59,55 @@ for left, right in [
     print(left, right, "声轨相关系数", round(corr, 6))
     assert corr > 0.98
 
-check = {}
-for i, (a, b) in enumerate(zip(starts, starts[1:] + [end])):
+check = {cut - 1, end + intro - 1}
+for a, b in zip(starts, starts[1:] + [end]):
     n = a + round((b - a) * 0.71)
-    check[n + (intro if n >= cut else 0)] = ("body", n)
-for source, offset, marks in [
-    ("intro", cut, [0, 80, 143]),
-    ("outro", end + intro, [0, 136, 149, 158, 210, 239]),
+    check.add(n + (intro if n >= cut else 0))
+for offset, marks in [
+    (cut, [0, 10, 30, 45, 52, 66, 80, 86, 104, 124, 134, 141, 143]),
+    (cut + intro, [0, 8, 13, 22, 30, 38, 39, 45, 55, 64, 80]),
+    (end + intro, [0, 24, 112, 136, 149, 158, 178, 210, 239]),
 ]:
-    for mark in marks:
-        check[offset + mark] = (source, mark)
-for f in (cut - 1, cut, end - 1):
-    check[f + (intro if f >= cut else 0)] = ("body", f)
-caps = {
-    name: cv2.VideoCapture(str(brand / (name + ".mp4"))) for name in ["intro", "outro"]
-}
+    check.update(offset + mark for mark in marks)
 sheet = Image.new("RGB", (1600, 180 * ((len(check) + 4) // 5)))
 stream = cv2.VideoCapture(str(target))
 idx = 0
+
+
+# 比较每帧固定区域内的字形和动图，避开透明圆角、编码边缘。
+def bgr(layer):
+    return cv2.cvtColor(np.asarray(layer), cv2.COLOR_RGBA2BGR)
+
+
+badges = [bgr(tag(i))[15:69, 16:265] for i in range(16)]
+lesson = bgr(number())[12:60, 18:183]
+subtitles = {}
+for a, b, line in cues:
+    stripe = bgr(caption(line))
+    x = round(960 - stripe.shape[1] / 2) + 20
+    band = stripe[13:86, 20:-20]
+    for frame in range(a, b):
+        subtitles[frame] = (x, band)
+worst = [0.0, 0.0, 0.0]
 for f in range(count):
-    assert stream.grab()
+    ok, actual = stream.read()
+    assert ok
+    crops = [
+        (actual[43:97, 70:319], badges[f * 10 // 24 % 16]),
+        (actual[46:94, 1684:1849], lesson),
+    ]
+    if f in subtitles:
+        x, band = subtitles[f]
+        crops.append((actual[945:1018, x : x + band.shape[1]], band))
+    else:
+        assert actual[945:1018, 865:1055].mean() < 42, f
+    for j, (region, reference) in enumerate(crops):
+        delta = cv2.absdiff(region, reference).mean()
+        worst[j] = max(worst[j], delta)
+        assert delta < 12, (f, j, delta)
     if f not in check:
         continue
-    actual = stream.retrieve()[1]
-    source, n = check[f]
-    if source == "body":
-        ref = cv2.cvtColor(draw(n), cv2.COLOR_RGB2BGR)
-    else:
-        caps[source].set(cv2.CAP_PROP_POS_FRAMES, n)
-        ref = caps[source].read()[1]
+    ref = cv2.cvtColor(final_frame(f), cv2.COLOR_RGB2BGR)
     diff = float(cv2.absdiff(actual, ref).mean())
     assert diff < 7, (f, diff)
     sheet.paste(
@@ -94,5 +115,7 @@ for f in range(count):
         (idx % 5 * 320, idx // 5 * 180),
     )
     idx += 1
+stream.release()
+print("角标与字幕的最大全帧平均像素差", np.round(worst, 2))
 sheet.save(target.with_suffix(".jpg"), quality=92)
 print(count, "帧，", count / fps, "秒，", idx, "帧与原始画面比对通过")
