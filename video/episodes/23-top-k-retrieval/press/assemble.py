@@ -12,7 +12,7 @@ from opening import frame
 from grid import composite
 
 brand = root / "video/brand/malou-b2"
-target = root / "dist/Knowly-第23课-TopK检索-黑色网格-B2.mp4"
+target = root / "dist/Knowly-第23课-TopK检索-黑色网格-B2-弱动版.mp4"
 cut = starts[4]
 intro, outro = 144, 240
 rig = Rig()
