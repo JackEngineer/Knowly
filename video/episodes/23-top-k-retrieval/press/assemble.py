@@ -1,4 +1,4 @@
-"""按 24 fps 合成课程和原声 B2 片头片尾，逐段按帧数裁定采样数。"""
+"""按 24 fps 合成课程和像素品牌片头片尾，逐段按帧数裁定采样数。"""
 
 import subprocess as sp
 import sys
@@ -10,14 +10,16 @@ from film import starts, end, render
 from motion import Rig, sound
 from opening import frame
 from grid import field
-from signature import overlay, computer_scene, title_scene, type_on
+from signature import overlay, brand_scene, title_scene, type_on
 from signature_audio import signature_mix
 from bisect import bisect_right
 
-brand = root / "video/brand/malou-b2"
-target = root / "dist/Knowly-第23课-TopK检索-机械翻牌-字体清晰版.mp4"
+from malou_pixel.artwork import CUES, DURATIONS
+from malou_pixel.sound import pcm as brand_pcm
+
+target = root / "dist/Knowly-第23课-TopK检索-像素品牌版.mp4"
 cut = starts[4]
-intro, outro = 144, 240
+intro, outro = DURATIONS["intro"], DURATIONS["outro"]
 rig = Rig()
 
 
@@ -44,14 +46,10 @@ def timeline():
         zip(starts, starts[1:] + [end], lines, strict=True)
     ):
         if i == 4:
-            cues.append((cut + 30, cut + 87, "大家好，我是吗喽小李。"))
+            cues.extend((cut + a, cut + b, text) for a, b, text in CUES["intro"])
         delay = 0 if i < 4 else intro
         cues.append((s + delay, e + delay - 2, line))
-    for a, b, line in [
-        (24, 115, "如果各位看官老爷们喜欢这个视频的话，"),
-        (116, 173, "那就点个收藏关注赞吧。"),
-        (178, 212, "小李不甚感激。"),
-    ]:
+    for a, b, line in CUES["outro"]:
         cues.append((end + intro + a, end + intro + b, line))
     assert all(
         a < b <= c
@@ -100,9 +98,9 @@ def audio():
     body = pcm(out / "mix2.wav", end)
     pcm_bytes = (
         body[: cut * 8000]
-        + pcm(brand / "intro.mp4", intro)
+        + brand_pcm("intro")
         + body[cut * 8000 :]
-        + pcm(brand / "outro.mp4", outro)
+        + brand_pcm("outro")
     )
 
     (out / "master.pcm").write_bytes(signature_mix(pcm_bytes, cut, cut + intro))
@@ -110,9 +108,9 @@ def audio():
 
 def final_frame(n):
     if cut <= n < cut + intro:
-        im = computer_scene(n - cut)
+        im = brand_scene(n - cut)
     elif n >= end + intro:
-        im = computer_scene(n - end - intro, closing=True)
+        im = brand_scene(n - end - intro, closing=True)
     else:
         im = draw(n if n < cut else n - intro, n)
     j = bisect_right(cue_starts, n) - 1

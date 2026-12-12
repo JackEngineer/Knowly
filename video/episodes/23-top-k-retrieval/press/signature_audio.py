@@ -1,4 +1,4 @@
-"""吗喽小李的开机、键帽与纸带声。原生 48 kHz，所有时点对齐 24 fps。"""
+"""第 23 课的纸带转场和机械翻牌声。原生 48 kHz，所有时点对齐 24 fps。"""
 
 import numpy as np
 
@@ -8,7 +8,7 @@ TAU = 2 * np.pi
 
 
 def signature_mix(pcm: bytes, cut: int, title: int) -> bytes:
-    """片头、课名与尾声配乐，输入输出均为双声道 s16le。"""
+    """只叠加课程转场和课名拟音，输入输出均为双声道 s16le。"""
     fade = RATE // 100
     first, last = cut * STEP - fade, (title + 80) * STEP
     if (
@@ -64,39 +64,6 @@ def signature_mix(pcm: bytes, cut: int, title: int) -> bytes:
             wave = (body + contact) * (1 - np.exp(-3800 * t))
             put(f + delay * 24, wave, gain * (0.38 if release else 1), pan)
 
-    # 继电器合闸，电机起转，显像管亮起。问候前收住。
-    key(1, 0.16, -0.09, 0.64)
-    t = time(1.16)
-    phase = TAU * (82.4 * t + 12 * (np.exp(-5 * t) - 1))
-    motor = np.sin(phase) + 0.44 * np.sin(2 * phase) + 0.16 * noise(t, 63)
-    put(1, motor * np.sin(np.pi * t / 1.16) ** 2, 0.080)
-    t = time(0.59)
-    lamp = np.sin(TAU * (659.26 * t - 3 * (1 - np.exp(-31 * t))))
-    put(12, lamp * t * np.exp(-14 * t), 0.030, 0.12)
-
-    # 对白下的打字留出呼吸，问候与姓名之间的停顿给回车键。
-    for f in (31, 34.5, 38, 42, 45, 50, 55, 62, 69, 76):
-        key(f, 0.095 if f == 50 else 0.042, rng.uniform(-0.22, 0.22))
-
-    # 键帽按下时奏 E、升 G、B。低八度提供厚度，泛音比基音先消退。
-    for f, hz, pan, level in [
-        (85, 329.63, -0.18, 0.093),
-        (95, 415.30, 0.14, 0.085),
-        (106, 493.88, 0, 0.10),
-    ]:
-        key(f, 0.085, pan, 0.81)
-        t = time(1.27)
-        note = sum(
-            gain * np.sin(TAU * hz * k * t) * np.exp(-d * t)
-            for k, gain, d in [
-                (0.5, 0.34, 6),
-                (1, 1, 3.7),
-                (2.004, 0.26, 9),
-                (3.015, 0.08, 14),
-            ]
-        )
-        put(f + 0.3, note * (1 - np.exp(-150 * t)), level, pan)
-
     # 光扫过去，纸面与滚轮摩擦；字轮由快到慢，落位前短暂停住。
     t = time(1.08)
     grain = noise(t, 11) + 0.55 * noise(t, 3)
@@ -118,34 +85,4 @@ def signature_mix(pcm: bytes, cut: int, title: int) -> bytes:
     fx[721:] += fx[:-721, ::-1] * 0.085
     fx[1537:] += fx[:-1537] * 0.045
     mixed = np.rint((track + fx) * 32768).clip(-32768, 32767).astype("<i2")
-    result = pcm[: first * 4] + mixed.tobytes() + pcm[last * 4 :]
-    # 片尾三枚按钮依次出现，句末原声结束后，三音反向收束。
-    first = len(result) // 4 - 240 * STEP
-    track = np.frombuffer(result, dtype="<i2").reshape(-1, 2)[first:] / 32768
-    fx = np.zeros_like(track)
-    fade = 0
-    for f, hz in [
-        (0, 329.63),
-        (11, 415.30),
-        (22, 493.88),
-        (212, 493.88),
-        (219, 415.30),
-        (226, 329.63),
-    ]:
-        t = time(0.55)
-        note = (
-            np.sin(TAU * hz * t)
-            + 0.35 * np.sin(0.5 * TAU * hz * t)
-            + 0.17 * np.sin(TAU * 2.01 * hz * t)
-        )
-        wave = (
-            note
-            * (1 - np.exp(-200 * t))
-            * np.exp(-7 * t)
-            * np.minimum(1, (0.55 - t) * 10)
-        )
-        put(f, wave, 0.042 if f == 22 else 0.078, 0)
-    for f in [136, 149, 158]:
-        key(f, 0.036, (f - 149) * 0.015, 1.04)
-    mixed = np.rint((track + fx) * 32768).clip(-32768, 32767).astype("<i2")
-    return result[: first * 4] + mixed.tobytes()
+    return pcm[: first * 4] + mixed.tobytes() + pcm[last * 4 :]

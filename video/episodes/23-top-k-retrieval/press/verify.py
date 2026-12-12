@@ -74,12 +74,12 @@ stream = cv2.VideoCapture(str(target))
 idx = 0
 
 
-# 比较每帧固定区域内的字形和动图，避开透明圆角、编码边缘。
+# 比较每帧固定区域内的字形和动图，避开透明边角、编码边缘。
 def bgr(layer):
     return cv2.cvtColor(np.asarray(layer), cv2.COLOR_RGBA2BGR)
 
 
-badges = [bgr(tag(i))[15:69, 16:265] for i in range(16)]
+badges = [bgr(tag(i))[15:69, 16:297] for i in range(48)]
 lesson = bgr(number())[12:60, 18:183]
 subtitles = {}
 for a, b, line in cues:
@@ -93,7 +93,7 @@ for f in range(count):
     ok, actual = stream.read()
     assert ok
     crops = [
-        (actual[43:97, 70:319], badges[f * 10 // 24 % 16]),
+        (actual[43:97, 70:351], badges[f % 48]),
         (actual[46:94, 1684:1849], lesson),
     ]
     if f in subtitles:
@@ -106,6 +106,12 @@ for f in range(count):
                 ],
                 band,
             )
+        )
+    elif cut <= f < cut + intro or f >= end + intro:
+        # 像素场景中有桌面和夜色，空字幕区直接对照同帧背景。
+        area = np.s_[caption_y + 12 : caption_y + caption_height - 12, 865:1055]
+        crops.append(
+            (actual[area], cv2.cvtColor(final_frame(f)[area], cv2.COLOR_RGB2BGR))
         )
     else:
         assert (

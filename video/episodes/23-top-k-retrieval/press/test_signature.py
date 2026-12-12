@@ -37,6 +37,19 @@ class SignatureTest(unittest.TestCase):
         self.assertTrue(a[:111, 1600:].any())
         self.assertFalse(a[114:].any())
 
+    def test_brand_matches_standalone(self):
+        from assemble import final_frame, cut, end, intro
+        from malou_pixel.artwork import scene, watermark
+
+        for n, kind, f in [(cut, "intro", 96), (end + intro, "outro", 150)]:
+            actual = final_frame(n + f)
+            original = np.asarray(scene(kind, f))
+            self.assertTrue(np.array_equal(actual[120:900], original[120:900]))
+            mark = np.asarray(watermark(n + f))
+            self.assertTrue(
+                np.array_equal(actual[43:97, 70:351], mark[15:69, 16:297, :3])
+            )
+
     def test_title_plate(self):
         for ch in "TOP-K检索":
             self.assertEqual(plate(ch).size, (214, 324))
@@ -60,7 +73,7 @@ class SignatureTest(unittest.TestCase):
         self.assertEqual(len(pcm), len(mixed))
         track = np.frombuffer(mixed, "<i2").reshape(-1, STEP, 2)
         self.assertEqual(np.abs(track).max(axis=(1, 2)).argmax(), cut + intro + 39)
-        self.assertTrue(track[-outro:].any())
+        self.assertFalse(track[-outro:].any())
         self.assertFalse(track[-outro - 1].any())
 
     def test_readable_type(self):

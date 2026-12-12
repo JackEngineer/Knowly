@@ -1,22 +1,22 @@
-"""桌面终端、机械翻牌、固定角标。所有位置按 1920 × 1080 计算。"""
+"""像素品牌片、机械翻牌、固定角标。所有位置按 1920 × 1080 计算。"""
 
+import sys
 from functools import lru_cache
 from math import sin, cos, pi, exp
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageColor
+from PIL import Image, ImageDraw, ImageColor
 from audio import root, here
-from film import mask, P, G, B
+from film import mask, P, G
 from grid import field
 from motion import smooth, spring
 
-assets = root / "video/brand/malou-b2/assets"
-computer = root / ".knowly/atelier/final"
+sys.path.insert(0, str(root / "video/brand"))
+from malou_pixel.artwork import scene as pixel_scene, watermark as tag, panel, DURATIONS
+
 lesson = int(here.parent.name.split("-")[0])
 gold = "#ffbe67"
 ink = "#0c1e23"
-sheet = Image.open(assets / "typing-avatar-frames.png")
-typeface = str(assets / "fonts/ZCOOLKuaiLe-Regular.ttf")
 
 
 def paste(img, layer, x, y):
@@ -29,31 +29,13 @@ def type_on(img, x, y, text, size, color=P, face=0, stroke=0):
     img.paste(color, box + (box[0] + m.width, box[1] + m.height), m)
 
 
-@lru_cache(16)
-def tag(index):
-    mark = Image.new("RGBA", (283, 84))
-    d = ImageDraw.Draw(mark)
-    d.rounded_rectangle(
-        (1, 1, 280, 82), 41, fill=(5, 22, 27, 228), outline="#486866", width=2
-    )
-    d.ellipse((7, 7, 77, 77), fill=P, outline=gold, width=2)
-    sprite = sheet.crop((index * 250, 0, index * 250 + 250, 228)).resize(
-        (72, 66), Image.Resampling.LANCZOS
-    )
-    circle = Image.new("L", sprite.size)
-    ImageDraw.Draw(circle).ellipse((3, 0, 68, 65), fill=255)
-    mark.paste(sprite, (6, 9), circle)
-    type_on(mark, 173, 41, "吗喽小李", 44)
-    return mark
-
-
 @lru_cache(1)
 def number():
     mark = Image.new("RGBA", (201, 72))
     d = ImageDraw.Draw(mark)
-    d.rounded_rectangle(
-        (1, 1, 199, 70), 34, fill=(5, 22, 27, 228), outline="#486866", width=2
-    )
+    panel(d, 1, 1, 199, 70, "#100d25", 8)
+    panel(d, 4, 4, 193, 64, "#70928b", 6)
+    panel(d, 6, 6, 189, 60, "#12162d", 4)
     type_on(mark, 41, 35, "第", 39)
     type_on(mark, 100, 36, str(lesson).zfill(2), 52, gold, 3, 0)
     type_on(mark, 159, 35, "课", 39)
@@ -90,7 +72,7 @@ def caption(text):
 
 
 def overlay(im, frame, line):
-    paste(im, tag(frame * 10 // 24 % 16), 54, 28)
+    paste(im, tag(frame), 54, 28)
     paste(im, number(), 1666, 34)
     if line:
         stripe = caption(line)
@@ -129,124 +111,11 @@ def studio(f, center=486):
     return Image.fromarray(cv2.add(field(f), lightmap(center)))
 
 
-@lru_cache(4)
-def raised(ch):
-    # 字形距离场形成铣削倒角。高光只走字面，不扫过字幕。
-    font = ImageFont.truetype(typeface, 215)
-    m = Image.new("L", (250, 272))
-    ImageDraw.Draw(m).text(
-        (125, 117), ch, font=font, anchor="mm", fill=255, stroke_width=3
-    )
-    m = m.crop(m.getbbox())
-    m = m.resize((207, 194), Image.Resampling.LANCZOS)
-    im = Image.new("RGBA", (243, 246))
-    for i in range(19, 0, -1):
-        im.paste(
-            "#412412" if i > 16 else "#ac5b22" if i > 4 else "#ef9e47",
-            (14 + i // 3, 14 + i, 221 + i // 3, 208 + i),
-            m,
-        )
-    face = np.array(
-        gradient(207, 194, ["#fffbe4", "#ffefbd", "#ffca78"], 1.7), np.float32
-    )
-    dist = cv2.distanceTransform(np.uint8(np.asarray(m) > 100), cv2.DIST_L2, 5)
-    dx, dy = np.gradient(cv2.GaussianBlur(np.minimum(dist, 5), (5, 5), 1))
-    face += (dx * 65 + dy * 38)[:, :, None]
-    im.paste(Image.fromarray(np.uint8(face.clip(0, 255))), (14, 14), m)
-    return im
-
-
-@lru_cache(48)
-def terminal(index):
-    return Image.open(computer / f"crt{index:02d}.png").convert("RGBA")
-
-
-def computer_scene(f, closing=False):
-    im = studio(f)
-    d = ImageDraw.Draw(im)
-    # 镜头推近键盘，回到桌面全景。开机时键盘先行亮起。
-    intro = 1 if closing else smooth(f / 35)
-    t = 1 if closing else smooth((f - 24) / 34)
-    x = 464 + 425 * (1 - t)
-    for i in range(3):
-        a = round(x)
-        yy = 819 + i * 11
-        d.ellipse(
-            (a - 395, yy - 52, a + 395, yy + 52),
-            fill="#071517" if i == 0 else None,
-            outline=["#365456", "#183337", "#143135"][i],
-            width=2,
-        )
-    phase = 32 + (max(0, f - 32) * 10 // 24) % 16
-    crt = terminal(phase if closing or f >= 32 else f)
-    side = round(890 + 248 * (1 - intro) + 13 * sin(f * 0.043))
-    crt = crt.resize((side, side), Image.Resampling.LANCZOS)
-    if not closing and f < 22:
-        crt = crt.point(
-            [round(a * (0.23 + 0.77 * smooth(f / 21))) for a in range(256)] * 3
-            + list(range(256))
-        )
-    paste(im, crt, x - side / 2, 486 - side / 2)
-    if closing or f >= 45:
-        left = 855
-        yy = 467 if not closing else 414
-        # 源码提示符与署名共享基线，打字动作落在本人问候上。
-        for j in range(3):
-            a = left + 15 + j * 27
-            d.ellipse((a, yy - 206, a + 14, yy - 192), fill=[gold, "#f7794b", G][j])
-        d.line(
-            (
-                left + 108,
-                yy - 199,
-                round(left + 108 + 771 * (1 if closing else smooth((f - 45) / 9))),
-                yy - 199,
-            ),
-            fill="#396364",
-            width=2,
-        )
-        count = 0
-        for j, ch in enumerate("吗喽小李"):
-            age = f - 54 - j * 6
-            if not closing and age < 0:
-                continue
-            count += 1
-            q = 1 if closing else spring(age / 18)
-            glyph = raised(ch)
-            if not closing and 86 < f < 120:
-                arr = np.array(glyph)
-                gy, gx = np.ogrid[:246, :243]
-                v = (gx + 222 * j + 0.39 * gy - (f - 89) * 36) / 48
-                arr[:, :, :3] = np.minimum(
-                    255, arr[:, :, :3] + (np.exp(-v * v) * 54)[:, :, None]
-                )
-                glyph = Image.fromarray(arr)
-            paste(im, glyph, left + 222 * j, yy - 116 + round(85 * (1 - q)))
-        if not closing:
-            pos = left + 222 * count + 10
-            if f < 87 or f % 24 < 12:
-                d.rounded_rectangle((pos, yy - 82, pos + 14, yy + 97), 6, fill=G)
-            # 对应键盘的回车键。键帽下沉后释放。
-            press = smooth((f - 85) / 4) - smooth((f - 90) / 6)
-            dist = round(13 * press)
-            d.line((left + 15, yy + 221, left + 697, yy + 221), fill="#396364", width=2)
-            d.rounded_rectangle(
-                (left + 733, yy + 172, left + 878, yy + 274), 18, fill="#106455"
-            )
-            d.rounded_rectangle(
-                (left + 733, yy + 166 + dist, left + 878, yy + 260 + dist), 18, fill=G
-            )
-            a, b = left + 805, yy + 216 + dist
-            d.line(
-                [(a + 30, b - 22), (a + 30, b + 4), (a - 25, b + 4)], fill=ink, width=10
-            )
-            d.polygon([(a - 9, b - 17), (a - 9, b + 25), (a - 39, b + 4)], fill=ink)
-            if 95 <= f <= 120:
-                r = round(left + 697 - (f - 95) / 25 * 680)
-                d.line((r, yy + 221, r + 33, yy + 221), fill=G, width=6)
-        else:
-            actions(im, f)
-    if not closing and f >= 124:
-        transition(im, (f - 124) / 20)
+def brand_scene(f, closing=False):
+    im = pixel_scene("outro" if closing else "intro", f)
+    wipe = DURATIONS["intro"] - 20
+    if not closing and f >= wipe:
+        transition(im, (f - wipe) / 20)
     return im
 
 
@@ -265,88 +134,6 @@ def transition(im, t):
         )
         for i in range(25, 2070, 48):
             d.ellipse((x + i - 6, y + 19, x + i + 6, y + 31), fill=gold if j % 2 else G)
-
-
-def actions(im, f):
-    d = ImageDraw.Draw(im)
-    for i, (ch, at) in enumerate(zip(["收藏", "关注", "赞"], [136, 149, 158])):
-        x = 870 + i * 301
-        y = (
-            611
-            + round(72 * (1 - spring((f - 12 * i) / 22)))
-            + round(9 * exp(-(((f - at + 1) / 2) ** 2)))
-        )
-        if f < 12 * i:
-            continue
-        d.rounded_rectangle(
-            (x, y, x + 272, y + 104), 27, fill="#0e2c32", outline="#538983", width=3
-        )
-        if f >= at:
-            d.rounded_rectangle((x, y, x + 272, y + 103), 27, fill=gold)
-        c = ink if f >= at else P
-        type_on(im, x + 158, y + 50, ch, 51, c)
-        if i == 0:
-            d.polygon(
-                [
-                    (
-                        x + 53 + int(sin(j * pi / 5) * (26 if j % 2 == 0 else 12)),
-                        y + 50 - int(cos(j * pi / 5) * (26 if j % 2 == 0 else 12)),
-                    )
-                    for j in range(10)
-                ],
-                fill=c,
-            )
-        elif i == 1:
-            d.line((x + 31, y + 50, x + 75, y + 50), c, 9)
-            d.line((x + 53, y + 28, x + 53, y + 72), c, 9)
-        else:
-            d.polygon(
-                [
-                    (
-                        x + 65 + int(1.65 * 16 * sin(a) ** 3),
-                        y
-                        + 49
-                        - int(
-                            1.65
-                            * (
-                                13 * cos(a)
-                                - 5 * cos(2 * a)
-                                - 2 * cos(3 * a)
-                                - cos(4 * a)
-                            )
-                        ),
-                    )
-                    for a in np.linspace(0, 2 * pi, 100)
-                ],
-                fill=c,
-            )
-    if 106 <= f < 179:
-        x = (
-            995
-            + 560 * (1 - smooth((f - 106) / 26))
-            + 301 * smooth((f - 137) / 9)
-            + 301 * smooth((f - 150) / 7)
-            + 570 * smooth((f - 161) / 17)
-        )
-        y = 684 + 490 * (1 - smooth((f - 106) / 26)) + 500 * smooth((f - 161) / 17)
-        pts = [
-            (x + a, y + b)
-            for a, b in [
-                (0, 0),
-                (7, 71),
-                (26, 55),
-                (45, 87),
-                (60, 78),
-                (41, 47),
-                (68, 42),
-                (0, 0),
-            ]
-        ]
-        d.polygon(pts, fill=P)
-        d.line(pts, ink, 5)
-    if f >= 178:
-        width = round(420 * smooth((f - 178) / 16))
-        d.line((1307 - width, 802, 1307 + width, 802), fill=G, width=4)
 
 
 @lru_cache(20)
