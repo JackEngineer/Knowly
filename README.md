@@ -2,7 +2,7 @@
 
 Knowly 是一套给初学者的中文实战课。我们用课程原件搭建多人知识库，学习怎样从文档、网页和扫描件中找回能支持回答的证据。
 
-课程按八周、56 个学习日规划。目前已完成 **第 1～3 周共 21 课**，第 4 周的第 23 课《Top-K 检索》已定稿，**第 24 课《BM25》** 已有精密天平版审片。[查看完整课程路线](docs/curriculum.md)
+课程按八周、56 个学习日规划。目前已完成 **第 1～3 周共 21 课**，第 4 周的第 23 课《Top-K 检索》已定稿，**第 24 课《BM25》** 已有刘飞 2.0 全片审片。[查看完整课程路线](docs/curriculum.md)
 
 ## 课程目录
 
@@ -48,7 +48,7 @@ Knowly 是一套给初学者的中文实战课。我们用课程原件搭建多�
 | --- | --- | --- | --- |
 | 22 | Query Embedding | 用户问题如何转换成向量？ | 已完成实测实验与口播稿 · [课程目录](lessons/22-query-embedding/) · [原稿](lessons/22-query-embedding/课程原稿.md) |
 | 23 | Top-K 检索 | 取前几段，才能找齐回答需要的证据？ | [观看完整版](dist/Knowly-第23课-TopK检索-刘飞2.0-完整版.mp4) · [原稿](lessons/23-top-k-retrieval/课程原稿.md) · [动画工程](video/episodes/23-top-k-retrieval/README.md) |
-| 24 | BM25 | 关键词命中 4 次，怎么输给了只中 2 次的片段？ | [观看精密天平版](dist/Knowly-第24课-BM25-精密天平版.mp4) · [画面预览](lessons/24-bm25/审片预览.jpg) · [原稿](lessons/24-bm25/课程原稿.md) · [复算实验](lessons/24-bm25/实验/README.md) · [动画工程](video/episodes/24-bm25/README.md) |
+| 24 | BM25 | 关键词命中 4 次，怎么输给了只中 2 次的片段？ | [观看刘飞 2.0 精密天平版](dist/Knowly-第24课-BM25-精密天平版-刘飞2.0.mp4) · [画面预览](lessons/24-bm25/审片预览.jpg) · [原稿](lessons/24-bm25/课程原稿.md) · [复算实验](lessons/24-bm25/实验/README.md) · [动画工程](video/episodes/24-bm25/README.md) |
 
 ## 从第一课开始
 
