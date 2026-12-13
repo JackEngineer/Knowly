@@ -1,6 +1,6 @@
 # 第 24 课《BM25》
 
-[精密天平版](../../../dist/Knowly-第24课-BM25-精密天平版.mp4) · [动画脚本](../../../lessons/24-bm25/动画脚本.md) · [实验复算](../../../lessons/24-bm25/实验/README.md) · [审片记录](../../../lessons/24-bm25/专业审片记录.md)
+[刘飞 2.0 审片](../../../dist/Knowly-第24课-BM25-精密天平版-刘飞2.0.mp4) · [动画脚本](../../../lessons/24-bm25/动画脚本.md) · [实验复算](../../../lessons/24-bm25/实验/README.md) · [审片记录](../../../lessons/24-bm25/专业审片记录.md)
 
 本课延续第 23 课独立 Python 工程的方式。以 24 fps 逐帧计算天平的转角、砝码位置、两段原文的名次交换和逐词加分。数据从[快照](../../../lessons/24-bm25/实验/实验回读.json)和[分词文件](../../../lessons/24-bm25/实验/分词.txt)读取。字幕与品牌角标在镜头运动之后叠加。
 
@@ -15,15 +15,15 @@ python3 -B lessons/24-bm25/实验/replay.py
 python3 -B -m unittest discover -s lessons/24-bm25/实验
 python3 -B "$ep/timeline.py"
 python3 -B -m unittest discover -s "$ep"
-python3 -B "$tools/check-motion-sync.py" "$ep" --build-dir ../../../.knowly/prism --component film.py
+python3 -B "$tools/check-motion-sync.py" "$ep" --build-dir ../../../.knowly/24-liufei --component film.py
 python3 -B "$ep/render.py" --preview
 python3 -B "$ep/render.py" --sample
 python3 -B "$ep/render.py"
 python3 -B "$ep/verify.py" --rendered
-node "$tools/check-single-frame-glitches.mjs" .knowly/prism/Knowly-第24课-BM25-精密天平版.mp4
+node "$tools/check-single-frame-glitches.mjs" .knowly/24-liufei/Knowly-第24课-BM25-精密天平版-刘飞2.0.mp4
 ```
 
-输出写入 `.knowly/prism/`。去掉验证命令的 `--rendered` 便可检查 dist 内的成片。样片从比较「回收站」单词得分开始，到关闭长度修正后揭晓第一名结束。
+输出写入 `.knowly/24-liufei/`。去掉验证命令的 `--rendered` 便可检查 dist 内的成片。样片从比较「回收站」单词得分开始，到关闭长度修正后揭晓第一名结束。
 
 ## 更换道具
 
@@ -42,5 +42,7 @@ done
 ## 修改镜头或配音
 
 - [balance.py](balance.py) 按正交投影计算横梁两端，托盘保持水平。角度只表示领先方向。[stage.py](stage.py) 绘制透视网格、纸张、署名和字幕。[film.py](film.py) 用起音驱动场景，所有位置按成片帧号求值。
-- [timeline.py](timeline.py) 将[口播稿](../../../lessons/24-bm25/口播稿.txt)的 57 行分别对到干声。正文为 macOS Tingting 离线审片配音，语速参数 206。朗读时将「知笺」按「知坚」发音，BM 拆为两个字母。各短语在标点处分开合成，按波形裁静音，转为 24 kHz 单声道 [FLAC](voice/source.flac)。[时标](voice/word-timings.jsonl)记录短语边界，单位秒。片头片尾直接读[刘飞 2.0 像素品牌包](../../brand/malou_pixel/README.md)。
-- 更换正文时先留存原录音和完整字级时标，再按口播稿每行与标点映射到短语边界。更新声源摘要、短语时标、字幕、动画脚本和平台章节。原音轨前四句后插入 144 帧个人介绍，猜题后留出 60 帧三拍停顿，正文结束后接 240 帧片尾。复验时核对每句录音与字幕、猜题切点及品牌前后声音。
+- [timeline.py](timeline.py) 载入 24 kHz 单声道[原始干声](liufei/source.flac)。正文与第 23 课同用 `doubao-seed-tts-2.0` 的 `zh_male_liufei_uranus_bigtts`，保留原速。片头和片尾沿用[刘飞 2.0 像素品牌包](../../brand/malou_pixel/README.md)。旧版 `voice/` 的婷婷录音未参与新混音。
+- [服务字级时标](liufei/word-timings.jsonl)保留 66 条原始分段，按换行还原[口播稿](../../../lessons/24-bm25/口播稿.txt)的 57 句。[剪辑表](liufei/source.json)记下 115 个短语的边界。每句 `onset_ms` 是在原声上测得的起音毫秒数。首个 `startTime` 提前 75 毫秒保留辅音，最后一个 `endTime` 留出 100 毫秒收音。中间边界按波形定位，单位为秒。剪辑只切句间空隙，每句首尾各渐变 10 毫秒。
+- 第 302 帧接 144 帧问候，第 3,527 帧起留 60 帧三拍倒计时，第 4,473 帧接 240 帧片尾。正文统一提高 0.5 dB，音效与片头片尾按独立轨道混合。
+- 换声时保留原录音与服务字级时标，逐句复核起音、尾音和停顿。同步更新录音摘要、剪辑表、字幕、动画脚本和平台章节，再检查两段品牌衔接与成片响度。

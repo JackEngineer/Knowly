@@ -1,0 +1,926 @@
+{
+  "model": "doubao-seed-tts-2.0",
+  "speaker": "zh_male_liufei_uranus_bigtts",
+  "sample_rate": 24000,
+  "sha256": "f7a08ae6dcb7cdf3a1b583123da941ff9e200555c9a3c969e54dd47e253c7c58",
+  "pcm_sha256": "605d432754291a19d7a471dac793df8f4a948cd5886050b6aeb49dcd51a64b19",
+  "cuts": [
+    {
+      "text": "关键词命中四次，怎么还输给了两次？",
+      "words": [
+        {
+          "word": "关键词命中四次，",
+          "startTime": 0.135,
+          "endTime": 1.87
+        },
+        {
+          "word": "怎么还输给了两次？",
+          "startTime": 1.87,
+          "endTime": 3.145
+        }
+      ],
+      "onset_ms": 210
+    },
+    {
+      "text": "我想查，删掉的笔记，在回收站能放多久。",
+      "words": [
+        {
+          "word": "我想查，",
+          "startTime": 3.465,
+          "endTime": 4.32
+        },
+        {
+          "word": "删掉的笔记，",
+          "startTime": 4.32,
+          "endTime": 5.43
+        },
+        {
+          "word": "在回收站能放多久。",
+          "startTime": 5.43,
+          "endTime": 6.975
+        }
+      ],
+      "onset_ms": 3540
+    },
+    {
+      "text": "就搜两个词，笔记，回收站。",
+      "words": [
+        {
+          "word": "就搜两个词，",
+          "startTime": 7.205,
+          "endTime": 8.33
+        },
+        {
+          "word": "笔记，",
+          "startTime": 8.33,
+          "endTime": 8.99
+        },
+        {
+          "word": "回收站。",
+          "startTime": 8.99,
+          "endTime": 9.595
+        }
+      ],
+      "onset_ms": 7280
+    },
+    {
+      "text": "今天给这两个词，称一称分量。",
+      "words": [
+        {
+          "word": "今天给这两个词，",
+          "startTime": 10.045,
+          "endTime": 11.61
+        },
+        {
+          "word": "称一称分量。",
+          "startTime": 11.61,
+          "endTime": 12.505
+        }
+      ],
+      "onset_ms": 10120
+    },
+    {
+      "text": "这杆秤，叫 BM 二十五。",
+      "words": [
+        {
+          "word": "这杆秤，",
+          "startTime": 12.795,
+          "endTime": 13.67
+        },
+        {
+          "word": "叫 BM 二十五。",
+          "startTime": 13.67,
+          "endTime": 15.175
+        }
+      ],
+      "onset_ms": 12870
+    },
+    {
+      "text": "它是一种给关键词搜索结果打分的算法。",
+      "words": [
+        {
+          "word": "它是一种给关键词搜索结果打分的算法。",
+          "startTime": 15.425,
+          "endTime": 18.415
+        }
+      ],
+      "onset_ms": 15500
+    },
+    {
+      "text": "每个词各算一笔，加起来，分高的排前面。",
+      "words": [
+        {
+          "word": "每个词各算一笔，",
+          "startTime": 18.755,
+          "endTime": 20.345
+        },
+        {
+          "word": "加起来，",
+          "startTime": 20.345,
+          "endTime": 21.015
+        },
+        {
+          "word": "分高的排前面。",
+          "startTime": 21.015,
+          "endTime": 22.225
+        }
+      ],
+      "onset_ms": 18830
+    },
+    {
+      "text": "拿上节课知笺库里的六段原文来试。",
+      "words": [
+        {
+          "word": "拿上节课知笺库里的六段原文来试。",
+          "startTime": 22.615,
+          "endTime": 25.725
+        }
+      ],
+      "onset_ms": 22690
+    },
+    {
+      "text": "我先手工分好词，把回收站当成一个词。",
+      "words": [
+        {
+          "word": "我先手工分好词，",
+          "startTime": 26.045,
+          "endTime": 27.88
+        },
+        {
+          "word": "把回收站当成一个词。",
+          "startTime": 27.88,
+          "endTime": 29.515
+        }
+      ],
+      "onset_ms": 26120
+    },
+    {
+      "text": "两个词，碰上一个就入围。",
+      "words": [
+        {
+          "word": "两个词，",
+          "startTime": 29.805,
+          "endTime": 30.69
+        },
+        {
+          "word": "碰上一个就入围。",
+          "startTime": 30.69,
+          "endTime": 32.042
+        }
+      ],
+      "onset_ms": 29880
+    },
+    {
+      "text": "五段入围。咱们盯住前两名。",
+      "words": [
+        {
+          "word": "五段入围。",
+          "startTime": 32.205,
+          "endTime": 33.75
+        },
+        {
+          "word": "咱们盯住前两名。",
+          "startTime": 33.75,
+          "endTime": 35.119
+        }
+      ],
+      "onset_ms": 32280
+    },
+    {
+      "text": "五十四号，笔记出现三次，回收站一次。",
+      "words": [
+        {
+          "word": "五十四号，",
+          "startTime": 35.395,
+          "endTime": 36.33
+        },
+        {
+          "word": "笔记出现三次，",
+          "startTime": 36.33,
+          "endTime": 37.685
+        },
+        {
+          "word": "回收站一次。",
+          "startTime": 37.685,
+          "endTime": 38.62
+        }
+      ],
+      "onset_ms": 35470
+    },
+    {
+      "text": "五十五号，两个词各出现一次。",
+      "words": [
+        {
+          "word": "五十五号，",
+          "startTime": 38.975,
+          "endTime": 39.895
+        },
+        {
+          "word": "两个词各出现一次。",
+          "startTime": 39.895,
+          "endTime": 41.59
+        }
+      ],
+      "onset_ms": 39050
+    },
+    {
+      "text": "先用数据库自带的全文检索打分。",
+      "words": [
+        {
+          "word": "先用数据库自带的全文检索打分。",
+          "startTime": 42.105,
+          "endTime": 44.67
+        }
+      ],
+      "onset_ms": 42180
+    },
+    {
+      "text": "五十四号排第一。点开看，是恢复步骤。",
+      "words": [
+        {
+          "word": "五十四号排第一。",
+          "startTime": 44.825,
+          "endTime": 46.31
+        },
+        {
+          "word": "点开看，",
+          "startTime": 46.31,
+          "endTime": 47.035
+        },
+        {
+          "word": "是恢复步骤。",
+          "startTime": 47.035,
+          "endTime": 47.95
+        }
+      ],
+      "onset_ms": 44900
+    },
+    {
+      "text": "同样这五段，换成 BM 二十五。",
+      "words": [
+        {
+          "word": "同样这五段，",
+          "startTime": 48.255,
+          "endTime": 49.55
+        },
+        {
+          "word": "换成 BM 二十五。",
+          "startTime": 49.55,
+          "endTime": 51.1
+        }
+      ],
+      "onset_ms": 48330
+    },
+    {
+      "text": "五十五号跑到了前面。它写的正是保留期限。",
+      "words": [
+        {
+          "word": "五十五号跑到了前面。",
+          "startTime": 51.415,
+          "endTime": 53.3
+        },
+        {
+          "word": "它写的正是保留期限。",
+          "startTime": 53.3,
+          "endTime": 55.03
+        }
+      ],
+      "onset_ms": 51490
+    },
+    {
+      "text": "两套分数的刻度不同，咱们只比名次。",
+      "words": [
+        {
+          "word": "两套分数的刻度不同，",
+          "startTime": 55.475,
+          "endTime": 57.305
+        },
+        {
+          "word": "咱们只比名次。",
+          "startTime": 57.305,
+          "endTime": 58.43
+        }
+      ],
+      "onset_ms": 55550
+    },
+    {
+      "text": "先看看，哪个词更能帮你缩小范围？",
+      "words": [
+        {
+          "word": "先看看，",
+          "startTime": 58.795,
+          "endTime": 59.56
+        },
+        {
+          "word": "哪个词更能帮你缩小范围？",
+          "startTime": 59.56,
+          "endTime": 61.58
+        }
+      ],
+      "onset_ms": 58870
+    },
+    {
+      "text": "搜笔记，六段里有五段都能找到。",
+      "words": [
+        {
+          "word": "搜笔记，",
+          "startTime": 62.025,
+          "endTime": 63.155
+        },
+        {
+          "word": "六段里有五段都能找到。",
+          "startTime": 63.155,
+          "endTime": 64.93
+        }
+      ],
+      "onset_ms": 62100
+    },
+    {
+      "text": "搜回收站，只剩两段。",
+      "words": [
+        {
+          "word": "搜回收站，",
+          "startTime": 65.165,
+          "endTime": 66.355
+        },
+        {
+          "word": "只剩两段。",
+          "startTime": 66.355,
+          "endTime": 67.18
+        }
+      ],
+      "onset_ms": 65240
+    },
+    {
+      "text": "衡量一个词有多稀有，用的是逆文档频率。",
+      "words": [
+        {
+          "word": "衡量一个词有多稀有，",
+          "startTime": 67.625,
+          "endTime": 69.385
+        },
+        {
+          "word": "用的是逆文档频率。",
+          "startTime": 69.385,
+          "endTime": 71.16
+        }
+      ],
+      "onset_ms": 67700
+    },
+    {
+      "text": "这里一段就算一篇文档。",
+      "words": [
+        {
+          "word": "这里一段就算一篇文档。",
+          "startTime": 71.405,
+          "endTime": 73.389
+        }
+      ],
+      "onset_ms": 71480
+    },
+    {
+      "text": "出现过这个词的段落越少，它的分量就越重。",
+      "words": [
+        {
+          "word": "出现过这个词的段落越少，",
+          "startTime": 73.725,
+          "endTime": 75.68
+        },
+        {
+          "word": "它的分量就越重。",
+          "startTime": 75.68,
+          "endTime": 76.839
+        }
+      ],
+      "onset_ms": 73800
+    },
+    {
+      "text": "可两边都有回收站啊。",
+      "words": [
+        {
+          "word": "可两边都有回收站啊。",
+          "startTime": 77.375,
+          "endTime": 79.029
+        }
+      ],
+      "onset_ms": 77450
+    },
+    {
+      "text": "五十四号还多写了两次笔记，怎么会输呢？",
+      "words": [
+        {
+          "word": "五十四号还多写了两次笔记，",
+          "startTime": 79.425,
+          "endTime": 81.685
+        },
+        {
+          "word": "怎么会输呢？",
+          "startTime": 81.685,
+          "endTime": 82.549
+        }
+      ],
+      "onset_ms": 79500
+    },
+    {
+      "text": "咱们把这两次拆开算。",
+      "words": [
+        {
+          "word": "咱们把这两次拆开算。",
+          "startTime": 82.835,
+          "endTime": 84.499
+        }
+      ],
+      "onset_ms": 82910
+    },
+    {
+      "text": "假设这段恰好有三十七个词，跟全库平均一样。",
+      "words": [
+        {
+          "word": "假设这段恰好有三十七个词，",
+          "startTime": 84.925,
+          "endTime": 87.52
+        },
+        {
+          "word": "跟全库平均一样。",
+          "startTime": 87.52,
+          "endTime": 88.859
+        }
+      ],
+      "onset_ms": 85000
+    },
+    {
+      "text": "第一次写笔记，得零点二四分。",
+      "words": [
+        {
+          "word": "第一次写笔记，",
+          "startTime": 89.185,
+          "endTime": 90.445
+        },
+        {
+          "word": "得零点二四分。",
+          "startTime": 90.445,
+          "endTime": 91.633
+        }
+      ],
+      "onset_ms": 89260
+    },
+    {
+      "text": "第二次，再加零点零九。",
+      "words": [
+        {
+          "word": "第二次，",
+          "startTime": 91.765,
+          "endTime": 92.525
+        },
+        {
+          "word": "再加零点零九。",
+          "startTime": 92.525,
+          "endTime": 93.853
+        }
+      ],
+      "onset_ms": 91840
+    },
+    {
+      "text": "第三次，只多了零点零五。",
+      "words": [
+        {
+          "word": "第三次，",
+          "startTime": 94.015,
+          "endTime": 94.915
+        },
+        {
+          "word": "只多了零点零五。",
+          "startTime": 94.915,
+          "endTime": 96.413
+        }
+      ],
+      "onset_ms": 94090
+    },
+    {
+      "text": "同一个词越写越多，每次加的分却越来越少。",
+      "words": [
+        {
+          "word": "同一个词越写越多，",
+          "startTime": 96.605,
+          "endTime": 98.435
+        },
+        {
+          "word": "每次加的分却越来越少。",
+          "startTime": 98.435,
+          "endTime": 100.353
+        }
+      ],
+      "onset_ms": 96680
+    },
+    {
+      "text": "这就叫词频饱和。",
+      "words": [
+        {
+          "word": "这就叫词频饱和。",
+          "startTime": 100.505,
+          "endTime": 102.293
+        }
+      ],
+      "onset_ms": 100580
+    },
+    {
+      "text": "现在把两段原文铺开，看看长度。",
+      "words": [
+        {
+          "word": "现在把两段原文铺开，",
+          "startTime": 102.685,
+          "endTime": 104.81
+        },
+        {
+          "word": "看看长度。",
+          "startTime": 104.81,
+          "endTime": 105.584
+        }
+      ],
+      "onset_ms": 102760
+    },
+    {
+      "text": "五十四号，三十三个词。",
+      "words": [
+        {
+          "word": "五十四号，",
+          "startTime": 105.955,
+          "endTime": 106.905
+        },
+        {
+          "word": "三十三个词。",
+          "startTime": 106.905,
+          "endTime": 107.854
+        }
+      ],
+      "onset_ms": 106030
+    },
+    {
+      "text": "五十五号，只有十五个词。",
+      "words": [
+        {
+          "word": "五十五号，",
+          "startTime": 108.055,
+          "endTime": 108.99
+        },
+        {
+          "word": "只有十五个词。",
+          "startTime": 108.99,
+          "endTime": 110.144
+        }
+      ],
+      "onset_ms": 108130
+    },
+    {
+      "text": "同样只提一次回收站，哪段写得更集中？",
+      "words": [
+        {
+          "word": "同样只提一次回收站，",
+          "startTime": 110.445,
+          "endTime": 112.3
+        },
+        {
+          "word": "哪段写得更集中？",
+          "startTime": 112.3,
+          "endTime": 113.664
+        }
+      ],
+      "onset_ms": 110520
+    },
+    {
+      "text": "看这个词单独得了多少分。",
+      "words": [
+        {
+          "word": "看这个词单独得了多少分。",
+          "startTime": 114.105,
+          "endTime": 116.024
+        }
+      ],
+      "onset_ms": 114180
+    },
+    {
+      "text": "长的那段，一点零八。短的，一点三六。",
+      "words": [
+        {
+          "word": "长的那段，",
+          "startTime": 116.205,
+          "endTime": 117.245
+        },
+        {
+          "word": "一点零八。",
+          "startTime": 117.245,
+          "endTime": 118.35
+        },
+        {
+          "word": "短的，",
+          "startTime": 118.35,
+          "endTime": 119.065
+        },
+        {
+          "word": "一点三六。",
+          "startTime": 119.065,
+          "endTime": 119.924
+        }
+      ],
+      "onset_ms": 116280
+    },
+    {
+      "text": "光这一个词，短的就领先了零点二八分。",
+      "words": [
+        {
+          "word": "光这一个词，",
+          "startTime": 120.225,
+          "endTime": 121.49
+        },
+        {
+          "word": "短的就领先了零点二八分。",
+          "startTime": 121.49,
+          "endTime": 123.721
+        }
+      ],
+      "onset_ms": 120300
+    },
+    {
+      "text": "再把笔记的分加回来。",
+      "words": [
+        {
+          "word": "再把笔记的分加回来。",
+          "startTime": 124.105,
+          "endTime": 125.741
+        }
+      ],
+      "onset_ms": 124180
+    },
+    {
+      "text": "五十四号在笔记上，只多拿了零点零七分。",
+      "words": [
+        {
+          "word": "五十四号在笔记上，",
+          "startTime": 125.845,
+          "endTime": 127.355
+        },
+        {
+          "word": "只多拿了零点零七分。",
+          "startTime": 127.355,
+          "endTime": 129.021
+        }
+      ],
+      "onset_ms": 125920
+    },
+    {
+      "text": "没追上。五十五号赢了。",
+      "words": [
+        {
+          "word": "没追上。",
+          "startTime": 129.185,
+          "endTime": 130.175
+        },
+        {
+          "word": "五十五号赢了。",
+          "startTime": 130.175,
+          "endTime": 131.161
+        }
+      ],
+      "onset_ms": 129260
+    },
+    {
+      "text": "真是长度起的作用吗？咱们只动一个参数。",
+      "words": [
+        {
+          "word": "真是长度起的作用吗？",
+          "startTime": 131.635,
+          "endTime": 133.44
+        },
+        {
+          "word": "咱们只动一个参数。",
+          "startTime": 133.44,
+          "endTime": 134.71
+        }
+      ],
+      "onset_ms": 131710
+    },
+    {
+      "text": "把控制长度修正的 b，从零点七五调到零。",
+      "words": [
+        {
+          "word": "把控制长度修正的 b，",
+          "startTime": 134.945,
+          "endTime": 136.925
+        },
+        {
+          "word": "从零点七五调到零。",
+          "startTime": 136.925,
+          "endTime": 139.03
+        }
+      ],
+      "onset_ms": 135020
+    },
+    {
+      "text": "这回不看长短了。你猜，谁会排第一？",
+      "words": [
+        {
+          "word": "这回不看长短了。",
+          "startTime": 139.235,
+          "endTime": 140.915
+        },
+        {
+          "word": "你猜，",
+          "startTime": 140.915,
+          "endTime": 141.505
+        },
+        {
+          "word": "谁会排第一？",
+          "startTime": 141.505,
+          "endTime": 142.48
+        }
+      ],
+      "onset_ms": 139310
+    },
+    {
+      "text": "五十四号。多写的两次笔记，这下管用了。",
+      "words": [
+        {
+          "word": "五十四号。",
+          "startTime": 142.765,
+          "endTime": 143.895
+        },
+        {
+          "word": "多写的两次笔记，",
+          "startTime": 143.895,
+          "endTime": 145.21
+        },
+        {
+          "word": "这下管用了。",
+          "startTime": 145.21,
+          "endTime": 146.13
+        }
+      ],
+      "onset_ms": 142840
+    },
+    {
+      "text": "那我把回收站，换个说法呢？",
+      "words": [
+        {
+          "word": "那我把回收站，",
+          "startTime": 146.595,
+          "endTime": 147.83
+        },
+        {
+          "word": "换个说法呢？",
+          "startTime": 147.83,
+          "endTime": 148.66
+        }
+      ],
+      "onset_ms": 146670
+    },
+    {
+      "text": "只搜垃圾箱。两边都没找到。",
+      "words": [
+        {
+          "word": "只搜垃圾箱。",
+          "startTime": 148.875,
+          "endTime": 150.605
+        },
+        {
+          "word": "两边都没找到。",
+          "startTime": 150.605,
+          "endTime": 151.752
+        }
+      ],
+      "onset_ms": 148950
+    },
+    {
+      "text": "原文写的是回收站，这次搜索也没扩展同义词。",
+      "words": [
+        {
+          "word": "原文写的是回收站，",
+          "startTime": 152.185,
+          "endTime": 153.75
+        },
+        {
+          "word": "这次搜索也没扩展同义词。",
+          "startTime": 153.75,
+          "endTime": 155.962
+        }
+      ],
+      "onset_ms": 152260
+    },
+    {
+      "text": "搜不到，先查分词，再对照原文的用词。",
+      "words": [
+        {
+          "word": "搜不到，",
+          "startTime": 156.155,
+          "endTime": 157.065
+        },
+        {
+          "word": "先查分词，",
+          "startTime": 157.065,
+          "endTime": 158.195
+        },
+        {
+          "word": "再对照原文的用词。",
+          "startTime": 158.195,
+          "endTime": 159.782
+        }
+      ],
+      "onset_ms": 156230
+    },
+    {
+      "text": "搜到了，顺序不对，再看各个词得了多少分。",
+      "words": [
+        {
+          "word": "搜到了，",
+          "startTime": 159.935,
+          "endTime": 160.735
+        },
+        {
+          "word": "顺序不对，",
+          "startTime": 160.735,
+          "endTime": 161.905
+        },
+        {
+          "word": "再看各个词得了多少分。",
+          "startTime": 161.905,
+          "endTime": 163.552
+        }
+      ],
+      "onset_ms": 160010
+    },
+    {
+      "text": "最后，翻回知笺使用说明第四章。",
+      "words": [
+        {
+          "word": "最后，",
+          "startTime": 163.865,
+          "endTime": 164.535
+        },
+        {
+          "word": "翻回知笺使用说明第四章。",
+          "startTime": 164.535,
+          "endTime": 166.613
+        }
+      ],
+      "onset_ms": 163940
+    },
+    {
+      "text": "回收站只保留删除未满三十天的笔记。",
+      "words": [
+        {
+          "word": "回收站只保留删除未满三十天的笔记。",
+          "startTime": 166.965,
+          "endTime": 170.133
+        }
+      ],
+      "onset_ms": 167040
+    },
+    {
+      "text": "刚好满三十天，就已经到期了。",
+      "words": [
+        {
+          "word": "刚好满三十天，",
+          "startTime": 170.325,
+          "endTime": 171.83
+        },
+        {
+          "word": "就已经到期了。",
+          "startTime": 171.83,
+          "endTime": 172.943
+        }
+      ],
+      "onset_ms": 170400
+    },
+    {
+      "text": "你会给回收站加哪些同义词？",
+      "words": [
+        {
+          "word": "你会给回收站加哪些同义词？",
+          "startTime": 173.395,
+          "endTime": 175.573
+        }
+      ],
+      "onset_ms": 173470
+    },
+    {
+      "text": "置顶评论里有代码，改个参数，试试谁排第一。",
+      "words": [
+        {
+          "word": "置顶评论里有代码，",
+          "startTime": 175.835,
+          "endTime": 177.51
+        },
+        {
+          "word": "改个参数，",
+          "startTime": 177.51,
+          "endTime": 178.365
+        },
+        {
+          "word": "试试谁排第一。",
+          "startTime": 178.365,
+          "endTime": 179.593
+        }
+      ],
+      "onset_ms": 175910
+    }
+  ]
+}

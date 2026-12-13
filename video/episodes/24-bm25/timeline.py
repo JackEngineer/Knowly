@@ -13,7 +13,7 @@ import numpy as np
 here = Path(__file__).resolve().parent
 root = here.parents[2]
 lesson = root / "lessons" / here.name
-out = root / ".knowly/prism"
+out = root / ".knowly/24-liufei"
 out.mkdir(exist_ok=True, parents=True)
 sys.path.insert(0, str(root / "video/brand"))
 from malou_pixel.artwork import CUES, DURATIONS
@@ -21,14 +21,26 @@ from malou_pixel.sound import pcm
 
 fps = 24
 step = 48000 // fps
-master = root / "dist/Knowly-第24课-BM25-精密天平版.mp4"
+master = root / "dist/Knowly-第24课-BM25-精密天平版-刘飞2.0.mp4"
 srt = lesson / "中文字幕-完整审片.srt"
 lines = (lesson / "口播稿.txt").read_text().splitlines()
-voice = here / "voice"
-records = [
-    json.loads(r) for r in (voice / "word-timings.jsonl").read_text().splitlines()
+voice = here / "liufei"
+meta = json.loads((voice / "source.json").read_text())
+if (meta["model"], meta["speaker"], meta["sample_rate"]) != (
+    "doubao-seed-tts-2.0",
+    "zh_male_liufei_uranus_bigtts",
+    24000,
+):
+    raise ValueError("请核对刘飞 2.0 的录音来源和采样率")
+service = [
+    json.loads(row) for row in (voice / "word-timings.jsonl").read_text().splitlines()
 ]
-assert [r["text"].strip() for r in records] == lines
+records = meta["cuts"]
+if (
+    "".join(r["text"] for r in service).splitlines() != lines
+    or [r["text"] for r in records] != lines
+):
+    raise ValueError("原声时标、波形剪辑表与口播稿不符")
 keys = """hook ask query weigh title define sum six split either chosen
 longHits shortHits pg pgWon replace bmWon compare narrow common rare
 idf doc weight both extra isolate assume once twice thrice diminishing
@@ -49,24 +61,28 @@ for i, (record, line) in enumerate(zip(records, lines, strict=True), 1):
     words = record["words"]
     a = round(words[0]["startTime"] * 48000)
     b = round(words[-1]["endTime"] * 48000)
+    # 首音前留 75ms 辅音余量。剪辑表记录服务端原声的绝对位置。
+    assert record["onset_ms"] * 48 - a == 3600
     start.append(clock)
     source_clips.append((a, b))
     duration = ceil((b - a) / step)
     text = line.replace("BM 二十五", "BM25")
     cues.append((clock, clock + duration + 2, text))
     clock += duration + {
-        4: 10,
-        5: 16,
+        1: 9,
+        4: 7,
+        5: 11,
         11: 9,
         18: 10,
         24: 9,
         33: 12,
-        37: 16,
+        37: 11,
+        38: 10,
         43: 10,
         46: 65,
         55: 12,
         57: 12,
-    }.get(i, 6)
+    }.get(i, 5)
 outro = clock
 total = outro + DURATIONS["outro"]
 cues.extend((outro + a, outro + b, c) for a, b, c in CUES["outro"])
@@ -83,10 +99,7 @@ def phrase(n, k=1):
 
 def read_voice():
     path = voice / "source.flac"
-    assert (
-        hashlib.sha256(path.read_bytes()).hexdigest()
-        == json.loads((voice / "source.json").read_text())["sha256"]
-    )
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == meta["sha256"]
     raw = np.frombuffer(
         subprocess.check_output(
             [
@@ -107,17 +120,22 @@ def read_voice():
         ),
         "<f4",
     )
+    # 只处理气口。首尾渐变均落在保留区，音节不拉伸。
+    fade = np.sin(np.linspace(0, np.pi / 2, 480)) ** 2
     y = np.zeros(total * step, dtype=np.float32)
     for (a, b), f in zip(source_clips, start, strict=True):
         assert 0 <= a < b <= len(raw)
-        y[f * step : f * step + b - a] = raw[a:b]
+        part = y[f * step : f * step + b - a]
+        part[:] = raw[a:b]
+        part[: len(fade)] *= fade
+        part[-len(fade) :] *= fade[::-1]
     return y
 
 
 def mix():
     x = read_voice()
     # 匹配问候与正文的响度，最高峰保留余量。只对正文整体调一次增益。
-    x *= min(0.75 / np.max(abs(x)), 0.111 / np.sqrt(np.mean(x * x))) * 10 ** (-2.5 / 20)
+    x *= 10 ** (0.5 / 20)
     audio = np.column_stack((x, x))
     for kind, at in [("intro", cut), ("outro", outro)]:
         segment = np.frombuffer(pcm(kind), "<i2").reshape((-1, 2))

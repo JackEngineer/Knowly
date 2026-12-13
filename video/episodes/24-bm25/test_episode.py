@@ -20,6 +20,35 @@ class TestEpisode(unittest.TestCase):
         )
         self.assertGreaterEqual(t.start[46] - t.cues[46][1], 48)
 
+    def test_liufei_source(self):
+        import hashlib
+        import subprocess
+
+        meta = json.loads((t.voice / "source.json").read_text())
+        self.assertEqual(meta["speaker"], "zh_male_liufei_uranus_bigtts")
+        self.assertEqual(meta["model"], "doubao-seed-tts-2.0")
+        subtitles = [
+            json.loads(row)
+            for row in (t.voice / "word-timings.jsonl").read_text().splitlines()
+        ]
+        self.assertEqual(
+            "".join(item["text"] for item in subtitles).splitlines(), t.lines
+        )
+        raw = subprocess.check_output(
+            ["ffmpeg", "-v", "error", "-i", t.voice / "source.flac", "-f", "s16le", "-"]
+        )
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), meta["pcm_sha256"])
+        self.assertEqual(sum(len(r["words"]) for r in t.records), 115)
+        for (_, end), (start, _) in zip(t.source_clips, t.source_clips[1:]):
+            self.assertLessEqual(end, start)
+
+    def test_dial_and_scores_readable(self):
+        self.assertGreaterEqual(t.events.predict - t.phrase(45, 1), 46)
+        self.assertGreaterEqual(t.events.margin - t.phrase(39, 3), 15)
+        self.assertGreaterEqual(t.events.replace - t.phrase(15, 2), 12)
+        self.assertGreaterEqual(t.events.diagnose - t.phrase(50, 1), 20)
+        self.assertGreaterEqual(t.events.result - t.cues[46][1], 60)
+
     def test_recording(self):
         track = t.read_voice()
         self.assertEqual(len(track), t.total * 2000)

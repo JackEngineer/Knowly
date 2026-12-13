@@ -1,4 +1,4 @@
-"""预览、审片与成片共用 frame()，缓存放在 .knowly/prism，不覆盖已收录的成片。"""
+"""预览、审片与成片共用 frame()，缓存放在 .knowly/24-liufei，不覆盖已收录的成片。"""
 
 import subprocess
 import sys
