@@ -80,11 +80,67 @@ class TestEpisode(unittest.TestCase):
             [0.07177, 0.06079],
         )
 
+    def test_scale_motion(self):
+        from balance import pans, swing
+
+        for f in range(80):
+            x, y = pans(swing(f, 40))
+            self.assertAlmostEqual(x[0] + y[0], 0)
+            self.assertAlmostEqual(x[1] + y[1], 0)
+            self.assertAlmostEqual(x[0] ** 2 + y[1] ** 2, 3.46**2)
+        self.assertLess(swing(10, 40), 0)
+        self.assertGreater(swing(70, 40), 0)
+        self.assertEqual(swing(39, 40), swing(40, 40))
+
+    def test_score_animation(self):
+        import film
+
+        for i in [54, 55]:
+            self.assertEqual(film.parts(i, t.events.inspect), (0, 0))
+            a, b = film.parts(i, t.events.combine)
+            self.assertEqual(b, 0)
+            self.assertEqual(a, film.scores[i]["contributions"]["回收站"])
+            a, b = film.parts(i, t.events.winner)
+            self.assertAlmostEqual(a + b, film.scores[i]["score"], places=5)
+
+    def test_projected_parts(self):
+        from stage import asset
+
+        for name in ["base", "hub", "arm", "left", "right"]:
+            obj = asset("scale-" + name)
+            self.assertEqual(obj.size, (2160, 1080))
+            l, u, r, b = obj.getbbox()
+            self.assertGreater(min(l, u, 2160 - r, 1080 - b), 0)
+        left = asset("scale-left").getbbox()
+        right = asset("scale-right").getbbox()
+        self.assertAlmostEqual(left[0] + right[2], 2160, delta=2)
+        self.assertAlmostEqual(left[3], right[3], delta=2)
+
+    def test_scale_reading(self):
+        # 用最终合成画面的亮色区域验证两次领先方向，避免模型方向与屏幕坐标颠倒。
+        import film
+        import numpy as np
+
+        for f, leader in [
+            (25, 54),
+            (77, 55),
+            (t.events.winner + 30, 55),
+            (t.events.result + 54, 54),
+        ]:
+            im = np.asarray(film.frame(f))
+            edges = []
+            for x in (418, 1502):
+                mask = im[320:740, x - 48 : x + 48, :].max(axis=2) > 125
+                edges.append(np.flatnonzero(mask.any(axis=1))[-1])
+            self.assertEqual(54 if edges[0] > edges[1] else 55, leader)
+
     def test_legibility(self):
         import film
 
+        from stage import caption
+
         for _, _, line in t.cues:
-            self.assertLessEqual(film.caption(line).width, 1760)
+            self.assertLessEqual(caption(line).width, 1760)
         self.assertEqual(len(t.start), len(film.beats))
         self.assertEqual(t.start, film.beats)
 

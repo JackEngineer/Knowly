@@ -13,7 +13,7 @@ import numpy as np
 here = Path(__file__).resolve().parent
 root = here.parents[2]
 lesson = root / "lessons" / here.name
-out = root / ".knowly/24"
+out = root / ".knowly/prism"
 out.mkdir(exist_ok=True, parents=True)
 sys.path.insert(0, str(root / "video/brand"))
 from malou_pixel.artwork import CUES, DURATIONS
@@ -21,7 +21,7 @@ from malou_pixel.sound import pcm
 
 fps = 24
 step = 48000 // fps
-master = root / "dist/Knowly-第24课-BM25-完整审片.mp4"
+master = root / "dist/Knowly-第24课-BM25-精密天平版.mp4"
 srt = lesson / "中文字幕-完整审片.srt"
 lines = (lesson / "口播稿.txt").read_text().splitlines()
 voice = here / "voice"

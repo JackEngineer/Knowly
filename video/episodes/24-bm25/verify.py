@@ -1,6 +1,5 @@
 """核对压制文件的每帧角标与字幕、关键帧内容和每句声轨。"""
 
-from pathlib import Path
 from hashlib import sha256
 import json
 import subprocess as sp
@@ -73,14 +72,26 @@ def picture(target):
         (t.outro, [-1, 0, 24, 103, 120, 136, 149, 158, 202, 222, 239]),
     ]:
         marks.update(at + p for p in offsets)
+
+    # 文字和课号都直接叠印在运动画面上。仅对字芯做读屏比对，
+    # 边缘阴影和透明处留给整帧检查，避免使用错误的纯色底。
+    def ink(layer, x, y, erode=1):
+        alpha = np.asarray(layer.getchannel("A"))
+        opaque = (alpha >= 253).astype(np.uint8)
+        opaque = cv2.erode(opaque, np.ones((erode, erode), np.uint8))
+        assert opaque.sum() > 350
+        return np.s_[y : y + layer.height, x : x + layer.width], bgr(layer), opaque
+
     check = {}
     for a, b, text in t.cues:
-        stripe = bgr(caption(text))
-        x = round(960 - stripe.shape[1] / 2) + 24
+        layer = caption(text)
+        expected = ink(
+            layer, round(960 - layer.width / 2), round(976 - layer.height / 2), 3
+        )
         for f in range(a, b):
-            check[f] = (x, stripe[12:-12, 24:-24])
-    left = [bgr(tag(i))[15:69, 16:297] for i in range(48)]
-    right = bgr(number())[12:60, 18:183]
+            check[f] = expected
+    left = [ink(tag(i), 54, 28) for i in range(48)]
+    right = ink(number(), 1666, 34, 3)
     stream = cv2.VideoCapture(str(target))
     worst = np.zeros(3)
     index = 0
@@ -88,16 +99,15 @@ def picture(target):
     for f in range(t.total):
         ok, img = stream.read()
         assert ok, f
-        crops = [(img[43:97, 70:351], left[f % 48]), (img[46:94, 1684:1849], right)]
+        crops = [left[f % 48], right]
         if f in check:
-            x, expected = check[f]
-            crops.append((img[932:1020, x : x + expected.shape[1]], expected))
+            crops.append(check[f])
         else:
-            # 空字幕区还可能有品牌片或运动中的道具，使用同帧原图核对。
             roi = np.s_[942:1010, 848:1072]
-            crops.append((img[roi], bgr(frame(f))[roi]))
-        for j, (actual, expected) in enumerate(crops):
-            delta = cv2.absdiff(actual, expected).mean()
+            crops.append((roi, bgr(frame(f))[roi], None))
+        for j, (roi, expected, mask) in enumerate(crops):
+            diff = cv2.absdiff(img[roi], expected)
+            delta = np.mean(cv2.mean(diff, mask=mask)[:3])
             assert delta < 12, (f, j, delta)
             worst[j] = max(worst[j], delta)
         if f in marks:

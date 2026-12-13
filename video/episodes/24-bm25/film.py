@@ -3,7 +3,7 @@
 from bisect import bisect_right
 from functools import lru_cache
 import json
-from math import pi, sin, cos, exp
+from math import pi, sin, cos
 
 import cv2
 import numpy as np
@@ -12,28 +12,28 @@ import timeline as t
 from timeline import events, phrase
 from stage import (
     field,
-    label,
-    header,
+    text,
     paste,
-    plate,
     finish,
-    ease,
-    pop,
-    caption,
-    cream,
+    step,
+    slide,
+    chalk,
+    white,
+    orange,
+    mint,
+    slate,
     ink,
-    paper,
-    gold,
-    jade,
-    red,
-    muted,
-    line,
-    _metal,
-    _pin,
-    BRASS,
-    TEAL,
+    oxide,
+    sea,
+    stock,
+    asset,
+    scale,
+    rotate,
+    sheet,
+    edge,
+    shade,
 )
-from balance import draw_balance
+from balance import balance, swing
 from malou_pixel.artwork import scene
 
 beats = [
@@ -108,713 +108,347 @@ scores = {r["id"]: r for r in bm["main"]}
 times = [a for a, b, c in t.cues]
 
 
-def tilt(f, at):
-    # 阻尼回摆，两端都有行程余量。
-    d = max(0, (f - at) / 24)
-    return 0.86 * (1 - exp(-5 * d) * (cos(8 * d) + 0.625 * sin(8 * d)))
+tones = [orange, mint]
+colors = [oxide, sea]
+note, binword = report["query"]
 
 
-def scales(im, f, n):
+def line(im, x, y, u, v, c=chalk, w=2):
+    ImageDraw.Draw(im).line((round(x), round(y), round(u), round(v)), c, w)
+
+
+def plus(im, x, y, r, c=chalk, w=4):
+    line(im, x - r, y, x + r, y, c, w)
+    line(im, x, y - r, x, y + r, c, w)
+
+
+def parts(doc, f):
+    values = scores[doc]["contributions"]
+    a = step(f, phrase(39, 1 if doc == 54 else 3) - 5, 14)
+    b = step(f, events.combine + 4 * (doc - 54), 21)
+    return values[binword] * a, values[note] * b
+
+
+def twin(im, f, n):
     if n == 1:
-        header(im, "关键词命中得多，就排得靠前？")
-        angle = -0.76 + 1.76 * tilt(f, phrase(1) - 4)
-        draw_balance(
-            im, angle, ("54 号", "命中 4 次"), ("55 号", "命中 2 次"), dial="?"
-        )
+        a = swing(f, phrase(1, 1))
+        z = 0.828 + 0.014 * (1 - slide(f, 0, 30)) + 0.008 * step(f, 62, 35)
+        x = 960
+        y = 650
     elif n == 4:
-        header(im, "每个词的分量一样吗？")
-        draw_balance(
-            im,
-            0.28 * sin((f - events.weigh) / 9) * exp(-(f - events.weigh) / 40),
-            ("查询词", "笔记"),
-            ("查询词", "回收站"),
-            dial="",
-        )
-    elif n == 43 or n == 47:
-        original = n == 43
-        at = events.winner if original else events.result
-        rows = {r["id"]: r["score"] for r in bm["main" if original else "b_zero"]}
-        header(
-            im,
-            (
-                ("55 号排第一" if original else "54 号重回第一")
-                if f >= at + 15
-                else "两词总分"
-            ),
-            jade if original else red,
-        )
-        draw_balance(
-            im,
-            (1 if original else -1) * tilt(f, at),
-            *((str(k) + " 号", f"{rows[k]:.3f}") for k in pair),
-            dial="BM25" if original else "b = 0",
-        )
-
-
-def sumbars(im, f, n):
-    # 公用零点与相同像素/分，保持两段的差额可比。
-    d = ImageDraw.Draw(im)
-    header(im, "「回收站」单项得分" if n < 41 else "「回收站」  +  「笔记」")
-    if n in (38, 39):
-        label(im, 960, 819, "k1 = 1.2      b = 0.75", 63, muted)
-    low = phrase(39, 1)
-    high = phrase(39, 3)
-    for i, k in enumerate(pair):
-        y = 366 + 264 * i
-        cr = red if not i else jade
-        label(im, 254, y, f"{k} 号", 72, cr)
-        x = 429
-        d.rounded_rectangle((x, y - 63, x + 1190, y + 63), 18, "#102329", line, 3)
-        a = scores[k]["contributions"]["回收站"]
-        b = scores[k]["contributions"]["笔记"]
-        p = ease((f - (high if i else low)) / 14)
-        q = ease((f - events.combine - 3 * i) / 15)
-        w = round(660 * a * p)
-        v = round(660 * b * q)
-        if w > 2:
-            d.rounded_rectangle((x, y - 61, x + w, y + 61), min(16, w // 2), cr)
-        if p > 0.92:
-            label(im, x + w / 2, y, f"{a:.2f}", 78, ink)
-        if v > 2:
-            d.rounded_rectangle(
-                (x + w + 3, y - 61, x + w + v, y + 61), min(15, v // 2), gold
-            )
-        if q > 0.95:
-            label(im, x + w + v / 2, y, f"{b:.2f}", 66, ink)
-        if not p:
-            label(im, x + 200, y, f"{len(docs[k])} 词", 58, muted)
-        if q > 0.95:
-            label(im, 1738, y, f"{a+b:.2f}", 72, cream, 184)
-    if n == 40 and f >= phrase(40):
-        label(im, 960, 824, "回收站     55 号领先约 0.28 分", 66, jade)
-    if n == 42 and f >= phrase(42):
-        label(im, 960, 824, "笔记     54 号领先约 0.07 分", 66, gold)
-
-
-def search(im, f, n):
-    # 让输入和匹配结果共用同一个检索框。
-    d = ImageDraw.Draw(im)
-    early = n < 5
-    y = 453 if early else 376
-    header(
-        im,
-        (
-            "删除多久还能恢复？"
-            if early
-            else "再给回收站换个名字" if n == 56 else "只搜一个词"
-        ),
-    )
-    _metal(im, (156, y - 126, 1608, 252), BRASS, 48)
-    _metal(im, (163, y - 119, 1594, 236), TEAL, 42)
-    _metal(im, (178, y - 104, 1564, 200), ("#051319", "#102832"), 34)
-    d.ellipse((242, y - 54, 319, y + 23), outline=gold, width=13)
-    d.line((308, y + 10, 352, y + 55), gold, 14)
-    if n == 2:
-        q = "删掉的笔记，在回收站能放多久？"
-        count = int(len(q) * ease((f - events.ask) / 60))
-        if count:
-            from stage import glyph
-
-            typed = glyph(q[:count], 78, cream, 1280)
-            paste(im, typed, 428 + typed.width / 2, y)
-        if count < len(q):
-            x = 435 + (typed.width if count else 0)
-            d.rectangle((x, y - 44, x + 7, y + 44), jade)
-    elif n == 3:
-        for s, x, at in [("笔记", 743, phrase(3)), ("回收站", 1265, phrase(3, 2))]:
-            if f >= at:
-                plate(
-                    im,
-                    x,
-                    y + 45 * (1 - pop((f - at) / 10)),
-                    s,
-                    "brass" if x < 1000 else "jade",
-                    400,
-                    132,
-                    80,
-                )
-        if f < phrase(3):
-            d.rectangle((477, y - 46, 486, y + 46), jade)
+        a = swing(f, phrase(4, 1) - 1) * 0.91
+        z = 0.842 + 0.022 * (1 - slide(f, events.weigh, 25))
+        x, y = 960, 651
     else:
-        miss = n >= 49 and f < events.exact
-        if n == 50:
-            label(im, 684, y, "垃圾箱", 85, red)
-            label(im, 1018, y, "≠", 98, cream)
-            label(im, 1360, y, "回收站", 85, jade)
+        a = 0.147 if n == 43 else -0.5 * (swing(f, events.result) + 0.147)
+        z = 0.824 + 0.014 * step(f, events.result, 93)
+        x, y = 960, 651
+    for i, (u, v) in enumerate(balance(im, x, y, z, a)):
+        color = tones[i]
+        if n == 1:
+            text(im, u - 30, v - 438 * z, [4, 2][i], 192, color, "cond")
+            text(im, u + 68, v - 399 * z, "次", 54, chalk)
+        elif n == 4:
+            text(im, u, v - 395 * z, [note, binword][i], 91, color)
         else:
-            s = "垃圾箱" if miss else "回收站"
-            plate(im, 1035, y, s, "red" if miss else "jade", 503, 137, 88)
-        if n == 48:
-            label(im, 960, 711, "换个说法？", 92, gold)
-        if n == 49 and f >= phrase(49):
-            for j, s in enumerate(("ts_rank", "BM25")):
-                x = 574 + j * 772
-                label(im, x, 617, s, 66, muted)
-                label(
-                    im,
-                    x,
-                    758 + 40 * (1 - pop((f - phrase(49) - j * 3) / 13)),
-                    "0 段",
-                    105,
-                    red,
-                )
-        if n == 50:
-            label(im, 960, 702, "未扩展同义词", 88, gold)
-        if n == 56:
-            label(im, 960, 716, "你还会怎么搜？", 87, gold)
-    if early:
-        label(im, 960, 754, "知笺使用说明", 59, muted)
+            s = bm["main" if n == 43 else "b_zero"]
+            score = next(v["score"] for v in s if v["id"] == pair[i])
+            text(im, u, v - 458 * z, format(score, ".3f"), 134, color, "num")
+            text(im, u, v - 354 * z, str(pair[i]) + " 号", 45, chalk)
+    if n == 1:
+        w = step(f, phrase(1, 1), 12)
+        text(im, 960, 292, "?", 195, chalk, "cond", opacity=w)
+    elif n == 47:
+        text(im, 960, 223, "b = 0", 69)
+        text(im, 960, 353, "54 号领先", 87, orange, opacity=step(f, events.result, 13))
+    elif n == 43:
+        text(im, 960, 282, "55 号领先", 85, mint, opacity=slide(f, phrase(43, 1), 13))
 
 
-def title(im, f, n):
-    d = ImageDraw.Draw(im)
-    header(im, "知识库实战学习" if n < 7 else "每个查询词单独打分")
-    a = f - events.title
-    rise = ease((f - events.sum) / 16)
-    if rise < 1:
-        y = 463
-        if y > -170:
-            _metal(im, (361, y - 158, 1198, 326), TEAL, 39)
-            for i, ch in enumerate("BM25"):
-                p = pop((a - 4 * i) / 14)
-                x = 541 + 279 * i
-                d.rounded_rectangle((x - 129, y - 134, x + 129, y + 134), 25, "#061417")
-                if p:
-                    plate(
-                        im,
-                        x,
-                        y + 300 * (1 - p),
-                        ch,
-                        "brass" if i < 2 else "jade",
-                        250,
-                        260,
-                        218,
-                    )
-        if rise:
-            # 教学字幕在最上层，字模在槽内合拢，不经过字幕带。
-            band = im.crop((335, 275, 1585, 659))
-            im.paste(field(f).crop((335, 275, 1585, 659)), (335, 275))
-            h = max(1, round(band.height * (1 - rise)))
-            im.paste(band.resize((band.width, h)), (335, round(467 - h / 2)))
-    if n == 6:
-        label(
-            im,
-            960,
-            763 + 64 * (1 - pop((f - events.define) / 18)),
-            "关键词排序",
-            100,
-            cream,
-        )
-    if n == 7 and rise >= 0.94:
-        for j, (word, kind) in enumerate(
-            [("笔记得分", "brass"), ("回收站得分", "jade")]
-        ):
-            x = 480 + j * 715
-            plate(
-                im,
-                x,
-                435 + 340 * (1 - pop((f - events.sum - 13 - 4 * j) / 15)),
-                word,
-                kind,
-                490,
-                170,
-                94,
-            )
-        if f >= phrase(7):
-            label(im, 840, 435, "+", 131, cream)
-            label(im, 1573, 435, "=", 126, cream)
-            label(im, 1750, 435, "总分", 68, gold)
-        if f >= phrase(7, 2):
-            label(im, 960, 755, "高分在前", 91, jade)
-
-
-@lru_cache(48)
-def page(k, active):
-    im = Image.new("RGBA", (240, 346))
-    _metal(im, (3, 8, 233, 331), paper if active else TEAL, 16)
-    d = ImageDraw.Draw(im)
-    d.polygon([(182, 8), (236, 62), (236, 8)], "#09161c")
-    d.polygon([(182, 8), (182, 62), (236, 62)], "#bd955b" if active else "#335057")
-    color = ink if active else muted
-    label(im, 110, 105, str(k), 80, color)
-    for i, w in enumerate([161, 131, 163, 100]):
-        d.rounded_rectangle(
-            (37, 174 + i * 28, 37 + w, 183 + i * 28),
-            4,
-            "#9b855f" if active else "#476069",
-        )
-    if active:
-        d.ellipse((140, 221, 218, 299), "#107a67")
-        d.line((158, 258, 176, 276, 203, 240), cream, 9)
-    return im
-
-
-def pages(im, f, n):
-    probe = "笔记" if n == 20 else "回收站" if n == 21 else ""
-    if n == 9:
-        header(im, "55 号原文分词")
-        p = ease((f - events.split) / 31)
-        for j, word in enumerate(docs[55][:5]):
-            x = 960 + ([-278, -124, -4, 156, 318][j]) * (1 - p) + (-520 + j * 260) * p
-            if p < 0.92:
-                label(im, x, 473, word, 73, cream)
-            else:
-                plate(
-                    im,
-                    x,
-                    473,
-                    word,
-                    "jade" if j == 0 and f >= phrase(9) else "paper",
-                    237,
-                    146,
-                    64,
-                )
-        if f >= phrase(9):
-            label(im, 960, 730, "「回收站」算一个词", 77, jade)
-        return
-    msg = {
-        8: "知笺  ·  6 段原文",
-        10: "笔记  或  回收站",
-        11: "5 段入围",
-        19: "哪个词能缩小范围？",
-        20: "搜「笔记」",
-        21: "搜「回收站」",
-        23: "一段原文算一篇文档",
-    }
-    header(im, msg[n])
-    for j, k in enumerate(docs):
-        x = 305 + j * 262
-        active = False
-        y = 496
-        if n == 11:
-            x += 131 * ease((f - events.chosen) / 20)
-        if n in (8, 19, 23):
-            y += 600 * (1 - pop((f - beats[n - 1] - j * 3) / 22))
-        if n in (10, 11):
-            active = k in scores and f >= phrase(10) + j * 4
-            if k == 56:
-                x += 600 * ease((f - events.chosen) / 20)
-            elif k in pair:
-                y -= 66 * ease((f - phrase(11)) / 14)
-            else:
-                y += 151 * ease((f - phrase(11)) / 14)
-        if probe:
-            active = probe in docs[k] and f >= beats[n - 1] + 2 * j
-            if n == 21 and f < events.rare + j * 2:
-                active = "笔记" in docs[k]
-            if n == 21:
-                y -= (
-                    53
-                    if k in pair
-                    else 53 * (k != 56) * (1 - ease((f - events.rare - j * 2) / 12))
-                )
-            elif active:
-                y -= 53 * ease((f - events.common - j * 2) / 12)
-        paste(im, page(k, active), x, y)
-    if probe and f >= phrase(n):
-        label(im, 960, 788, f"{bm['df'][probe]} / 6", 102, gold if n == 20 else jade)
-    elif n == 23:
-        label(im, 960, 792, "同一段出现多次，也只算一段", 65, muted)
-    elif n == 19:
-        label(im, 960, 797, "笔记      /      回收站", 70, gold)
-    elif n == 8:
-        label(im, 960, 803, "使用说明   ·   离线附件说明", 62, muted)
-
-
-def stamps(im, f, n):
-    header(
-        im,
-        (
-            "两段都写了「回收站」"
-            if n == 25
-            else "多出来的两次「笔记」" if n > 25 else "关键词出现了几次？"
-        ),
+@lru_cache(4)
+def rulebar(hue):
+    # 发丝纹面，明暗交界线与主光源方向一致
+    y, x = np.mgrid[0:96, 0:1152]
+    array = np.array([int(hue[i : i + 2], 16) for i in (1, 3, 5)])
+    brightness = (
+        0.80
+        + 0.16 * np.cos(y / 92 * 2.8)
+        + 0.09 * np.sin(x / 111 + y / 300)
+        + 0.11 * np.exp(-(((x - 260) / 120) ** 2))
     )
-    for i, k in enumerate(pair):
-        if n == 12 and i:
-            continue
-        y = 383 + i * 285
-        label(
-            im,
-            255 - 480 * ease((f - events.isolate) / 17) if n == 27 else 255,
-            y,
-            f"{k} 号",
-            76,
-            red if not i else jade,
+    v = brightness[:, :, None] * array
+    v += np.random.default_rng(9).normal(0, 3, (96, 1, 1))
+    v[:3] += 47
+    v[-8:] *= 0.53
+    return Image.fromarray(v.clip(0, 255).astype("uint8"))
+
+
+def scores_scene(im, f, n):
+    extra = step(f, events.combine, 20)
+    margin = n in (40, 42)
+    highlighted = n == 40 and f >= phrase(40, 1) or n == 42 and f >= phrase(42, 1)
+    title = binword if n < 41 else "回收站  +  笔记"
+    text(im, 158, 228, title, 86, chalk, align=-1)
+    if margin:
+        term = binword if n == 40 else note
+        diff = abs(
+            scores[54]["contributions"][term] - scores[55]["contributions"][term]
         )
-        for j, word in enumerate(w for w in docs[k] if w in report["query"]):
-            if n < 14:
-                at = (
-                    [phrase(12), phrase(12) + 9, phrase(12, 2), phrase(12) + 18][j]
-                    if not i
-                    else phrase(13) + 10 * j
-                )
-                x = 570 + j * 321
-            else:
-                at = events.both
-                x = 570 if word == "回收站" else 891
-                if not i and j in [1, 3]:
-                    x = 1212 if j == 1 else 1533
-                    at = events.extra + (0 if j == 1 else 8)
-            if f < at:
-                continue
-            dy = 80 * (1 - pop((f - at) / 12))
-            if n == 27:
-                p = ease((f - events.isolate) / 22)
-                if not i and j in (1, 3):
-                    x -= 413 * p
-                    dy += 127 * p
-                else:
-                    dy += 800 * p
-                    if y + dy > 838:
-                        continue
-            plate(
-                im,
-                x,
-                y + dy,
-                word,
-                "jade" if word == "回收站" else "brass",
-                295,
-                136,
-                65,
-            )
-
-
-def ranks(im, f, n):
-    if n == 18:
-        header(im, "同一批原文，只比名次")
-        for i, (s, order) in enumerate([("ts_rank", [54, 55]), ("BM25", [55, 54])]):
-            y = 390 + 255 * i
-            label(im, 388, y, s, 88)
-            for j, k in enumerate(order):
-                plate(
-                    im,
-                    944 + j * 539,
-                    y + 50 * (1 - pop((f - events.compare - j * 4) / 16)),
-                    f"第 {j+1} 名    {k} 号",
-                    "red" if k == 54 else "jade",
-                    490,
-                    155,
-                    63,
-                )
-        return
-    pg = f < phrase(16)
-    header(im, "PostgreSQL   ·   ts_rank" if pg else "BM25")
-    sheet = report["postgres"]["main"] if pg else bm["main"]
-    data = {r["id"]: r["score"] for r in sheet}
-    p = ease((f - events.bmWon) / 26)
-    for i, k in enumerate(pair):
-        spread = ease(min(p, 1 - p) / 0.18)
-        x = 960 + (-1 if i else 1) * 468 * spread
-        travel = ease((p - 0.18) / 0.64)
-        y = 343 + 222 * (travel if not i else 1 - travel)
-        entry = ease((f - events.pg - i * 5) / 19)
-        x += 1900 * (1 - entry)
-        if 0 < p < 1:
-            size = round(970 - 185 * spread)
-        else:
-            size = 970
-        score = f"{data[k]:.5f}" if pg else f"{data[k]:.3f}" if n >= 17 else "？"
-        plate(im, x, y, f"{k} 号      {score}", "jade" if i else "red", size, 158, 85)
-    if n == 15 and f >= phrase(15):
-        label(im, 960, 796, "打开回收站，选中误删的笔记，再点「恢复」。", 67, cream)
-    if n == 17 and f >= phrase(17):
-        label(im, 960, 796, "回收站只保留删除未满 30 天的笔记。", 70, cream)
-    if n in (14, 16):
-        label(im, 960, 789, "前两名", 59, muted)
-
-
-def weights(im, f, n):
-    if n == 22 and f < phrase(22):
-        header(im, "哪个词更少见？")
+        author = 55 if n == 40 else 54
+        opacity = slide(f, phrase(n, 1) - 2, 9)
+        text(
+            im, 1480, 234, str(author) + " 号多得", 48, slate, align=1, opacity=opacity
+        )
+        text(
+            im,
+            1780,
+            222,
+            "+%.2f" % diff,
+            120,
+            tones[author - 54],
+            "num",
+            1,
+            opacity=opacity,
+        )
+    elif n < 41:
+        text(
+            im,
+            1772,
+            226,
+            "单词得分",
+            50,
+            slate,
+            align=1,
+            opacity=slide(f, events.inspect + 15, 18),
+        )
     else:
-        header(im, "逆文档频率    IDF")
-    for j, s in enumerate(report["query"]):
-        x = 550 + j * 820
-        plate(im, x, 373, s, "brass" if not j else "jade", 480, 146, 87)
-        label(im, x, 572, f"{bm['df'][s]} 段含这个词", 69, cream)
-        if f >= phrase(22):
-            y = 760 + 40 * (
-                1 - pop((f - (events.weight if n == 24 else phrase(22)) - 4 * j) / 17)
-            )
-            label(im, x, y, f"{bm['idf'][s]:.3f}", 118, gold if not j else jade)
-    label(im, 960, 760, "<" if f >= phrase(22) else "", 110, muted)
-
-
-def repeating(im, f, n):
-    d = ImageDraw.Draw(im)
-    header(im, "假设  ·  段长固定为 37 词", gold)
-    label(
-        im,
-        960,
-        309,
-        "「笔记」的得分" if n < 33 else "词频饱和",
-        78,
-        jade if n == 33 else cream,
-    )
-    widths = bm["tf_at_avgdl"]
-    d.rounded_rectangle((256, 441, 1664, 598), 24, "#102730", line, 4)
-    for i in range(41):
-        x = 259 + i * 35
-        d.line((x, 613, x, 629 + 16 * (i % 5 == 0)), muted, 3)
-    for j, (s, c) in enumerate(zip(widths, [gold, jade, red])):
-        at = beats[28 + j]
-        if f < at:
+        text(im, 1772, 226, "总分", 52, slate, align=1)
+    x0 = 350
+    unit = 644
+    for j in range(91):
+        if j > 91 * slide(f, events.inspect, 49):
             continue
-        x = 260 + round(3500 * (widths[j - 1] if j else 0))
-        delta = s - (widths[j - 1] if j else 0)
-        p = ease((f - at) / 20)
-        w = round(delta * 3500 * p)
-        if w > 4:
-            d.rounded_rectangle((x + 2, 445, x + w - 2, 594), min(16, (w - 3) // 2), c)
-        if p > 0.9:
-            label(im, x + w / 2, 519, f"+{delta:.2f}", 74, ink, w - 20)
-        y = 766
-        tx = 476 + j * 484
-        label(im, tx, 714, f"第 {j+1} 次后", 52, muted)
-        if f >= phrase(29 + j):
-            label(im, tx, 821, f"{s:.2f}", 90, c)
-    if n == 28 and f >= phrase(28):
-        label(im, 960, 771, "全库平均    222 ÷ 6 = 37", 74, muted)
-    if n >= 32:
-        x = (
-            260
-            + round(3500 * widths[0])
-            + round(
-                (widths[2] - widths[0]) * 3500 * ease((f - events.diminishing) / 54)
-            )
+        x = x0 + unit * j / 50
+        line(im, x, 371, x, 371 - (24 if j % 10 == 0 else 11), "#7e8b8f", 2)
+        if j % 20 == 0:
+            text(im, x, 318, "%g" % (j / 50), 31, slate, "book")
+    for i, doc in enumerate(pair):
+        a, b = parts(doc, f)
+        y = 465 + i * 256
+        inkcolor = tones[i]
+        text(
+            im,
+            211,
+            y + 3,
+            doc,
+            113,
+            inkcolor,
+            "cond",
+            opacity=slide(f, events.inspect + 7 * i, 15),
         )
-        d.polygon([(x - 16, 389), (x + 16, 389), (x, 427)], cream)
-
-
-def lengths(im, f, n):
-    d = ImageDraw.Draw(im)
-    header(
-        im,
-        (
-            "原文节选"
-            if n == 34
-            else "每一格，代表一个词" if n < 37 else "同一个词，各出现一次"
-        ),
-    )
-    for i, k in enumerate(pair):
-        y = 361 + i * 310
-        at = beats[34 + i]
-        words = docs[k]
-        label(im, 245, y, str(k) + " 号", 73, red if not i else jade)
-        if n == 34:
-            excerpt = (
-                "打开回收站，选中误删的笔记，再点「恢复」。",
-                "回收站只保留删除未满 30 天的笔记。",
-            )[i]
-            plate(
+        line(
+            im,
+            x0,
+            y + 47,
+            x0 + 1.80 * unit * slide(f, events.inspect + 7 * i, 40),
+            y + 47,
+            "#50565c",
+        )
+        for val, prev, c in [(a, 0, inkcolor), (b, a, "#ffcf72")]:
+            if val > 0:
+                l = x0 + round(prev * unit)
+                width = round(val * unit)
+                if width > 1:
+                    im.paste(rulebar(c).crop((0, 0, width, 96)), (l, y - 48))
+        if a > 0:
+            text(im, 1768, y, "%.2f" % (a + b), 124, white, "num", 1)
+            if extra > 0:
+                text(
+                    im,
+                    x0 + unit * a - 8,
+                    y + 96,
+                    "%.2f" % a,
+                    49,
+                    inkcolor,
+                    "bold",
+                    1,
+                    opacity=extra,
+                )
+                text(
+                    im,
+                    x0 + unit * a + 24,
+                    y + 96,
+                    "+ %.2f" % scores[doc]["contributions"][note],
+                    49,
+                    "#ffcf72",
+                    "bold",
+                    -1,
+                    opacity=extra,
+                )
+        else:
+            text(
                 im,
-                1083 + 1750 * (1 - ease((f - events.spread - 8 * i) / 21)),
+                1768,
                 y,
-                excerpt,
-                "paper",
-                1375,
-                161,
-                58,
+                "?",
+                118,
+                slate,
+                "num",
+                1,
+                opacity=slide(f, events.inspect + 22 + i * 9, 12),
             )
-            continue
-        count = round(ease((f - at) / 25) * len(words))
-        for j in range(count):
-            x = 381 + j * 37
-            hit = words[j] == "回收站" and n >= 37
-            d.rounded_rectangle(
-                (x, y - 49, x + 30, y + 49),
-                7,
-                gold if hit else (red if not i else jade),
+    if n == 40:
+        a, b = [x0 + unit * parts(doc, f)[0] for doc in pair]
+        d = step(f, events.margin, 18)
+        for x in [a, b]:
+            for k in range(round(10 * d)):
+                line(im, x, 526 + 15 * k, x, 534 + 15 * k, slate, 2)
+        line(im, a, 596, a + (b - a) * d, 596, mint, 4)
+    if highlighted and n == 42:
+        for i, doc in enumerate(pair):
+            x = x0 + unit * parts(doc, f)[0]
+            line(
+                im,
+                x,
+                596 + i * 256,
+                x + unit * parts(doc, f)[1],
+                596 + i * 256,
+                "#ffcf72",
+                3,
             )
-            if hit:
-                d.line((x + 15, y + 54, x + 15, y + 85), gold, 4)
-                label(im, x + 15, y + 129, "回收站", 57, gold)
-        if count == len(words):
-            label(im, 1718, y, f"{count} 词", 59, cream, 200)
 
 
-def control(im, f, n):
-    if n == 46:
-        remaining = events.result - f
-        header(im, "关闭长度修正，谁排第一？")
-        draw_balance(im, 0, ("54 号", "？"), ("55 号", "？"), dial="b = 0")
-        if remaining <= 60:
-            num = (remaining + 19) // 20
-            d = ImageDraw.Draw(im)
-            d.ellipse((868, 444, 1052, 628), "#102329", line, 6)
-            d.arc((868, 444, 1052, 628), -90, -90 + remaining * 6, gold, 9)
-            label(im, 960, 536, str(num), 105, cream)
-        return
-    header(im, "长度修正")
-    d = ImageDraw.Draw(im)
-    cx, cy = 622, 582
-    for r, c in [
-        (227, ink),
-        (221, gold),
-        (213, "#724e2c"),
-        (201, "#396066"),
-        (185, "#152d35"),
-    ]:
-        d.ellipse((cx - r, cy - r, cx + r, cy + r), c)
-    for j in range(21):
-        theta = pi * (0.78 + 1.44 * j / 20)
+def dial(im, f, n):
+    moved = step(f, phrase(45, 1) + 3, 34) if n != 57 else step(f, phrase(57, 1), 25)
+    b = bm["b"] * (1 - moved)
+    zoom = (
+        1 - step(f, events.parameter, 66)
+        if n != 57
+        else 0.2 * (1 - slide(f, events.tryCode, 18))
+    )
+    radius = 363 + 380 * zoom
+    x, y = 1320 + 160 * zoom, 526 + 80 * zoom
+    paste(im, shade(1320, 961, 255), x + 35, y + 57)
 
-        def xy(r):
-            return (cx + round(r * cos(theta)), cy + round(r * sin(theta)))
+    def at(angle, r):
+        return x + r * sin(angle), y - r * cos(angle)
 
-        d.line(
-            (*xy(237), *xy(267 if j % 5 == 0 else 253)),
-            gold if j % 5 == 0 else muted,
-            8 if j % 5 == 0 else 4,
+    theta = (b - 0.5) * pi * 1.42
+    for j in range(101):
+        a = (j / 100 - 0.5) * pi * 1.42
+        major = j % 25 == 0
+        c = orange if j <= round(b * 100) else "#829198"
+        line(
+            im,
+            *at(a, radius + 9),
+            *at(a, radius + (46 if major else 26 if j % 5 == 0 else 17)),
+            c,
+            5 if major else 2,
         )
-        if j % 5 == 0:
-            label(im, *xy(313), ("%g" % (j / 20)), 48, cream)
-    b = 0.75 * (1 - ease((f - phrase(45) - 5) / 30))
-    theta = pi * (0.78 + 1.44 * b)
-    d.line(
-        (cx, cy, cx + round(165 * cos(theta)), cy + round(165 * sin(theta))), gold, 22
-    )
-    _pin(d, cx, cy, 64)
-    plate(im, 1372, 504, "b = 0" if not b else f"b = {b:.2f}", "teal", 593, 218, 99)
-    label(im, 1372, 712, "不看段长" if not b else "平均段长 37 词", 62, jade)
-
-
-def advice(im, f, n):
-    found = n == 52
-    header(im, "入围了，名次靠后" if found else "没有命中")
-    contributions = next(
-        row["contributions"] for row in bm["b_zero"] if row["id"] == 55
-    )
-    words = (
-        [(word, f"{contributions[word]:.2f}") for word in report["query"]]
-        if found
-        else (("查询词", "垃圾箱"), ("原文", "回收站"))
-    )
-    if found:
-        label(im, 960, 293, "b = 0 时，55 号排第二", 60, muted)
-    for i, (s, detail) in enumerate(words):
-        x = 533 + i * 854
-        at = phrase(52, 2) if found else phrase(51, i + 1)
-        plate(im, x, 493, s, "brass" if not i else "jade", 544, 163, 83)
-        if f >= at:
-            label(im, x, 718 + 77 * (1 - pop((f - at) / 14)), detail, 96, cream)
-    if f >= phrase(n, 2):
-        label(im, 960, 718, "+" if found else "≠", 86, gold)
-
-
-@lru_cache(1)
-def manual():
-    im = Image.new("RGBA", (1632, 614))
-    _metal(im, (4, 14, 1624, 597), ("#76583d", "#ecd19c", "#93683c"), 20)
-    _metal(im, (4, 0, 1624, 593), paper, 20)
-    d = ImageDraw.Draw(im)
-    for j in range(8):
-        d.ellipse((30, 32 + 68 * j, 50, 52 + 68 * j), ink)
-    d.line((89, 0, 89, 591), "#d56b50", 3)
-    d.line((125, 143, 1550, 143), "#bc9c6d", 3)
-    label(im, 824, 84, "第四章    找回误删的笔记", 71, ink)
-    label(im, 824, 233, "打开回收站，选中误删的笔记，再点「恢复」。", 61, ink)
-    label(im, 824, 492, "到期后系统会自动清除。", 67, ink)
-    return im
-
-
-def evidence(im, f, n):
-    header(im, "《知笺使用说明》")
-    if n < 55:
-        page = manual().copy()
-        d = ImageDraw.Draw(page)
-        p = ease((f - events.excerpt - 31) / 21)
-        if p:
-            d.rounded_rectangle((765, 309, 765 + round(p * 342), 408), 9, "#ffbd53")
-        label(page, 824, 358, "回收站只保留删除未满 30 天的笔记。", 78, ink, 1444)
-        paste(im, page, 960, 573 + 780 * (1 - ease((f - events.source) / 20)))
+        if major:
+            u, v = at(a, radius + 86)
+            if 47 < v < 847 and 810 < u < 1855:
+                text(
+                    im,
+                    u,
+                    v,
+                    "%g" % (j / 100),
+                    43,
+                    chalk,
+                    "num",
+                    opacity=step(v, 47, 36),
+                )
+    knob = asset("knob")
+    paste(im, scale(knob, radius * 2.18 / knob.width), x, y)
+    p, q = at(theta, radius * 0.47), at(theta, radius * 0.774)
+    line(im, *p, *q, "#0e1416", 22)
+    line(im, *p, *q, orange, 14)
+    text(im, x, y, "b", 127, chalk, "bold")
+    u = 129 - 55 * zoom
+    text(im, u, 279, "长度修正", 70, chalk, align=-1)
+    line(im, u + 5, 366, u + 510, 366, "#667076", 2)
+    text(im, u - 7, 552, ("%.2f" % b if b else "0"), 291, orange, "num", -1)
+    if n == 57:
+        text(im, u, 791, "代码见置顶评论", 53, slate, align=-1)
     else:
-        label(im, 960, 371, "未满 30 天", 125, gold)
-        d = ImageDraw.Draw(im)
-        d.line((257, 611, 1355, 611), jade, 18)
-        d.line((1355, 611, 1687, 611), red, 18)
-        d.line((1355, 511, 1355, 702), cream, 6)
-        for x in range(257, 1340, 61):
-            d.line((x, 609, x, 644), jade, 4)
-        p = ease((f - events.expiry) / 32)
-        x = 314 + round(p * 1041)
-        d.polygon([(x - 27, 515), (x + 27, 515), (x, 579)], gold)
-        label(im, 609, 763, "仍在期限内", 66, jade)
-        if f >= phrase(55):
-            label(im, 1371, 763, "满 30 天，已到期", 69, red)
+        text(
+            im,
+            u,
+            788,
+            "k₁   =   1.2",
+            54,
+            slate,
+            "plain",
+            -1,
+            opacity=step(f, events.dial, 15),
+        )
+
+
+def guess(im, f):
+    start = events.result - 60
+    p = (f - start) / 20
+    for j in range(60):
+        a = j / 30 * pi
+        c = orange if j <= round(max(0, p) * 20) else "#5b676b"
+        r = 319 - 30 * slide(f, events.predict, 16)
+        line(
+            im,
+            960 + r * sin(a),
+            506 - r * cos(a),
+            960 + (r + 16 + (25 if j % 5 == 0 else 0)) * sin(a),
+            506 - (r + 16 + (25 if j % 5 == 0 else 0)) * cos(a),
+            c,
+            7 if j % 5 == 0 else 3,
+        )
+    value = "?" if f < start else str(3 - int(p))
+    size = 362 if p < 0 else 333 + round((1 - slide(p % 1, 0, 0.59)) * 87)
+    text(im, 960, 502, value, size, chalk, "cond")
+    for i, doc in enumerate(pair):
+        x = 377 + i * 1166
+        text(im, x, 479, doc, 210, tones[i], "cond")
+        text(im, x, 634, "号", 49, slate)
 
 
 def body(f):
     n = bisect_right(beats, f)
-    im = field(f)
+    im = field(int(n in (2, 3, 8, 9, 12, 14, 15, 22, 33, 44, 45, 53, 57)), f)
     if n in (1, 4, 43, 47):
-        scales(im, f, n)
-    elif n in (2, 3, 48, 49, 50, 56):
-        search(im, f, n)
-    elif n <= 7:
-        title(im, f, n)
-    elif n <= 11 or n in (19, 20, 21, 23):
-        pages(im, f, n)
-    elif n <= 13 or 25 <= n <= 27:
-        stamps(im, f, n)
-    elif n <= 18:
-        ranks(im, f, n)
-    elif n <= 24:
-        weights(im, f, n)
-    elif n <= 33:
-        repeating(im, f, n)
-    elif n <= 37:
-        lengths(im, f, n)
-    elif n <= 42:
-        sumbars(im, f, n)
-    elif n <= 46:
-        control(im, f, n)
-    elif n <= 52:
-        advice(im, f, n)
-    elif n <= 55:
-        evidence(im, f, n)
+        twin(im, f, n)
+    elif 38 <= n <= 42:
+        scores_scene(im, f, n)
+    elif n in (44, 45, 57):
+        dial(im, f, n)
+    elif n == 46:
+        guess(im, f)
     else:
-        header(im, "改一次 b，再比一次名次")
-        for i, term in enumerate(("b = 0.75", "b = 0")):
-            plate(
-                im,
-                554 + i * 807,
-                473 + 500 * (1 - pop((f - events.tryCode - i * 5) / 19)),
-                term,
-                "teal" if not i else "brass",
-                637,
-                217,
-                100,
-            )
-        label(im, 960, 781, "复算代码在置顶评论", 75, jade)
-    # 从材料向证据推近，读到数字时锁住机位。角标和字幕后合成。
-    moves = {
-        4: (1.04, 1.0),
-        5: (0.89, 1),
-        8: (0.91, 1),
-        9: (1.05, 1.13),
-        15: (1.0, 1.045),
-        17: (1, 1.04),
-        22: (0.92, 1.04),
-        27: (1, 1.15),
-        37: (1, 1.042),
-        44: (0.86, 1),
-        47: (1, 1.05),
-        53: (0.9, 1),
-        56: (0.96, 1.07),
-    }
-    if n in moves:
-        z0, z1 = moves[n]
-        u = ease((f - beats[n - 1]) / min(44, (beats[n] - beats[n - 1]) * 0.6))
-        z = z0 + (z1 - z0) * u
-        if abs(z - 1) > 0.0005:
-            matrix = cv2.getRotationMatrix2D((960, 495), 0, z)
-            im = Image.fromarray(
-                cv2.warpAffine(
-                    np.asarray(im), matrix, im.size, borderMode=cv2.BORDER_REFLECT_101
-                )
-            )
+        editorial(im, f, n)
+    # 短语间共用同一条镜头轨道，焦点取读者正在追踪的字、刻度或书页。
+    for first, last, zoom, cx, cy in [
+        (2, 2, 0.053, 769, 443),
+        (7, 7, 0.063, 951, 462),
+        (9, 9, 0.056, 577, 440),
+        (12, 12, 0.061, 1368, 435),
+        (13, 13, 0.061, 1368, 585),
+        (14, 15, 0.041, 1237, 380),
+        (16, 17, 0.046, 1169, 418),
+        (18, 18, 0.081, 960, 476),
+        (22, 24, 0.043, 1150, 440),
+        (25, 27, 0.049, 1079, 505),
+        (28, 28, 0.037, 767, 448),
+        (29, 33, 0.047, 1032, 479),
+        (37, 37, 0.062, 868, 596),
+        (48, 49, 0.074, 795, 455),
+        (50, 51, 0.058, 1232, 602),
+        (52, 52, 0.064, 983, 473),
+        (53, 53, 0.041, 553, 432),
+        (54, 54, 0.095, 566, 636),
+        (56, 56, 0.048, 768, 505),
+    ]:
+        if first <= n <= last:
+            progress = step(f, beats[first - 1], beats[last] - beats[first - 1])
+            m = cv2.getRotationMatrix2D((cx, cy), 0, 1 + zoom * progress)
+            im = Image.fromarray(cv2.warpAffine(np.asarray(im), m, im.size))
+            break
     return im
 
 
@@ -828,3 +462,769 @@ def frame(f):
     i = bisect_right(times, f) - 1
     sub = t.cues[i][2] if i >= 0 and f < t.cues[i][1] else ""
     return finish(im, f, sub)
+
+
+@lru_cache(1)
+def volume():
+    # 把油墨按书壳的真实角点投影；保留布纹与原来受光。
+    cover = asset("book").copy()
+    pts = json.loads((stock / "book.json").read_text())["cover"]
+    plate = Image.new("RGBA", (820, 1220))
+    text(plate, 67, 179, "知笺", 185, ink, "song", -1)
+    text(plate, 75, 361, "使用说明", 79, ink, "song", -1)
+    line(plate, 78, 466, 745, 466, ink, 5)
+    # 翻开的书页形标志，每页绕同一条书脊展开
+    d = ImageDraw.Draw(plate)
+    for i in range(16):
+        a = i * 0.154 - 0.31
+        u, v = 433 + 275 * sin(a), 1003 - 275 * cos(a)
+        d.polygon(
+            [(376, 1039), (u - 112, v - 131), (u + 9, v - 112), (460, 998)], fill=oxide
+        )
+        line(plate, 403, 1028, u + 9, v - 112, "#f7e7cf", 4)
+    line(plate, 78, 1090, 745, 1090, ink, 4)
+    text(plate, 78, 1140, "第四章", 34, ink, "cn", -1)
+    text(plate, 748, 1140, "找回误删的笔记", 34, ink, "cn", 1)
+    matrix = cv2.getPerspectiveTransform(
+        np.float32([(0, 0), (820, 0), (820, 1220), (0, 1220)]), np.float32(pts)
+    )
+    stamp = cv2.warpPerspective(np.asarray(plate), matrix, cover.size)
+    rgba = np.array(cover)
+    mask = stamp[:, :, 3:4].astype("float32") / 255
+    rgba[:, :, :3] = (rgba[:, :, :3] * (1 - mask * (1 - stamp[:, :, :3] / 255))).astype(
+        "uint8"
+    )
+    return Image.fromarray(rgba)
+
+
+def show_book(im, x, y, height):
+    paste(im, shade(855, 320, 222), x - 92, y + 0.37 * height)
+    paste(im, scale(volume(), height / volume().height), x, y)
+
+
+def question(im, f, n):
+    p = slide(f, events.ask, 25)
+    q = slide(f, events.query, 23)
+    x = 1350 + 290 * (1 - p) + 1100 * q
+    show_book(im, x, 526 + 43 * (1 - p), 826 + 60 * (1 - p) + 12 * q)
+    if n == 2:
+        for j, (s, c, when) in enumerate(
+            [
+                ("删掉的笔记", chalk, events.ask),
+                ("在回收站", chalk, phrase(2, 1)),
+                ("能放多久？", orange, phrase(2, 2)),
+            ]
+        ):
+            alpha = slide(f, when, 12)
+            text(
+                im,
+                142 + 50 * (1 - alpha),
+                298 + j * 197,
+                s,
+                148 if j != 1 else 124,
+                c,
+                align=-1,
+                opacity=alpha,
+            )
+        return
+    for i, (s, when) in enumerate([(note, phrase(3, 1)), (binword, phrase(3, 2))]):
+        u = [575, 1306][i] - 212 * (1 - q)
+        reveal = slide(f, when, 14)
+        text(
+            im,
+            u,
+            479 + 42 * (1 - reveal),
+            s,
+            191,
+            chalk if not reveal else tones[i],
+            opacity=0.4 + 0.6 * reveal,
+        )
+        line(im, u - 171 * reveal, 648, u + 171 * reveal, 648, tones[i], 10)
+    line(im, 943, 356, 878, 652, slate, 3)
+
+
+@lru_cache(4)
+def typeblock():
+    letters = [asset("glyph-" + c) for c in "BM25"]
+    return letters, sum(l.width for l in letters) + 66
+
+
+def logo(im, f, n):
+    letters, width = typeblock()
+    travel = slide(f, events.title, 35)
+    defn = slide(f, events.define, 21)
+    z = (1575 - 194 * defn + 1350 * (1 - travel)) / width
+    x = 960 - width * z / 2 + 350 * (1 - travel)
+    for i, obj in enumerate(letters):
+        u = slide(f, events.title + i * 5, 19)
+        v = x + obj.width * z / 2
+        y = 495 - 90 * defn + (-1) ** i * 335 * (1 - u)
+        paste(im, shade(611, 121, 231), v, y + 0.515 * z * obj.height)
+        paste(im, scale(obj, z), v, y)
+        x += z * (obj.width + 22)
+    if defn:
+        text(
+            im,
+            960,
+            730 + 35 * (1 - defn),
+            "关键词检索的打分算法",
+            70,
+            chalk,
+            opacity=defn,
+        )
+        for x in (349, 1571):
+            line(im, x - 90 * defn, 730, x + 90 * defn, 730, orange, 4)
+
+
+def formula(im, f):
+    b = step(f, phrase(7, 1) - 3, 12)
+    c = step(f, phrase(7, 2) - 2, 14)
+    for i, s in enumerate([note, binword]):
+        x = 475 + 912 * i + (-1) ** i * 119 * b
+        text(im, x, 459 - 66 * c, s, 155, tones[i])
+        text(im, x, 614 - 66 * c, "得分", 60, slate)
+    plus(im, 877, 471 - 66 * c, 48 * b, chalk, 13)
+    text(im, 940, 769, "合计分高的排在前面", 70, chalk, opacity=c)
+
+
+@lru_cache(36)
+def folio(doc, hot):
+    # 同册的六段原文按编号制成错落的书页，露出书眉与命中词。
+    w, h = 394, 537
+    page = sheet(w, h)
+    color = oxide if doc != 55 else sea
+    line(page, 29, 39, 365, 39, ink, 3)
+    text(page, 26, 131, doc, 172, color if hot else ink, "cond", -1)
+    line(page, 30, 221, 364, 221, ink, 2)
+    words = docs[doc]
+    s = (
+        hot
+        if hot and hot in words
+        else next((w for w in words if w in report["query"]), words[0])
+    )
+    start = words.index(s)
+    if not hot:
+        s = ["创建", "整理", "搜索", "找回", "回收站", "离线"][doc - 51]
+        start = words.index(s)
+    text(page, 26, 294, s, 68, color if hot else ink, "song", -1)
+    data = "".join(words[start + 1 :])[:27]
+    for i in range(3):
+        if data[9 * i : 9 * i + 9]:
+            text(page, 30, 378 + i * 46, data[9 * i : 9 * i + 9], 31, ink, "song", -1)
+    return page.convert("RGBA")
+
+
+def index(im, f, n):
+    cold = n in (8, 19)
+    word = note if n == 20 else binword if n >= 21 else ""
+    onset = {
+        8: events.six,
+        10: phrase(10, 1),
+        11: phrase(10, 1),
+        19: events.narrow,
+        20: phrase(20, 1),
+        21: phrase(21, 1),
+    }.get(n, events.rare)
+    if n < 19:
+        label = "知笺使用说明" if n == 8 else "笔记   /   回收站"
+        count = 6 if n == 8 or f < onset else 5
+        suffix = "段原文" if n == 8 or f < onset else "段入围"
+    else:
+        label = word or "哪个词更少见？"
+        count = bm["df"][word] if word else 6
+        suffix = "段命中" if word else "段原文"
+    text(im, 157, 216, label, 92, chalk, align=-1)
+    text(
+        im,
+        1558,
+        217,
+        count,
+        155,
+        orange if count == 5 else mint if count == 2 else chalk,
+        "cond",
+        1,
+    )
+    text(im, 1593, 239, suffix, 49, slate, align=-1)
+    for j, doc in enumerate(docs):
+        let = step(f, onset + j * 2, 13)
+        enter = (
+            slide(f, events.six + j * 3, 18)
+            if n == 8
+            else slide(f, events.narrow + j * 3, 17) if n == 19 else 1
+        )
+        inrange = any(w in docs[doc] for w in ([word] if word else report["query"]))
+        live = not cold and inrange
+        chosen = step(f, phrase(11, 1), 22) if n == 11 else 0
+        x = 304 + j * 252 + 140 * (1 - enter)
+        y = 627 + 740 * (1 - enter) + (j - 2.5) ** 2 * 6
+        if n == 21 and doc in pair:
+            x -= 237 * let
+        if n == 21 and doc == 56:
+            continue
+        if n == 21 and not inrange and note in docs[doc]:
+            y += 710 * let
+        elif not inrange and not cold:
+            y += 770 * let
+        elif live:
+            y -= 35 * let
+        if chosen:
+            x += (-235 if doc in pair else 0) * chosen
+            y += (-12 if doc in pair else 811) * chosen
+        hot = (
+            (word if word else (note if doc != 55 else binword))
+            if live and let > 0.08
+            else ""
+        )
+        src = folio(doc, hot)
+        if live and let > 0 and doc in pair and n == 11:
+            src = src.copy()
+            line(src, 28, 39, 366, 39, colors[doc - 54], 12)
+        if y < 982:
+            tilt = (2.5 - j) * 2.3
+            if y > 718:
+                paste(im, rotate(src, tilt), x, y, opacity=1 - step(y, 718, 254))
+            else:
+                edge(im, x, y, src, tilt)
+
+
+def split(im, f):
+    p = slide(f, events.split, 18)
+    q = slide(f, phrase(9, 1), 17)
+    text(im, 153, 236, "55 号原文", 71, mint, align=-1)
+    tiles = docs[55][:5]
+    widths = [(len(s) * 124 + 46) for s in tiles]
+    gap = 26 * p
+    x = 960 - (sum(widths) + gap * 4) / 2
+    for j, (s, width) in enumerate(zip(tiles, widths)):
+        piece = sheet(width, 251).convert("RGBA")
+        if j == 0:
+            line(piece, 23, 220, 23 + (width - 46) * q, 220, oxide, 9)
+        text(piece, width / 2, 124, s, 123, oxide if j == 0 and q else ink, "song")
+        edge(im, x + width / 2, 525 - (q * 52 if j == 0 else 0), piece, 0)
+        x += width + gap
+    if q:
+        text(
+            im,
+            960 - (sum(widths) + gap * 4) / 2 + widths[0] / 2,
+            718,
+            "一个词",
+            63,
+            chalk,
+            opacity=q,
+        )
+
+
+def hit(im, f, n):
+    doc = 54 if n == 12 else 55
+    col = tones[doc - 54]
+    words = [w for w in docs[doc] if w in report["query"]]
+    p = slide(f, beats[n - 1], 20)
+    text(im, 349, 475 + 47 * (1 - p), doc, 407, col, "cond")
+    text(im, 340, 718, "号原文", 59, chalk)
+    timespan = phrase(n, 1)
+    for j, w in enumerate(words):
+        when = (
+            (timespan + 9 * j if w == note else phrase(12, 2))
+            if n == 12
+            else timespan + 9 * j
+        )
+        a = slide(f, when, 11)
+        y = 505 + (j - (len(words) - 1) / 2) * 161
+        x = 755
+        line(im, x, y + 76, 1753, y + 76, "#4c5357")
+        text(
+            im,
+            x,
+            y,
+            "第 %d 词"
+            % (1 + [k for k, s in enumerate(docs[doc]) if s in report["query"]][j]),
+            42,
+            slate,
+            align=-1,
+            opacity=a,
+        )
+        text(im, x + 537, y + 25 * (1 - a), w, 94, chalk, opacity=a)
+        if a:
+            plus(im, 1708, y, 16 * a, col, 5)
+
+
+def race(im, f, n):
+    b = slide(f, events.bmWon, 24)
+    pg = report["postgres"]["main"]
+    rank = [r["id"] for r in pg]
+    if n == 18:
+        for i, label in enumerate(["全文检索", "BM25"]):
+            x = 506 + i * 908
+            text(im, x, 256, label, 92, slate)
+            doc = [rank[0], bm["main"][0]["id"]][i]
+            text(im, x, 548, doc, 410, tones[doc - 54], "cond")
+            text(im, x, 778, "第 1 名", 57, white, opacity=slide(f, phrase(18, 1), 12))
+        line(im, 960, 217, 960, 826, "#58636b")
+        return
+    restore = n == 15 and f >= phrase(15, 1)
+    expiry = n == 17 and f >= phrase(17, 1)
+    swap = n == 16 and f >= phrase(16, 1)
+    algo = "BM25" if n == 17 or swap else "全文检索"
+    text(im, 144, 221, algo, 103, chalk, align=-1)
+    if n in (14, 16):
+        for j, doc in enumerate(rank):
+            x = 775 + 214 * j
+            u = slide(f, beats[n - 1] + 3 * j, 13)
+            text(
+                im,
+                x,
+                225 + 30 * (1 - u),
+                doc,
+                81,
+                tones[j] if j < 2 else slate,
+                "cond",
+                opacity=u * (1 - step(f, phrase(16, 1) - 11, 10)),
+            )
+    line(im, 154, 312, 1766, 312, "#727575")
+    for i, doc in enumerate(pair):
+        u = i + (1 - 2 * i) * b
+        y = 461 + 245 * u
+        reveal = slide(f, events.pg + i * 7, 22)
+        x = 200 + 112 * (1 - reveal) + (388 * sin(pi * b) if not i else 0)
+        text(im, x, y, doc, 226, tones[i], "cond", -1, opacity=reveal)
+        if not swap:
+            val = "%.3f" % scores[doc]["score"] if n == 17 else "%.5f" % pg[i]["score"]
+            text(
+                im,
+                1758,
+                y,
+                val,
+                113,
+                white if u < 0.5 else slate,
+                "num",
+                1,
+                opacity=1 - sin(pi * b) if n == 17 else reveal,
+            )
+        if (i == 0 and restore) or (i == 1 and expiry):
+            q = slide(f, phrase(n, 1), 14)
+            s = "选中误删的笔记" if restore else "只保留删除未满 30 天的笔记"
+            text(im, 503, y - 42, s, 60, chalk, "song", -1, 760, q)
+            text(
+                im,
+                503,
+                y + 47,
+                "再点「恢复」" if restore else "到期后系统会自动清除",
+                54,
+                tones[i],
+                align=-1,
+                opacity=q,
+            )
+    if n in (15, 17) and not (restore or expiry):
+        text(im, 965, 464, "排第一", 85, chalk, opacity=step(f, beats[n - 1] + 10, 10))
+
+
+def editorial(im, f, n):
+    if n in (2, 3):
+        question(im, f, n)
+    elif n in (5, 6):
+        logo(im, f, n)
+    elif n == 7:
+        formula(im, f)
+    elif n in (8, 10, 11, 19, 20, 21):
+        index(im, f, n)
+    elif n == 9:
+        split(im, f)
+    elif n in (12, 13):
+        hit(im, f, n)
+    elif 14 <= n <= 18:
+        race(im, f, n)
+    elif 22 <= n <= 24:
+        rarity(im, f, n)
+    elif 25 <= n <= 27:
+        duplicates(im, f, n)
+    elif 28 <= n <= 33:
+        frequency(im, f, n)
+    elif 34 <= n <= 37:
+        lengths(im, f, n)
+    elif 48 <= n <= 52 or n == 56:
+        miss(im, f, n)
+    elif 53 <= n <= 55:
+        reading(im, f, n)
+    else:
+        raise ValueError(n)
+
+
+def rarity(im, f, n):
+    q = slide(f, phrase(22, 1), 14)
+    count = slide(f, events.doc, 22)
+    p = slide(f, events.weight, 24)
+    text(im, 147, 222, "IDF", 122, orange, "cond", -1, opacity=q)
+    text(im, 373, 231, "逆文档频率", 70, chalk, align=-1, opacity=q)
+    if n == 23:
+        text(im, 1751, 224, "一段算一篇", 58, slate, align=1, opacity=count)
+    if n == 24:
+        text(im, 1751, 224, "权重", 58, slate, align=1, opacity=p)
+    for i, s in enumerate([note, binword]):
+        y = 456 + 256 * i
+        text(im, 153, y, s, 104, tones[i], align=-1)
+        for j, doc in enumerate(docs):
+            a = slide(f, events.idf + 3 * j, 14)
+            x = 669 + j * 123 - 94 * p
+            match = s in docs[doc]
+            h = 120 if match else 42
+            c = tones[i] if match else "#586367"
+            d = ImageDraw.Draw(im)
+            yy = y + 60 - h * a
+            d.rectangle((x - 42, yy, x + 41, y + 60), c)
+            if a > 0:
+                d.polygon(
+                    [
+                        (x + 41, yy),
+                        (x + 51, yy - 10),
+                        (x + 51, y + 50),
+                        (x + 41, y + 60),
+                    ],
+                    fill=colors[i] if match else "#31383b",
+                )
+                d.polygon(
+                    [(x - 42, yy), (x + 41, yy), (x + 51, yy - 10), (x - 32, yy - 10)],
+                    fill=chalk if match else "#767e81",
+                )
+            if n == 23 and match:
+                text(
+                    im,
+                    x,
+                    y,
+                    doc,
+                    45,
+                    ink,
+                    "bold",
+                    opacity=step(f, events.doc + j * 4, 9),
+                )
+        if n >= 24:
+            r = slide(f, events.weight + 17 * i, 21)
+            text(im, 1774, y, "%.3f" % bm["idf"][s], 145, tones[i], "num", 1, opacity=r)
+            if i and f >= phrase(24, 1):
+                line(
+                    im,
+                    1464,
+                    y + 89,
+                    1464 + 311 * step(f, phrase(24, 1), 12),
+                    y + 89,
+                    mint,
+                    6,
+                )
+        else:
+            text(im, 1747, y, str(bm["df"][s]) + " / 6", 121, chalk, "num", 1)
+
+
+@lru_cache(12)
+def slip(s, c):
+    page = sheet(104 + len(s) * 89, 160)
+    text(page, page.width / 2, 80, s, 85, c, "song")
+    return page.convert("RGBA")
+
+
+def duplicates(im, f, n):
+    focus = slide(f, events.isolate, 27)
+    for i, doc in enumerate(pair):
+        y = 379 + i * 299
+        text(im, 237, y, doc, 154, tones[i], "cond", opacity=1 - focus)
+        for j, w in enumerate([binword] + [note] * scores[doc]["tf"][note]):
+            out = j <= 1
+            q = slide(
+                f, events.both + i * 5 if out else events.extra + 10 * (j - 2), 15
+            )
+            if not q:
+                continue
+            x = [603, 974, 1292, 1610][j]
+            if out:
+                x -= 975 * focus
+                opacity = 1 - focus
+            else:
+                x += (743 + 441 * (j - 2) - x) * focus
+                y = 379 + 112 * focus
+                opacity = 1
+            tile = slip(w, colors[i] if not out else ink)
+            zoom = 0.75 + 0.25 * q + (0.38 * focus if not out else 0)
+            paste(im, scale(tile, zoom), x, y - 73 * (1 - q), opacity=opacity * q)
+    if focus:
+        text(im, 960, 733, "多写的两次", 65, slate, opacity=focus)
+
+
+def frequency(im, f, n):
+    fixes = "假设这段有 %d 个词" % bm["avgdl"]
+    if n == 28:
+        q = slide(f, events.assume, 23)
+        text(im, 145, 270, "假设这段有", 78, slate, align=-1)
+        text(im, 145, 564, int(bm["avgdl"]), 415, orange, "cond", -1, opacity=q)
+        text(im, 663, 666, "个词", 87, chalk)
+        p = slide(f, phrase(28, 1), 17)
+        text(im, 1751, 431, "全库平均", 70, chalk, align=1, opacity=p)
+        text(
+            im,
+            1762,
+            578,
+            f'{sum(map(len,docs.values()))}  ÷  {len(docs)}  =  {int(bm["avgdl"])}',
+            101,
+            chalk,
+            "bold",
+            1,
+            opacity=p,
+        )
+        for i in range(37):
+            x = 167 + 44 * i
+            line(
+                im,
+                x,
+                838,
+                x,
+                838 - (65 if i % 5 == 0 else 38) * slide(f, events.assume + i, 15),
+                orange if i < round(p * 37) else slate,
+                7,
+            )
+        return
+    text(im, 134, 209, fixes, 55, slate, align=-1)
+    text(im, 133, 386, "笔记", 117, chalk, align=-1)
+    total = 0
+    tallies = bm["tf_at_avgdl"]
+    for i, (value, earlier) in enumerate(zip(tallies, [0, *tallies[:-1]])):
+        a = slide(f, beats[28 + i], 15)
+        q = step(f, phrase(29 + i, 1) - 3, 15)
+        x = 811 + 361 * i
+        if not a:
+            continue
+        pad = 284
+        base = 697
+        gap = value - earlier
+        h = round(gap * 1485 * q)
+        total += gap * q
+        text(im, x, 793, f"第 {i+1} 次", 56, chalk, opacity=a)
+        if h:
+            # 每根柱从同一平面升起，正面高度只表示本次增加的分值。
+            d = ImageDraw.Draw(im)
+            x0 = x - pad // 2
+            y0 = base - h
+            d.polygon(
+                [
+                    (x0, y0),
+                    (x0 + pad, y0),
+                    (x0 + pad + 34, y0 - 25),
+                    (x0 + 34, y0 - 25),
+                ],
+                fill="#ff9966",
+            )
+            d.polygon(
+                [
+                    (x0 + pad, y0),
+                    (x0 + pad + 34, y0 - 25),
+                    (x0 + pad + 34, base - 25),
+                    (x0 + pad, base),
+                ],
+                fill="#8c3015",
+            )
+            im.paste(rulebar(orange).crop((0, 0, pad, 96)).resize((pad, h)), (x0, y0))
+            text(im, x, y0 - 96, "+%.2f" % gap, 91, white, "num", opacity=q)
+    text(im, 130, 593, "%.2f" % total, 202, orange, "num", -1)
+    text(im, 144, 760, "合计得分", 56, slate, align=-1)
+    if n >= 32:
+        p = step(f, phrase(32, 1), 30)
+        if p:
+            line(im, 1032, 318, 1032 + 562 * p, 318 + 167 * p, slate, 3)
+        if n == 33:
+            text(
+                im,
+                1733,
+                205,
+                "词频饱和",
+                94,
+                orange,
+                align=1,
+                opacity=slide(f, events.saturate, 16),
+            )
+
+
+def lengths(im, f, n):
+    focus = step(f, events.focus, 28)
+    text(im, 144, 208, "原文长度", 80, chalk, align=-1)
+    if n == 37:
+        text(im, 1750, 211, "各有一次回收站", 58, chalk, align=1, opacity=focus)
+    else:
+        text(
+            im,
+            1752,
+            208,
+            "每格一个词",
+            49,
+            slate,
+            align=1,
+            opacity=slide(f, phrase(34, 1), 15),
+        )
+    for i, doc in enumerate(pair):
+        words = docs[doc]
+        width = 34
+        slot = words.index(binword)
+        enter = slide(f, events.spread + i * 10, 37)
+        read = slide(f, phrase(35 + i, 1), 18)
+        y = 412 + i * 279
+        text(im, 192, y, doc, 132, tones[i], "cond")
+        for j in range(round(len(words) * enter)):
+            x = 318 + j * width
+            scale_y = read if n != 37 else (1 - focus)
+            if j == slot and n == 37:
+                scale_y = 1
+            h = 63 + 64 * scale_y
+            c = tones[i] if scale_y > 0.3 else "#657078"
+            d = ImageDraw.Draw(im)
+            d.rectangle((x, y - h * 0.5, x + width - 6, y + h * 0.5), c)
+            line(im, x, y - h * 0.5, x + width - 6, y - h * 0.5, chalk, 3)
+            if n == 37 and j == slot:
+                line(im, x + 14, y + 67, x + 14, y + 114, tones[i], 4)
+                align = -1 if slot == 0 else 0
+                text(
+                    im,
+                    x - 5 if slot == 0 else x + 14,
+                    y + 149,
+                    binword,
+                    53,
+                    tones[i],
+                    align=align,
+                    opacity=focus,
+                )
+        text(im, 1672, y, len(words), 138, chalk, "num", 1, opacity=read)
+        text(im, 1691, y + 20, "词", 52, slate, align=-1, opacity=read)
+
+
+def miss(im, f, n):
+    s = report["miss_query"][0]
+    if n in (48, 49, 56):
+        if n == 56:
+            p = slide(f, events.synonyms, 23)
+            text(im, 148, 371, binword, 146, chalk, align=-1)
+            text(im, 148, 620, "还可以怎么说？", 97, mint, align=-1, opacity=p)
+            show_book(im, 1394 + 64 * (1 - p), 512, 796)
+            return
+        r = step(f, phrase(48, 1), 25)
+        q = slide(f, phrase(49, 1), 19)
+        x = 954 - q * 432
+        text(im, x, 258, "查询词", 62, slate)
+        text(im, x, 491 - 172 * r, binword, 180, chalk, opacity=1 - r)
+        text(im, x, 491 + 154 * (1 - r), s, 180, orange, opacity=r)
+        line(im, x - 298, 647, x + 298, 647, orange, 6)
+        if q:
+            text(im, 1333, 435, 0, 396, chalk, "cond", opacity=q)
+            text(im, 1532, 531, "段", 88, slate, opacity=q)
+            text(im, 1361, 741, "全文检索  /  BM25", 56, slate, opacity=q)
+    elif n in (50, 51):
+        p = slide(f, events.exact, 19)
+        strip = sheet(917, 523)
+        text(strip, 63, 78, "知笺使用说明", 43, ink, "song", -1)
+        line(strip, 66, 138, 842, 138, ink)
+        text(strip, 59, 265, binword, 119, oxide, "song", -1)
+        text(strip, 463, 267, "只保留删除", 67, ink, "song", -1)
+        text(strip, 66, 410, "未满 30 天的笔记。", 70, ink, "song", -1)
+        if n == 51:
+            line(strip, 69, 345, 69 + 354 * step(f, phrase(51, 2), 17), 345, oxide, 8)
+        edge(im, 1320 + 140 * (1 - p), 505, strip.convert("RGBA"), -4 * p)
+        text(im, 434, 287, "查询词", 63, slate)
+        text(im, 434, 490, s, 159, orange)
+        if n == 50:
+            text(
+                im,
+                434,
+                722,
+                "未扩展同义词",
+                59,
+                chalk,
+                opacity=slide(f, phrase(50, 1), 18),
+            )
+        else:
+            for j in (-1, 1):
+                a = step(f, phrase(51, 1), 12)
+                u = 434 + j * 258
+                line(im, u, 393, u, 393 + 202 * a, orange, 6)
+            text(
+                im, 434, 722, "先查分词", 61, chalk, opacity=slide(f, phrase(51, 1), 12)
+            )
+    else:
+        values = bm["b_zero"][1]
+        text(im, 144, 231, "b = 0", 94, white, "num", -1)
+        text(im, 144, 501, 55, 383, mint, "cond", -1)
+        text(
+            im,
+            155,
+            754,
+            "号排第二",
+            73,
+            chalk,
+            align=-1,
+            opacity=step(f, phrase(52, 1), 12),
+        )
+        for i, w in enumerate([note, binword]):
+            p = slide(f, phrase(52, 2) + i * 7, 15)
+            y = 418 + i * 221
+            text(im, 873, y, w, 82, slate, align=-1, opacity=p)
+            text(
+                im,
+                1744,
+                y,
+                format(values["contributions"][w], ".2f"),
+                139,
+                chalk,
+                "num",
+                1,
+                opacity=p,
+            )
+            line(im, 878, y + 98, 878 + 865 * p, y + 98, "#808b91", 2)
+
+
+def reading(im, f, n):
+    if n == 53:
+        p = slide(f, events.source, 23)
+        q = slide(f, phrase(53, 1), 25)
+        show_book(im, 508 - 111 * (1 - p), 518, 844)
+        text(im, 999, 326, "知笺使用说明", 92, chalk, "song", -1, opacity=p)
+        line(im, 1008, 433, 1008 + 731 * q, 433, orange, 5)
+        text(im, 996, 566, "第四章", 113, orange, "song", -1, opacity=q)
+        text(im, 1008, 734, "找回误删的笔记", 65, chalk, "song", -1, opacity=q)
+        return
+    if n == 54:
+        p = slide(f, events.excerpt, 16)
+        page = sheet(1642, 634)
+        text(page, 102, 92, "第四章    找回误删的笔记", 51, ink, "song", -1)
+        line(page, 103, 163, 1542, 163, ink)
+        text(page, 98, 291, "回收站只保留删除", 104, ink, "song", -1)
+        u = text(page, 98, 454, "未满 30 天", 124, oxide, "song", -1)
+        text(page, 103 + u, 461, "的笔记。", 104, ink, "song", -1)
+        line(
+            page,
+            108,
+            549,
+            108 + (u - 18) * slide(f, events.excerpt + 28, 26),
+            549,
+            oxide,
+            10,
+        )
+        # 章号印在页外侧，压低墨色，留出正文阅读区。
+        text(page, 1515, 364, "04", 391, "#d9d4c9", "cond", 1)
+        edge(im, 960, 515 + 186 * (1 - p), page.convert("RGBA"), 1.7 * (1 - p))
+    else:
+        q = step(f, events.expiry, 27)
+        r = slide(f, phrase(55, 1), 18)
+        text(im, 152, 234, "删除后", 77, slate, align=-1)
+        text(im, 141, 541, "29", 400, chalk, "cond", -1, opacity=1 - q)
+        text(im, 141, 541 + 65 * (1 - q), "30", 400, orange, "cond", -1, opacity=q)
+        text(im, 574, 638, "天", 104, white, align=-1)
+        for i in range(33):
+            x = 165 + 49 * i
+            h = 118 if i == 30 else 53 if i % 5 == 0 else 23
+            line(
+                im,
+                x,
+                845,
+                x,
+                845 - h,
+                orange if i == 30 else slate,
+                9 if i == 30 else 4,
+            )
+        x = 165 + (29 + q) * 49
+        ImageDraw.Draw(im).polygon(
+            [(x, 718), (x - 18, 685), (x + 18, 685)], fill=orange
+        )
+        text(im, 1695, 443, "已到期", 162, orange, align=1, opacity=r)
+        text(im, 1695, 614, "系统会自动清除", 67, chalk, align=1, opacity=r)
