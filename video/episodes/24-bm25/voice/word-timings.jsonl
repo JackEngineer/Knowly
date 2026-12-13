@@ -1,0 +1,57 @@
+{"text": "关键词命中四次，怎么还输给了两次？", "words": [{"word": "关键词命中四次，", "startTime": 0.0, "endTime": 1.528583}, {"word": "怎么还输给了两次？", "startTime": 1.668583, "endTime": 3.258292}]}
+{"text": "我想查，删掉的笔记，在回收站能放多久。", "words": [{"word": "我想查，", "startTime": 3.548292, "endTime": 4.281167}, {"word": "删掉的笔记，", "startTime": 4.421167, "endTime": 5.434125}, {"word": "在回收站能放多久。", "startTime": 5.574125, "endTime": 7.322375}]}
+{"text": "就搜两个词，笔记，回收站。", "words": [{"word": "就搜两个词，", "startTime": 7.612375, "endTime": 8.774833}, {"word": "笔记，", "startTime": 8.914833, "endTime": 9.351958}, {"word": "回收站。", "startTime": 9.491958, "endTime": 10.202792}]}
+{"text": "今天给这两个词，称一称分量。", "words": [{"word": "今天给这两个词，", "startTime": 10.492792, "endTime": 12.107333}, {"word": "称一称分量。", "startTime": 12.247333, "endTime": 13.349417}]}
+{"text": "这杆秤，叫 BM 二十五。", "words": [{"word": "这杆秤，", "startTime": 13.639417, "endTime": 14.316167}, {"word": "叫 BM 二十五。", "startTime": 14.456167, "endTime": 15.613875}]}
+{"text": "它是一种给关键词搜索结果打分的算法。", "words": [{"word": "它是一种给关键词搜索结果打分的算法。", "startTime": 15.903875, "endTime": 19.36925}]}
+{"text": "每个词各算一笔，加起来，分高的排前面。", "words": [{"word": "每个词各算一笔，", "startTime": 19.65925, "endTime": 21.060292}, {"word": "加起来，", "startTime": 21.200292, "endTime": 21.942167}, {"word": "分高的排前面。", "startTime": 22.082167, "endTime": 23.382542}]}
+{"text": "拿上节课知笺库里的六段原文来试。", "words": [{"word": "拿上节课知笺库里的六段原文来试。", "startTime": 23.672542, "endTime": 26.705458}]}
+{"text": "我先手工分好词，把回收站当成一个词。", "words": [{"word": "我先手工分好词，", "startTime": 26.995458, "endTime": 28.630125}, {"word": "把回收站当成一个词。", "startTime": 28.770125, "endTime": 30.632167}]}
+{"text": "两个词，碰上一个就入围。", "words": [{"word": "两个词，", "startTime": 30.922167, "endTime": 31.659167}, {"word": "碰上一个就入围。", "startTime": 31.799167, "endTime": 33.181083}]}
+{"text": "五段入围。咱们盯住前两名。", "words": [{"word": "五段入围。", "startTime": 33.471083, "endTime": 34.343375}, {"word": "咱们盯住前两名。", "startTime": 34.633375, "endTime": 36.1715}]}
+{"text": "五十四号，笔记出现三次，回收站一次。", "words": [{"word": "五十四号，", "startTime": 36.4615, "endTime": 37.2945}, {"word": "笔记出现三次，", "startTime": 37.4345, "endTime": 38.7545}, {"word": "回收站一次。", "startTime": 38.8945, "endTime": 39.959917}]}
+{"text": "五十五号，两个词各出现一次。", "words": [{"word": "五十五号，", "startTime": 40.249917, "endTime": 41.055333}, {"word": "两个词各出现一次。", "startTime": 41.195333, "endTime": 42.858375}]}
+{"text": "先用数据库自带的全文检索打分。", "words": [{"word": "先用数据库自带的全文检索打分。", "startTime": 43.148375, "endTime": 46.097042}]}
+{"text": "五十四号排第一。点开看，是恢复步骤。", "words": [{"word": "五十四号排第一。", "startTime": 46.387042, "endTime": 47.859833}, {"word": "点开看，", "startTime": 48.149833, "endTime": 48.931958}, {"word": "是恢复步骤。", "startTime": 49.071958, "endTime": 50.162792}]}
+{"text": "同样这五段，换成 BM 二十五。", "words": [{"word": "同样这五段，", "startTime": 50.452792, "endTime": 51.515708}, {"word": "换成 BM 二十五。", "startTime": 51.655708, "endTime": 53.090375}]}
+{"text": "五十五号跑到了前面。它写的正是保留期限。", "words": [{"word": "五十五号跑到了前面。", "startTime": 53.380375, "endTime": 55.217167}, {"word": "它写的正是保留期限。", "startTime": 55.507167, "endTime": 57.281458}]}
+{"text": "两套分数的刻度不同，咱们只比名次。", "words": [{"word": "两套分数的刻度不同，", "startTime": 57.571458, "endTime": 59.34225}, {"word": "咱们只比名次。", "startTime": 59.48225, "endTime": 60.677208}]}
+{"text": "先看看，哪个词更能帮你缩小范围？", "words": [{"word": "先看看，", "startTime": 60.967208, "endTime": 61.785125}, {"word": "哪个词更能帮你缩小范围？", "startTime": 61.925125, "endTime": 64.186708}]}
+{"text": "搜笔记，六段里有五段都能找到。", "words": [{"word": "搜笔记，", "startTime": 64.476708, "endTime": 65.201292}, {"word": "六段里有五段都能找到。", "startTime": 65.341292, "endTime": 67.382375}]}
+{"text": "搜回收站，只剩两段。", "words": [{"word": "搜回收站，", "startTime": 67.672375, "endTime": 68.636375}, {"word": "只剩两段。", "startTime": 68.776375, "endTime": 69.705083}]}
+{"text": "衡量一个词有多稀有，用的是逆文档频率。", "words": [{"word": "衡量一个词有多稀有，", "startTime": 69.995083, "endTime": 71.736792}, {"word": "用的是逆文档频率。", "startTime": 71.876792, "endTime": 73.35575}]}
+{"text": "这里一段就算一篇文档。", "words": [{"word": "这里一段就算一篇文档。", "startTime": 73.64575, "endTime": 75.571833}]}
+{"text": "出现过这个词的段落越少，它的分量就越重。", "words": [{"word": "出现过这个词的段落越少，", "startTime": 75.861833, "endTime": 78.0225}, {"word": "它的分量就越重。", "startTime": 78.1625, "endTime": 79.496458}]}
+{"text": "可两边都有回收站啊。", "words": [{"word": "可两边都有回收站啊。", "startTime": 79.786458, "endTime": 81.614083}]}
+{"text": "五十四号还多写了两次笔记，怎么会输呢？", "words": [{"word": "五十四号还多写了两次笔记，", "startTime": 81.904083, "endTime": 84.332958}, {"word": "怎么会输呢？", "startTime": 84.472958, "endTime": 85.356875}]}
+{"text": "咱们把这两次拆开算。", "words": [{"word": "咱们把这两次拆开算。", "startTime": 85.646875, "endTime": 87.608042}]}
+{"text": "假设这段恰好有三十七个词，跟全库平均一样。", "words": [{"word": "假设这段恰好有三十七个词，", "startTime": 87.898042, "endTime": 90.61875}, {"word": "跟全库平均一样。", "startTime": 90.75875, "endTime": 92.275083}]}
+{"text": "第一次写笔记，得零点二四分。", "words": [{"word": "第一次写笔记，", "startTime": 92.565083, "endTime": 93.775208}, {"word": "得零点二四分。", "startTime": 93.915208, "endTime": 95.160958}]}
+{"text": "第二次，再加零点零九。", "words": [{"word": "第二次，", "startTime": 95.450958, "endTime": 96.086333}, {"word": "再加零点零九。", "startTime": 96.226333, "endTime": 97.586042}]}
+{"text": "第三次，只多了零点零五。", "words": [{"word": "第三次，", "startTime": 97.876042, "endTime": 98.563667}, {"word": "只多了零点零五。", "startTime": 98.703667, "endTime": 100.10975}]}
+{"text": "同一个词越写越多，每次加的分却越来越少。", "words": [{"word": "同一个词越写越多，", "startTime": 100.39975, "endTime": 101.971833}, {"word": "每次加的分却越来越少。", "startTime": 102.111833, "endTime": 104.173708}]}
+{"text": "这就叫词频饱和。", "words": [{"word": "这就叫词频饱和。", "startTime": 104.463708, "endTime": 106.045917}]}
+{"text": "现在把两段原文铺开，看看长度。", "words": [{"word": "现在把两段原文铺开，", "startTime": 106.335917, "endTime": 108.407125}, {"word": "看看长度。", "startTime": 108.547125, "endTime": 109.465542}]}
+{"text": "五十四号，三十三个词。", "words": [{"word": "五十四号，", "startTime": 109.755542, "endTime": 110.588542}, {"word": "三十三个词。", "startTime": 110.728542, "endTime": 111.93625}]}
+{"text": "五十五号，只有十五个词。", "words": [{"word": "五十五号，", "startTime": 112.22625, "endTime": 113.031667}, {"word": "只有十五个词。", "startTime": 113.171667, "endTime": 114.399125}]}
+{"text": "同样只提一次回收站，哪段写得更集中？", "words": [{"word": "同样只提一次回收站，", "startTime": 114.689125, "endTime": 116.618375}, {"word": "哪段写得更集中？", "startTime": 116.758375, "endTime": 118.187958}]}
+{"text": "看这个词单独得了多少分。", "words": [{"word": "看这个词单独得了多少分。", "startTime": 118.477958, "endTime": 120.585125}]}
+{"text": "长的那段，一点零八。短的，一点三六。", "words": [{"word": "长的那段，", "startTime": 120.875125, "endTime": 121.653875}, {"word": "一点零八。", "startTime": 121.793875, "endTime": 122.607333}, {"word": "短的，", "startTime": 122.897333, "endTime": 123.244208}, {"word": "一点三六。", "startTime": 123.384208, "endTime": 124.225458}]}
+{"text": "光这一个词，短的就领先了零点二八分。", "words": [{"word": "光这一个词，", "startTime": 124.515458, "endTime": 125.505667}, {"word": "短的就领先了零点二八分。", "startTime": 125.645667, "endTime": 127.771125}]}
+{"text": "再把笔记的分加回来。", "words": [{"word": "再把笔记的分加回来。", "startTime": 128.061125, "endTime": 129.81175}]}
+{"text": "五十四号在笔记上，只多拿了零点零七分。", "words": [{"word": "五十四号在笔记上，", "startTime": 130.10175, "endTime": 131.734458}, {"word": "只多拿了零点零七分。", "startTime": 131.874458, "endTime": 133.723625}]}
+{"text": "没追上。五十五号赢了。", "words": [{"word": "没追上。", "startTime": 134.013625, "endTime": 134.707417}, {"word": "五十五号赢了。", "startTime": 134.997417, "endTime": 136.086333}]}
+{"text": "真是长度起的作用吗？咱们只动一个参数。", "words": [{"word": "真是长度起的作用吗？", "startTime": 136.376333, "endTime": 137.999583}, {"word": "咱们只动一个参数。", "startTime": 138.289583, "endTime": 139.757208}]}
+{"text": "把控制长度修正的 b，从零点七五调到零。", "words": [{"word": "把控制长度修正的 b，", "startTime": 140.047208, "endTime": 141.922542}, {"word": "从零点七五调到零。", "startTime": 142.062542, "endTime": 143.88025}]}
+{"text": "这回不看长短了。你猜，谁会排第一？", "words": [{"word": "这回不看长短了。", "startTime": 144.17025, "endTime": 145.5695}, {"word": "你猜，", "startTime": 145.8595, "endTime": 146.388833}, {"word": "谁会排第一？", "startTime": 146.528833, "endTime": 147.687833}]}
+{"text": "五十四号。多写的两次笔记，这下管用了。", "words": [{"word": "五十四号。", "startTime": 147.977833, "endTime": 148.810833}, {"word": "多写的两次笔记，", "startTime": 149.100833, "endTime": 150.493167}, {"word": "这下管用了。", "startTime": 150.633167, "endTime": 151.613833}]}
+{"text": "那我把回收站，换个说法呢？", "words": [{"word": "那我把回收站，", "startTime": 151.903833, "endTime": 153.159375}, {"word": "换个说法呢？", "startTime": 153.299375, "endTime": 154.335}]}
+{"text": "只搜垃圾箱。两边都没找到。", "words": [{"word": "只搜垃圾箱。", "startTime": 154.625, "endTime": 155.740375}, {"word": "两边都没找到。", "startTime": 156.030375, "endTime": 157.322292}]}
+{"text": "原文写的是回收站，这次搜索也没扩展同义词。", "words": [{"word": "原文写的是回收站，", "startTime": 157.612292, "endTime": 159.239958}, {"word": "这次搜索也没扩展同义词。", "startTime": 159.379958, "endTime": 161.749583}]}
+{"text": "搜不到，先查分词，再对照原文的用词。", "words": [{"word": "搜不到，", "startTime": 162.039583, "endTime": 162.754208}, {"word": "先查分词，", "startTime": 162.894208, "endTime": 163.9785}, {"word": "再对照原文的用词。", "startTime": 164.1185, "endTime": 165.789042}]}
+{"text": "搜到了，顺序不对，再看各个词得了多少分。", "words": [{"word": "搜到了，", "startTime": 166.079042, "endTime": 166.735333}, {"word": "顺序不对，", "startTime": 166.875333, "endTime": 167.792}, {"word": "再看各个词得了多少分。", "startTime": 167.932, "endTime": 169.936792}]}
+{"text": "最后，翻回知笺使用说明第四章。", "words": [{"word": "最后，", "startTime": 170.226792, "endTime": 170.745792}, {"word": "翻回知笺使用说明第四章。", "startTime": 170.885792, "endTime": 173.275833}]}
+{"text": "回收站只保留删除未满三十天的笔记。", "words": [{"word": "回收站只保留删除未满三十天的笔记。", "startTime": 173.565833, "endTime": 176.833667}]}
+{"text": "刚好满三十天，就已经到期了。", "words": [{"word": "刚好满三十天，", "startTime": 177.123667, "endTime": 178.511208}, {"word": "就已经到期了。", "startTime": 178.651208, "endTime": 179.794792}]}
+{"text": "你会给回收站加哪些同义词？", "words": [{"word": "你会给回收站加哪些同义词？", "startTime": 180.084792, "endTime": 182.62775}]}
+{"text": "置顶评论里有代码，改个参数，试试谁排第一。", "words": [{"word": "置顶评论里有代码，", "startTime": 182.91775, "endTime": 184.56275}, {"word": "改个参数，", "startTime": 184.70275, "endTime": 185.555375}, {"word": "试试谁排第一。", "startTime": 185.695375, "endTime": 187.036792}]}

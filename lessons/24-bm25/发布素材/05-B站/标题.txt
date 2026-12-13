@@ -1,0 +1,1 @@
+命中 4 次输给 2 次？BM25 与 PostgreSQL 的 ts_rank 排名实测

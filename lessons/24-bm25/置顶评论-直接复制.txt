@@ -1,0 +1,14 @@
+用 Python 3 复算「笔记 回收站」的 BM25 前两名各自得分。全库 6 段，平均 37 词。含「笔记」的有 5 段，含「回收站」的有 2 段。其余四段只参与这些统计。
+
+from math import log
+N,k1=6,1.2
+for b in (0.75,0):
+    rows=[]
+    for i,n,f in [(54,33,3),(55,15,1)]:
+        a=k1*(1-b+b*n/37)
+        s=sum(log((N+1)/(d+0.5))*(k1+1)*t/(t+a) for d,t in [(5,f),(2,1)])
+        rows.append((s,i))
+    for s,i in sorted(rows,reverse=True):
+        print(b,i,round(s,6))
+
+n 是段落词数，f 是「笔记」的次数。两段各有一次「回收站」。把 b 设为 0，关掉长度修正，第一名会换吗？
